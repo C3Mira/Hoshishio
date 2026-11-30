@@ -1,0 +1,14 @@
+{
+  "name": "hoishishio",
+  "version": "1.0.1",
+  "private": true,
+  "description": "星汐学园 · Hoishishio — 全科沉浸式 AI 伴学工作台",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "node build.js"
+  }
+}

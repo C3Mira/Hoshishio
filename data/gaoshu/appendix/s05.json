@@ -1,0 +1,754 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-ap-s05",
+  "bookId": "gaoshu",
+  "lectureNo": 19,
+  "sectionNo": "五",
+  "title": "附录5 从指数函数到双曲函数",
+  "nav": {
+    "prev": "gs-ap-s04",
+    "next": "gs-ap-s06"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      558,
+      562
+    ],
+    "pdfPages": [
+      564,
+      568
+    ],
+    "verification": "基于文本层提取 + 标准结论核对"
+  },
+  "oneLiner": "双曲函数就是指数的“分身”，恒等式与三角函数只差一个符号。",
+  "whyLearn": {
+    "hook": "挂在天上的电缆、项链自然下垂形成的曲线，既不是抛物线也不是圆，而是 $y=a\\,\\mathrm{ch}\\dfrac{x}{a}$（悬链线）。这条曲线只有用双曲函数才写得出来。",
+    "body": "双曲函数是 $e^x$ 与 $e^{-x}$ 的简单组合，所以它们求导、积分后还是自己人（就像 $e^x$ 一样好算）。考研里它的用途有两个：一是识别它与三角函数的关系（恒等式只差一个符号），二是用来做双曲代换处理 $\\sqrt{x^2+a^2}$、$\\sqrt{x^2-a^2}$ 这类根式，比三角代换更省事。数一、数二的定积分应用与数一的多元积分都可能用到。",
+    "lifeExamples": [
+      {
+        "concept": "双曲余弦 ch x",
+        "example": "悬索桥两根主缆自然下垂的弧线；把项链两端拎起来，项链垂下来的形状"
+      },
+      {
+        "concept": "双曲正弦 sh x",
+        "example": "两端被固定、受均布荷载的缆索形状，以及相对论里速度变换的中间量"
+      },
+      {
+        "concept": "恒等式 ch²x − sh²x = 1",
+        "example": "它就是“双曲线 $x^2-y^2=1$ 的参数化”，和圆的参数化 $\\cos ^2t+\\sin ^2t=1$ 一一对应"
+      },
+      {
+        "concept": "双曲代换",
+        "example": "遇到 $\\sqrt{x^2+a^2}$ 时令 $x=a\\cdot sh t$，利用 $ch^2t-sh^2t=1$ 一步去根号，比三角代换少一次变形"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "开始前，先做 3 道小题热热身。答错可回去补基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "指数函数的运算",
+        "quiz": "$e^{x}\\cdot e^{-x}$ 等于多少？",
+        "options": [
+          "$e^{2x}$",
+          "$1$",
+          "$e^{-x^2}$",
+          "$0$"
+        ],
+        "answer": 1,
+        "explain": "同底数幂相乘，指数相加：$e^x\\cdot e^{-x}=e^{x-x}=e^0=1$。这个恒等式是双曲函数一切推导的起点。",
+        "ifWrong": "回去复习第1讲第1节（指数函数运算）"
+      },
+      {
+        "id": "P2",
+        "skill": "三角恒等式的结构",
+        "quiz": "圆的参数化 $x=\\cos t,\\ y=\\sin t$ 满足的恒等式是？",
+        "options": [
+          "$\\cos^2t-\\sin^2t=1$",
+          "$\\cos^2t+\\sin^2t=1$",
+          "$\\cos t+\\sin t=1$",
+          "$\\cos^2t+\\sin^2t=0$"
+        ],
+        "answer": 1,
+        "explain": "$\\cos ^2t+\\sin ^2t=1$。双曲函数满足的 $ch^2t-sh^2t=1$ 只差一个符号，所以叫“双曲”（对应双曲线而非圆）。",
+        "ifWrong": "回去复习第1讲第1节（三角函数基本关系）"
+      },
+      {
+        "id": "P3",
+        "skill": "奇偶性判断",
+        "quiz": "$f(x)=\\dfrac{e^{x}+e^{-x}}{2}$ 与 $g(x)=\\dfrac{e^{x}-e^{-x}}{2}$ 的奇偶性分别是？",
+        "options": [
+          "都是偶函数",
+          "$f$ 是偶函数，$g$ 是奇函数",
+          "$f$ 是奇函数，$g$ 是偶函数",
+          "都是奇函数"
+        ],
+        "answer": 1,
+        "explain": "把 x 换成 $-x$：$f(-x)=(e^{-x}+e^{x})/2=f(x)$ 偶；$g(-x)=(e^{-x}-e^{x})/2=-g(x)$ 奇。这与 cos 是偶、sin 是奇完全对应。",
+        "ifWrong": "回去复习第1讲第1节（函数的奇偶性）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "双曲函数 = 指数函数的两种对称组合；恒等式与三角函数只差符号。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "双曲函数是怎么“造”出来的：把 e^x 和 e^−x 一加一减",
+          "text": "指数函数 e^x 长得不对称（左边贴着 x 轴、右边冲上天）。我们把 e^x 和 $e^{-x}$ 做个平均：加起来除以 2 得到的部分左右对称（这是双曲余弦 ch x，对应 cos 的偶性）；相减除以 2 得到的部分左右反向对称（这是双曲正弦 sh x，对应 sin 的奇性）。所以双曲函数不是新东西，就是 e^x 的“对称化处理结果”。"
+        },
+        {
+          "topic": "记恒等式的绝招：和三角函数一样，只是把“加”改“减”的符号位置换一下",
+          "text": "三角函数里 $\\cos ^2+\\sin ^2=1$，双曲函数里变成 $ch^2-sh^2=1$（注意是“减”）。加法定理也一一对应：$\\sin (x\\pm y)=sinx cosy\\pm cosx siny$ 对应 $sh(x\\pm y)=shx chy\\pm chx shy$；$\\cos (x\\pm y)=cosx cosy\\mp sinx siny$ 对应 $ch(x\\pm y)=chx chy\\pm shx shy$（这里双曲版用“加号”，与三角版的“减号”相反）。记住一句：双曲恒等式 = 三角恒等式把 sin 换成 sh、cos 换成 ch，凡出现 $\\sin ^2$ 的地方改符号。"
+        },
+        {
+          "topic": "双曲代换：去根号的新武器",
+          "text": "因为 $ch^2t-sh^2t=1$，所以用 $x=a\\cdot sh t$ 可以把 $\\sqrt{x^2+a^2}$ 化成 $a\\cdot ch t$；用 $x=a\\cdot ch t$ 可以把 $\\sqrt{x^2-a^2}$ 化成 $a\\cdot sh t$。相比三角代换（令 x=a tan t 再算 sec），双曲代换在含 $\\sqrt{x^2+a^2}$ 的积分里常常只需一步。反双曲函数则给回代提供便利：$arsh x = \\ln (x+\\sqrt{x^2+1})$、$arch x = \\ln (x+\\sqrt{x^2-1})$（$x\\ge 1$）。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "双曲函数的定义与基本恒等式",
+          "latex": "\\begin{aligned} &\\mathrm{sh}\\,x = \\frac{e^{x}-e^{-x}}{2},\\qquad \\mathrm{ch}\\,x = \\frac{e^{x}+e^{-x}}{2} \\\\ &\\mathrm{th}\\,x = \\frac{\\mathrm{sh}\\,x}{\\mathrm{ch}\\,x} = \\frac{e^{x}-e^{-x}}{e^{x}+e^{-x}},\\qquad \\mathrm{cth}\\,x = \\frac{\\mathrm{ch}\\,x}{\\mathrm{sh}\\,x} \\\\ &\\mathrm{ch}^2x-\\mathrm{sh}^2x=1,\\qquad 1-\\mathrm{th}^2x=\\frac{1}{\\mathrm{ch}^2x},\\qquad \\mathrm{cth}^2x-1=\\frac{1}{\\mathrm{sh}^2x} \\end{aligned}",
+          "symbolExplain": [
+            {
+              "sym": "sh x",
+              "read": "双曲正弦（shy）",
+              "mean": "等于 (e^x−e^{−x})/2，是奇函数，对应 sin 的地位"
+            },
+            {
+              "sym": "ch x",
+              "read": "双曲余弦",
+              "mean": "等于 (e^x+e^{−x})/2，是偶函数，最小值在 x=0 处取 1"
+            },
+            {
+              "sym": "ch²x − sh²x = 1",
+              "read": "双曲基本恒等式",
+              "mean": "它是双曲线 x²−y²=1 的参数化形式，与 cos²+sin²=1 只差一个符号"
+            }
+          ],
+          "numericDemo": {
+            "expr": "Math.cosh(x) * Math.cosh(x) - Math.sinh(x) * Math.sinh(x)",
+            "varName": "x",
+            "outName": "ch²x − sh²x",
+            "from": -3,
+            "to": 3,
+            "step": 0.05,
+            "init": 1,
+            "label": "双曲基本恒等式：不管 x 取什么值，ch²x − sh²x 都恰好等于 1。drag 一下，看那条红线是不是永远趴在 1 上。"
+          }
+        },
+        {
+          "name": "双曲函数的加法公式与倍角公式",
+          "latex": "\\begin{aligned} &\\mathrm{sh}(x\\pm y)=\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,y\\pm\\mathrm{ch}\\,x\\,\\mathrm{sh}\\,y \\\\ &\\mathrm{ch}(x\\pm y)=\\mathrm{ch}\\,x\\,\\mathrm{ch}\\,y\\pm\\mathrm{sh}\\,x\\,\\mathrm{sh}\\,y \\\\ &\\mathrm{sh}\\,2x=2\\,\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x,\\qquad \\mathrm{ch}\\,2x=\\mathrm{ch}^2x+\\mathrm{sh}^2x = 2\\mathrm{ch}^2x-1 = 1+2\\mathrm{sh}^2x \\end{aligned}",
+          "symbolExplain": [
+            {
+              "sym": "ch(x±y)",
+              "read": "双曲余弦的加法定理",
+              "mean": "注意与三角版相反：这里 cos 的加法定理在展开式里是“加号”（三角版是“减号”）"
+            },
+            {
+              "sym": "ch 2x = ch²x + sh²x",
+              "read": "双曲倍角",
+              "mean": "三角版是 cos2x=cos²x−sin²x（减号），双曲版是加号"
+            }
+          ]
+        },
+        {
+          "name": "双曲函数的导数与积分",
+          "latex": "\\begin{aligned} &(\\mathrm{sh}\\,x)'=\\mathrm{ch}\\,x,\\qquad (\\mathrm{ch}\\,x)'=\\mathrm{sh}\\,x \\\\ &(\\mathrm{th}\\,x)'=\\frac{1}{\\mathrm{ch}^2x},\\qquad (\\mathrm{cth}\\,x)'=-\\frac{1}{\\mathrm{sh}^2x} \\\\ &\\int \\mathrm{sh}\\,x\\,dx=\\mathrm{ch}\\,x+C,\\qquad \\int \\mathrm{ch}\\,x\\,dx=\\mathrm{sh}\\,x+C \\\\ &\\int\\frac{dx}{\\mathrm{ch}^2x}=\\mathrm{th}\\,x+C,\\qquad \\int\\frac{dx}{\\mathrm{sh}^2x}=-\\mathrm{cth}\\,x+C \\end{aligned}",
+          "symbolExplain": [
+            {
+              "sym": "(sh x)′ = ch x",
+              "read": "双曲正弦求导",
+              "mean": "双曲正弦求导得双曲余弦，且没有负号（三角版 (cos x)′=−sin x 有负号，此处没有）"
+            },
+            {
+              "sym": "(ch x)′ = sh x",
+              "read": "双曲余弦求导",
+              "mean": "双曲余弦求导得双曲正弦，没有负号（三角版 (cos x)′=−sin x 是要带负号的）"
+            }
+          ]
+        },
+        {
+          "name": "反双曲函数（对数表达式）与悬链线",
+          "latex": "\\mathrm{arsh}\\,x=\\ln\\big(x+\\sqrt{x^2+1}\\big);\\quad \\mathrm{arch}\\,x=\\ln\\big(x+\\sqrt{x^2-1}\\big)\\,(x\\ge1);\\quad \\mathrm{arth}\\,x=\\frac{1}{2}\\ln\\frac{1+x}{1-x}\\,(|x|<1); \\qquad y = a\\,\\mathrm{ch}\\frac{x}{a}\\;\\text{（悬链线）}",
+          "symbolExplain": [
+            {
+              "sym": "arsh x",
+              "read": "反双曲正弦（area hyperbolic sine）",
+              "mean": "解 sh y = x 得到的 y，可用对数表示"
+            },
+            {
+              "sym": "y = a ch(x/a)",
+              "read": "悬链线",
+              "mean": "两端悬挂、均匀自重下自然形成的曲线，a 越大越平缓"
+            }
+          ],
+          "sourceNote": "原书附录5 从指数函数到双曲函数"
+        }
+      ],
+      "sourceNote": "原书附录5 从指数函数到双曲函数"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "恒等式 ch²x − sh²x = 1 的推导",
+          "text": "直接代入定义：$ch^2x - sh^2x = [(e^x+e^{-x})/2]^2 - [(e^x-e^{-x})/2]^2 = (1/4)[(e^{2x}+2+e^{-2x}) - (e^{2x}-2+e^{-2x})] = (1/4)(2+2) = 1$。推导中关键是两条基本运算：$e^x\\cdot e^{-x}=1$ 与完全平方展开。"
+        },
+        {
+          "topic": "为什么 (ch x)′ = sh x 没有负号",
+          "text": "由定义 $ch x=(e^x+e^{-x})/2$ 直接求导：$(ch x)' = (e^x - e^{-x})/2 = sh x$。注意求 $e^{-x}$ 的导数时用链式法则会多出一个 $-1$ 因子：$d(e^{-x})/dx = -e^{-x}$，它与 e^x 的导数相加后恰好变成“相减”的形式，这正是双曲函数与三角函数符号差异的来源。三角函数的情形要经过复数才能解释，因此只需记住结论。"
+        }
+      ],
+      "sourceNote": "双曲恒等式与导数公式推导"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "sh x",
+        "read": "双曲正弦",
+        "mean": "(e^x−e^{−x})/2，奇函数",
+        "example": "$(\\mathrm{sh}\\,x)'=\\mathrm{ch}\\,x$"
+      },
+      {
+        "sym": "ch x",
+        "read": "双曲余弦",
+        "mean": "(e^x+e^{−x})/2，偶函数，最小值为 1",
+        "example": "ch 0 = 1"
+      },
+      {
+        "sym": "th x",
+        "read": "双曲正切",
+        "mean": "sh x / ch x，值域 (−1, 1)",
+        "example": "$(\\mathrm{th}\\,x)'=1/\\mathrm{ch}^2x$"
+      },
+      {
+        "sym": "ch²x − sh²x = 1",
+        "read": "双曲基本恒等式",
+        "mean": "恒等于 1，与 cos²+sin²=1 对应",
+        "example": "去根号 $\\sqrt{x^2+a^2}$ 时使用"
+      },
+      {
+        "sym": "arsh x",
+        "read": "反双曲正弦",
+        "mean": "sh 的反函数，等于 ln(x+√(x²+1))",
+        "example": "arsh 0 = 0"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "双曲函数就是指数函数的两种对称组合：把 e 的 x 次方与 e 的负 x 次方加起来除以 2 是 ch，减起来除以 2 是 sh。它的一切性质都与三角函数一一对应，只是符号位置有反转——所以本节最主要的工作是记住那几个“反转点”。",
+    "types": [
+      {
+        "name": "题型 1：用定义代入求值",
+        "pattern": "题目要求用定义算 sh 0、ch 0、th 0，或者算某个具体点（如 ln 2）处的双曲函数值。",
+        "steps": [
+          "第 1 步：把 sh x、ch x 都换回定义式（e 的 x 次方减/加 e 的负 x 次方，再除以 2）；th x 就是 sh x 除以 ch x。",
+          "第 2 步：把 x 代进去算出 e 的 x 次方与 e 的负 x 次方。",
+          "第 3 步：加减之后再除以 2。",
+          "第 4 步：th 是相除，ch 恒大于等于 1 不为零，所以分母永远安全。"
+        ],
+        "traps": "把 ch 0 算成 0（ch 0 等于(1 加 1)除以 2 等于 1，ch 的最小值就是 1，不可能取到 0）；以及把 sh x 的定义写成“e 的 x 次方加 e 的负 x 次方除以 2”（那是 ch x，两者的加减号正好相反）。",
+        "example": "练习 E1、E4"
+      },
+      {
+        "name": "题型 2：双曲函数求导与积分",
+        "pattern": "题目要求 sh、ch、th 组合式的导数，或者含 sh、ch 的积分，例如求 ch 3x 加 sh 平方 x 的导数、求 sh 2x 的积分。",
+        "steps": [
+          "第 1 步：用成对的闭环——sh 的导数是 ch、ch 的导数是 sh，两个都没有负号。",
+          "第 2 步：复合结构要乘内层导数（ch 3x 的导数是 3 倍的 sh 3x，那个 3 不能漏）。",
+          "第 3 步：积分就是导数倒过来（sh 的原函数是 ch 加 C），复合结构要凑系数。",
+          "第 4 步：遇到 sh 平方、ch 平方先用基本恒等式或倍角公式化简再动手。"
+        ],
+        "traps": "套三角函数的公式写成 ch 的导数等于负 sh（多了一个负号，双曲函数的导数都不带负号，这与 cos 的导数等于负 sin 不同）；以及求 ch 2x 的导数时漏掉内层的 2，写成 sh 2x 而不是 2 sh 2x。",
+        "example": "练习 E2、E5，例附.9"
+      },
+      {
+        "name": "题型 3：证明双曲恒等式",
+        "pattern": "题目要求证明一个双曲函数的恒等式，例如 ch 2x 等于 ch 平方 x 加 sh 平方 x、或者 ch 平方 x 减 sh 平方 x 等于 1。",
+        "steps": [
+          "第 1 步：一律从定义出发，把每一项都换成 e 的 x 次方与 e 的负 x 次方的式子。",
+          "第 2 步：用完全平方公式把所有括号展开。",
+          "第 3 步：用“e 的 x 次方乘 e 的负 x 次方等于 1”把中间项化简。",
+          "第 4 步：整理后两边相等，证明结束。"
+        ],
+        "traps": "照抄三角恒等式的符号，把 ch 平方 x 减 sh 平方 x 等于 1 写成加号（双曲版是减号，这是最关键的反转点）；以及把 ch 2x 的恒等式写成 ch 平方 x 减 sh 平方 x（那是恒等于 1 的那个式子，不是 ch 2x；ch 2x 等于 ch 平方 x 加 sh 平方 x）。",
+        "example": "练习 E4，例附.10"
+      },
+      {
+        "name": "题型 4：双曲代换去根号",
+        "pattern": "积分里出现根号下 x 平方加 a 平方，或者根号下 x 平方减 a 平方，用三角代换要算很久。",
+        "steps": [
+          "第 1 步：含 x 平方加 a 平方就令 x 等于 a 乘 sh t（因为 ch 平方 t 减 sh 平方 t 等于 1，根号会化成 a 乘 ch t）。",
+          "第 2 步：含 x 平方减 a 平方就令 x 等于 a 乘 ch t（根号化成 a 乘 sh t）。",
+          "第 3 步：换元必须同时把 dx 换掉（x 等于 a 乘 sh t 时 dx 等于 a 乘 ch t 乘 dt）。",
+          "第 4 步：积完把 t 换回 x，用反双曲函数的对数表达式（arsh x 等于 ln(x 加根号下 x 平方加 1)）写成 x 的形式。"
+        ],
+        "traps": "换元后忘记把 dx 一起换（x 等于 sh t 时 dx 等于 ch t dt，漏了 ch t dt 结果就错）；以及回代时把 arsh x 的对数表达式写成 ln(x 减根号下 x 平方加 1)（里面是加号，减号会让对数无意义）。",
+        "example": "练习 E3、E6"
+      }
+    ],
+    "closing": "一句话记住三个反转点：ch 求导不带负号（与 cos 不同）；基本恒等式是 ch 平方减 sh 平方等于 1（是减号）；双曲代换用 x 等于 a 乘 sh t 去化简根号下 x 平方加 a 平方，换元时别忘了一并换掉 dx。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】练习双曲函数的求导与恒等式证明。",
+    "list": [
+      {
+        "no": "例附.9（典例·双曲函数求导）",
+        "bookPage": 560,
+        "statement": "求函数 $y = \\mathrm{ch}\\,3x + \\mathrm{sh}^2 x$ 的导数 $y'$。",
+        "answer": "$y' = 3\\,\\mathrm{sh}\\,3x + 2\\,\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x = 3\\,\\mathrm{sh}\\,3x + \\mathrm{sh}\\,2x$",
+        "topic": "双曲函数的导数与链式法则",
+        "breakdown": {
+          "read": "函数由两部分相加：ch 3x 与 $sh^2x$。要求整体求导。",
+          "idea": "分别求导。ch 3x 要先用链式法则（内层 3x 的导数是 3）；$sh^2x$ 是复合函数，用链式法则或直接看成“sh x 的平方”求导。",
+          "steps": [
+            {
+              "do": "对第一项 ch 3x 求导",
+              "latex": "\\frac{d}{dx}\\mathrm{ch}\\,3x = \\mathrm{sh}\\,3x\\cdot 3 = 3\\,\\mathrm{sh}\\,3x",
+              "why": "先用 $(ch u)'=sh u$，再用链式法则乘内层导数 $u'=3$（注意此处没有负号，与 cos 求导不同）"
+            },
+            {
+              "do": "对第二项 $sh^2x$ 求导（看成平方）",
+              "latex": "\\frac{d}{dx}(\\mathrm{sh}\\,x)^2 = 2\\,\\mathrm{sh}\\,x\\cdot(\\mathrm{sh}\\,x)' = 2\\,\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x",
+              "why": "用复合函数求导 $(u^2)'=2u\\cdot u'$，其中 u=sh x、$u'=ch x$"
+            },
+            {
+              "do": "合并并用倍角公式化简",
+              "latex": "y' = 3\\,\\mathrm{sh}\\,3x+2\\,\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x = 3\\,\\mathrm{sh}\\,3x+\\mathrm{sh}\\,2x",
+              "why": "由倍角公式 sh 2x = 2 sh x ch x，把第二项写得更简洁"
+            }
+          ],
+          "check": "取 x=0 验证：$y'(0)=3\\cdot sh 0 + sh 0 = 0$。另一方面，由原函数 $y=ch 3x+sh^2x$ 在 x=0 处关于 y 轴对称（ch 3x 偶、$sh^2x$ 偶），导数在原点应为 0，一致 ✓。",
+          "method": "双曲函数求导两个要点：① 链式法则同样要乘内层导数；② $(sh)'=ch$、$(ch)'=sh$ 都没有负号，这是与三角函数最大的区别。"
+        }
+      },
+      {
+        "no": "例附.10（典例·证明双曲恒等式）",
+        "bookPage": 561,
+        "statement": "证明恒等式 $\\mathrm{ch}\\,2x = \\mathrm{ch}^2x + \\mathrm{sh}^2x$。",
+        "answer": "见步骤（由定义代入并化简即可）",
+        "topic": "双曲函数的恒等式证明",
+        "breakdown": {
+          "read": "要证明 ch 2x 等于 $ch^2x + sh^2x$。",
+          "idea": "最稳妥的做法是把右边全部展开成 e^x、$e^{-x}$ 的表达式，化简后看是否等于 ch 2x 的定义式。",
+          "steps": [
+            {
+              "do": "把右边两项用定义展开",
+              "latex": "\\mathrm{ch}^2x+\\mathrm{sh}^2x = \\Big(\\frac{e^x+e^{-x}}{2}\\Big)^2+\\Big(\\frac{e^x-e^{-x}}{2}\\Big)^2",
+              "why": "全部换成指数形式，避免在中间步骤记混恒等式"
+            },
+            {
+              "do": "展开两个完全平方",
+              "latex": "= \\frac{e^{2x}+2+e^{-2x}}{4}+\\frac{e^{2x}-2+e^{-2x}}{4}",
+              "why": "用 $(a+b)^2=a^2+2ab+b^2$，且 $e^x\\cdot e^{-x}=1$，所以交叉项为 2 与 $-2$"
+            },
+            {
+              "do": "合并分子",
+              "latex": "= \\frac{2e^{2x}+2e^{-2x}}{4} = \\frac{e^{2x}+e^{-2x}}{2}",
+              "why": "两个分式相加：常数项 +2 与 $-2$ 抵消，剩下 $2e^{2x}+2e^{-2x}$"
+            },
+            {
+              "do": "认出右边就是 ch 2x 的定义",
+              "latex": "\\frac{e^{2x}+e^{-2x}}{2} = \\mathrm{ch}\\,2x",
+              "why": "把 ch 的定义 $ch u=(e^u+e^{-u})/2$ 中的 u 取为 2x 即得，证毕"
+            }
+          ],
+          "check": "取 x=0 验证两边：ch 0 = 1；$ch^20+sh^20 = 1+0 = 1$，相等 ✓。取 x=1：$ch 2 \\approx 3.7622$；$ch^21+sh^21 \\approx 1.5431^2+1.1752^2 \\approx 2.3811+1.3811 = 3.7622$，一致 ✓。",
+          "method": "证明双曲恒等式的万能办法：全部用定义换成 e^x、$e^{-x}$ 的形式，展开化简，最后再认回定义。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习训练双曲函数的定义运算与代换。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "定义代入计算",
+        "statement": "利用定义计算 $\\mathrm{sh}\\,0$、$\\mathrm{ch}\\,0$、$\\mathrm{th}\\,0$ 的值。",
+        "hints": [
+          "提示1 方向：直接把 x=0 代入定义式。",
+          "提示2 关键一步：e^0=1、$e^{-0}=1$，所以 $sh 0=(1-1)/2=0$，ch 0=(1+1)/2=1。",
+          "提示3 完整解答：sh 0 = 0，ch 0 = 1，th 0 = 0/1 = 0。"
+        ],
+        "answer": "sh 0 = 0，ch 0 = 1，th 0 = 0/1 = 0。",
+        "solution": {
+          "steps": [
+            {
+              "do": "写出三个定义式",
+              "math": "\\mathrm{sh}\\,x=\\dfrac{e^{x}-e^{-x}}{2},\\quad \\mathrm{ch}\\,x=\\dfrac{e^{x}+e^{-x}}{2},\\quad \\mathrm{th}\\,x=\\dfrac{\\mathrm{sh}\\,x}{\\mathrm{ch}\\,x}",
+              "why": "双曲函数是用指数函数定义的，$x=0$ 时两个指数都变成 1，代入后只做加减除。"
+            },
+            {
+              "do": "代入 $x=0$ 得 $e^{0}=e^{-0}=1$",
+              "math": "e^{0}=1,\\qquad e^{-0}=1",
+              "why": "任何正数的 0 次幂都是 1，正指数与负指数在 0 处没有分别，这是计算能变简单的关键。"
+            },
+            {
+              "do": "算 $\\mathrm{sh}\\,0$ 与 $\\mathrm{ch}\\,0$",
+              "math": "\\mathrm{sh}\\,0=\\dfrac{1-1}{2}=0,\\qquad \\mathrm{ch}\\,0=\\dfrac{1+1}{2}=1",
+              "why": "一个取差、一个取和：差为 0 得到 $\\mathrm{sh}\\,0=0$，和为 2 再除以 2 得到 $\\mathrm{ch}\\,0=1$。"
+            },
+            {
+              "do": "用商算 $\\mathrm{th}\\,0$",
+              "math": "\\mathrm{th}\\,0=\\dfrac{\\mathrm{sh}\\,0}{\\mathrm{ch}\\,0}=\\dfrac{0}{1}=0",
+              "why": "$\\mathrm{th}$ 是 $\\mathrm{sh}$ 与 $\\mathrm{ch}$ 的商，这里分母是 1 不为 0，可以直接除。"
+            }
+          ],
+          "read": "读题：用双曲函数的定义式，算三个函数在 $x=0$ 处的值。",
+          "check": "用基本关系 $\\mathrm{ch}^{2}x-\\mathrm{sh}^{2}x=1$ 检验：$1^{2}-0^{2}=1$，成立。",
+          "answer": "$\\mathrm{sh}\\,0=0$，$\\mathrm{ch}\\,0=1$，$\\mathrm{th}\\,0=0$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "双曲函数求导与积分",
+        "statement": "计算：（1）$\\dfrac{d}{dx}\\big(\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x\\big)$；（2）$\\int \\mathrm{sh}\\,2x\\,dx$。",
+        "hints": [
+          "提示1 方向：（1）用乘积求导法则；（2）用基本积分公式再加链式修正系数。",
+          "提示2 关键一步：（1）$(sh x ch x)'=ch x\\cdot ch x + sh x\\cdot sh x = ch^2x+sh^2x = ch 2x$；（2）$\\int sh 2x dx = (1/2)ch 2x + C$（内层系数 2 要取倒数）。",
+          "提示3 完整解答：（1）ch 2x；（2）(1/2)ch 2x + C。"
+        ],
+        "answer": "（1）ch 2x；（2）(1/2)ch 2x + C。",
+        "solution": {
+          "steps": [
+            {
+              "do": "对乘积用乘积求导法则",
+              "math": "(\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x)'=\\mathrm{ch}\\,x\\cdot\\mathrm{ch}\\,x+\\mathrm{sh}\\,x\\cdot\\mathrm{sh}\\,x",
+              "why": "前导后不导加前不导后导；$(\\mathrm{sh}\\,x)^{\\prime}=\\mathrm{ch}\\,x$，$(\\mathrm{ch}\\,x)^{\\prime}=\\mathrm{sh}\\,x$，两者都不带负号。"
+            },
+            {
+              "do": "用双曲倍角公式合并",
+              "math": "=\\mathrm{ch}^{2}x+\\mathrm{sh}^{2}x=\\mathrm{ch}\\,2x",
+              "why": "双曲函数的倍角公式是 $\\mathrm{ch}\\,2x=\\mathrm{ch}^{2}x+\\mathrm{sh}^{2}x$，与三角函数的 $\\cos2x=\\cos^{2}x-\\sin^{2}x$ 差一个符号。"
+            },
+            {
+              "do": "对 $\\mathrm{sh}\\,2x$ 凑内层系数",
+              "math": "\\int\\mathrm{sh}\\,2x\\,\\mathrm{d}x=\\dfrac12\\int\\mathrm{sh}\\,2x\\,\\mathrm{d}(2x)",
+              "why": "内层是 $2x$，而 $\\mathrm{d}(2x)=2\\,\\mathrm{d}x$，所以要乘 $\\dfrac12$ 把多出来的 2 抵消掉。"
+            },
+            {
+              "do": "用 $\\mathrm{ch}$ 是 $\\mathrm{sh}$ 的原函数求积",
+              "math": "=\\dfrac12\\mathrm{ch}\\,2x+C",
+              "why": "因为 $(\\mathrm{ch}\\,u)^{\\prime}=\\mathrm{sh}\\,u$，对 $u=2x$ 积分直接得 $\\mathrm{ch}\\,2x$ 再除以系数 2；不定积分别忘常数 $C$。"
+            }
+          ],
+          "read": "读题：第（1）问对乘积 $\\mathrm{sh}\\,x\\,\\mathrm{ch}\\,x$ 求导，第（2）问求 $\\mathrm{sh}\\,2x$ 的不定积分。",
+          "check": "对结果求导回验：$\\Big(\\dfrac12\\mathrm{ch}\\,2x\\Big)^{\\prime}=\\dfrac12\\cdot\\mathrm{sh}\\,2x\\cdot2=\\mathrm{sh}\\,2x$，与原被积函数相同。",
+          "answer": "（1）$\\mathrm{ch}\\,2x$；（2）$\\dfrac12\\mathrm{ch}\\,2x+C$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "进阶",
+        "topic": "双曲代换去根号",
+        "statement": "用双曲代换计算 $\\int \\dfrac{dx}{\\sqrt{x^2+1}}$。",
+        "hints": [
+          "提示1 方向：令 x = sh t，则 $\\sqrt{x^2+1}$ 可化为 ch t（利用 $ch^2t-sh^2t=1$）。",
+          "提示2 关键一步：dx = ch t dt，所以原式 $= \\int ch t/ch t dt = \\int dt = t + C$，其中 t = arsh x。",
+          "提示3 完整解答：结果为 $arsh x + C = \\ln (x+\\sqrt{x^2+1}) + C$（也可由 arsh 的对数表达式写出）。"
+        ],
+        "answer": "结果为 $arsh x + C = \\ln (x+\\sqrt{x^2+1}) + C$（也可由 arsh 的对数表达式写出）。",
+        "solution": {
+          "steps": [
+            {
+              "do": "令 $x=\\mathrm{sh}\\,t$ 并化简根号",
+              "math": "\\sqrt{x^{2}+1}=\\sqrt{\\mathrm{sh}^{2}t+1}=\\mathrm{ch}\\,t",
+              "why": "由 $\\mathrm{ch}^{2}t-\\mathrm{sh}^{2}t=1$ 得 $\\mathrm{sh}^{2}t+1=\\mathrm{ch}^{2}t$，而 $\\mathrm{ch}\\,t\\ge1>0$，开方不必加绝对值。"
+            },
+            {
+              "do": "写出 $\\mathrm{d}x$ 并代入",
+              "math": "\\mathrm{d}x=\\mathrm{ch}\\,t\\,\\mathrm{d}t\\Rightarrow \\int\\dfrac{\\mathrm{d}x}{\\sqrt{x^{2}+1}}=\\int\\dfrac{\\mathrm{ch}\\,t}{\\mathrm{ch}\\,t}\\,\\mathrm{d}t",
+              "why": "对 $x=\\mathrm{sh}\\,t$ 两边求微分；分子分母的 $\\mathrm{ch}\\,t$ 约掉，根号被彻底消除。"
+            },
+            {
+              "do": "积出 $t$",
+              "math": "=\\int\\mathrm{d}t=t+C",
+              "why": "被积式变成常数 1，积分就是自变量本身，这是双曲代换最省事的地方。"
+            },
+            {
+              "do": "把 $t$ 换回 $x$ 并写成对数形式",
+              "math": "t=\\mathrm{arsh}\\,x=\\ln\\Big(x+\\sqrt{x^{2}+1}\\Big)+C",
+              "why": "由 $x=\\dfrac{e^{t}-e^{-t}}{2}$ 得二次方程 $e^{2t}-2xe^{t}-1=0$，取正根得 $e^{t}=x+\\sqrt{x^{2}+1}$，再取对数。"
+            }
+          ],
+          "read": "读题：根号里是 $x^{2}+1$，联想到 $\\mathrm{ch}^{2}t-\\mathrm{sh}^{2}t=1$，用 $x=\\mathrm{sh}\\,t$ 消掉根号。",
+          "check": "对 $\\ln(x+\\sqrt{x^{2}+1})$ 求导：分子为 $1+\\dfrac{x}{\\sqrt{x^{2}+1}}=\\dfrac{\\sqrt{x^{2}+1}+x}{\\sqrt{x^{2}+1}}$，与分母约掉后得 $\\dfrac{1}{\\sqrt{x^{2}+1}}$，回验成立。",
+          "answer": "$\\mathrm{arsh}\\,x+C=\\ln\\big(x+\\sqrt{x^{2}+1}\\big)+C$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "入门",
+        "topic": "用定义算双曲函数值（含参数）",
+        "statement": "已知 $\\mathrm{ch}\\,x=\\dfrac{e^{x}+e^{-x}}{2}$，计算 $\\mathrm{ch}\\,\\ln 2$ 的值。",
+        "hints": [
+          "提示1 方向：直接把 x 等于 ln 2 代进定义式，需要用到 e 的 ln 2 次方等于 2。",
+          "提示2 关键一步：$e^{\\ln 2}=2$、$e^{-\\ln 2}=\\dfrac{1}{2}$，所以 $\\mathrm{ch}\\,\\ln 2=\\dfrac{2+\\frac12}{2}$。",
+          "提示3 完整解答：$\\mathrm{ch}\\,\\ln 2=\\dfrac{5}{4}=1.25$。也可以写成 $\\dfrac{{{a}}^{2}+1}{2\\times{{a}}}$（当 $\\mathrm{ch}\\,\\ln {{a}}$ 时），这里 $a=2$ 得 $\\dfrac54$。"
+        ],
+        "answer": "$\\mathrm{ch}\\,\\ln 2=\\dfrac{5}{4}=1.25$。代入定义：$e^{\\ln 2}=2$、$e^{-\\ln 2}=\\dfrac12$，相加除以 2 即得。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "stem": "已知 $\\mathrm{ch}\\,x=\\dfrac{e^{x}+e^{-x}}{2}$，计算 $\\mathrm{ch}\\,\\ln {{a}}\\ ({{a}}>0)$ 的值。",
+          "hints": [
+            "提示1 方向：$e^{\\ln {{a}}}={{a}}$、$e^{-\\ln {{a}}}=\\dfrac{1}{{{a}}}$。",
+            "提示2 关键一步：$\\mathrm{ch}\\,\\ln {{a}}=\\dfrac{{{a}}+\\frac{1}{{{a}}}}{2}$。",
+            "提示3 完整解答：$=\\dfrac{{{a}}^{2}+1}{2\\times{{a}}}$。"
+          ],
+          "answerTex": "$\\dfrac{{{a}}^{2}+1}{2\\times{{a}}}$",
+          "answerNote": "函数值",
+          "answerExpr": "(a+1/a)/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把 $x=\\ln {{a}}$ 代进定义式",
+              "math": "\\mathrm{ch}\\,\\ln {{a}}=\\dfrac{e^{\\ln {{a}}}+e^{-\\ln {{a}}}}{2}",
+              "why": "双曲余弦的定义是两项指数相加再除以 2，代入时要把指数上的 $\\ln {{a}}$ 当作一个整体看。"
+            },
+            {
+              "do": "化简两个指数",
+              "math": "e^{\\ln {{a}}}={{a}},\\qquad e^{-\\ln {{a}}}=\\dfrac{1}{{{a}}}",
+              "why": "指数与对数互为反函数，一次抵消即得 $ {{a}}$；负号把指数变成倒数，所以是 $\\dfrac{1}{{{a}}}$。"
+            },
+            {
+              "do": "合并成一个分式",
+              "math": "\\dfrac{{{a}}+\\frac{1}{{{a}}}}{2}=\\dfrac{{{a}}^{2}+1}{2\\cdot{{a}}}",
+              "why": "分子先通分得 $\\dfrac{{{a}}^{2}+1}{{{a}}}$，再整体除以 2，就把繁分数整理成单个分式。"
+            },
+            {
+              "do": "说明结果为什么不会小于 1",
+              "math": "\\dfrac{{{a}}^{2}+1}{2\\cdot{{a}}}=\\dfrac12\\Big({{a}}+\\dfrac{1}{{{a}}}\\Big)\\ge1",
+              "why": "由均值不等式，正数 $ {{a}}$ 与其倒数之和不小于 2，所以结果不小于 1，与 $\\mathrm{ch}\\ge1$ 的性质一致。"
+            }
+          ],
+          "read": "读题：把 $x=\\ln {{a}}$ 代进 $\\mathrm{ch}$ 的定义式，关键是指数和对数互相抵消。",
+          "check": "另一条核对：$\\mathrm{sh}\\,\\ln {{a}}=\\dfrac{{{a}}-\\frac{1}{{{a}}}}{2}$，则 $\\mathrm{ch}^{2}-\\mathrm{sh}^{2}=\\Big(\\dfrac{{{a}}+\\frac1{{{a}}}}{2}\\Big)^{2}-\\Big(\\dfrac{{{a}}-\\frac1{{{a}}}}{2}\\Big)^{2}=1$，符合基本关系。",
+          "answer": "$\\mathrm{ch}\\,\\ln {{a}}=\\dfrac{{{a}}^{2}+1}{2\\cdot{{a}}}$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "双曲函数积分（含参数）",
+        "statement": "计算 $\\displaystyle\\int_0^{1}\\mathrm{sh}\\,x\\,\\mathrm{d}x$。",
+        "hints": [
+          "提示1 方向：sh 的原函数是 ch（因为 ch 的导数就是 sh），这一步不要加负号。",
+          "提示2 关键一步：$\\displaystyle\\int_0^{1}\\mathrm{sh}\\,x\\,\\mathrm{d}x=\\big[\\mathrm{ch}\\,x\\big]_0^{1}=\\mathrm{ch}\\,1-\\mathrm{ch}\\,0$，而 $\\mathrm{ch}\\,0=1$。",
+          "提示3 完整解答：$=\\mathrm{ch}\\,1-1=\\dfrac{e+e^{-1}}{2}-1\\approx0.5431$。"
+        ],
+        "answer": "$\\mathrm{ch}\\,1-1\\approx0.5431$。$\\mathrm{sh}$ 的原函数是 $\\mathrm{ch}$（不带负号），代入上下限并用 $\\mathrm{ch}\\,0=1$ 即得。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\int_0^{{{a}}}\\mathrm{sh}\\,x\\,\\mathrm{d}x$。",
+          "hints": [
+            "提示1 方向：$\\mathrm{sh}$ 的原函数是 $\\mathrm{ch}$，代入上下限得 $\\mathrm{ch}\\,{{a}}-\\mathrm{ch}\\,0$。",
+            "提示2 关键一步：$\\mathrm{ch}\\,0=1$。",
+            "提示3 完整解答：结果 $=\\mathrm{ch}\\,{{a}}-1$。"
+          ],
+          "answerTex": "$\\mathrm{ch}\\,{{a}}-1$",
+          "answerNote": "积分值",
+          "answerExpr": "Math.cosh(a)-1"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "确认 $\\mathrm{sh}$ 的原函数是 $\\mathrm{ch}$",
+              "math": "(\\mathrm{ch}\\,x)'=\\mathrm{sh}\\,x\\Rightarrow\\int\\mathrm{sh}\\,x\\,\\mathrm{d}x=\\mathrm{ch}\\,x+C",
+              "why": "双曲余弦求导得双曲正弦，符号为正；这一点与三角函数里 $\\cos$ 求导得 $-\\sin$ 不同，不要带负号。"
+            },
+            {
+              "do": "写出带上下限的定积分",
+              "math": "\\int_{0}^{{{a}}}\\mathrm{sh}\\,x\\,\\mathrm{d}x=\\Big[\\mathrm{ch}\\,x\\Big]_{0}^{{{a}}}=\\mathrm{ch}\\,{{a}}-\\mathrm{ch}\\,0",
+              "why": "定积分等于原函数在上限的值减去在下限的值，顺序不能反。"
+            },
+            {
+              "do": "代入 $\\mathrm{ch}\\,0=1$",
+              "math": "=\\mathrm{ch}\\,{{a}}-1",
+              "why": "下限 $x=0$ 处原函数取 1，所以整体减去 1；上限处保留 $\\mathrm{ch}\\,{{a}}$。"
+            },
+            {
+              "do": "写成指数形式便于估值",
+              "math": "=\\dfrac{e^{{{a}}}+e^{-{{a}}}}{2}-1",
+              "why": "把 $\\mathrm{ch}\\,{{a}}$ 展开成指数式，可以看出结果随 $ {{a}}$ 增大而迅速增大，与 $\\mathrm{sh}>0$ 时积分应为正的直觉一致。"
+            }
+          ],
+          "read": "读题：被积函数是 $\\mathrm{sh}\\,x$，上限是 $ {{a}}$，只要记住 $\\mathrm{ch}$ 是 $\\mathrm{sh}$ 的原函数就能直接代。",
+          "check": "被积函数在 $(0,{{a}})$ 上为正，所以积分应为正，即需要 $\\mathrm{ch}\\,{{a}}>1$；而 $ {{a}}>0$ 时确实有 $\\mathrm{ch}\\,{{a}}>1$。",
+          "answer": "$\\mathrm{ch}\\,{{a}}-1$（即 $\\dfrac{e^{{{a}}}+e^{-{{a}}}}{2}-1$）。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "双曲代换求定积分（含参数）",
+        "statement": "用双曲代换计算 $\\displaystyle\\int_0^{1}\\frac{\\mathrm{d}x}{\\sqrt{x^{2}+1}}$。",
+        "hints": [
+          "提示1 方向：根号里是 x 平方加 1，属于“x 平方加 a 平方”型（a 等于 1），令 $x=\\mathrm{sh}\\,t$，则 $\\sqrt{x^{2}+1}=\\mathrm{ch}\\,t$，且 $\\mathrm{d}x=\\mathrm{ch}\\,t\\,\\mathrm{d}t$。",
+          "提示2 关键一步：换元后 $\\displaystyle\\int\\frac{\\mathrm{d}x}{\\sqrt{x^{2}+1}}=\\int\\frac{\\mathrm{ch}\\,t}{\\mathrm{ch}\\,t}\\,\\mathrm{d}t=\\int\\mathrm{d}t=t+C$。上限 x 等于 1 对应 $t=\\mathrm{arsh}\\,1=\\ln(1+\\sqrt2)$，下限 x 等于 0 对应 t 等于 0。",
+          "提示3 完整解答：积分 $=\\mathrm{arsh}\\,1-0=\\ln(1+\\sqrt2)\\approx0.8814$。"
+        ],
+        "answer": "$\\ln(1+\\sqrt2)\\approx0.8814$。令 $x=\\mathrm{sh}\\,t$ 后 $\\sqrt{x^{2}+1}=\\mathrm{ch}\\,t$、$\\mathrm{d}x=\\mathrm{ch}\\,t\\,\\mathrm{d}t$，被积式化成 $\\mathrm{d}t$；再用 $\\mathrm{arsh}\\,x=\\ln(x+\\sqrt{x^{2}+1})$ 回代。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "用双曲代换计算 $\\displaystyle\\int_0^{{{a}}}\\frac{\\mathrm{d}x}{\\sqrt{x^{2}+1}}$。",
+          "hints": [
+            "提示1 方向：令 $x=\\mathrm{sh}\\,t$，被积式化成 $\\mathrm{d}t$，原函数是 t。",
+            "提示2 关键一步：上限 $x={{a}}$ 对应 $t=\\mathrm{arsh}\\,{{a}}=\\ln({{a}}+\\sqrt{{{a}}^{2}+1})$，下限对应 t 等于 0。",
+            "提示3 完整解答：积分 $=\\ln({{a}}+\\sqrt{{{a}}^{2}+1})$。"
+          ],
+          "answerTex": "$\\ln\\big({{a}}+\\sqrt{{{a}}^{2}+1}\\big)$",
+          "answerNote": "积分值",
+          "answerExpr": "Math.log(a+Math.sqrt(a*a+1))"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "令 $x=\\mathrm{sh}\\,t$ 化简被积式",
+              "math": "\\sqrt{x^{2}+1}=\\mathrm{ch}\\,t,\\qquad \\mathrm{d}x=\\mathrm{ch}\\,t\\,\\mathrm{d}t\\Rightarrow \\dfrac{\\mathrm{d}x}{\\sqrt{x^{2}+1}}=\\mathrm{d}t",
+              "why": "由 $\\mathrm{ch}^{2}t-\\mathrm{sh}^{2}t=1$ 得根号等于 $\\mathrm{ch}\\,t$，分子分母约掉后只剩 $\\mathrm{d}t$。"
+            },
+            {
+              "do": "把上下限一起换成 $t$",
+              "math": "x=0\\Rightarrow t=0;\\qquad x={{a}}\\Rightarrow t=\\mathrm{arsh}\\,{{a}}",
+              "why": "换元必须同时换上下限，否则算出来的仍是原来变量的值，结果会出错。"
+            },
+            {
+              "do": "积出 $t$ 并代入上下限",
+              "math": "\\int_{0}^{\\mathrm{arsh}\\,{{a}}}\\mathrm{d}t=\\mathrm{arsh}\\,{{a}}-0=\\mathrm{arsh}\\,{{a}}",
+              "why": "被积式是 1，积分就是上限减下限；下限对应的 $t$ 是 0。"
+            },
+            {
+              "do": "把 $\\mathrm{arsh}$ 写成对数",
+              "math": "\\mathrm{arsh}\\,{{a}}=\\ln\\Big({{a}}+\\sqrt{{{a}}^{2}+1}\\Big)",
+              "why": "由 $ {{a}}=\\dfrac{e^{t}-e^{-t}}{2}$ 解出 $e^{t}={{a}}+\\sqrt{{{a}}^{2}+1}$ 再取对数；根号取正号是因为 $e^{t}>0$。"
+            },
+            {
+              "do": "用被积函数的大小估计结果",
+              "math": "0<\\ln\\Big({{a}}+\\sqrt{{{a}}^{2}+1}\\Big)<{{a}}",
+              "why": "被积函数 $\\dfrac{1}{\\sqrt{x^{2}+1}}$ 在区间上小于 1，积分值应小于区间长度 $ {{a}}$，结果为正且小于 $ {{a}}$，量级可信。"
+            }
+          ],
+          "read": "读题：根号里是 $x^{2}+1$，用 $x=\\mathrm{sh}\\,t$ 把被积式化成 $\\mathrm{d}t$，再换成对数形式。",
+          "check": "对结果求导检验：$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\ln(x+\\sqrt{x^{2}+1})=\\dfrac{1}{\\sqrt{x^{2}+1}}$，正是原被积函数。",
+          "answer": "$\\ln\\big({{a}}+\\sqrt{{{a}}^{2}+1}\\big)$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 套用三角函数的求导公式，写成 $(\\mathrm{ch}\\,x)'=-\\mathrm{sh}\\,x$（多了一个负号）",
+        "right": "✅ $(\\mathrm{ch}\\,x)'=\\mathrm{sh}\\,x$，没有负号",
+        "why": "$ch x=(e^x+e^{-x})/2$ 求导得 $(e^x-e^{-x})/2=sh x$，链式法则产生的 $-1$ 与 $e^{-x}$ 的系数恰好配合，不产生负号；而 $(\\cos x)'=-\\sin x$ 的负号来自复数的虚单位"
+      },
+      {
+        "wrong": "❌ 把双曲恒等式写成 $\\mathrm{ch}^2x+\\mathrm{sh}^2x=1$（照抄三角版）",
+        "right": "✅ 正确的是 $\\mathrm{ch}^2x-\\mathrm{sh}^2x=1$（“减”号）",
+        "why": "双曲函数对应双曲线而不是圆，基本恒等式里是相减；把 − 写成 + 会导致后续所有化简出错。可代 x=0 快速自检：$ch^20-sh^20=1-0=1$ 成立，而 1+0=1 也成立，所以再代 x=1：$ch^21-sh^21\\approx 2.381-1.381=1$ ✓，而 $2.381+1.381\\approx 3.76\\ne 1$ ✗"
+      },
+      {
+        "wrong": "❌ 用双曲代换时忘记乘内层的导数因子（如令 x=sh t 后漏写 dx=ch t dt）",
+        "right": "✅ 换元必须同时替换 dx：$x=sh t \\Rightarrow dx=ch t dt$",
+        "why": "换元法的完整替换包括“被积函数、积分变量、积分上下限”三处，漏掉 dx 的替换是最高频的失分点"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "定义：$sh x=(e^x-e^{-x})/2$（奇，对应 sin）、$ch x=(e^x+e^{-x})/2$（偶，对应 cos）、th x=sh x/ch x",
+      "恒等式与三角函数一一对应但符号有反转：$ch^2x-sh^2x=1$、$ch(x\\pm y)=ch x ch y\\pm sh x sh y$、$ch 2x=ch^2x+sh^2x$",
+      "求导积分成对闭环：$(sh x)'=ch x$、$(ch x)'=sh x$（都无负号）；双曲代换用 x=a sh t 化简 $\\sqrt{x^2+a^2}$"
+    ],
+    "mostForgotten": "① ch 求导不带负号（与 cos 不同）；② 基本恒等式是 $ch^2-sh^2=1$（减号）；③ 双曲代换时必须同时替换 dx。",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "双曲函数",
+        "plain": "由 e^x 与 $e^{-x}$ 组合而成的函数，形式上与三角函数相似"
+      },
+      {
+        "term": "双曲正弦 sh x",
+        "plain": "$(e^x-e^{-x})/2$，奇函数，对应 sin"
+      },
+      {
+        "term": "双曲余弦 ch x",
+        "plain": "$(e^x+e^{-x})/2$，偶函数，对应 cos"
+      },
+      {
+        "term": "反双曲函数",
+        "plain": "双曲函数的反函数，可用对数表达，如 $arsh x=\\ln (x+\\sqrt{x^2+1})$"
+      },
+      {
+        "term": "悬链线",
+        "plain": "两端悬挂的链或缆在自重下自然形成的曲线，方程 y=a ch(x/a)"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [],
+    "crossBook": [],
+    "dependsOn": [
+      "gs-ap-s04"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；双曲函数的定义、恒等式与导数公式按考研数学通用结论撰写，原书扫描件文本层失真未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

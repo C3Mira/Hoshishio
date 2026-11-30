@@ -1,0 +1,36 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "gs-l08",
+  "bookId": "gaoshu",
+  "lectureNo": 8,
+  "title": "一元函数积分学的概念与性质",
+  "source": { "bookPages": [195, 229], "pdfPages": [201, 235] },
+  "examInfo": {
+    "typicalQuestions": "不定积分、定积分、变限积分、反常积分",
+    "questionTypes": ["选择题", "填空题"],
+    "keyDifficulties": ["定积分和定积分的性质及积分中值定理", "变限积分函数的概念与性质", "积分的概念及敛散性"]
+  },
+  "sections": [
+    { "no": "一", "title": "不定积分", "bookPages": [196, 198], "file": "s01.json", "status": "done",
+      "children": ["原函数与不定积分", "原函数存在定理（连续函数必有原函数）", "原函数与间断点的关系"],
+      "examples": ["例8.1(p196)", "例8.2(p196-197)", "例8.3(p198)"] },
+    { "no": "二", "title": "定积分的概念与性质", "bookPages": [204, 210], "file": "s02.json", "status": "done",
+      "children": ["定积分概念（黎曼积分）", "几何意义", "定积分精确定义", "存在定理（充分/必要条件）", "定积分性质（6条+中值定理）"],
+      "examples": ["例8.4(p208)", "例8.5(p209)", "例8.6(p210)"] },
+    { "no": "三", "title": "变限积分与积分中值定理", "bookPages": [211, 213], "file": "s03.json", "status": "done",
+      "children": ["变限积分函数概念", "积分中值定理", "变限积分求导"],
+      "examples": ["例8.7(p211)", "例8.8(p212)", "例8.9(p212)", "例8.10(p213)"] },
+    { "no": "四", "title": "反常积分与综合应用", "bookPages": [214, 229], "file": "s04.json", "status": "done",
+      "children": ["反常积分概念", "无穷限反常积分", "瑕积分", "敛散性判别法"],
+      "examples": ["例8.11(p214)", "例8.12(p215)", "例8.13(p216)", "例8.14(p217)"] }
+  ],
+  "exercisePart": { "title": "基础习题精练", "bookPages": [218, 229], "status": "done", "location": "s04.json 的 extraPractice 字段（AI 依据同一知识点重写的同类题 6 题；原书习题原文受版权保护，未收录）" },
+  "crossBookDeps": [
+    { "from": "gs-l08 积分", "to": "gs-l09 积分计算", "note": "本讲给概念，下一讲给计算方法" },
+    { "from": "gs-l08 积分中值定理", "to": "gailv（概率论）", "note": "期望、方差的积分性质" }
+  ],
+  "checklist": { "description": "待核对清单", "items": [
+    { "id": "L08-C1", "page": "书p195-229", "issue": "本讲内容基于文本层提取，公式中个别上下标可能因 OCR 误差有偏差", "impact": "公式细节", "action": "建议与纸质书核对关键公式" },
+    { "id": "L08-C2", "page": "书p218-229", "issue": "基础习题精练已改为 AI 按同一知识点重写的同类题（extraPractice，6 题），原书习题原文受版权保护未收录", "impact": "习题部分", "action": "已处理（版权风险已消除）" }
+  ], "resolvedDuringSample": [] }
+}

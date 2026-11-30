@@ -1,0 +1,620 @@
+/* v9 · 课程库/课程详情/上传/课件进度 (#/shelf #/course #/upload #/doc)  负责人：子智能体 B */
+
+/* ---------- 课程详情 #/course/:id ---------- */
+body[data-page="course"] .course-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="course"] .ch-cover { width: 96px; min-width: 0; }
+body[data-page="course"] .ch-body { min-width: 0; padding-right: 96px; }
+body[data-page="course"] .ch-body h1 {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+body[data-page="course"] .ch-meta { font-size: 13px; color: var(--text-secondary); }
+body[data-page="course"] .ch-desc {
+  max-width: 680px; margin-top: 6px;
+  font-size: 14px; line-height: 1.65; color: var(--text-secondary);
+}
+body[data-page="course"] .ch-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+body[data-page="course"] .ch-mastery { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; max-width: 420px; min-width: 0; }
+body[data-page="course"] .ch-mastery .progress-track { flex: 1; min-width: 60px; }
+body[data-page="course"] .ch-mastery .mini { white-space: nowrap; }
+body[data-page="course"] .ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* 课程详情：知识点行内的「练 / 问」与筛选胶囊，和 v9 小按钮同族 */
+body[data-page="course"] .kp-filter-chips { gap: 8px; }
+body[data-page="course"] .kp-filter-chips .chip {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+body[data-page="course"] .kp-act {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+body[data-page="course"] .kp-acts .ask-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+/* 头部右上角：置顶 + ⋮ 同尺寸、垂直对齐 */
+body[data-page="course"] .ch-corner {
+  position: absolute; top: 14px; right: 14px; z-index: 4;
+  display: flex; gap: 6px; align-items: center;
+}
+body[data-page="course"] .ch-pin,
+body[data-page="course"] .ch-kebab {
+  position: static; top: auto; right: auto; opacity: 1;
+  width: 38px; height: 38px; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--border-subtle); border-radius: 10px;
+  background: var(--bg-surface); color: var(--text-secondary);
+}
+body[data-page="course"] .ch-pin .icon { width: 17px; height: 17px; }
+body[data-page="course"] .ch-pin.on { color: var(--brand-primary); background: var(--brand-tint); border-color: transparent; }
+body[data-page="course"] .ch-kebab { flex-direction: column; gap: 3px; }
+body[data-page="course"] .ch-kebab i {
+  display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+}
+@media (hover: hover) {
+  body[data-page="course"] .ch-pin:hover,
+  body[data-page="course"] .ch-kebab:hover { color: var(--brand-primary); background: var(--brand-tint); }
+}
+
+/* 隐藏的菜单源节点：只用来保留原有 id 与绑定 */
+body[data-page="course"] .ch-menu-src { display: none !important; }
+
+/* 课程管理弹窗内的菜单 */
+.ch-menu-modal .ch-menu { display: grid; gap: 4px; margin-top: 8px; }
+.ch-menu-modal .ch-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: 46px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-primary); font-size: 15px; text-align: left;
+}
+.ch-menu-modal .ch-menu-item .icon { width: 18px; height: 18px; color: var(--text-secondary); flex: none; }
+.ch-menu-modal .ch-menu-item:hover { background: var(--bg-surface-hover); }
+.ch-menu-modal .ch-menu-item.on { color: var(--brand-primary); font-weight: 600; }
+
+/* 章节手风琴：章头 54px，右侧「已掌握」胶囊，标题独占剩余宽度 */
+body[data-page="course"] .kp-group-head {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 54px; padding: 0 16px;
+  cursor: pointer; list-style: none;
+}
+body[data-page="course"] .kp-group-head::-webkit-details-marker { display: none; }
+body[data-page="course"] .kp-group-head h3 {
+  flex: 1 1 0; min-width: 0;
+  margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 16px; font-weight: 600;
+}
+body[data-page="course"] .kp-group-head > .mini { flex: none; white-space: nowrap; }
+body[data-page="course"] .kg-progress {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  height: 28px; padding: 0 10px; border-radius: 999px;
+  background: var(--bg-surface-hover); color: var(--text-secondary);
+  font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+body[data-page="course"] .kg-progress i {
+  display: block; width: 48px; height: 6px; border-radius: 3px;
+  background: var(--bg-canvas); overflow: hidden;
+}
+body[data-page="course"] .kg-progress i::after {
+  content: ""; display: block; width: var(--p, 0%); height: 100%;
+  border-radius: inherit; background: var(--brand-gradient);
+}
+body[data-page="course"] .kg-progress em { font-style: normal; }
+
+/* 节行：min-height 56，序号徽标 26×26 */
+body[data-page="course"] .kp-item { min-height: 56px; gap: 12px; align-items: center; }
+body[data-page="course"] .kp-item .idx {
+  flex: none; width: 26px; height: 26px;
+  display: grid; place-items: center; border-radius: 8px;
+  background: var(--bg-surface-hover); color: var(--text-secondary);
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 上传课件 #/upload ---------- */
+/* 导入占位卡：与课程卡同宽，收紧留白，去掉大虚线 */
+body[data-page="upload"] .up-dz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px; align-items: center;
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+body[data-page="upload"] .up-dz:hover { border-color: var(--brand-primary); box-shadow: var(--shadow-card); }
+body[data-page="upload"] .up-dz-main { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+body[data-page="upload"] .up-dz-ic {
+  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--brand-tint); color: var(--brand-primary);
+}
+body[data-page="upload"] .up-dz-ic .icon { width: 20px; height: 20px; }
+body[data-page="upload"] .up-dz-text { min-width: 0; }
+body[data-page="upload"] .up-dz-step { margin-top: 0; font-size: 13px; }
+body[data-page="upload"] .up-dz-title { margin-top: 2px; font-size: 17px; }
+body[data-page="upload"] .up-dz .mini { font-size: 13px; line-height: 1.6; }
+body[data-page="upload"] .up-kind-chips { justify-content: flex-start; margin: 10px 0 0; }
+body[data-page="upload"] .up-dz-side {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0;
+}
+body[data-page="upload"] .up-limits { margin-top: 0; text-align: right; }
+
+/* ---------- 平板与手机 ---------- */
+@media (max-width: 1024px) {
+  body[data-page="course"] .course-head { padding: 18px; gap: 16px; }
+  body[data-page="course"] .ch-cover { width: 96px; }
+}
+
+@media (max-width: 860px) {
+  /* 手机：Hero 纵向堆叠，继续学习 + 模拟考 各占 50% */
+  body[data-page="course"] .course-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px; padding: 16px;
+  }
+  body[data-page="course"] .ch-cover { width: 88px; }
+  body[data-page="course"] .ch-body { padding-right: 0; }
+  body[data-page="course"] .ch-body h1 { font-size: 20px; }
+  body[data-page="course"] .ch-corner { top: 12px; right: 12px; }
+  body[data-page="course"] .ch-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; width: 100%; }
+  body[data-page="course"] .ch-actions > * { width: 100%; min-width: 0; }
+  body[data-page="course"] .ch-mastery { max-width: none; }
+  body[data-page="course"] .kp-group-head { min-height: 54px; padding: 0 14px; }
+
+  /* 手机：置顶 / 更多、筛选胶囊、行内「练 · 问」统一 40 */
+  body[data-page="course"] .ch-pin,
+  body[data-page="course"] .ch-kebab { width: 40px; height: 40px; border-radius: 10px; }
+  body[data-page="course"] .kp-filter-chips .chip {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  body[data-page="course"] .kp-act {
+    height: 40px;
+    min-width: 40px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  body[data-page="course"] .kp-acts .ask-btn {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  body[data-page="upload"] .up-dz { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; gap: 14px; }
+  body[data-page="upload"] .up-dz-side { align-items: stretch; }
+  body[data-page="upload"] .up-dz-side .hs-btn { width: 100%; }
+  body[data-page="upload"] .up-limits { text-align: left; }
+}
+
+@media (max-width: 520px) {
+  body[data-page="course"] .ch-cover { width: 60px; height: 78px; }
+  body[data-page="course"] .ch-cover .bk-cover { width: 100%; height: 100%; }
+  body[data-page="course"] .ch-body h1 { font-size: 18px; }
+}
+
+/* ---------- 我的课程 #/shelf（课程库网格） ---------- */
+/* 页头：一句话说明 */
+body[data-page="shelf"] .shelf-page-head { margin-bottom: 16px; }
+body[data-page="shelf"] .shelf-page-head h1 { margin: 0; font-size: 24px; font-weight: 700; }
+body[data-page="shelf"] .shelf-page-head .sub { margin-top: 4px; font-size: 14px; color: var(--text-secondary); }
+
+/* 统计条：数字无衬线、tabular；四格等宽 */
+body[data-page="shelf"] .shelf-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
+}
+body[data-page="shelf"] .shelf-stat {
+  min-width: 0; padding: 14px 16px;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="shelf"] .shelf-stat b {
+  display: block; font-family: var(--font-cn), system-ui, sans-serif;
+  font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--text-primary);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+body[data-page="shelf"] .shelf-stat span { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+
+/* 工具区：分类条独占一行，工具条（搜索 260 + 视图 + 多选 + 导入）独占下一行 */
+body[data-page="shelf"] .shelf-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; min-width: 0; margin-bottom: 18px;
+}
+/* 分类条：PC 允许折行，平板/手机单行横滑（见下方 ≤1024 媒体查询） */
+body[data-page="shelf"] .shelf-chips {
+  order: 0; flex: 0 0 100%; width: 100%; min-width: 0;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+body[data-page="shelf"] .shelf-chips .chip { flex: none; }
+
+/* 平板/手机 ≤1024：分类条单行横向滑动，滚动条隐藏 */
+@media (max-width: 1024px) {
+  body[data-page="shelf"] .shelf-chips {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+  }
+  body[data-page="shelf"] .shelf-chips::-webkit-scrollbar { display: none; }
+}
+body[data-page="shelf"] .shelf-tools > .spacer { display: none; }
+body[data-page="shelf"] .shelf-search {
+  order: 1; flex: 0 0 260px; width: 260px; min-width: 0; max-width: none; height: 38px;
+  margin-left: 0; padding: 0 12px; gap: 8px;
+  border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface);
+}
+body[data-page="shelf"] .shelf-search input {
+  flex: 1 1 auto; width: auto; min-width: 0; height: 36px; min-height: 0;
+  padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  font-size: 14px;
+}
+body[data-page="shelf"] .shelf-search input:focus { box-shadow: none; border: 0; outline: none; }
+body[data-page="shelf"] .shelf-search .icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+body[data-page="shelf"] .shelf-view { order: 2; }
+body[data-page="shelf"] .shelf-view button {
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+}
+body[data-page="shelf"] .shelf-multi-btn { order: 3; }
+body[data-page="shelf"] .shelf-tools > .hs-btn-primary { order: 4; margin-left: auto; }
+body[data-page="shelf"] .shelf-head-import { display: none; margin-left: auto; }
+
+/* 课程卡：PC 网格，封面 76×96，顶部右侧星标与 ⋮ 同为 38×38 */
+body[data-page="shelf"] .course-grid,
+body[data-page="shelf"] .shelf-grid.course-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; min-width: 0;
+}
+body[data-page="shelf"] .course-card { min-width: 0; padding: 22px; }
+body[data-page="shelf"] .course-card-top { gap: 16px; padding-right: 48px; }
+body[data-page="shelf"] .course-cover-box { width: 76px; height: 96px; flex: none; }
+body[data-page="shelf"] .course-info { min-width: 0; flex: 1 1 auto; }
+body[data-page="shelf"] .course-title { font-size: 17px; font-weight: 600; line-height: 1.4; }
+body[data-page="shelf"] .course-title a {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* 副信息与数字：中文无衬线，避免 Times 衬线数字 */
+body[data-page="shelf"] .course-meta {
+  font-family: var(--font-cn), system-ui, sans-serif;
+  font-size: 13px; line-height: 1.55; color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="shelf"] .course-progress b {
+  font-family: var(--font-cn), system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+body[data-page="shelf"] .course-kicker { display: flex; flex-wrap: wrap; gap: 6px; }
+body[data-page="shelf"] .course-top-actions {
+  position: absolute; top: 14px; right: 14px; z-index: 4;
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+}
+body[data-page="shelf"] .course-top-actions .cc-icon {
+  width: 38px; height: 38px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface);
+  color: var(--text-secondary); font-size: 16px; line-height: 1;
+}
+body[data-page="shelf"] .course-top-actions .cc-star.on { color: var(--brand-primary); background: var(--brand-tint); border-color: transparent; }
+body[data-page="shelf"] .course-top-actions .cc-more { font-size: 20px; }
+
+/* 课程卡底部：仅「继续学习」（主）与「错题(N)」（次） */
+body[data-page="shelf"] .course-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+body[data-page="shelf"] .course-actions > .hs-btn { min-width: 0; }
+
+/* 列表视图行内按钮：桌面 34，和卡片操作同一档 */
+body[data-page="shelf"] .course-row-actions .hs-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+body[data-page="shelf"] .course-row-actions .cc-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+/* ⋯ 菜单（课程管理弹窗） */
+.sh-menu-modal h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.sh-menu { display: grid; gap: 4px; margin-top: 8px; }
+.sh-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: 46px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-primary); font-size: 15px; text-align: left; text-decoration: none;
+}
+.sh-menu-item .icon { width: 18px; height: 18px; color: var(--text-secondary); flex: none; }
+.sh-menu-item:hover { background: var(--bg-surface-hover); }
+
+/* 平板 861–1024：网格 2 列 */
+@media (max-width: 1024px) {
+  body[data-page="shelf"] .course-grid,
+  body[data-page="shelf"] .shelf-grid.course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  body[data-page="shelf"] .shelf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 手机 ≤860：分类条单行横向滑动，搜索全宽并置顶，导入按钮在页头右上角 */
+@media (max-width: 860px) {
+  body[data-page="shelf"] .shelf-page-head { margin-bottom: 12px; }
+  body[data-page="shelf"] .shelf-page-head h1 { font-size: 20px; }
+  body[data-page="shelf"] .shelf-stats { gap: 10px; margin-bottom: 14px; }
+  body[data-page="shelf"] .shelf-stat { padding: 12px 14px; }
+  body[data-page="shelf"] .shelf-stat b { font-size: 20px; }
+  body[data-page="shelf"] .shelf-tools { gap: 10px; margin-bottom: 14px; }
+  body[data-page="shelf"] .shelf-search { order: -1; flex: 1 1 100%; width: 100%; }
+  body[data-page="shelf"] .shelf-view { order: 2; }
+  body[data-page="shelf"] .shelf-multi-btn { order: 3; flex: 1 1 auto; }
+  body[data-page="shelf"] .shelf-tools > .hs-btn-primary { order: 4; margin-left: 0; flex: 1 1 auto; }
+  body[data-page="shelf"] .course-grid,
+  body[data-page="shelf"] .shelf-grid.course-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  body[data-page="shelf"] .course-card { padding: 16px; }
+  body[data-page="shelf"] .course-card-top { padding-right: 48px; }
+  /* 卡片底部只保留「继续学习」主按钮 + 「错题」次按钮，优先并排，不堆成三行 */
+  body[data-page="shelf"] .course-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  body[data-page="shelf"] .course-actions > .hs-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body[data-page="shelf"] .shelf-head-import { display: flex; }
+  body[data-page="shelf"] .shelf-tools > .hs-btn-primary { display: none; }
+}
+
+/* 手机 ≤520：封面 60×78 */
+@media (max-width: 520px) {
+  body[data-page="shelf"] .course-cover-box { width: 60px; height: 78px; }
+  body[data-page="shelf"] .course-top-actions { top: 12px; right: 12px; }
+  body[data-page="shelf"] .course-card { padding-top: 16px; }
+}
+
+/* ---------- 课程库：不显示右下角圆形看板娘悬浮球 ---------- */
+body[data-page="shelf"] .assistant-fab { display: none !important; }
+
+/* ==========================================================================
+   批量操作条：现代浮动操作条
+   结构由 home.js 固定（计数 / 全选 / 清空 / spacer / 打标签 / 导出 / 删除 / 完成），
+   这里只用现有类名与 [data-batch-*] 属性选择器重排，不改 HTML。
+   ========================================================================== */
+body[data-page="shelf"] .shelf-batch {
+  width: min(760px, calc(100vw - 40px));
+  min-height: 64px;
+  padding: 12px 14px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  /* 实底浮动条：不参与液态玻璃，不使用半透明或 backdrop-filter */
+  background: var(--bg-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--text-primary) 16%, transparent);
+}
+
+/* 计数做成浅品牌胶囊，数字单独强调 */
+body[data-page="shelf"] .shelf-batch .batch-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex: none;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+body[data-page="shelf"] .shelf-batch .batch-count b {
+  color: var(--brand-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 统一 38px：比原先 32px 的六个小按钮更有分量，但仍低于主按钮 46px */
+body[data-page="shelf"] .shelf-batch .hs-btn {
+  height: 38px;
+  min-width: 0;
+  padding: 0 14px;
+  gap: 6px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+body[data-page="shelf"] .shelf-batch .hs-btn .icon { width: 15px; height: 15px; }
+body[data-page="shelf"] .shelf-batch [data-batch-all] { min-width: 64px; }
+body[data-page="shelf"] .shelf-batch [data-batch-clear] { min-width: 56px; padding: 0 8px; }
+
+/* 中间分隔线：选择区（左）与操作区（右）分开 */
+body[data-page="shelf"] .shelf-batch .spacer {
+  flex: 1 1 auto;
+  position: relative;
+  align-self: stretch;
+  min-width: 16px;
+}
+body[data-page="shelf"] .shelf-batch .spacer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  bottom: 7px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+/* 危险操作：语义红底 + 红字，不再像一条裸文字 */
+body[data-page="shelf"] .shelf-batch [data-batch-delete] {
+  background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+  border-color: transparent;
+  color: var(--sem-err);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  body[data-page="shelf"] .shelf-batch [data-batch-delete]:hover:not(:disabled) {
+    color: var(--sem-err);
+    border-color: color-mix(in srgb, var(--sem-err) 34%, transparent);
+    filter: brightness(.98);
+  }
+}
+
+/* 完成是整条操作栏唯一主操作 */
+body[data-page="shelf"] .shelf-batch [data-batch-cancel] {
+  min-width: 78px;
+  font-weight: 600;
+}
+
+/* 批量栏出现时给页面底部留出完整高度：
+   桌面/平板统一 170px（1024 时栏底仍在 Dock 之上），手机在下方放大到 210px。 */
+body[data-page="shelf"]:has(.shelf-batch) #view {
+  padding-bottom: 170px;
+}
+
+/* 分页器：与按钮同族，桌面 36 / 手机 40 */
+body[data-page="shelf"] .shelf-pager {
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+body[data-page="shelf"] .shelf-page-size select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+}
+body[data-page="shelf"] .shelf-pager-actions { gap: 8px; }
+body[data-page="shelf"] .shelf-pager .hs-btn {
+  height: 36px;
+  min-width: 76px;
+  border-radius: 9px;
+}
+
+/* 手机：两行网格。第一行计数 + 全选 + 清空，第二行四个操作等宽；不溢出、不遮 Dock */
+@media (max-width: 860px) {
+  body[data-page="shelf"] .shelf-batch {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    transform: none;
+    bottom: calc(var(--v9-tabbar-h, 60px) + 16px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+  body[data-page="shelf"] .shelf-batch .batch-count {
+    grid-column: 1 / 3;
+    justify-self: stretch;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 11px;
+  }
+  body[data-page="shelf"] .shelf-batch .batch-count b { font-size: 17px; }
+  body[data-page="shelf"] .shelf-batch [data-batch-all] { grid-column: 3; min-width: 0; }
+  body[data-page="shelf"] .shelf-batch [data-batch-clear] { grid-column: 4; min-width: 0; padding: 0 6px; }
+  body[data-page="shelf"] .shelf-batch .spacer { display: none; }
+  body[data-page="shelf"] .shelf-batch .hs-btn {
+    width: 100%;
+    height: 40px;
+    min-width: 0;
+    padding: 0 6px;
+    border-radius: 11px;
+    font-size: 12.5px;
+  }
+  body[data-page="shelf"] .shelf-batch [data-batch-cancel] { min-width: 0; }
+
+  /* 批量栏占两行 98px + 间距，页面让出 150px，分页可完整滚出 */
+  body[data-page="shelf"]:has(.shelf-batch) #view {
+    padding-bottom: calc(var(--v9-tabbar-h, 60px) + 150px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body[data-page="shelf"] .shelf-pager .hs-btn { height: 40px; }
+  body[data-page="shelf"] .shelf-page-size select { height: 40px; }
+
+  /* 分类胶囊、搜索框与视图切换：手机全部 40 高 */
+  body[data-page="shelf"] .shelf-chips .chip {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  body[data-page="shelf"] .shelf-search { height: 40px; }
+  body[data-page="shelf"] .shelf-search input { height: 38px; }
+  body[data-page="shelf"] .shelf-view { padding: 3px; }
+  body[data-page="shelf"] .shelf-view button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 9px;
+  }
+  body[data-page="shelf"] .shelf-view .icon { width: 17px; height: 17px; }
+
+  /* 卡片操作与列表操作：手机触控高度 40 */
+  body[data-page="shelf"] .course-actions > .hs-btn {
+    height: 40px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  /* 列表视图：主次按钮 + 星标 + 更多排成一行，避免图标被挤到第二行左侧 */
+  body[data-page="shelf"] .course-row-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    justify-content: stretch;
+    gap: 8px;
+    width: 100%;
+    max-width: none;
+  }
+  body[data-page="shelf"] .course-row-actions .hs-btn {
+    height: 40px;
+    min-width: 0;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  body[data-page="shelf"] .course-row-actions .hs-btn:first-child { justify-content: center; }
+  body[data-page="shelf"] .course-row-actions .cc-icon,
+  body[data-page="shelf"] .course-top-actions .cc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+}
+
+/* 窄屏 360–379：五个字也放得下，必要时再收 0.5px 字号 */
+@media (max-width: 379px) {
+  body[data-page="shelf"] .shelf-batch .hs-btn { font-size: 12px; padding: 0 4px; }
+}

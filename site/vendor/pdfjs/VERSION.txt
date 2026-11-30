@@ -1,0 +1,16 @@
+pdfjs-dist (PDF.js) browser build
+=================================
+Version: 4.10.38
+License: Apache License 2.0 (see the @licstart header inside each file)
+Downloaded: 2026-11-29
+
+Files:
+  pdf.min.mjs         (main library, ES module)
+  pdf.worker.min.mjs  (PDF worker, ES module)
+
+Source:
+  https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs
+  https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs
+  (delivered via https://unpkg.com/pdfjs-dist@4.10.38/build/...; same npm package)
+
+Project page: https://github.com/mozilla/pdf.js

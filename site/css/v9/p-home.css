@@ -1,0 +1,916 @@
+/* v9 · 首页 (#/)  文件范围：home.js 首页段 + 本文件
+   规则限定在 body[data-page="home"] 下，覆盖 home.css / ui-system.css 中的旧首页样式。
+   新增类统一 hp- 前缀。断点：手机 ≤767 · 平板 768–1024 · 桌面 ≥1025 */
+
+/* ---------- 0. 数字：无衬线 + tabular ----------
+   不引用 --font-latin：它默认是 Times New Roman，会让数字变成衬线体。 */
+body[data-page="home"] .st-value,
+body[data-page="home"] .today-num,
+body[data-page="home"] .today-cell b,
+body[data-page="home"] .am-ring b,
+body[data-page="home"] .tc-time,
+body[data-page="home"] .today-countdown b {
+  font-family: MiSans, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 带 hidden 属性的胶囊（如天气）不能被 .tag 的 display 盖掉 */
+body[data-page="home"] [hidden] { display: none !important; }
+
+/* ---------- 1. 首次使用引导条：与下方卡片同一左右边缘 ---------- */
+body[data-page="home"] .guide-banner {
+  width: 100%;
+  margin: 0 0 24px;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface));
+}
+
+/* 液态玻璃只用于一级外壳；首页内的按钮与提示条保持不透明实底 */
+body[data-page="home"] .hs-btn-soft {
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+  border-color: transparent;
+}
+@media (hover: hover) {
+  body[data-page="home"] .hs-btn-soft:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--brand-primary) 16%, var(--bg-surface));
+    border-color: transparent;
+    color: var(--brand-primary);
+  }
+}
+body[data-page="home"] .home-tip { background: var(--bg-surface-hover); }
+
+/* ---------- 2. 网格：桌面 左 360px 伴学卡 + 右侧行动中枢（上 42% / 下 58%） ---------- */
+body[data-page="home"] .hp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 42fr) minmax(0, 58fr);
+  grid-template-areas:
+    "companion today today"
+    "companion next review";
+  gap: 16px 20px;
+  height: 424px;
+  margin: 0;
+}
+body[data-page="home"] .hp-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+body[data-page="home"] .hp-companion {
+  grid-area: companion;
+  gap: 0;
+  padding: 16px 18px 18px;
+  overflow: visible;
+  z-index: 2;
+}
+body[data-page="home"] .hp-today {
+  grid-area: today;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  padding: 0;
+}
+body[data-page="home"] .hp-next { grid-area: next; padding: 16px 18px; }
+body[data-page="home"] .hp-review { grid-area: review; padding: 16px 18px; gap: 10px; }
+
+/* app.js 每次重渲染都会重加 page-in；首页关闭整页入场，避免同页刷新“一跳一跳” */
+body[data-page="home"] #view.page-in { animation: none; }
+
+/* ---------- 3. 伴学卡：顶栏 36 · 立绘弹性占满并底部渐隐 · 底部对话气泡 ---------- */
+body[data-page="home"] .hp-companion .hello-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 36px;
+  min-width: 0;
+}
+body[data-page="home"] .hp-companion .hello-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-companion .hello-kicker .icon { flex: none; }
+body[data-page="home"] .hp-companion .weather-chip {
+  width: 96px;
+  flex: none;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 8px;
+  padding-right: 8px;
+  font-size: 11.5px;
+}
+body[data-page="home"] .hp-companion .weather-chip.is-empty { visibility: hidden; }
+body[data-page="home"] .hp-companion .hello-fold {
+  margin-left: 0;
+  margin-right: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 0;
+  line-height: 1;
+  flex: none;
+}
+body[data-page="home"] .hp-companion .hello-fold .icon {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+  transition: transform .2s ease;
+}
+body[data-page="home"] .hp-companion .hello-fold.is-folded .icon { transform: rotate(90deg); }
+body[data-page="home"] .hp-companion .hello-top {
+  position: static;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+body[data-page="home"] .hp-companion .hello-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(58% 52% at 50% 74%, var(--brand-tint), transparent 72%);
+  pointer-events: none;
+}
+body[data-page="home"] .hp-companion .hello-art {
+  position: absolute;
+  top: -18px;
+  right: -30px;
+  left: auto;
+  bottom: auto;
+  width: 300px;
+  height: auto;
+  min-height: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: auto;
+  /* 立绘完整露出，鞋履不裁切；被磨砂气泡覆盖的部分自然虚化 */
+  -webkit-mask-image: none;
+  mask-image: none;
+  clip-path: none;
+}
+body[data-page="home"] .hp-companion .hello-art img {
+  position: static;
+  display: block;
+  width: 300px;
+  height: auto;
+  margin: 0 auto;
+  max-width: none;
+  transform: none;
+}
+body[data-page="home"] .hp-companion .hello-body {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: block;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 62%, transparent);
+  border-radius: 14px;
+  /* 磨砂玻璃气泡：半透明表面 + 背景高斯模糊，文字保持清晰 */
+  background: rgba(255, 255, 255, .72);
+  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 10px 26px -18px rgba(20, 24, 60, .45);
+}
+body[data-page="home"] .hp-companion .hello-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-companion .hello-say {
+  margin: 0;
+  min-height: 3.2em;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body[data-page="home"] .hp-companion .hello-chips {
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 24px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+body[data-page="home"] .hp-companion .hello-chips .tag { flex: none; }
+body[data-page="home"] .hp-companion .hello-art.is-folded { display: none !important; }
+body[data-page="home"] .hp-companion:has(.hello-art.is-folded) .hello-top { justify-content: center; }
+body[data-page="home"] .hp-companion:has(.hello-art.is-folded) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "bar" "body" "go";
+}
+
+/* 平板/手机把继续学习折成伴学卡主按钮；桌面交给下方继续卡 */
+body[data-page="home"] .hp-companion .hello-go { display: none; }
+body[data-page="home"] .hello-go .hg-go-label { flex: none; font-weight: 700; }
+body[data-page="home"] .hello-go .hg-go-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+body[data-page="home"] .hello-go .hg-go-pct {
+  flex: none;
+  font-weight: 700;
+  opacity: .9;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="home"] .hello-go .icon { flex: none; }
+
+/* 设计调整：引导条和“开始使用”卡不再重复放圆形看板娘头像。 */
+
+/* ---------- 4. 今日课表（上层）：左侧下一节课 + 右侧倒计时，填满 42% 高度 ---------- */
+body[data-page="home"] .hp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+body[data-page="home"] .hp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-kicker .icon { width: 15px; height: 15px; flex: none; }
+body[data-page="home"] .hp-today-next {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 18px;
+}
+body[data-page="home"] .hp-today .today-class {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface-hover);
+  min-width: 0;
+}
+body[data-page="home"] .hp-today .today-class:hover {
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 7%, var(--bg-surface));
+}
+body[data-page="home"] .hp-today .tc-time {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body[data-page="home"] .hp-today .tc-end {
+  margin-left: 2px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+body[data-page="home"] .hp-today .tc-body { min-width: 0; }
+body[data-page="home"] .hp-today .tc-body b { display: block; font-size: 14px; line-height: 1.4; }
+body[data-page="home"] .hp-today .tc-body em { display: block; font-size: 12.5px; }
+body[data-page="home"] .hp-today .tc-go { justify-self: end; }
+body[data-page="home"] .hp-today-cd {
+  min-width: 0;
+  display: flex;
+  padding: 14px 18px;
+  border-left: 1px solid var(--border-subtle);
+}
+body[data-page="home"] .hp-today .today-countdown {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  color: inherit;
+}
+body[data-page="home"] .hp-today .tc-cd-label {
+  max-width: 100%;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-today .tc-cd-num {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--brand-primary);
+}
+body[data-page="home"] .hp-today .tc-cd-num b {
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="home"] .hp-today .tc-cd-num i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+body[data-page="home"] .hp-today .tc-cd-all {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- 5. 继续学习（下层左）：标签 → 课程名 → 进度条 → 通栏主按钮 ---------- */
+body[data-page="home"] .hp-next .hello-continue {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  transform: none;
+}
+body[data-page="home"] .hp-next .hello-continue:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+body[data-page="home"] .hp-next .hc-kicker {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-next .hc-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+body[data-page="home"] .hp-next .hc-meta {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body[data-page="home"] .hp-next .hc-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  min-width: 0;
+}
+body[data-page="home"] .hp-next .hc-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-surface-hover);
+  overflow: hidden;
+}
+body[data-page="home"] .hp-next .hc-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+}
+body[data-page="home"] .hp-next .hc-progress b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="home"] .hp-next .hc-progress em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+body[data-page="home"] .hp-next .hc-go {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+}
+
+/* ---------- 6. 今日抗遗忘复习（下层右）：大数字 + 双统计 + 通栏按钮，填满高度 ---------- */
+body[data-page="home"] .hp-review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-width: 0;
+}
+body[data-page="home"] .hp-review-head .hp-kicker { flex: 1; min-width: 0; }
+body[data-page="home"] .hp-review-import {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+body[data-page="home"] .hp-review-import .icon { width: 14px; height: 14px; }
+body[data-page="home"] .hp-review-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+body[data-page="home"] .hp-review-body .today-num {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 22px;
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+}
+body[data-page="home"] .hp-review-body .today-meta {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body[data-page="home"] .hp-review .today-split {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 8px;
+  margin: 0;
+}
+body[data-page="home"] .hp-review .today-cell {
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+body[data-page="home"] .hp-review .today-cell span {
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-page="home"] .hp-review .today-cell b { font-size: 17px; }
+body[data-page="home"] .hp-review .hp-review-go {
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  margin-top: auto;
+}
+body[data-page="home"] .hp-lbl-short { display: none; }
+
+/* ---------- 7. 状态磁贴：4 格一行，42px 图标 + 数字，统一 82px 高 ---------- */
+body[data-page="home"] .hp-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+body[data-page="home"] .hp-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transform: none;
+}
+body[data-page="home"] .hp-stat:hover {
+  transform: none;
+  border-color: var(--brand-primary);
+}
+body[data-page="home"] .hp-stat .st-ic {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  margin: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-surface));
+}
+body[data-page="home"] .hp-stat:nth-child(2) .st-ic { background: color-mix(in srgb, var(--sem-note) 14%, var(--bg-surface)); }
+body[data-page="home"] .hp-stat:nth-child(3) .st-ic { background: color-mix(in srgb, var(--sem-math) 12%, var(--bg-surface)); }
+body[data-page="home"] .hp-stat:nth-child(4) .st-ic { background: color-mix(in srgb, var(--sem-gold) 15%, var(--bg-surface)); }
+body[data-page="home"] .hp-stat .st-ic .icon { width: 20px; height: 20px; }
+body[data-page="home"] .hp-stat-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+body[data-page="home"] .hp-stat-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+body[data-page="home"] .hp-stat .st-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+body[data-page="home"] .hp-stat .st-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+body[data-page="home"] .hp-stat .st-extra {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 8. 最近学习（第三排）：桌面 3 列，只放最近 3 本 ---------- */
+body[data-page="home"] .shelf-compact {
+  margin-top: 24px;
+  min-width: 0;
+}
+body[data-page="home"] .shelf-compact .compact-head { margin-bottom: 12px; }
+body[data-page="home"] .shelf-compact .compact-head h2 { font-size: 18px; }
+body[data-page="home"] .shelf-compact .shelf-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+body[data-page="home"] .shelf-compact .compact-course { padding: 14px; border-radius: 14px; }
+body[data-page="home"] .shelf-compact .compact-course .course-cover-box { width: 64px; height: 84px; }
+body[data-page="home"] .shelf-compact .compact-course .course-title { font-size: 15px; }
+
+/* ---------- 9. 平板 768–1024：伴学卡横排（左立绘 / 右问候 + 继续按钮），下方课表与复习 1:1 ---------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  body[data-page="home"] .hp-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "companion companion"
+      "today review";
+    gap: 16px;
+    height: auto;
+  }
+  body[data-page="home"] .hp-companion {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-rows: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "art bar"
+      "art body"
+      "art go";
+    column-gap: 18px;
+    row-gap: 8px;
+    align-items: center;
+    min-height: 344px;
+    padding: 16px 22px 16px 20px;
+  }
+  body[data-page="home"] .hp-companion .hello-bar { grid-area: bar; align-self: start; }
+  body[data-page="home"] .hp-companion .hello-top { display: contents; }
+  body[data-page="home"] .hp-companion .hello-art {
+    grid-area: art;
+    position: relative;
+    inset: auto;
+    margin: -4px 0 0 -34px;
+    align-self: stretch;
+    justify-self: stretch;
+    width: 236px;
+    min-height: 0;
+    /* 平板上放大到 220px 宽，允许向左出卡片，完整露出鞋履 */
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+  body[data-page="home"] .hp-companion .hello-art img {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 220px;
+    height: auto;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  body[data-page="home"] .hp-companion .hello-body {
+    grid-area: body;
+    align-self: center;
+    padding: 12px 14px;
+  }
+  body[data-page="home"] .hp-companion .hello-title { font-size: 22px; white-space: normal; }
+  body[data-page="home"] .hp-companion .hello-say { font-size: 14px; -webkit-line-clamp: 2; min-height: 3.2em; }
+  body[data-page="home"] .hp-companion .hello-chips { flex-wrap: wrap; overflow: visible; }
+  body[data-page="home"] .hp-companion .hello-go {
+    grid-area: go;
+    display: flex;
+    width: 100%;
+    height: 46px;
+    align-self: end;
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+  body[data-page="home"] .hp-companion .hello-go .icon { margin-left: auto; }
+  body[data-page="home"] .hp-next { display: none !important; }
+  body[data-page="home"] .hp-today,
+  body[data-page="home"] .hp-review { min-height: 228px; }
+  body[data-page="home"] .hp-today { display: flex; flex-direction: column; gap: 0; }
+  body[data-page="home"] .hp-today-next { flex: 1; justify-content: center; padding: 14px 16px; }
+  body[data-page="home"] .hp-today-cd {
+    flex: none;
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+    padding: 10px 16px 12px;
+  }
+  body[data-page="home"] .hp-today .today-countdown {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  body[data-page="home"] .hp-today .tc-cd-label { flex: 1; }
+  body[data-page="home"] .hp-today .tc-cd-num b { font-size: 26px; }
+  body[data-page="home"] .hp-today .tc-cd-all { margin: 0; }
+  body[data-page="home"] .hp-today .today-class { flex: 1; align-content: center; }
+  body[data-page="home"] .shelf-compact .shelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- 10. 手机 ≤767：单列；伴学卡右侧立绘 + 全宽主按钮；课表/复习 1:1；磁贴 2×2 ---------- */
+@media (max-width: 767px) {
+  body[data-page="home"] .hp-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "companion companion"
+      "today review";
+    gap: 12px;
+    height: auto;
+  }
+  body[data-page="home"] .hp-card { padding: 14px; border-radius: 14px; }
+  body[data-page="home"] .hp-companion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 158px;
+    grid-template-rows: 30px 252px auto;
+    grid-template-areas:
+      "bar bar"
+      "body art"
+      "go go";
+    column-gap: 10px;
+    row-gap: 8px;
+    padding: 12px 14px 14px;
+  }
+  body[data-page="home"] .hp-companion .hello-bar { grid-area: bar; height: 30px; }
+  body[data-page="home"] .hp-companion .hello-kicker { font-size: 12px; }
+  /* 手机把“收起立绘”放到标题行最左，避开右上角人物头发 */
+  body[data-page="home"] .hp-companion .hello-fold { order: -1; width: 30px; height: 30px; padding: 0; margin-right: 0; }
+  body[data-page="home"] .hp-companion .weather-chip {
+    width: 86px;
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 11px;
+  }
+  body[data-page="home"] .hp-companion .hello-top { display: contents; }
+  body[data-page="home"] .hp-companion .hello-art {
+    grid-area: auto;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    left: auto;
+    bottom: auto;
+    align-self: auto;
+    justify-self: auto;
+    width: 200px;
+    height: 300px;
+    min-height: 0;
+    margin: 0;
+    z-index: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  body[data-page="home"] .hp-companion .hello-art img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 200px;
+    height: auto;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  body[data-page="home"] .hp-companion .hello-body {
+    grid-area: body;
+    align-self: end;
+    padding: 10px 12px;
+  }
+  body[data-page="home"] .hp-companion .hello-title { font-size: 19px; white-space: normal; }
+  body[data-page="home"] .hp-companion .hello-say {
+    font-size: 13px;
+    -webkit-line-clamp: 3;
+    min-height: 4.8em;
+  }
+  body[data-page="home"] .hp-companion .hello-chips { flex-wrap: wrap; overflow: visible; gap: 5px; }
+  body[data-page="home"] .hp-companion .hello-go {
+    grid-area: go;
+    display: flex;
+    width: 100%;
+    height: 48px;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0 14px;
+  }
+  body[data-page="home"] .hp-companion .hello-go .icon { margin-left: auto; }
+  body[data-page="home"] .hp-next { display: none !important; }
+
+  body[data-page="home"] .hp-today,
+  body[data-page="home"] .hp-review { min-height: 232px; }
+  body[data-page="home"] .hp-today { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+  body[data-page="home"] .hp-today-next { flex: 1; justify-content: center; gap: 8px; padding: 0; }
+  body[data-page="home"] .hp-today .hp-kicker { font-size: 12px; }
+  body[data-page="home"] .hp-today .today-class {
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    gap: 2px 6px;
+    padding: 8px 10px;
+  }
+  body[data-page="home"] .hp-today .tc-time { grid-row: 1 / span 2; min-width: 0; font-size: 13px; }
+  body[data-page="home"] .hp-today .tc-end { display: none; }
+  body[data-page="home"] .hp-today .tc-body b { font-size: 13px; }
+  body[data-page="home"] .hp-today .tc-body em { font-size: 11.5px; }
+  body[data-page="home"] .hp-today .tc-go {
+    grid-column: 2;
+    justify-self: start;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  body[data-page="home"] .hp-today-cd {
+    flex: none;
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+    padding: 8px 0 0;
+  }
+  body[data-page="home"] .hp-today .today-countdown {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  body[data-page="home"] .hp-today .tc-cd-label { flex: 1; font-size: 11px; }
+  body[data-page="home"] .hp-today .tc-cd-num b { font-size: 22px; }
+  body[data-page="home"] .hp-today .tc-cd-num i { font-size: 11px; }
+  body[data-page="home"] .hp-today .tc-cd-all { display: none; }
+
+  body[data-page="home"] .hp-review { padding: 12px; gap: 8px; }
+  body[data-page="home"] .hp-review-head .hp-kicker { font-size: 12px; }
+  body[data-page="home"] .hp-review-import span { display: none; }
+  body[data-page="home"] .hp-review-import {
+    width: 26px;
+    height: 26px;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  body[data-page="home"] .hp-review-body { flex-direction: column; align-items: flex-start; gap: 4px; }
+  body[data-page="home"] .hp-review-body .today-num {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    font-size: 19px;
+  }
+  body[data-page="home"] .hp-review-body .today-meta { font-size: 11.5px; line-height: 1.45; }
+  body[data-page="home"] .hp-review .today-split { gap: 6px; }
+  body[data-page="home"] .hp-review .today-cell { padding: 6px; }
+  body[data-page="home"] .hp-review .today-cell span { font-size: 10.5px; letter-spacing: -.1px; }
+  body[data-page="home"] .hp-review .today-cell b { font-size: 16px; }
+  body[data-page="home"] .hp-review .hp-review-go { height: 42px; padding: 0 8px; font-size: 13px; }
+  body[data-page="home"] .hp-review .hp-review-go .icon { width: 14px; height: 14px; }
+  body[data-page="home"] .hp-lbl-long { display: none; }
+  body[data-page="home"] .hp-lbl-short { display: inline; }
+
+  body[data-page="home"] .hp-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  body[data-page="home"] .hp-stat {
+    min-height: 76px;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+  body[data-page="home"] .hp-stat .st-ic { width: 36px; height: 36px; border-radius: 10px; }
+  body[data-page="home"] .hp-stat .st-ic .icon { width: 18px; height: 18px; }
+  body[data-page="home"] .hp-stat .st-value { font-size: 20px; }
+  body[data-page="home"] .hp-stat .st-label { font-size: 12px; }
+  body[data-page="home"] .hp-stat .st-extra { font-size: 11px; }
+
+  body[data-page="home"] .shelf-compact { margin-top: 18px; }
+  body[data-page="home"] .shelf-compact .shelf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  body[data-page="home"] .compact-course {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  body[data-page="home"] .compact-course .course-card-top { gap: 12px; min-width: 0; }
+  body[data-page="home"] .compact-course .course-kicker { padding-right: 0; }
+  body[data-page="home"] .compact-course .course-cover-box { width: 52px; height: 70px; }
+  body[data-page="home"] .compact-course .course-meta { font-size: 13px; }
+  body[data-page="home"] .compact-course .course-actions {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body[data-page="home"] .compact-course .course-actions .hs-btn { width: auto; }
+}
+
+/* 小屏 ≤380：顶栏与天气槽收紧，避免溢出 */
+@media (max-width: 380px) {
+  body[data-page="home"] .hp-companion { grid-template-columns: minmax(0, 1fr) 132px; }
+  body[data-page="home"] .hp-companion .hello-art {
+    width: 178px;
+    height: 268px;
+    right: -8px;
+  }
+  body[data-page="home"] .hp-companion .hello-art img { width: 178px; }
+  body[data-page="home"] .hp-companion .hello-kicker { font-size: 11.5px; }
+  body[data-page="home"] .hp-companion .weather-chip { width: 78px; }
+  body[data-page="home"] .hp-stat .st-value { font-size: 18px; }
+  body[data-page="home"] .hp-review-body .today-meta { -webkit-line-clamp: 2; }
+}

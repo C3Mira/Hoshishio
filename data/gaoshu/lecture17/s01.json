@@ -1,0 +1,941 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l17-s01",
+  "bookId": "gaoshu",
+  "lectureNo": 17,
+  "sectionNo": "一",
+  "title": "向量代数",
+  "nav": {
+    "prev": "gs-l16-s03",
+    "next": "gs-l17-s02"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      464,
+      470
+    ],
+    "pdfPages": [
+      470,
+      476
+    ],
+    "verification": "基于文本层提取 + 标准结论核对"
+  },
+  "oneLiner": "向量用坐标表示，点积管夹角，叉积管面积，混合积管体积。",
+  "whyLearn": {
+    "hook": "导航软件怎么知道两条路“夹角”多大？游戏引擎怎么算一块斜面板子的面积和体积？它们背后都是同一套工具：把方向和大小写成一串坐标，再用 $\\mathbf{a}\\cdot\\mathbf{b}$、$\\mathbf{a}\\times\\mathbf{b}$ 去算。",
+    "body": "空间里凡是“有大小又有方向”的量（力、速度、磁场）都叫向量。本节把向量写成坐标 $(a_x,a_y,a_z)$，并练熟三种乘积：数量积 $\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\theta$ 出夹角与投影；向量积 $\\mathbf{a}\\times\\mathbf{b}$ 出面积与法向量；混合积 $[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$ 出体积、判共面。这三样是后面平面、直线、切平面、曲面积分的全部家当。",
+    "lifeExamples": [
+      {
+        "concept": "向量的坐标表示",
+        "example": "用导航说“向东 3 公里、向北 4 公里”，就是把一个方向量拆成坐标（3, 4）"
+      },
+      {
+        "concept": "数量积与夹角",
+        "example": "两个人拉同一根绳子，方向越一致越省力，这个“一致程度”就是夹角余弦，也就是点积"
+      },
+      {
+        "concept": "向量积与面积",
+        "example": "两根木棍张成一个平行四边形，叉积的模就等于这块板子的面积"
+      },
+      {
+        "concept": "混合积与体积",
+        "example": "三根木棍从同一点伸出撑起一个斜方的箱子，混合积的绝对值就是这个箱子的体积"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "开始前，先做 3 道小题热热身。答错可回本节相应公式块补基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "空间向量的坐标运算",
+        "quiz": "已知 $\\mathbf{a}=(1,0,1)$，$\\mathbf{b}=(0,1,1)$，则 $\\mathbf{a}\\cdot\\mathbf{b}=$？",
+        "options": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$-1$"
+        ],
+        "answer": 1,
+        "explain": "数量积是“对应坐标相乘再相加”：$1\\times0+0\\times1+1\\times1=1$，所以选 $1$。",
+        "ifWrong": "回看本节标准版‘数量积’定义块"
+      },
+      {
+        "id": "P2",
+        "skill": "向量模的计算",
+        "quiz": "已知 $\\mathbf{a}=(2,-1,2)$，则 $|\\mathbf{a}|=$？",
+        "options": [
+          "$3$",
+          "$\\sqrt{5}$",
+          "$5$",
+          "$9$"
+        ],
+        "answer": 0,
+        "explain": "模是三个坐标平方和再开方：$|\\mathbf{a}|=\\sqrt{2^2+(-1)^2+2^2}=\\sqrt{9}=3$。",
+        "ifWrong": "回看本节标准版‘向量的线性运算与模’定义块"
+      },
+      {
+        "id": "P3",
+        "skill": "三阶行列式展开",
+        "quiz": "$\\begin{vmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{vmatrix}=$？",
+        "options": [
+          "$0$",
+          "$5$",
+          "$6$",
+          "$1$"
+        ],
+        "answer": 2,
+        "explain": "这个行列式只有主对角线非零，值等于主对角元之积：$1\\times2\\times3=6$。",
+        "ifWrong": "回看本节标准版‘向量积的行列式形式’定义块"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "点积出数（夹角），叉积出向量（法线/面积），混合积也是数（体积）。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "向量是什么",
+          "text": "既有大小又有方向的量叫向量，比如“往东北走五公里”。在空间里我们用三个坐标把它拆开：往东走多少、往北走多少、往上走多少。只要大小相同、方向相同，两个向量就算相等，摆在空间哪里都无所谓，这叫向量的自由性。"
+        },
+        {
+          "topic": "点积像“投影相乘”",
+          "text": "想象两个人拉绳子，如果方向完全一致，力气全部有用；如果垂直，力气全白费。点积就是衡量“一致程度”的工具：方向越一致点积越大，垂直时点积为零，方向相反时点积为负。所以判断垂直只看点积是否为零。"
+        },
+        {
+          "topic": "叉积像“张开一块板”",
+          "text": "两个向量从同一点出发张开，就兜出一块平行四边形。叉积的结果是一个新向量，它垂直于这块板，长度正好等于板子的面积，方向由右手规则决定。求平面法向量时最常干的就是这件事。"
+        },
+        {
+          "topic": "混合积像“撑起一个箱子”",
+          "text": "三个向量从同一点出发，可以撑出一个斜着的箱子（平行六面体）。混合积就是这个箱子体积的带符号值，取绝对值就是体积。如果体积算出来是零，说明三个向量全躺在一个平面里，也就是共面。"
+        },
+        {
+          "topic": "方向余弦像“三个方向的份额”",
+          "text": "一个向量在三个坐标轴上各有投影。把它分别与三个坐标轴的夹角余弦算出来，就是在三个方向上的“份额”，三个份额的平方和恒等于一，因为整个方向被三个轴分完了。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "向量的表达形式与线性运算、模",
+          "latex": "\\mathbf{a}=(a_x,a_y,a_z)=a_x\\mathbf{i}+a_y\\mathbf{j}+a_z\\mathbf{k},\\qquad |\\mathbf{a}|=\\sqrt{a_x^2+a_y^2+a_z^2}",
+          "symbolExplain": [
+            {
+              "sym": "a=(a_x,a_y,a_z)",
+              "read": "向量 a 的坐标表示",
+              "mean": "把向量按 x、y、z 三个方向拆开的三个分量"
+            },
+            {
+              "sym": "i, j, k",
+              "read": "三个坐标轴的单位向量",
+              "mean": "分别指向 x、y、z 轴正向、长度为 1 的向量"
+            },
+            {
+              "sym": "|a|",
+              "read": "向量 a 的模",
+              "mean": "向量的大小（长度），等于三个分量平方和开方"
+            }
+          ],
+          "sourceNote": "原书第17讲‘向量及其表达形式’"
+        },
+        {
+          "name": "向量的线性运算",
+          "latex": "\\mathbf{a}\\pm\\mathbf{b}=(a_x\\pm b_x,\\ a_y\\pm b_y,\\ a_z\\pm b_z),\\qquad k\\mathbf{a}=(ka_x,ka_y,ka_z)",
+          "symbolExplain": [
+            {
+              "sym": "a±b",
+              "read": "向量的和差",
+              "mean": "逐个坐标相加减，仍是向量"
+            },
+            {
+              "sym": "ka",
+              "read": "数乘",
+              "mean": "每个坐标都乘 k；k 为负则方向反向"
+            }
+          ]
+        },
+        {
+          "name": "数量积（点积）与夹角公式",
+          "latex": "\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\theta=a_xb_x+a_yb_y+a_zb_z,\\qquad \\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}",
+          "symbolExplain": [
+            {
+              "sym": "a·b",
+              "read": "a 点乘 b",
+              "mean": "结果是一个数，等于对应坐标相乘再相加"
+            },
+            {
+              "sym": "θ",
+              "read": "两向量的夹角",
+              "mean": "取值范围 0 到 π；θ 为锐角时点积为正，钝角为负"
+            },
+            {
+              "sym": "a⊥b ⟺ a·b=0",
+              "read": "垂直判据",
+              "mean": "夹角为 90 度时余弦为零，点积为零"
+            }
+          ],
+          "sourceNote": "原书第17讲‘数量积及其应用’"
+        },
+        {
+          "name": "投影公式",
+          "latex": "\\operatorname{Prj}_{\\mathbf{b}}\\mathbf{a}=|\\mathbf{a}|\\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{b}|}\\qquad(\\mathbf{b}\\neq\\mathbf{0})",
+          "symbolExplain": [
+            {
+              "sym": "Prj_b a",
+              "read": "a 在 b 上的投影",
+              "mean": "把 a 垂直压到 b 所在直线上的有向长度，是一个数"
+            },
+            {
+              "sym": "分母 |b|",
+              "read": "b 的模",
+              "mean": "投影是“a 点乘 b 再除以 b 的模”，注意只除分母的模"
+            }
+          ]
+        },
+        {
+          "name": "向量积（叉积）的行列式形式",
+          "latex": "\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\a_x&a_y&a_z\\\\b_x&b_y&b_z\\end{vmatrix}=\\begin{vmatrix}a_y&a_z\\\\b_y&b_z\\end{vmatrix}\\mathbf{i}-\\begin{vmatrix}a_x&a_z\\\\b_x&b_z\\end{vmatrix}\\mathbf{j}+\\begin{vmatrix}a_x&a_y\\\\b_x&b_y\\end{vmatrix}\\mathbf{k}",
+          "symbolExplain": [
+            {
+              "sym": "a×b",
+              "read": "a 叉乘 b",
+              "mean": "结果是一个向量，垂直于 a 与 b，方向用右手规则定"
+            },
+            {
+              "sym": "第一行 i j k",
+              "read": "行列式第一行",
+              "mean": "三阶行列式按第一行展开，系数依次为 +、−、+，第二项前面那个负号最容易丢"
+            },
+            {
+              "sym": "|a×b|",
+              "read": "叉积的模",
+              "mean": "等于以 a、b 为邻边的平行四边形面积"
+            }
+          ],
+          "sourceNote": "原书第17讲‘向量积及其应用’"
+        },
+        {
+          "name": "混合积及其几何意义",
+          "latex": "[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}=\\begin{vmatrix}a_x&a_y&a_z\\\\b_x&b_y&b_z\\\\c_x&c_y&c_z\\end{vmatrix}",
+          "symbolExplain": [
+            {
+              "sym": "[abc]",
+              "read": "三向量的混合积",
+              "mean": "先叉乘再点乘，结果是一个数，等于三向量坐标排成的三阶行列式"
+            },
+            {
+              "sym": "绝对值",
+              "read": "混合积的绝对值",
+              "mean": "等于以三向量为棱的平行六面体体积"
+            },
+            {
+              "sym": "[abc]=0",
+              "read": "共面判据",
+              "mean": "体积为零说明三向量共面（含两个向量平行或有一个为零向量）"
+            }
+          ],
+          "sourceNote": "原书第17讲‘混合积及其应用’"
+        },
+        {
+          "name": "方向角与方向余弦",
+          "latex": "\\cos\\alpha=\\dfrac{a_x}{|\\mathbf{a}|},\\quad \\cos\\beta=\\dfrac{a_y}{|\\mathbf{a}|},\\quad \\cos\\gamma=\\dfrac{a_z}{|\\mathbf{a}|},\\qquad \\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1",
+          "symbolExplain": [
+            {
+              "sym": "α, β, γ",
+              "read": "向量的方向角",
+              "mean": "向量与 x、y、z 轴正向的夹角，取值范围 0 到 π"
+            },
+            {
+              "sym": "cosα, cosβ, cosγ",
+              "read": "方向余弦",
+              "mean": "把向量的模除以 1 后得到的三个分量比例"
+            },
+            {
+              "sym": "平方和为 1",
+              "read": "方向余弦恒等式",
+              "mean": "因为 (cosα,cosβ,cosγ) 正好是与 a 同方向的单位向量"
+            }
+          ],
+          "sourceNote": "原书第17讲‘向量的方向角和方向余弦’"
+        }
+      ],
+      "sourceNote": "原书第17讲向量代数部分核心公式（扫描失真，按通用结论核对）"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "向量积的方向与右手规则",
+          "text": "$a\\times b$ 的方向垂直于 a 与 b 所确定的平面，具体指向用右手规则确定：右手四指从 a 转向 b（转向角不超过 π），拇指指向就是 $a\\times b$ 的方向。由右手规则可知 $a\\times b=-(b\\times a)$，叉积不满足交换律。两个非零向量平行的充要条件是 $a\\times b=0$。"
+        },
+        {
+          "topic": "混合积的符号与共面",
+          "text": "混合积 $[abc]=(a\\times b)\\cdot c$ 的绝对值是平行六面体体积，符号由 a、b、c 是否构成右手系决定。当且仅当 a、b、c 共面（线性相关）时混合积为零。混合积在轮换下不变：[abc]=[bca]=[cab]，对调两向量则变号。"
+        },
+        {
+          "topic": "方向余弦与单位向量",
+          "text": "若 a 为非零向量，则 $(\\cos \\alpha ,\\cos \\beta ,\\cos \\gamma )=(a_x,a_y,a_z)/|a|$ 是与 a 同方向的单位向量，因此它的模为 1，展开即得 $\\cos ^2\\alpha +\\cos ^2\\beta +\\cos ^2\\gamma =1$。零向量没有方向角，方向余弦无定义，讨论方向余弦前要先确认向量非零。"
+        }
+      ],
+      "sourceNote": "按考研数学通用结论整理"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "a·b",
+        "read": "a 点乘 b（数量积）",
+        "mean": "结果是一个数，等于对应坐标相乘再相加",
+        "example": "$(1,0,1)\\cdot(0,1,1)=1$"
+      },
+      {
+        "sym": "a×b",
+        "read": "a 叉乘 b（向量积）",
+        "mean": "结果是一个向量，垂直于 a、b，模等于平行四边形面积",
+        "example": "$(1,0,0)\\times(0,1,0)=(0,0,1)$"
+      },
+      {
+        "sym": "[abc]",
+        "read": "混合积",
+        "mean": "先叉乘再点乘，结果是一个数，绝对值是平行六面体体积",
+        "example": "$[(1,0,0)(0,1,0)(0,0,1)]=1$"
+      },
+      {
+        "sym": "|a|",
+        "read": "向量 a 的模",
+        "mean": "向量的长度，三个分量平方和开方",
+        "example": "$|(2,-1,2)|=3$"
+      },
+      {
+        "sym": "cosα, cosβ, cosγ",
+        "read": "方向余弦",
+        "mean": "向量与三坐标轴夹角的余弦，平方和为 1",
+        "example": "$(1,2,2)$ 的方向余弦为 $(\\tfrac13,\\tfrac23,\\tfrac23)$"
+      },
+      {
+        "sym": "Prj_b a",
+        "read": "a 在 b 上的投影",
+        "mean": "把 a 压到 b 方向上的有向长度",
+        "example": "$(2,0,0)$ 在 $(1,0,0)$ 上的投影为 $2$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路：按“求什么”归类",
+    "intro": "向量代数只有三个运算，全部题都是“求什么就用哪个运算”：要点积、夹角、投影就用点积；要法向量、面积就用叉积；要体积、判共面就用混合积。本节算出的法向量与方向向量，是第 18 讲格林、高斯、斯托克斯三大公式的原料。",
+    "types": [
+      {
+        "name": "题型 1：求点积、夹角与投影",
+        "pattern": "题目给两个向量的坐标，问 $\\mathbf{a}\\cdot\\mathbf{b}$、夹角 $\\theta$、或者“$\\mathbf{a}$ 在 $\\mathbf{b}$ 上的投影”；也可能反过来给夹角与模，求点积。看到“夹角”“投影”“垂直”就是这一类。",
+        "steps": [
+          "第 1 步：算点积 $\\mathbf{a}\\cdot\\mathbf{b}=a_xb_x+a_yb_y+a_zb_z$。结果是一个数，不是向量。",
+          "第 2 步：算两个模 $|\\mathbf{a}|$、$|\\mathbf{b}|$。",
+          "第 3 步：夹角用 $\\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}$，$\\theta\\in[0,\\pi]$；若只问“是否垂直”，直接看 $\\mathbf{a}\\cdot\\mathbf{b}$ 是否为零。",
+          "第 4 步：投影用 $\\operatorname{Prj}_{\\mathbf{b}}\\mathbf{a}=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{b}|}$。分母只除 $|\\mathbf{b}|$，不是除 $|\\mathbf{a}||\\mathbf{b}|$，投影还可能为负。"
+        ],
+        "traps": "把点积的结果写成向量（例如把 $(1,-1,2)\\cdot(2,1,-1)$ 写成 $(2,-1,-2)$，正确结果是数 $-1$）；以及投影公式分母多除了一个 $|\\mathbf{a}|$，把投影算成 $\\cos\\theta$。",
+        "example": "练习 E1，例17.1"
+      },
+      {
+        "name": "题型 2：求叉积、法向量与平行四边形（三角形）面积",
+        "pattern": "题目问 $\\mathbf{a}\\times\\mathbf{b}$、问“以两向量为邻边的平行四边形（三角形）面积”，或者已知三个点让你求所在平面的法向量。看到“面积”“法向量”就是这一类。",
+        "steps": [
+          "第 1 步：按三阶行列式展开，第一行写 $\\mathbf{i},\\mathbf{j},\\mathbf{k}$，第二、三行写两个向量的坐标。",
+          "第 2 步：展开时符号按 $+,-,+$ 排列，中间 $\\mathbf{j}$ 那一项前面是减号，这一项最容易漏。",
+          "第 3 步：结果是一个向量。取它的模就是平行四边形面积；三角形面积是它的一半。",
+          "第 4 步：求平面法向量时，先在平面内造两个向量（常用 $\\overrightarrow{AB}$ 与 $\\overrightarrow{AC}$），再做叉积。"
+        ],
+        "traps": "按第一行展开时漏掉中间 $\\mathbf{j}$ 项的负号（$\\mathbf{a}=(1,0,1)$、$\\mathbf{b}=(1,1,0)$ 时正确结果是 $(-1,1,1)$，漏掉负号会算成 $(-1,-1,1)$）；以及三角形面积忘记除以 2，把叉积的模直接当面积。",
+        "example": "练习 E2、E6，例17.2"
+      },
+      {
+        "name": "题型 3：求混合积、平行六面体体积与判断共面",
+        "pattern": "题目给三个向量，问 $[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$、问“以它们为棱的平行六面体体积”，或者问“$k$ 取何值时三向量共面”。看到“共面”“体积”就是这一类。",
+        "steps": [
+          "第 1 步：把三个向量的坐标按行排成三阶行列式（第一行是 $\\mathbf{a}$ 的坐标，第二行 $\\mathbf{b}$，第三行 $\\mathbf{c}$），算出这个数。",
+          "第 2 步：混合积的绝对值就是平行六面体的体积。",
+          "第 3 步：混合积为零 $\\Leftrightarrow$ 三向量共面。遇到“求 $k$ 使三向量共面”，就令这个行列式等于 0 解 $k$。",
+          "第 4 步：把其中一个向量写成坐标里带 $k$ 的形式时，先老老实实把行列式展开成 $k$ 的多项式，再讨论。"
+        ],
+        "traps": "把混合积的绝对值当成混合积本身（符号由三向量是否构成右手系决定，体积取绝对值）；以及把三个向量按列排还是按行排搞混导致符号出错——按行排与按列排的行列式相等，但把某个向量抄错一行就全错，抄完最好用 $|\\det|=V$ 与坐标逐个核对。",
+        "example": "练习 E5，例17.2"
+      },
+      {
+        "name": "题型 4：求模、单位向量与方向余弦",
+        "pattern": "题目给一个向量的坐标，问 $|\\mathbf{a}|$、与它同方向的单位向量、方向余弦 $\\cos\\alpha,\\cos\\beta,\\cos\\gamma$，或者要求验证 $\\cos^{2}\\alpha+\\cos^{2}\\beta+\\cos^{2}\\gamma=1$。",
+        "steps": [
+          "第 1 步：算模 $|\\mathbf{a}|=\\sqrt{a_x^{2}+a_y^{2}+a_z^{2}}$。",
+          "第 2 步：单位向量（也是方向余弦组成的向量）就是 $\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}$，三个分量分别对应 $\\cos\\alpha,\\cos\\beta,\\cos\\gamma$。",
+          "第 3 步：用平方和为 1 做验算，三个分数的平方加起来必须等于 1。"
+        ],
+        "traps": "直接把坐标 $(a_x,a_y,a_z)$ 当方向余弦（忘了除以模）；以及方向余弦与 $z$ 轴夹角的余弦记混（$\\cos\\gamma$ 对应的是 $z$ 分量除以模，不是 $x$ 分量）。",
+        "example": "练习 E3、E4"
+      },
+      {
+        "name": "题型 5：用点积与叉积判垂直、平行",
+        "pattern": "题目给出两个含参数 $k$ 的向量，问“$k$ 取何值时两向量垂直（平行）”，或者给一组条件让你判断位置关系。",
+        "steps": [
+          "第 1 步：垂直的条件是点积为零，写出 $\\mathbf{a}\\cdot\\mathbf{b}=0$ 解出 $k$。",
+          "第 2 步：平行的条件是叉积为零（等价于三个坐标成比例），写出 $\\mathbf{a}\\times\\mathbf{b}=\\mathbf{0}$ 或比例式解出 $k$。",
+          "第 3 步：解完代回原向量核对（比如平行时确实只差一个倍数因子）。"
+        ],
+        "traps": "把两个条件用反——用点积为零判平行、用叉积为零判垂直；以及用坐标成比例判平行时忽略了某个分母为零的情形（如 $\\mathbf{b}=(0,1,1)$ 这种有零分量的向量，只能改用叉积为零来判）。",
+        "example": "练习 E1，例17.1"
+      }
+    ],
+    "closing": "一句话记住：点积出数（管夹角与投影、判垂直），叉积出向量（管面积与法向量、判平行），混合积出数（管体积与共面）。本节找出的法向量与方向向量，是第 18 讲格林、高斯、斯托克斯公式里要用的原料，务必练到看到坐标就能一次算对。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】覆盖数量积求夹角与投影、向量积与混合积的几何意义。",
+    "list": [
+      {
+        "no": "例17.1（典例·数量积与夹角）",
+        "bookPage": 467,
+        "statement": "已知 $\\mathbf{a}=(1,-1,2)$，$\\mathbf{b}=(2,1,-1)$。求：① $\\mathbf{a}\\cdot\\mathbf{b}$；② $\\mathbf{a}$ 与 $\\mathbf{b}$ 的夹角 $\\theta$；③ $\\mathbf{a}$ 在 $\\mathbf{b}$ 上的投影。",
+        "answer": "$\\mathbf{a}\\cdot\\mathbf{b}=-1$；$\\theta=\\arccos\\left(-\\dfrac16\\right)$；$\\operatorname{Prj}_{\\mathbf{b}}\\mathbf{a}=-\\dfrac{\\sqrt6}{6}$",
+        "topic": "数量积、夹角公式与投影",
+        "breakdown": {
+          "read": "📖读题：给了两个三维向量的坐标，问点积、夹角、投影——这是数量积的“三件套”。",
+          "idea": "💡想思路：点积直接用坐标相乘相加；夹角用 $\\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}$，所以先算点积再算两个模；投影公式是 $\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{b}|}$，分母只放 $|\\mathbf{b}|$。",
+          "steps": [
+            {
+              "do": "第一步：算数量积",
+              "latex": "\\mathbf{a}\\cdot\\mathbf{b}=1\\times2+(-1)\\times1+2\\times(-1)=2-1-2=-1",
+              "why": "数量积的定义就是对应坐标相乘再相加"
+            },
+            {
+              "do": "第二步：算两个向量的模",
+              "latex": "|\\mathbf{a}|=\\sqrt{1^2+(-1)^2+2^2}=\\sqrt6,\\qquad |\\mathbf{b}|=\\sqrt{2^2+1^2+(-1)^2}=\\sqrt6",
+              "why": "夹角公式的分母需要两个模，先算出来备着"
+            },
+            {
+              "do": "第三步：代入夹角公式",
+              "latex": "\\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}=\\dfrac{-1}{\\sqrt6\\cdot\\sqrt6}=-\\dfrac16\\ \\Rightarrow\\ \\theta=\\arccos\\left(-\\dfrac16\\right)",
+              "why": "度数不必化成角度，写反余弦即可；分母是模的乘积"
+            },
+            {
+              "do": "第四步：算投影",
+              "latex": "\\operatorname{Prj}_{\\mathbf{b}}\\mathbf{a}=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{b}|}=\\dfrac{-1}{\\sqrt6}=-\\dfrac{\\sqrt6}{6}",
+              "why": "投影公式分母只有被投影到的那个向量的模，不要写成模的乘积"
+            }
+          ],
+          "check": "🔍检验：点积为负说明夹角是钝角，而 $\\cos\\theta=-\\tfrac16<0$ 确实是钝角，两者一致，结果可信。",
+          "method": "📌方法总结：数量积题目固定三步——先点积，再算模，最后套夹角或投影公式；投影公式分母只除 $|\\mathbf{b}|$。"
+        }
+      },
+      {
+        "no": "例17.2（典例·向量积与混合积）",
+        "bookPage": 468,
+        "statement": "已知 $\\mathbf{a}=(1,0,1)$，$\\mathbf{b}=(0,1,1)$，$\\mathbf{c}=(1,1,0)$。求：① $\\mathbf{a}\\times\\mathbf{b}$；② 以 $\\mathbf{a}$、$\\mathbf{b}$ 为邻边的平行四边形面积；③ 混合积 $[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$ 及以三向量为棱的平行六面体体积，并判断三向量是否共面。",
+        "answer": "$\\mathbf{a}\\times\\mathbf{b}=(-1,-1,1)$；面积 $\\sqrt3$；$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=-2$，体积 $2$，三向量不共面",
+        "topic": "向量积的行列式展开与混合积的几何意义",
+        "breakdown": {
+          "read": "📖读题：前两问是叉积，第三问是混合积。看到“面积”想到叉积的模，看到“体积、共面”想到混合积。",
+          "idea": "💡想思路：叉积把 $\\mathbf{i},\\mathbf{j},\\mathbf{k}$ 放第一行、两个向量的坐标各占一行，做成三阶行列式，按第一行展开；混合积就是把三个向量坐标排成三阶行列式，直接算行列式值。",
+          "steps": [
+            {
+              "do": "第一步：写出叉积的行列式",
+              "latex": "\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&0&1\\\\0&1&1\\end{vmatrix}",
+              "why": "叉积的标准行列式形式：第一行放单位向量，下面两行放两个向量的坐标"
+            },
+            {
+              "do": "第二步：按第一行展开",
+              "latex": "=\\begin{vmatrix}0&1\\\\1&1\\end{vmatrix}\\mathbf{i}-\\begin{vmatrix}1&1\\\\0&1\\end{vmatrix}\\mathbf{j}+\\begin{vmatrix}1&0\\\\0&1\\end{vmatrix}\\mathbf{k}=(0-1)\\mathbf{i}-(1-0)\\mathbf{j}+(1-0)\\mathbf{k}=(-1,-1,1)",
+              "why": "按第一行展开，系数是 +、−、+，中间 $\\mathbf{j}$ 那项前面的负号千万不能漏"
+            },
+            {
+              "do": "第三步：求平行四边形面积",
+              "latex": "S=|\\mathbf{a}\\times\\mathbf{b}|=\\sqrt{(-1)^2+(-1)^2+1^2}=\\sqrt3",
+              "why": "叉积的模就是以两向量为邻边的平行四边形面积"
+            },
+            {
+              "do": "第四步：算混合积",
+              "latex": "[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=\\begin{vmatrix}1&0&1\\\\0&1&1\\\\1&1&0\\end{vmatrix}=1\\cdot(1\\cdot0-1\\cdot1)-0\\cdot(\\cdots)+1\\cdot(0\\cdot1-1\\cdot1)=-1-1=-2",
+              "why": "混合积等于三向量坐标排成的三阶行列式，按第一行展开即可"
+            },
+            {
+              "do": "第五步：求体积并判断共面",
+              "latex": "V=\\big|[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]\\big|=2\\neq0\\ \\Rightarrow\\ \\mathbf{a},\\mathbf{b},\\mathbf{c}\\ \\text{不共面}",
+              "why": "体积是混合积的绝对值；体积不为零说明三向量不共面"
+            }
+          ],
+          "check": "🔍检验：设 $\\mathbf{d}=\\mathbf{a}\\times\\mathbf{b}=(-1,-1,1)$，验证 $\\mathbf{d}\\perp\\mathbf{a}$、$\\mathbf{d}\\perp\\mathbf{b}$：$\\mathbf{d}\\cdot\\mathbf{a}=-1+0+1=0$，$\\mathbf{d}\\cdot\\mathbf{b}=0-1+1=0$，确实都垂直，展开无误。",
+          "method": "📌方法总结：叉积永远按第一行展开、符号 $+-+$；混合积就是三阶行列式，绝对值给体积，为零则共面。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习，由易到难。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "数量积与线性运算",
+        "statement": "已知 $\\mathbf{a}=(1,2,2)$，$\\mathbf{b}=(2,1,-1)$，求 $\\mathbf{a}\\cdot\\mathbf{b}$ 与 $2\\mathbf{a}-\\mathbf{b}$。",
+        "hints": [
+          "提示1 方向：数量积是“对应坐标相乘再相加”，结果是一个数；数乘和减法都是逐个坐标做，结果是向量。",
+          "提示2 关键一步：$\\mathbf{a}\\cdot\\mathbf{b}=1\\times2+2\\times1+2\\times(-1)$；$2\\mathbf{a}-\\mathbf{b}=(2-2,\\ 4-1,\\ 4+1)$。",
+          "提示3 完整解答：$\\mathbf{a}\\cdot\\mathbf{b}=2+2-2=2$；$2\\mathbf{a}-\\mathbf{b}=(0,3,5)$。"
+        ],
+        "answer": "$\\mathbf{a}\\cdot\\mathbf{b}=2+2-2=2$；$2\\mathbf{a}-\\mathbf{b}=(0,3,5)$。",
+        "variants": {
+          "params": {
+            "a1": [
+              1,
+              4
+            ],
+            "a2": [
+              1,
+              4
+            ],
+            "a3": [
+              1,
+              4
+            ]
+          },
+          "stem": "已知 $\\mathbf{a}=({{a1}},{{a2}},{{a3}})$，$\\mathbf{b}=(2,1,-1)$，求 $\\mathbf{a}\\cdot\\mathbf{b}$ 与 $2\\mathbf{a}-\\mathbf{b}$。",
+          "hints": [
+            "提示1 方向：数量积是“对应坐标相乘再相加”，结果是一个数；数乘和减法都是逐个坐标做，结果是向量。",
+            "提示2 关键一步：$\\mathbf{a}\\cdot\\mathbf{b}=2\\cdot {{a1}}+{{a2}}-{{a3}}$；$2\\mathbf{a}-\\mathbf{b}=\\left(2\\cdot {{a1}}-2,\\ 2\\cdot {{a2}}-1,\\ 2\\cdot {{a3}}+1\\right)$。",
+            "提示3 完整解答：数量积的值见下方；$2\\mathbf{a}-\\mathbf{b}$ 就是提示 2 里那个向量，三个坐标逐个算完即可。本题数量积的值等于 $2\\cdot {{a1}}+{{a2}}-{{a3}}$，而 $\\mathbf{b}$ 的第三个分量是 $-1$，所以最后一项是减 ${{a3}}$，不要写成加。"
+          ],
+          "answerTex": "$\\mathbf{a}\\cdot\\mathbf{b}=2\\times {{a1}}+{{a2}}-{{a3}}$（数值见右），$2\\mathbf{a}-\\mathbf{b}=\\left(2\\times {{a1}}-2,\\ 2\\times {{a2}}-1,\\ 2\\times {{a3}}+1\\right)$",
+          "answerExpr": "2*a1+a2-a3"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把数量积写成对应坐标相乘再相加",
+              "math": "\\mathbf{a}\\cdot\\mathbf{b}=2\\times {{a1}}+{{a2}}+\\left(-1\\right)\\times {{a3}}",
+              "why": "数量积的定义就是三个对应坐标的乘积之和；$\\mathbf{b}$ 的三个分量依次是 2、1、−1。"
+            },
+            {
+              "do": "把第三项的负号写进式子里",
+              "math": "\\mathbf{a}\\cdot\\mathbf{b}=2\\times {{a1}}+{{a2}}-{{a3}}",
+              "why": "第三项乘的是 $-1$，所以合并后变成减去 $ {{a3}}$，不要习惯性地写成加。"
+            },
+            {
+              "do": "先把数乘 $2\\mathbf{a}$ 逐个坐标算出来",
+              "math": "2\\mathbf{a}=\\left(2\\times {{a1}},\\ 2\\times {{a2}},\\ 2\\times {{a3}}\\right)",
+              "why": "数乘是把倍数乘到每一个坐标上，结果仍然是向量，不是数。"
+            },
+            {
+              "do": "再把 $\\mathbf{b}$ 逐个坐标减掉",
+              "math": "2\\mathbf{a}-\\mathbf{b}=\\left(2\\times {{a1}}-2,\\ 2\\times {{a2}}-1,\\ 2\\times {{a3}}+1\\right)",
+              "why": "向量减法逐个坐标相减；第三个坐标是减 $-1$，按减去一个负数等于加 1 处理。"
+            }
+          ],
+          "read": "已知 $\\mathbf{a}$ 的三个坐标与 $\\mathbf{b}=(2,1,-1)$，要求一个数量积（结果是数）和一个线性组合向量。",
+          "check": "验算方向：把结果向量加上 $\\mathbf{b}$，三个坐标应当正好回到 $2\\mathbf{a}$，可以用这一步快速检查符号有没有弄错。",
+          "answer": "$\\mathbf{a}\\cdot\\mathbf{b}=2\\times {{a1}}+{{a2}}-{{a3}}$；$2\\mathbf{a}-\\mathbf{b}=\\left(2\\times {{a1}}-2,\\ 2\\times {{a2}}-1,\\ 2\\times {{a3}}+1\\right)$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "向量积与平行四边形面积",
+        "statement": "已知 $\\mathbf{a}=(1,0,1)$，$\\mathbf{b}=(1,1,0)$，求 $\\mathbf{a}\\times\\mathbf{b}$，并求以 $\\mathbf{a}$、$\\mathbf{b}$ 为邻边的平行四边形的面积。",
+        "hints": [
+          "提示1 方向：写叉积就用三阶行列式，第一行是 $\\mathbf{i},\\mathbf{j},\\mathbf{k}$。",
+          "提示2 关键一步：$\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&0&1\\\\1&1&0\\end{vmatrix}$，按第一行展开，中间项带负号。",
+          "提示3 完整解答：$\\mathbf{a}\\times\\mathbf{b}=(-1)\\mathbf{i}+1\\mathbf{j}+1\\mathbf{k}=(-1,1,1)$，面积 $S=\\sqrt{1+1+1}=\\sqrt3$。"
+        ],
+        "answer": "$\\mathbf{a}\\times\\mathbf{b}=(-1)\\mathbf{i}+1\\mathbf{j}+1\\mathbf{k}=(-1,1,1)$，面积 $S=\\sqrt{1+1+1}=\\sqrt3$。",
+        "variants": {
+          "params": {
+            "p": [
+              1,
+              4
+            ],
+            "q": [
+              1,
+              4
+            ]
+          },
+          "stem": "已知 $\\mathbf{a}=({{p}},0,{{q}})$，$\\mathbf{b}=(1,1,0)$，求 $\\mathbf{a}\\times\\mathbf{b}$，并求以 $\\mathbf{a}$、$\\mathbf{b}$ 为邻边的平行四边形的面积 $S$。",
+          "hints": [
+            "提示1 方向：写叉积就用三阶行列式，第一行是 $\\mathbf{i},\\mathbf{j},\\mathbf{k}$，按第一行展开时 $\\mathbf{j}$ 那一项要带负号。",
+            "提示2 关键一步：$\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\{{p}}&0&{{q}}\\\\1&1&0\\end{vmatrix}$，展开得 $(-{{q}})\\,\\mathbf{i}+{{q}}\\,\\mathbf{j}+{{p}}\\,\\mathbf{k}$。",
+            "提示3 完整解答：$\\mathbf{a}\\times\\mathbf{b}=(-{{q}},{{q}},{{p}})$；面积等于叉积的模，$S=\\sqrt{{{q}}^{2}+{{q}}^{2}+{{p}}^{2}}=\\sqrt{2\\cdot {{q}}^{2}+{{p}}^{2}}$（数值见下方）。"
+          ],
+          "answerTex": "$\\mathbf{a}\\times\\mathbf{b}=(-{{q}},{{q}},{{p}})$，$S=\\sqrt{2\\cdot {{q}}^{2}+{{p}}^{2}}$",
+          "answerExpr": "Math.sqrt(2*q*q+p*p)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把叉积写成三阶行列式",
+              "math": "\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\{{p}}&0&{{q}}\\\\1&1&0\\end{vmatrix}",
+              "why": "第一行放三个单位向量，第二、三行放两个向量的坐标，这样行列式展开就是叉积。"
+            },
+            {
+              "do": "按第一行展开并保留中间项的负号",
+              "math": "=\\mathbf{i}\\left(0\\cdot0-{{q}}\\cdot1\\right)-\\mathbf{j}\\left({{p}}\\cdot0-{{q}}\\cdot1\\right)+\\mathbf{k}\\left({{p}}\\cdot1-0\\cdot1\\right)",
+              "why": "按第一行展开时三个符号依次是正、负、正，中间 $\\mathbf{j}$ 那一项必须带减号，这是最容易出错的地方。"
+            },
+            {
+              "do": "算出三个分量并写成坐标形式",
+              "math": "\\mathbf{a}\\times\\mathbf{b}=\\left(-{{q}}\\right)\\mathbf{i}+{{q}}\\,\\mathbf{j}+{{p}}\\,\\mathbf{k}=\\left(-{{q}},{{q}},{{p}}\\right)",
+              "why": "中间项里 $-(-{{q}})$ 变成 $+{{q}}$，第三个分量 $ {{p}}$ 保持不变，整理后就是叉积的坐标。"
+            },
+            {
+              "do": "用叉积的模求平行四边形面积",
+              "math": "S=\\left|\\mathbf{a}\\times\\mathbf{b}\\right|=\\sqrt{\\left(-{{q}}\\right)^{2}+{{q}}^{2}+{{p}}^{2}}=\\sqrt{2\\cdot {{q}}^{2}+{{p}}^{2}}",
+              "why": "以两向量为邻边的平行四边形，面积等于叉积的模；平方和里有两个 $ {{q}}^{2}$，合并成 $2\\cdot {{q}}^{2}$。"
+            }
+          ],
+          "read": "$\\mathbf{a}=({{p}},0,{{q}})$ 与 $\\mathbf{b}=(1,1,0)$，先求叉积，再用叉积的模求平行四边形面积。",
+          "check": "用恒等式复核：$|\\mathbf{a}\\times\\mathbf{b}|^{2}=|\\mathbf{a}|^{2}|\\mathbf{b}|^{2}-\\left(\\mathbf{a}\\cdot\\mathbf{b}\\right)^{2}=2\\left({{p}}^{2}+{{q}}^{2}\\right)-{{p}}^{2}={{p}}^{2}+2{{q}}^{2}$，与根号内的式子一致。",
+          "answer": "$\\mathbf{a}\\times\\mathbf{b}=\\left(-{{q}},{{q}},{{p}}\\right)$，面积 $S=\\sqrt{2\\cdot {{q}}^{2}+{{p}}^{2}}$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "进阶",
+        "topic": "方向余弦与单位向量",
+        "statement": "已知向量 $\\mathbf{a}=(2,-1,2)$，求它的方向余弦、与它同方向的单位向量，并验证 $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$。",
+        "hints": [
+          "提示1 方向：方向余弦 = 每个坐标除以向量的模，所以先求 $|\\mathbf{a}|$。",
+          "提示2 关键一步：$|\\mathbf{a}|=\\sqrt{4+1+4}=3$，于是方向余弦为 $(\\tfrac{2}{3},-\\tfrac{1}{3},\\tfrac{2}{3})$，它本身就是与 $\\mathbf{a}$ 同方向的单位向量。",
+          "提示3 完整解答：$\\cos\\alpha=\\tfrac23,\\ \\cos\\beta=-\\tfrac13,\\ \\cos\\gamma=\\tfrac23$，单位向量 $\\left(\\tfrac23,-\\tfrac13,\\tfrac23\\right)$；验证 $\\tfrac49+\\tfrac19+\\tfrac49=1$，恒等式成立。"
+        ],
+        "answer": "$\\cos\\alpha=\\tfrac23,\\ \\cos\\beta=-\\tfrac13,\\ \\cos\\gamma=\\tfrac23$，单位向量 $\\left(\\tfrac23,-\\tfrac13,\\tfrac23\\right)$；验证 $\\tfrac49+\\tfrac19+\\tfrac49=1$，恒等式成立。",
+        "variants": {
+          "params": {
+            "p": [
+              2,
+              6
+            ],
+            "q": [
+              1,
+              4
+            ],
+            "r": [
+              2,
+              6
+            ]
+          },
+          "stem": "已知向量 $\\mathbf{a}=({{p}},-{{q}},{{r}})$，求它的方向余弦、与它同方向的单位向量，并验证 $\\cos^{2}\\alpha+\\cos^{2}\\beta+\\cos^{2}\\gamma=1$。",
+          "hints": [
+            "提示1 方向：方向余弦 = 每个坐标除以向量的模，所以先求 $|\\mathbf{a}|$。",
+            "提示2 关键一步：$|\\mathbf{a}|=\\sqrt{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}$（数值见下方），于是 $\\cos\\alpha=\\dfrac{{{p}}}{|\\mathbf{a}|}$、$\\cos\\beta=-\\dfrac{{{q}}}{|\\mathbf{a}|}$、$\\cos\\gamma=\\dfrac{{{r}}}{|\\mathbf{a}|}$；这三个数组成的向量本身就是与 $\\mathbf{a}$ 同方向的单位向量。",
+            "提示3 完整解答：验证恒等式时把三个平方加起来，得到 $\\dfrac{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}{|\\mathbf{a}|^{2}}$，分子分母相同，所以等于 1。注意 $\\cos\\beta$ 要带负号，因为该向量的第二个分量是 $-{{q}}$。"
+          ],
+          "answerTex": "$|\\mathbf{a}|=\\sqrt{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}$，$\\cos\\alpha=\\dfrac{{{p}}}{|\\mathbf{a}|}$，$\\cos\\beta=-\\dfrac{{{q}}}{|\\mathbf{a}|}$，$\\cos\\gamma=\\dfrac{{{r}}}{|\\mathbf{a}|}$（数值为 $|\\mathbf{a}|$）",
+          "answerExpr": "Math.sqrt(p*p+q*q+r*r)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "先算模的平方，避开根号",
+              "math": "|\\mathbf{a}|^{2}={{p}}^{2}+\\left(-{{q}}\\right)^{2}+{{r}}^{2}={{p}}^{2}+{{q}}^{2}+{{r}}^{2}",
+              "why": "模是三个坐标平方和的算术平方根，先把平方和算清楚，最后再开方最省事。"
+            },
+            {
+              "do": "开方得到向量的模",
+              "math": "|\\mathbf{a}|=\\sqrt{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}",
+              "why": "平方和是正数，直接开算术平方根就是长度；这一步的模会作为后面三个方向余弦的共同分母。"
+            },
+            {
+              "do": "每个坐标除以模，得到三个方向余弦",
+              "math": "\\cos\\alpha=\\dfrac{{{p}}}{|\\mathbf{a}|},\\quad \\cos\\beta=\\dfrac{-{{q}}}{|\\mathbf{a}|},\\quad \\cos\\gamma=\\dfrac{{{r}}}{|\\mathbf{a}|}",
+              "why": "方向余弦就是与坐标轴夹角的余弦，等于对应坐标除以向量的模；第二个坐标本身是负的，余弦也要带负号。"
+            },
+            {
+              "do": "把三个方向余弦直接写成同向单位向量",
+              "math": "\\mathbf{e}_{\\mathbf{a}}=\\left(\\dfrac{{{p}}}{|\\mathbf{a}|},\\ -\\dfrac{{{q}}}{|\\mathbf{a}|},\\ \\dfrac{{{r}}}{|\\mathbf{a}|}\\right)",
+              "why": "单位向量的三个分量正好就是三个方向余弦，所以求出方向余弦后不必再算一遍。"
+            },
+            {
+              "do": "把三个平方加起来验证恒等式",
+              "math": "\\cos^{2}\\alpha+\\cos^{2}\\beta+\\cos^{2}\\gamma=\\dfrac{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}=1",
+              "why": "平方后的分子正好等于模的平方，也就是分母，两者约掉等于 1，恒等式成立。"
+            }
+          ],
+          "read": "向量 $\\mathbf{a}=({{p}},-{{q}},{{r}})$ 的第二分量是负数，先求模，再求三个方向余弦并验证平方和恒等式。",
+          "check": "专门检查符号：$\\cos\\beta$ 是负的，因为向量第二个分量是 $-{{q}}$；如果这里漏掉负号，平方和仍然可能等于 1，但方向就找错了。",
+          "answer": "$|\\mathbf{a}|=\\sqrt{{{p}}^{2}+{{q}}^{2}+{{r}}^{2}}$，$\\cos\\alpha=\\dfrac{{{p}}}{|\\mathbf{a}|}$、$\\cos\\beta=-\\dfrac{{{q}}}{|\\mathbf{a}|}$、$\\cos\\gamma=\\dfrac{{{r}}}{|\\mathbf{a}|}$，同向单位向量为 $\\left(\\dfrac{{{p}}}{|\\mathbf{a}|},\\ -\\dfrac{{{q}}}{|\\mathbf{a}|},\\ \\dfrac{{{r}}}{|\\mathbf{a}|}\\right)$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "入门",
+        "topic": "模、单位向量与方向余弦（含参数）",
+        "statement": "已知向量 $\\mathbf{a}=(1,-2,2)$，求 $|\\mathbf{a}|$、与 $\\mathbf{a}$ 同方向的单位向量，并验证 $\\cos^{2}\\alpha+\\cos^{2}\\beta+\\cos^{2}\\gamma=1$。",
+        "hints": [
+          "提示1 方向：先算模 $|\\mathbf{a}|=\\sqrt{a_x^{2}+a_y^{2}+a_z^{2}}$。",
+          "提示2 关键一步：$|\\mathbf{a}|=\\sqrt{1+4+4}=3$，方向余弦（也就是单位向量的三个分量）是 $\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}=\\left(\\dfrac13,-\\dfrac23,\\dfrac23\\right)$。",
+          "提示3 完整解答：$\\cos\\alpha=\\dfrac13$、$\\cos\\beta=-\\dfrac23$、$\\cos\\gamma=\\dfrac23$，验证 $\\dfrac19+\\dfrac49+\\dfrac49=1$，恒等式成立。"
+        ],
+        "answer": "$|\\mathbf{a}|=3$，单位向量为 $\\left(\\dfrac13,-\\dfrac23,\\dfrac23\\right)$，即 $\\cos\\alpha=\\dfrac13$、$\\cos\\beta=-\\dfrac23$、$\\cos\\gamma=\\dfrac23$；三者平方和为 $\\dfrac19+\\dfrac49+\\dfrac49=1$，与恒等式一致。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "已知向量 $\\mathbf{a}=({{a}},-2\\times{{a}},2\\times{{a}})\\ ({{a}}>0)$，求 $|\\mathbf{a}|$，并写出它的三个方向余弦。",
+          "hints": [
+            "提示1 方向：模是三个分量平方和开方，$|\\mathbf{a}|=\\sqrt{{{a}}^{2}+4\\times{{a}}^{2}+4\\times{{a}}^{2}}$。",
+            "提示2 关键一步：$|\\mathbf{a}|=3\\times{{a}}$（因 ${{a}}>0$），方向余弦是 $\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}=\\dfrac{1}{3\\times{{a}}}({{a}},-2\\times{{a}},2\\times{{a}})=\\left(\\dfrac13,-\\dfrac23,\\dfrac23\\right)$，与 ${{a}}$ 无关。",
+            "提示3 完整解答：$|\\mathbf{a}|=3\\times{{a}}$，三个方向余弦仍是 $\\left(\\dfrac13,-\\dfrac23,\\dfrac23\\right)$，平方和恒为 1。"
+          ],
+          "answerTex": "$|\\mathbf{a}|=3\\times{{a}}$，方向余弦 $\\left(\\dfrac13,-\\dfrac23,\\dfrac23\\right)$",
+          "answerNote": "模 $|\\mathbf{a}|$",
+          "answerExpr": "3*a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "先算模的平方",
+              "math": "|\\mathbf{a}|^{2}={{a}}^{2}+\\left(-2\\times {{a}}\\right)^{2}+\\left(2\\times {{a}}\\right)^{2}={{a}}^{2}+4{{a}}^{2}+4{{a}}^{2}=9{{a}}^{2}",
+              "why": "三个坐标都含有因子 $ {{a}}$，平方后因子变成 $ {{a}}^{2}$，系数分别是 1、4、4。"
+            },
+            {
+              "do": "开方时用 $ {{a}}>0$ 去掉绝对值",
+              "math": "|\\mathbf{a}|=\\sqrt{9{{a}}^{2}}=3\\times {{a}}",
+              "why": "开方得到 $3|{{a}}|$，题目给了 $ {{a}}>0$，所以绝对值可以直接去掉，写成 $3{{a}}$。"
+            },
+            {
+              "do": "用坐标除以模求单位向量",
+              "math": "\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}=\\dfrac{1}{3\\times {{a}}}\\left({{a}},\\ -2\\times {{a}},\\ 2\\times {{a}}\\right)=\\left(\\dfrac13,\\ -\\dfrac23,\\ \\dfrac23\\right)",
+              "why": "分子分母都含因子 $ {{a}}$，可以约掉，所以方向余弦与 $ {{a}}$ 的具体大小无关。"
+            },
+            {
+              "do": "验证平方和等于 1",
+              "math": "\\dfrac{1}{9}+\\dfrac{4}{9}+\\dfrac{4}{9}=1",
+              "why": "把三个方向余弦平方后相加，分母都是 9，分子 1+4+4=9，正好凑成 1。"
+            }
+          ],
+          "read": "$\\mathbf{a}=({{a}},-2\\times {{a}},2\\times {{a}})$ 且 $ {{a}}>0$，求模与三个方向余弦，注意三个坐标成比例。",
+          "check": "取 $ {{a}}=1 $ 时向量是 $(1,-2,2)$，模为 $3$，方向余弦同样是 $\\left(\\tfrac13,-\\tfrac23,\\tfrac23\\right)$，说明结论对任何正数都成立。",
+          "answer": "$|\\mathbf{a}|=3\\times {{a}}$，三个方向余弦为 $\\left(\\dfrac13,\\ -\\dfrac23,\\ \\dfrac23\\right)$，平方和恒为 $1$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "混合积、体积与共面判定（含参数）",
+        "statement": "设 $\\mathbf{a}=(1,1,1)$、$\\mathbf{b}=(1,2,3)$、$\\mathbf{c}=(3,1,1)$。求混合积 $[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$，判断三向量是否共面，并求以它们为棱的平行六面体的体积。",
+        "hints": [
+          "提示1 方向：混合积就是把三个向量的坐标按行排成三阶行列式（第一行 $\\mathbf{a}$，第二行 $\\mathbf{b}$，第三行 $\\mathbf{c}$）。",
+          "提示2 关键一步：$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=\\begin{vmatrix}1&1&1\\\\1&2&3\\\\3&1&1\\end{vmatrix}=1\\cdot(2-3)-1\\cdot(1-9)+1\\cdot(1-6)=-1+8-5=2$。",
+          "提示3 完整解答：混合积为 $2\\ne0$，故三向量不共面；平行六面体体积等于混合积的绝对值 $V=|2|=2$。"
+        ],
+        "answer": "$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=2\\ne0$，三向量不共面；体积 $V=2$。计算式：$\\begin{vmatrix}1&1&1\\\\1&2&3\\\\3&1&1\\end{vmatrix}=-1+8-5=2$，取绝对值即得体积。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              7
+            ]
+          },
+          "stem": "设 $\\mathbf{a}=(1,1,1)$、$\\mathbf{b}=(1,2,3)$、$\\mathbf{c}=({{a}},1,1)$。求混合积 $[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$，并求以它们为棱的平行六面体的体积。",
+          "hints": [
+            "提示1 方向：把三个向量按行排成三阶行列式，第一行是 $\\mathbf{a}$、第二行 $\\mathbf{b}$、第三行 $\\mathbf{c}$。",
+            "提示2 关键一步：$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]=1\\cdot(2-3)-1\\cdot(1-3\\times{{a}})+1\\cdot(1-2\\times{{a}})=-1-1+3\\times{{a}}+1-2\\times{{a}}={{a}}-1$。",
+            "提示3 完整解答：体积等于混合积的绝对值 $V=|{{a}}-1|$。"
+          ],
+          "answerTex": "$V=|{{a}}-1|$",
+          "answerNote": "体积 $V$",
+          "answerExpr": "Math.abs(a-1)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "按行排成三阶行列式",
+              "math": "\\left[\\mathbf{a}\\ \\mathbf{b}\\ \\mathbf{c}\\right]=\\begin{vmatrix}1&1&1\\\\1&2&3\\\\{{a}}&1&1\\end{vmatrix}",
+              "why": "混合积就是三个向量坐标构成的行列式，约定第一行 $\\mathbf{a}$、第二行 $\\mathbf{b}$、第三行 $\\mathbf{c}$。"
+            },
+            {
+              "do": "按第一行展开成三个二阶行列式",
+              "math": "=1\\cdot\\begin{vmatrix}2&3\\\\1&1\\end{vmatrix}-1\\cdot\\begin{vmatrix}1&3\\\\{{a}}&1\\end{vmatrix}+1\\cdot\\begin{vmatrix}1&2\\\\{{a}}&1\\end{vmatrix}",
+              "why": "第一行三个数都是 1，按第一行展开，三个符号依次是正、负、正。"
+            },
+            {
+              "do": "分别算出三个二阶行列式",
+              "math": "=1\\cdot\\left(2-3\\right)-1\\cdot\\left(1-3\\cdot {{a}}\\right)+1\\cdot\\left(1-2\\cdot {{a}}\\right)",
+              "why": "二阶行列式仍是主对角线相乘减副对角线相乘，含 $ {{a}}$ 的项要保留符号。"
+            },
+            {
+              "do": "合并同类项",
+              "math": "=-1-1+3\\cdot {{a}}+1-2\\cdot {{a}}={{a}}-1",
+              "why": "常数项 −1−1+1 合成 −1，含 $ {{a}}$ 的项 3a−2a 合成 a，结果为 $ {{a}}-1$。"
+            },
+            {
+              "do": "体积取混合积的绝对值",
+              "math": "V=\\left|\\left[\\mathbf{a}\\ \\mathbf{b}\\ \\mathbf{c}\\right]\\right|=\\left|{{a}}-1\\right|",
+              "why": "体积不能是负数，而混合积可能取负值，所以最后要加绝对值。"
+            }
+          ],
+          "read": "三个向量按行排成三阶行列式算混合积，再由混合积判断是否共面、并求平行六面体体积。",
+          "check": "换第三行展开复核：$ {{a}}\\cdot\\left(3-2\\right)-1\\cdot\\left(3-1\\right)+1\\cdot\\left(2-1\\right)={{a}}-2+1={{a}}-1$，与上面的结果相同。",
+          "answer": "$\\left[\\mathbf{a}\\ \\mathbf{b}\\ \\mathbf{c}\\right]={{a}}-1$，平行六面体体积 $V=\\left|{{a}}-1\\right|$；混合积是否为零可以直接判断三向量共面与否。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "三角形面积（叉积含参数）",
+        "statement": "已知三点 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,1)$，求 $\\triangle ABC$ 的面积。",
+        "hints": [
+          "提示1 方向：先在三角形内造两个向量，例如 $\\overrightarrow{AB}$ 与 $\\overrightarrow{AC}$；三角形面积等于这两个向量叉积的模的一半。",
+          "提示2 关键一步：$\\overrightarrow{AB}=(-1,2,0)$、$\\overrightarrow{AC}=(-1,0,1)$，叉积按行列式展开得 $(2,1,2)$（注意中间 $\\mathbf{j}$ 项前面是减号）。",
+          "提示3 完整解答：$|\\overrightarrow{AB}\\times\\overrightarrow{AC}|=\\sqrt{4+1+4}=3$，故 $S=\\dfrac12\\cdot3=\\dfrac32$。"
+        ],
+        "answer": "$S=\\dfrac32$。$\\overrightarrow{AB}=(-1,2,0)$，$\\overrightarrow{AC}=(-1,0,1)$，$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2,1,2)$，模为 3，三角形面积取一半即 $\\dfrac32$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "已知三点 $A(1,0,0)$、$B(0,2,0)$、$C(0,0,{{a}})\\ ({{a}}>0)$，求 $\\triangle ABC$ 的面积。",
+          "hints": [
+            "提示1 方向：$\\overrightarrow{AB}=(-1,2,0)$、$\\overrightarrow{AC}=(-1,0,{{a}})$，面积是叉积模的一半。",
+            "提示2 关键一步：$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2\\times{{a}},{{a}},2)$，模为 $\\sqrt{4\\times{{a}}^{2}+{{a}}^{2}+4}=\\sqrt{5\\times{{a}}^{2}+4}$。",
+            "提示3 完整解答：$S=\\dfrac12\\sqrt{5\\times{{a}}^{2}+4}$。"
+          ],
+          "answerTex": "$S=\\dfrac12\\sqrt{5\\times{{a}}^{2}+4}$",
+          "answerNote": "面积 $S$",
+          "answerExpr": "Math.sqrt(5*a*a+4)/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "在三角形内造两个同起点的向量",
+              "math": "\\overrightarrow{AB}=B-A=\\left(-1,2,0\\right),\\quad \\overrightarrow{AC}=C-A=\\left(-1,0,{{a}}\\right)",
+              "why": "面积公式要求两个向量有共同的起点，所以用终点坐标减去起点 $A$ 的坐标。"
+            },
+            {
+              "do": "把两条边向量写成叉积行列式",
+              "math": "\\overrightarrow{AB}\\times\\overrightarrow{AC}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\-1&2&0\\\\-1&0&{{a}}\\end{vmatrix}",
+              "why": "叉积用三阶行列式最不容易漏项，第一行仍是三个单位向量。"
+            },
+            {
+              "do": "展开行列式得到叉积向量",
+              "math": "=\\left(2\\times {{a}}\\right)\\mathbf{i}-\\left(-{{a}}\\right)\\mathbf{j}+2\\,\\mathbf{k}=\\left(2\\times {{a}},{{a}},2\\right)",
+              "why": "中间的 $\\mathbf{j}$ 项本身带负号，里面又出现 $-{{a}}$，负负得正才得到正的 $ {{a}}$。"
+            },
+            {
+              "do": "求叉积的模",
+              "math": "\\left|\\overrightarrow{AB}\\times\\overrightarrow{AC}\\right|=\\sqrt{4\\cdot {{a}}^{2}+{{a}}^{2}+4}=\\sqrt{5\\cdot {{a}}^{2}+4}",
+              "why": "三个分量平方后相加再开方，同类的 $ {{a}}^{2}$ 项合并成 $5{{a}}^{2}$。"
+            },
+            {
+              "do": "取模的一半作为三角形面积",
+              "math": "S=\\dfrac12\\sqrt{5\\cdot {{a}}^{2}+4}",
+              "why": "叉积的模是平行四边形的面积，三角形只占它的一半，所以要除以 2。"
+            }
+          ],
+          "read": "已知三角形三个顶点，先造出同起点的两条边向量，再用叉积的模求面积。",
+          "check": "取 $ {{a}}=1 $ 时叉积为 $(2,1,2)$，模为 $3$，面积为 $\\dfrac32$，与直接代入公式的结果一致。",
+          "answer": "$S=\\dfrac12\\sqrt{5\\cdot {{a}}^{2}+4}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 把 $\\mathbf{a}\\cdot\\mathbf{b}$ 的结果写成向量，例如写成 $(2,-1,-2)$",
+        "right": "✅ 数量积的结果是一个数：$\\mathbf{a}\\cdot\\mathbf{b}=2-1-2=-1$",
+        "why": "点乘是“对应坐标相乘再相加”，加完就是一个数；只有叉乘结果才是向量"
+      },
+      {
+        "wrong": "❌ 叉积按第一行展开时把中间 $\\mathbf{j}$ 项的负号漏掉",
+        "right": "✅ 展开式为 $\\begin{vmatrix}a_y&a_z\\\\b_y&b_z\\end{vmatrix}\\mathbf{i}-\\begin{vmatrix}a_x&a_z\\\\b_x&b_z\\end{vmatrix}\\mathbf{j}+\\begin{vmatrix}a_x&a_y\\\\b_x&b_y\\end{vmatrix}\\mathbf{k}$，符号是 $+ - +$",
+        "why": "三阶行列式按第一行展开的代数余子式符号依次为 +、−、+，漏负号会算出方向相反的向量"
+      },
+      {
+        "wrong": "❌ 直接用坐标 $(a_x,a_y,a_z)$ 当方向余弦，忘了除以模",
+        "right": "✅ 方向余弦是 $(a_x,a_y,a_z)/|\\mathbf{a}|$",
+        "why": "方向余弦是单位向量的分量，必须先除以向量的模，否则平方和不为 1"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "数量积：$\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\theta=a_xb_x+a_yb_y+a_zb_z$，出夹角与投影，$\\mathbf{a}\\cdot\\mathbf{b}=0$ 判垂直",
+      "向量积：三阶行列式按第一行展开（符号 $+-+$），结果垂直于两向量，模等于平行四边形面积",
+      "混合积：$[\\mathbf{a}\\,\\mathbf{b}\\,\\mathbf{c}]$ 等于三向量坐标的三阶行列式，绝对值是平行六面体体积，为零则共面"
+    ],
+    "mostForgotten": "叉积行列式展开时中间 $\\mathbf{j}$ 项的负号；投影公式分母只除 $|\\mathbf{b}|$；方向余弦必须除以模",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "向量（矢量）",
+        "plain": "既有大小又有方向的量，用三个坐标表示"
+      },
+      {
+        "term": "数量积（点积）",
+        "plain": "两个向量算出一个数，衡量它们方向的一致程度"
+      },
+      {
+        "term": "向量积（叉积）",
+        "plain": "两个向量算出一个新向量，垂直于原来两个，长度是平行四边形面积"
+      },
+      {
+        "term": "混合积",
+        "plain": "三个向量算出一个数，绝对值是平行六面体体积"
+      },
+      {
+        "term": "方向余弦",
+        "plain": "向量与三个坐标轴夹角余弦，就是单位向量的三个分量"
+      },
+      {
+        "term": "共面",
+        "plain": "三个向量都躺在一个平面里，等价于混合积为零"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l17-s02",
+        "why": "下一节用向量积求平面法向量、用点积判位置关系"
+      }
+    ],
+    "crossBook": [],
+    "dependsOn": [
+      "gs-l16-s03"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；标准定义与公式按考研数学通用结论撰写，原书扫描文本层失真未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

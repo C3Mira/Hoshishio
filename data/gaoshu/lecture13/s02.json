@@ -1,0 +1,925 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l13-s02",
+  "bookId": "gaoshu",
+  "lectureNo": 13,
+  "sectionNo": "二",
+  "title": "多元复合函数与隐函数求导法",
+  "nav": {
+    "prev": "gs-l13-s01",
+    "next": "gs-l13-s03"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      318,
+      328
+    ],
+    "pdfPages": [
+      324,
+      334
+    ],
+    "verification": "基于文本层提取 + 标准结论核对"
+  },
+  "oneLiner": "复合函数求导沿依赖树逐层相乘相加；隐函数用公式一步出结果。",
+  "whyLearn": {
+    "hook": "一元复合函数求导就是「外层导数乘内层导数」，这是链式法则最朴素的样子。多元复合函数的链式法则长得像一棵树：从 $z$ 出发，有几条路能通到 $x$，就有几项相加；每条路上的每一段相乘。",
+    "body": "本节做两件事：①把链式法则推广到多个中间变量、并把「全导数」与「偏导数」的区别理清，学会用槽位记号 $f'_{1},f'_{2},f''_{11},f''_{12}$ 处理只给抽象函数 $f$ 的题；②当函数由方程（而不是显式公式）给出时，用隐函数求导公式直接算偏导，不必真把 $z$ 解出来。抽象复合函数的二阶偏导是考研大题的核心，必须练到不假思索。",
+    "lifeExamples": [
+      {
+        "concept": "链式法则",
+        "example": "工资取决于工时，工时取决于订单量，订单量取决于客户数。想知道「客户数每多一个，工资变多少」，就要把每一层放大的倍数乘起来。"
+      },
+      {
+        "concept": "全导数与偏导数的区别",
+        "example": "如果中间变量只有一条路通向最终的自变量，这就是唯一的通路，叫全导数；如果同时有好几条路通向不同的自变量，问「其中一个变、其他不动」的答案，就变成偏导数。"
+      },
+      {
+        "concept": "隐函数求导公式",
+        "example": "别人不给你菜谱（显式公式），只给你一条必须满足的规矩（方程）。隐函数求导公式就是「不打开菜谱也能算出味道变化」的办法。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "答错没关系，题目下面会告诉你该回哪一节补基础。先做 3 道小题热热身。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "一元复合函数求导（链式法则）",
+        "quiz": "函数 $y=\\sin(x^{2})$ 的导数是？",
+        "options": [
+          "$\\cos(x^{2})$",
+          "$2x\\cos(x^{2})$",
+          "$2x\\sin(x^{2})$",
+          "$-2x\\cos(x^{2})$"
+        ],
+        "answer": 1,
+        "explain": "外层 $\\sin$ 的导数乘内层 $x^{2}$ 的导数：$\\cos(x^{2})\\cdot 2x=2x\\cos(x^{2})$。多元链式法则只是把「乘一段」变成「乘多段再相加」。",
+        "ifWrong": "回去复习第4讲一元函数微分学的计算中复合函数求导"
+      },
+      {
+        "id": "P2",
+        "skill": "一元隐函数求导",
+        "quiz": "由方程 $x^{2}+y^{2}=1$ 确定 $y=y(x)$，则 $\\dfrac{dy}{dx}=$？",
+        "options": [
+          "$-\\dfrac{x}{y}$",
+          "$\\dfrac{x}{y}$",
+          "$-\\dfrac{y}{x}$",
+          "$\\dfrac{y}{x}$"
+        ],
+        "answer": 0,
+        "explain": "两边对 $x$ 求导（把 $y$ 看成 $x$ 的函数）：$2x+2y\\,y'=0$，解出 $y'=-\\dfrac{x}{y}$。这正是隐函数公式法在简单情形下的样子。",
+        "ifWrong": "回去复习第4讲隐函数求导"
+      },
+      {
+        "id": "P3",
+        "skill": "偏导数的计算",
+        "quiz": "设 $z=x^{2}y^{3}$，则 $\\dfrac{\\partial z}{\\partial x}=$？",
+        "options": [
+          "$2xy^{3}$",
+          "$3x^{2}y^{2}$",
+          "$x^{2}y^{3}$",
+          "$6xy^{2}$"
+        ],
+        "answer": 0,
+        "explain": "把 $y$ 当常数，$y^{3}$ 是系数，$x^{2}$ 求导得 $2x$，所以 $z_x=2xy^{3}$。",
+        "ifWrong": "回去复习第13讲第一节偏导数的定义与计算"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "先画依赖树，再套「逐段相乘、通路相加」，剩下全是计算。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "变量依赖树怎么画",
+          "text": "画树的办法是：最上面写最终要求的那个量（比如 z），第二层写它直接依赖谁（中间变量），第三层写这些中间变量各自依赖谁（自变量）。从最上面走到某个自变量，每一条路径就是链式法则里的一项；路径上的每一段就是一个相乘的因子。"
+        },
+        {
+          "topic": "链式法则的操作口诀",
+          "text": "口诀是「沿着通路，逐段相乘；所有通路，相加汇总」。有几条通路就有几项；每一项都是沿着这条路把每一段的偏导数乘起来。画好树，公式就等于自动写出来了。"
+        },
+        {
+          "topic": "全导数与偏导数到底差在哪",
+          "text": "如果中间变量都只依赖同一个自变量，那么从最上面到那个自变量只有一条通路，这时求导叫全导数，用 d 表示。如果最终的量同时依赖好几个自变量，那么问「只让它对其中一个的变化率」时，就要把别的自变量冻住，这时用偏导数符号。一句话：全导数是「所有变化都算进去」，偏导数是「只让一个自变量动，其余冻结」。"
+        },
+        {
+          "topic": "抽象函数为什么用槽位记号",
+          "text": "题目只告诉你最终的量等于一个抽象函数作用在两个表达式上，不告诉你这个函数的具体形式，你写不出它的导数表达式。于是约定：对第一个位置上那个量的偏导，记作函数带一撇写下标一；对第二个位置的偏导，记作带一撇写下标二。这两撇加一个数字的记号，指的就是位置，跟自变量叫什么叫什么没有关系。"
+        },
+        {
+          "topic": "二阶偏导为什么又冒出一对槽位",
+          "text": "对一阶偏导再求一次偏导时，新式子里那些带一撇的记号仍然是抽象函数，它们的自变量还是那两个位置。所以再按链式法则展开时，每个带一撇的记号都会再长出一对二阶项：一个是对第一个位置的、一个是对第二个位置的。这就是二阶记号会冒出四个下标的来历。"
+        },
+        {
+          "topic": "第二步偏导更新的两个时机",
+          "text": "对含有带一撇记号的式子求第二次偏导时，要同时盯住两件事。第一，前面写着的显式系数（比如字母 x、字母 y、y 的平方）也可能要跟着求导，所以要按乘积法则拆成两项。第二，带一撇的记号本身还是复合结构，还要再展开一次链式法则。这两件事都做到，才算真的求完了一次偏导。"
+        },
+        {
+          "topic": "隐函数求导公式的来历",
+          "text": "把方程看成恒等式，两边同时对自变量求偏导，把因变量当成自变量的函数、用链式法则处理，最后把含因变量偏导的项解出来，就得到那个带负号的公式：分子是对自变量求偏导，分母是对因变量求偏导，前面加负号。一个方程确定一个函数，所以只要分母不为零就能算。"
+        },
+        {
+          "topic": "全微分形式不变性",
+          "text": "不管中间那两个量是自变量还是中间变量，全微分的写法都一模一样：最终量对两个变量的偏导，分别乘上它们自己的微分，再相加。这条性质说明全微分对变量的身份不敏感，可以放心当作运算技巧使用。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "链式法则：一元中间变量（全导数）",
+          "latex": "\\frac{dz}{dt}=\\frac{\\partial z}{\\partial u}\\frac{du}{dt}+\\frac{\\partial z}{\\partial v}\\frac{dv}{dt}",
+          "symbolExplain": [
+            {
+              "sym": "dz/dt",
+              "read": "z 对 t 的全导数",
+              "mean": "所有中间变化都算进去，用 d 而不是偏导符号"
+            },
+            {
+              "sym": "∂z/∂u · du/dt",
+              "read": "z 对 u 的偏导乘 u 对 t 的导数",
+              "mean": "沿 z→u→t 这条通路的乘积"
+            },
+            {
+              "sym": "两项相加",
+              "read": "两项相加",
+              "mean": "有两条通路（经 u 与经 v），所以两项相加"
+            }
+          ],
+          "sourceNote": "原书链式法则在中间变量为一元函数时的形式",
+          "numericDemo": {
+            "expr": "2 * x * Math.exp(x * x)",
+            "varName": "x",
+            "outName": "dz/dx",
+            "from": -2,
+            "to": 2,
+            "step": 0.02,
+            "init": 0.5,
+            "label": "链式法则：z = e^(x²) 的导数是「外层导数 e^(x²)」乘「内层导数 2x」，合起来就是 2x·e^(x²)。"
+          }
+        },
+        {
+          "name": "链式法则：多元中间变量（偏导数）",
+          "latex": "\\frac{\\partial z}{\\partial x}=\\frac{\\partial z}{\\partial u}\\frac{\\partial u}{\\partial x}+\\frac{\\partial z}{\\partial v}\\frac{\\partial v}{\\partial x}",
+          "symbolExplain": [
+            {
+              "sym": "∂z/∂x",
+              "read": "z 对 x 的偏导数",
+              "mean": "把 y 冻住之后 z 对 x 的变化率"
+            },
+            {
+              "sym": "两条通路",
+              "read": "两条通路",
+              "mean": "z→u→x 与 z→v→x，两条通路对应两项"
+            },
+            {
+              "sym": "u_x, v_x",
+              "read": "u x, v x",
+              "mean": "中间变量对 x 的偏导数，都是显式可算的部分"
+            }
+          ],
+          "sourceNote": "原书链式法则的一般形式，可用变量依赖树状图记忆"
+        },
+        {
+          "name": "抽象复合函数的槽位记号",
+          "latex": "z=f(u,v),\\quad u=u(x,y),\\quad v=v(x,y)\\ \\Longrightarrow\\ z_x=f'_{1}\\,u_x+f'_{2}\\,v_x",
+          "symbolExplain": [
+            {
+              "sym": "f'_{1}",
+              "read": "f 一撇 一",
+              "mean": "f 对第一个槽位求偏导"
+            },
+            {
+              "sym": "f'_{2}",
+              "read": "f 一撇 二",
+              "mean": "f 对第二个槽位求偏导"
+            },
+            {
+              "sym": "u_x, v_x",
+              "read": "u x, v x",
+              "mean": "中间变量对 x 的偏导数，是显式的可算部分"
+            },
+            {
+              "sym": "f''_{11},f''_{12},f''_{21},f''_{22}",
+              "read": "f 两撇 一一 一二 二一 二二",
+              "mean": "二阶槽位记号，两个下标分别表示两次求导是对哪个槽位进行的"
+            }
+          ],
+          "sourceNote": "原书用 f'_1、f'_2 等记号简化抽象复合函数的求导表达"
+        },
+        {
+          "name": "合并两个混合偏导",
+          "latex": "f''_{12}=f''_{21}",
+          "symbolExplain": [
+            {
+              "sym": "f''_{12}=f''_{21}",
+              "read": "f 两撇 一二 等于 f 两撇 二一",
+              "mean": "二阶混合偏导连续时相等，可以把两项合并成一项，系数相加"
+            },
+            {
+              "sym": "合并的好处",
+              "read": "合并的好处",
+              "mean": "把两个分别带系数的一二、二一记号合成一项，例如把 y·f'“_{12} 与 x·f”“_{21} 合并成 (x+y)·f”'_{12}"
+            }
+          ],
+          "sourceNote": "原书指出二阶混合偏导在连续条件下与求导次序无关"
+        },
+        {
+          "name": "全微分形式不变性",
+          "latex": "dz=\\frac{\\partial z}{\\partial u}du+\\frac{\\partial z}{\\partial v}dv=\\frac{\\partial z}{\\partial x}dx+\\frac{\\partial z}{\\partial y}dy",
+          "symbolExplain": [
+            {
+              "sym": "形式不变性",
+              "read": "形式不变性",
+              "mean": "不论 u、v 是自变量还是中间变量，dz 都写成偏微分之和，形式完全一样"
+            },
+            {
+              "sym": "du, dv",
+              "read": "d u, d v",
+              "mean": "中间变量自己的微分，可以再展开成自变量的微分"
+            }
+          ],
+          "sourceNote": "原书指出无论 u、v 是自变量还是中间变量，全微分形式都不变"
+        },
+        {
+          "name": "由一个方程确定的隐函数求导（两个变量）",
+          "latex": "F(x,y)=0\\ \\Longrightarrow\\ \\frac{dy}{dx}=-\\frac{F'_{x}}{F'_{y}}",
+          "symbolExplain": [
+            {
+              "sym": "F'_x",
+              "read": "F 对 x 的偏导数",
+              "mean": "把 y 当常数，对方程左端求偏导"
+            },
+            {
+              "sym": "F'_y",
+              "read": "F 对 y 的偏导数",
+              "mean": "把 x 当常数，对方程左端求偏导，要求它不为零"
+            },
+            {
+              "sym": "负号",
+              "read": "符号",
+              "mean": "公式自带负号，漏掉会让整个结果符号相反"
+            }
+          ],
+          "sourceNote": "原书隐函数求导公式"
+        },
+        {
+          "name": "由一个方程确定的隐函数求偏导（三个变量）",
+          "latex": "F(x,y,z)=0\\ \\Longrightarrow\\ \\frac{\\partial z}{\\partial x}=-\\frac{F'_{x}}{F'_{z}},\\qquad \\frac{\\partial z}{\\partial y}=-\\frac{F'_{y}}{F'_{z}}",
+          "symbolExplain": [
+            {
+              "sym": "F'_z",
+              "read": "F 对 z 的偏导数",
+              "mean": "把 x、y 当常数求偏导，要求它不为零"
+            },
+            {
+              "sym": "∂z/∂x",
+              "read": "z 对 x 的偏导数",
+              "mean": "在方程确定的隐函数中把 y 冻结后求偏导"
+            },
+            {
+              "sym": "∂z/∂y",
+              "read": "z 对 y 的偏导数",
+              "mean": "把 x 冻结后求偏导"
+            }
+          ],
+          "sourceNote": "原书隐函数存在定理与求导公式"
+        }
+      ],
+      "sourceNote": "原书第13讲「多元复合函数与隐函数的求导法则」"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "链式法则的成立条件",
+          "text": "要求 $z$ 对两个中间变量的偏导数存在（或连续），并且两个中间变量对自变量的偏导数存在，此时复合后的偏导数才等于各通路乘积之和。"
+        },
+        {
+          "topic": "全导数与偏导数的记号区别",
+          "text": "若 $z=f(u,v)$ 而 $u=u(t),v=v(t)$，则 $z$ 本质上是 $t$ 的一元函数，求导写 $\\dfrac{dz}{dt}$；若 $u=u(x,y),v=v(x,y)$，则 $z$ 是 $x$、$y$ 的二元函数，求导写 $\\dfrac{\\partial z}{\\partial x}$，并且必须把 $y$ 冻结。记号要与函数实际的自变量个数匹配。"
+        },
+        {
+          "topic": "隐函数存在定理（存在性保证）",
+          "text": "若 $F(x,y,z)$ 在点 $P_0$ 的某邻域内有连续偏导数，$F(P_0)=0$，且 $F'_z(P_0)\\neq 0$，则方程在 $P_0$ 附近唯一确定一个连续可导的隐函数 $z=z(x,y)$，并且前面给出的求偏导公式成立。条件里的 $F'_z\\neq 0$ 正是公式分母不为零的保证。"
+        },
+        {
+          "topic": "隐函数求导的另一个解法（直接法）",
+          "text": "把方程两边同时对 $x$ 求偏导，把 $z$ 当成 $x$、$y$ 的函数并用链式法则处理：$\\dfrac{\\partial}{\\partial x}F(x,y,z)=F'_x+F'_z\\dfrac{\\partial z}{\\partial x}$。令它等于零，立刻解出 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}$，与公式法完全一致。两条路可以互相检验。"
+        }
+      ],
+      "sourceNote": "补充隐函数存在定理条件与直接法推导；标准结论与考研数学通用表述一致"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "f'_{1}",
+        "read": "f 一撇 一",
+        "mean": "f 对第一个槽位（第一个中间变量）的偏导数",
+        "example": "$z=f(xy,x+y)$ 时 $z_x=y f'_{1}+f'_{2}$"
+      },
+      {
+        "sym": "f'_{2}",
+        "read": "f 一撇 二",
+        "mean": "f 对第二个槽位（第二个中间变量）的偏导数",
+        "example": "$z=f(xy,x+y)$ 时求 $z_y$ 会用到 $x f'_{1}+f'_{2}$"
+      },
+      {
+        "sym": "f''_{12}",
+        "read": "f 两撇 一二",
+        "mean": "先对第一槽位、再对第二槽位的二阶混合偏导",
+        "example": "与 $f''_{21}$ 相等，可以合并成一项"
+      },
+      {
+        "sym": "dz/dt",
+        "read": "z 对 t 的全导数",
+        "mean": "中间变量都只是一元函数时用全导数",
+        "example": "$z=f(u,v)$，$u=t^{2}$、$v=\\sin t$"
+      },
+      {
+        "sym": "∂z/∂x",
+        "read": "z 对 x 的偏导数",
+        "mean": "把 y 冻结后 z 对 x 求导",
+        "example": "$z=f(xy,x+y)$ 时 $z_x=y f'_{1}+f'_{2}$"
+      },
+      {
+        "sym": "F'_x",
+        "read": "F 对 x 的偏导数",
+        "mean": "隐函数公式的分子",
+        "example": "$x^{2}+y^{2}+z^{2}=4z$ 时 $F'_x=2x$"
+      },
+      {
+        "sym": "F'_z",
+        "read": "F 对 z 的偏导数",
+        "mean": "隐函数公式的分母，要求它不为零",
+        "example": "同上题 $F'_z=2z-4$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节只有一条主线：把复合关系和隐式关系算成第 4 讲的一元求导。卷面上按“中间变量有没有具体表达式”“要一阶还是二阶”“是复合还是隐式”分成五类，认出类别就能照套路走。",
+    "types": [
+      {
+        "name": "题型 1：显式复合函数求偏导（中间变量有具体表达式）",
+        "pattern": "题目先给 $z$ 用中间变量写出的表达式（如 $z=u^{2}\\ln v$），紧接着给出中间变量的具体式子（如 $u=x+y$、$v=x-y$），问 $\\dfrac{\\partial z}{\\partial x}$ 或 $\\dfrac{\\partial z}{\\partial y}$。看到“两层结构 + 具体式子”就是这一类。",
+        "steps": [
+          "第 1 步：画变量依赖树。最上面写 $z$，第二层写它直接依赖的中间变量，第三层写这些中间变量各依赖谁。",
+          "第 2 步：找从 $z$ 到目标自变量（比如 $x$）的所有通路。有几条通路，链式法则里就有几项。",
+          "第 3 步：每条通路逐段相乘——$z$ 对该中间变量的偏导乘上该中间变量对 $x$ 的偏导。",
+          "第 4 步：把所有通路加起来，最后把中间变量换回 $x$、$y$ 的表达式。"
+        ],
+        "traps": "只写一条通路：把 $\\dfrac{\\partial z}{\\partial x}$ 写成 $\\dfrac{\\partial z}{\\partial u}\\dfrac{\\partial u}{\\partial x}$，漏掉 $\\dfrac{\\partial z}{\\partial v}\\dfrac{\\partial v}{\\partial x}$ 这一项；或者算完忘了把 $u$、$v$ 代回 $x+y$、$x-y$，答案里留着 $u$、$v$。",
+        "example": "练习 E1、E4"
+      },
+      {
+        "name": "题型 2：抽象复合函数求一阶偏导（槽位记号）",
+        "pattern": "题目只说 $z=f(x^{2}+y^{2})$ 或 $z=f(xy,\\,x+y)$，不给 $f$ 的具体表达式，后面往往补一句“其中 $f$ 可导”或“具有二阶连续偏导数”。看到“$f$ 括号里是表达式”就是这个题型。",
+        "steps": [
+          "第 1 步：数清括号里有几个位置（槽位）。两个槽位就写 $f'_{1}$、$f'_{2}$，分别表示对第一个、第二个位置上的量求偏导，与变量叫什么名字无关。",
+          "第 2 步：对 $x$ 求偏导时，每个槽位都要乘上“该槽位里的表达式对 $x$ 的偏导”。例如 $z=f(xy,x+y)$ 中 $z_x=f'_{1}\\cdot y+f'_{2}\\cdot 1$。",
+          "第 3 步：通路上所有项相加，答案用 $f'_{1}$、$f'_{2}$ 和 $x$、$y$ 表示，不要再试图展开。"
+        ],
+        "traps": "把 $f'_{1}$ 当成“对 $x$ 求导”、把 $f'_{2}$ 当成“对 $y$ 求导”，于是一看到 $z=f(x^{2}+y^{2})$ 就写 $z_x=f'(x^{2}+y^{2})$，把“再乘上槽位表达式对 $x$ 的偏导”这一步整个丢了（正确是 $2x f'(x^{2}+y^{2})$）。",
+        "example": "练习 E2"
+      },
+      {
+        "name": "题型 3：抽象复合函数求二阶偏导",
+        "pattern": "题干明确给出“$f$ 具有二阶连续偏导数”，要求 $\\dfrac{\\partial^{2}z}{\\partial x\\partial y}$ 或 $\\dfrac{\\partial^{2}z}{\\partial x^{2}}$，函数形式多为 $z=f(xy,\\,x+y)$、$z=f(x+y,\\,xy)$。",
+        "steps": [
+          "第 1 步：先把一阶偏导完整写出来（含 $f'_{1}$、$f'_{2}$），一个字都不要省。",
+          "第 2 步：对一阶结果再求一次偏导。要同时做两件事：前面显式写出的系数按乘积法则跟着求导；每个带撇记号本身还是复合函数，要再展开一次链式法则。",
+          "第 3 步：每个 $f'_{1}$（对 $y$ 求导时）会长出一对 $f''_{11}$、$f'“_{12}$，每个 $f”_{2}$ 会再长出一对。",
+          "第 4 步：整理后用“二阶混合偏导连续”这条条件把 $f'“_{12}$ 与 $f”'_{21}$ 合并成一项。"
+        ],
+        "traps": "对 $f'_{1}$ 再求导时把它当成普通函数，写成 $0$ 或只留 $f'_{1}$ 不变，漏掉 $f''_{11}$、$f'“_{12}$ 那一层；以及算出 $y f”'_{12}+x f'“_{21}$ 就交卷，不用“连续则相等”把它合并成 $(x+y)f”'_{12}$。",
+        "example": "练习 E3，例13.3"
+      },
+      {
+        "name": "题型 4：由一个方程确定的隐函数求偏导",
+        "pattern": "题目给一个含 $x$、$y$、$z$ 的方程（如 $x^{2}+y^{2}+z^{2}=4z$），说它“确定隐函数 $z=z(x,y)$”，然后问 $\\dfrac{\\partial z}{\\partial x}$、$\\dfrac{\\partial z}{\\partial y}$（或 $\\dfrac{dy}{dx}$、某点处的值）。",
+        "steps": [
+          "第 1 步：把方程整体移到一边，写成 $F(x,y,z)=0$。注意此时 $F$ 里必须包含方程右边的项（全部移过来）。",
+          "第 2 步：分别算 $F'_x$、$F'_y$、$F'_z$——算 $F'_x$ 时把 $y$、$z$ 都当常数，算 $F'_z$ 时把 $x$、$y$ 都当常数。",
+          "第 3 步：套公式 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}$、$\\dfrac{\\partial z}{\\partial y}=-\\dfrac{F'_y}{F'_z}$，注意负号，分母是“对因变量 $z$ 求的偏导”。",
+          "第 4 步：若要算点值，先从原方程解出该点的 $z$（可能有两个解，按题干指定的一支取），再代入。",
+          "第 5 步：用直接法验算——方程两边同时对 $x$ 求偏导，把 $z$ 当 $x$、$y$ 的函数用链式法则展开，看是否得到同一个结果。"
+        ],
+        "traps": "把 $x^{2}+y^{2}+z^{2}=4z$ 里的 $F$ 写成 $x^{2}+y^{2}+z^{2}$，于是 $F'_z$ 算成 $2z$ 而不是 $2z-4$，整个答案错一个分母；以及漏掉公式前面的负号，把 $\\dfrac{x}{z-2}$ 写成 $\\dfrac{x}{2-z}$。",
+        "example": "练习 E6，例13.4"
+      },
+      {
+        "name": "题型 5：一元中间变量的全导数",
+        "pattern": "中间变量本身是一元函数（形如 $u=u(t)$、$v=v(t)$），问 $\\dfrac{dz}{dt}$，或者题干只有一个自变量 $t$。",
+        "steps": [
+          "第 1 步：数自变量的个数。只有一个 $t$，从 $z$ 到 $t$ 的通路条数就是项数，但求导记号要用 $\\dfrac{dz}{dt}$（全导数），不是偏导。",
+          "第 2 步：按链式法则写成 $\\dfrac{dz}{dt}=z_u\\,u'(t)+z_v\\,v'(t)$，逐段相乘、各通路相加。",
+          "第 3 步：若题目还给了 $t$ 关于另一个变量的关系，只剩一层，按一元链式法则继续乘下去。"
+        ],
+        "traps": "自变量只有一个还写成偏导记号 $\\dfrac{\\partial z}{\\partial t}$（记号与函数实际的自变量个数不匹配）；以及看到 $u=\\sin t$、$v=\\cos t$ 就直接说“由 $u^{2}+v^{2}=1$ 得 $z$ 是常数”，跳过了链式法则这一步（结论虽然对，但少了必要的计算过程）。",
+        "example": "练习 E5"
+      }
+    ],
+    "closing": "一句话记住：先画依赖树，再“沿着通路逐段相乘、所有通路相加”，剩下全是第 4 讲的一元求导；隐函数只是把这条规则套进一个方程里，多一个负号。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】覆盖「抽象复合二阶偏导」与「隐函数求偏导」两类大题题型。",
+    "list": [
+      {
+        "no": "例13.3（典例·抽象复合二阶偏导）",
+        "bookPage": 322,
+        "statement": "设 $z=f(xy,\\,x+y)$，其中 $f$ 具有二阶连续偏导数，求 $\\dfrac{\\partial^{2}z}{\\partial x\\partial y}$。",
+        "answer": "$\\dfrac{\\partial^{2}z}{\\partial x\\partial y}=f'_{1}+xy\\,f''_{11}+(x+y)f''_{12}+f''_{22}$。",
+        "topic": "抽象复合函数的二阶混合偏导",
+        "breakdown": {
+          "read": "$f$ 是抽象函数，只告诉你两个槽位：第一个槽位装 $xy$，第二个槽位装 $x+y$。要求的是先对 $x$ 后对 $y$ 的二阶混合偏导。",
+          "idea": "第一步先求 $z$ 对 $x$ 的一阶偏导，用槽位记号写出，得到一个含 $f'_{1},f'_{2}$ 的式子；第二步对这个式子再求一次对 $y$ 的偏导。第二步里 $f'_{1},f'_{2}$ 仍然是抽象复合函数，必须再展开一次链式法则；最后把 $f'“_{12}$ 与 $f”'_{21}$ 合并。",
+          "steps": [
+            {
+              "do": "第一步：设中间变量，写清依赖结构",
+              "latex": "u=xy,\\quad v=x+y,\\quad z=f(u,v)",
+              "why": "两个槽位分别对应中间变量 $u$、$v$，后面所有计算都围绕它们展开。"
+            },
+            {
+              "do": "第二步：求出中间变量对 x、y 的偏导数",
+              "latex": "u_x=y,\\quad u_y=x,\\qquad v_x=1,\\quad v_y=1",
+              "why": "求 $\\partial z/\\partial x$ 用 $u_x,v_x$；求 $\\partial z/\\partial y$ 用 $u_y,v_y$。这四段是链式法则里所有相乘因子的显式部分。"
+            },
+            {
+              "do": "第三步：求 z 对 x 的一阶偏导（两条通路相加）",
+              "latex": "\\frac{\\partial z}{\\partial x}=f'_{1}\\cdot u_x+f'_{2}\\cdot v_x=y\\,f'_{1}+f'_{2}",
+              "why": "从 $z$ 到 $x$ 有两条通路：$z\\to u\\to x$ 与 $z\\to v\\to x$，所以是两项相加；$u_x=y$、$v_x=1$ 分别作为系数。"
+            },
+            {
+              "do": "第四步：对第三步的结果再求一次对 y 的偏导（按乘积法则拆成两项）",
+              "latex": "\\frac{\\partial^{2}z}{\\partial x\\partial y}=\\frac{\\partial}{\\partial y}\\left(y\\,f'_{1}\\right)+\\frac{\\partial}{\\partial y}\\left(f'_{2}\\right)",
+              "why": "式子是两项之和，可以逐项求导。第一项里 $y$ 是显式因子，要用乘积法则；两项里的 $f'_{1},f'_{2}$ 都是复合结构，都要再展开。"
+            },
+            {
+              "do": "第五步：展开第一项（对显式因子 y 求导 + 对 f'_{1} 求导）",
+              "latex": "\\frac{\\partial}{\\partial y}\\left(y f'_{1}\\right)=1\\cdot f'_{1}+y\\cdot\\left(f''_{11}\\,u_y+f''_{12}\\,v_y\\right)=f'_{1}+y\\left(x\\,f''_{11}+f''_{12}\\right)",
+              "why": "乘积法则先把 $y$ 求导（得 $1$，剩下 $f'_{1}$），再对 $f'_{1}$ 求导。$f'_{1}$ 仍是复合函数，必须再走一次链式法则：对第一槽位得到 $f'“_{11}$ 并配 $u_y=x$，对第二槽位得到 $f”'_{12}$ 并配 $v_y=1$。"
+            },
+            {
+              "do": "第六步：展开第二项（对 f'_{2} 求导）",
+              "latex": "\\frac{\\partial}{\\partial y}\\left(f'_{2}\\right)=f''_{21}\\,u_y+f''_{22}\\,v_y=x\\,f''_{21}+f''_{22}",
+              "why": "$f'_{2}$ 同样是复合函数：对第一槽位得到 $f'“_{21}$ 配 $u_y=x$，对第二槽位得到 $f”'_{22}$ 配 $v_y=1$。注意这一项前面没有显式因子，所以不需要乘积法则。"
+            },
+            {
+              "do": "第七步：合并同类项，把两个混合偏导合成一项",
+              "latex": "\\frac{\\partial^{2}z}{\\partial x\\partial y}=f'_{1}+xy\\,f''_{11}+y\\,f''_{12}+x\\,f''_{21}+f''_{22}=f'_{1}+xy\\,f''_{11}+(x+y)f''_{12}+f''_{22}",
+              "why": "$f$ 有二阶连续偏导数，所以 $f''_{12}=f'“_{21}$。把 $y\\,f”“_{12}$ 与 $x\\,f”'_{21}$ 合并，系数 $y$ 与 $x$ 相加得 $(x+y)$。这一步合并是评分点，不合并算未化简。"
+            }
+          ],
+          "check": "答案也可以写成 $f'_{1}+xy f''_{11}+(x+y)f''_{21}+f'“_{22}$，因为两个混合偏导相等。用具体函数检验：取 $f(u,v)=uv$（此时 $f”_{1}=v$、$f'_{2}=u$、$f''_{11}=f''_{22}=0$、$f''_{12}=f''_{21}=1$），原函数变成 $z=xy(x+y)=x^{2}y+xy^{2}$；直接求偏导得 $z_{xy}=2x+2y$，而公式给出 $v+(x+y)\\cdot 1=(x+y)+(x+y)=2x+2y$，两边一致。",
+          "method": "抽象复合函数二阶偏导的固定套路：①设槽位中间变量；②求中间变量的一阶偏导；③用「两条通路相加」写出一阶偏导；④对结果再求一次偏导，显式因子用乘积法则、抽象因子再走一次链式法则；⑤用连续性把 $f'“_{12}$ 与 $f”'_{21}$ 合并成一项。",
+          "formulaUsed": [
+            "z_x=f'_{1}u_x+f'_{2}v_x",
+            "f''_{12}=f''_{21}",
+            "\\frac{\\partial}{\\partial y}f'_{1}=f''_{11}u_y+f''_{12}v_y"
+          ]
+        }
+      },
+      {
+        "no": "例13.4（典例·隐函数求偏导）",
+        "bookPage": 325,
+        "statement": "设方程 $x^{2}+y^{2}+z^{2}=4z$ 确定隐函数 $z=z(x,y)$，求 $\\dfrac{\\partial z}{\\partial x}$ 与 $\\dfrac{\\partial z}{\\partial y}$。",
+        "answer": "$\\dfrac{\\partial z}{\\partial x}=\\dfrac{x}{2-z}$，$\\dfrac{\\partial z}{\\partial y}=\\dfrac{y}{2-z}$。",
+        "topic": "由一个方程确定的隐函数求偏导",
+        "breakdown": {
+          "read": "方程把 $x$、$y$、$z$ 三者绑在一起，要求 $z$ 对 $x$、对 $y$ 的偏导。题目说的是「确定隐函数」，所以 $z$ 是因变量，$x$、$y$ 是自变量。",
+          "idea": "用隐函数求导公式：先把方程整理成一边为零的形式，得到 $F(x,y,z)=0$；再求 $F'_x$、$F'_y$、$F'_z$（求谁就把另外两个当常数）；最后套公式 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}$。另外用「两边直接求偏导」的办法再算一遍，互相验证。",
+          "steps": [
+            {
+              "do": "第一步：把方程写成 F(x,y,z)=0 的标准形式",
+              "latex": "F(x,y,z)=x^{2}+y^{2}+z^{2}-4z=0",
+              "why": "隐函数公式要求方程一边是零，所以把右边的 $4z$ 移到左边，移项后符号要随之改变。"
+            },
+            {
+              "do": "第二步：求三个一阶偏导数（求谁就冻结另外两个）",
+              "latex": "F'_{x}=2x,\\qquad F'_{y}=2y,\\qquad F'_{z}=2z-4",
+              "why": "对 $x$ 求偏导时把 $y$、$z$ 都当常数，所以 $y^{2}$、$z^{2}$、$4z$ 都是常数项、偏导为零；对 $z$ 求偏导时才把 $z$ 当变量，$z^{2}$ 得 $2z$、$4z$ 得 $4$。"
+            },
+            {
+              "do": "第三步：套公式求 z 对 x 的偏导",
+              "latex": "\\frac{\\partial z}{\\partial x}=-\\frac{F'_{x}}{F'_{z}}=-\\frac{2x}{2z-4}=\\frac{x}{2-z}",
+              "why": "公式自带负号；把 $-\\dfrac{2x}{2z-4}$ 的分子分母同时约掉 $2$ 并交换符号，得到更简洁的 $\\dfrac{x}{2-z}$。"
+            },
+            {
+              "do": "第四步：套公式求 z 对 y 的偏导",
+              "latex": "\\frac{\\partial z}{\\partial y}=-\\frac{F'_{y}}{F'_{z}}=-\\frac{2y}{2z-4}=\\frac{y}{2-z}",
+              "why": "结构与第三步完全一样，只是分子换成 $F'_{y}=2y$。"
+            },
+            {
+              "do": "第五步：用「两边直接对 x 求偏导」的办法验证",
+              "latex": "2x+2z\\frac{\\partial z}{\\partial x}=4\\frac{\\partial z}{\\partial x}\\ \\Longrightarrow\\ 2x=\\left(4-2z\\right)\\frac{\\partial z}{\\partial x}\\ \\Longrightarrow\\ \\frac{\\partial z}{\\partial x}=\\frac{2x}{4-2z}=\\frac{x}{2-z}",
+              "why": "把 $z$ 看成 $x$、$y$ 的函数：$z^{2}$ 求偏导得 $2z\\,z_x$，$4z$ 求偏导得 $4z_x$。把含 $z_x$ 的项移到一边再解出来，结果与公式法完全一致。"
+            },
+            {
+              "do": "第六步：写出最终答案",
+              "latex": "\\frac{\\partial z}{\\partial x}=\\frac{x}{2-z},\\qquad \\frac{\\partial z}{\\partial y}=\\frac{y}{2-z}",
+              "why": "两个偏导形式对称，只需把分子换成对应的自变量。注意这两个结果里都还含有 $z$，这是隐函数求导的正常现象。"
+            }
+          ],
+          "check": "把方程配方得 $x^{2}+y^{2}+(z-2)^{2}=4$，这是以 $(0,0,2)$ 为球心、半径为 $2$ 的球面。取上半球 $z=2+\\sqrt{4-x^{2}-y^{2}}$，直接求偏导得 $z_x=\\dfrac{-x}{\\sqrt{4-x^{2}-y^{2}}}$；而把 $2-z=-\\sqrt{4-x^{2}-y^{2}}$ 代入公式结果得 $\\dfrac{x}{-\\sqrt{4-x^{2}-y^{2}}}$，两者一致。",
+          "method": "隐函数求偏导有两条路。公式法：先把方程化成一边为零，求出 $F'_x,F'_y,F'_z$，再套 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}$，注意分子是对自变量求偏导、分母是对因变量求偏导、前面带负号。直接法：方程两边同时对自变量求偏导，把因变量当函数用链式法则，最后解出含偏导的项。两条路结果必须一致，可以互相检查。",
+          "formulaUsed": [
+            "\\frac{\\partial z}{\\partial x}=-\\frac{F'_{x}}{F'_{z}}",
+            "\\frac{\\partial z}{\\partial y}=-\\frac{F'_{y}}{F'_{z}}",
+            "\\frac{\\partial}{\\partial x}F(x,y,z)=F'_{x}+F'_{z}\\frac{\\partial z}{\\partial x}"
+          ]
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习，由易到难。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "多元链式法则",
+        "statement": "设 $z=u^{2}\\ln v$，而 $u=x+y$、$v=x-y$，求 $\\dfrac{\\partial z}{\\partial x}$。",
+        "hints": [
+          "提示1 方向：从 $z$ 到 $x$ 有两条通路：$z\\to u\\to x$ 与 $z\\to v\\to x$，所以要两项相加。",
+          "提示2 关键一步：$z_u=2u\\ln v$，$z_v=\\dfrac{u^{2}}{v}$，$u_x=1$，$v_x=1$。",
+          "提示3 完整解答：$\\dfrac{\\partial z}{\\partial x}=2u\\ln v+\\dfrac{u^{2}}{v}=2(x+y)\\ln(x-y)+\\dfrac{(x+y)^{2}}{x-y}$。"
+        ],
+        "answer": "$\\dfrac{\\partial z}{\\partial x}=2u\\ln v+\\dfrac{u^{2}}{v}=2(x+y)\\ln(x-y)+\\dfrac{(x+y)^{2}}{x-y}$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "画出依赖关系，确认有两条通路",
+              "math": "z\\to u\\to x,\\qquad z\\to v\\to x",
+              "why": "z 依赖 u 与 v，而 u、v 都依赖 x；每一条「z 到中间变量再到 x」的路径都产生一项，不能只算其中一条。"
+            },
+            {
+              "do": "算出四个必要的偏导因子",
+              "math": "\\dfrac{\\partial z}{\\partial u}=2u\\ln v,\\quad \\dfrac{\\partial z}{\\partial v}=\\dfrac{u^{2}}{v},\\quad \\dfrac{\\partial u}{\\partial x}=1,\\quad \\dfrac{\\partial v}{\\partial x}=1",
+              "why": "对 u 求偏导时 $\\ln v$ 是系数，对 v 求偏导时 $u^{2}$ 是系数；u、v 对 x 的偏导都等于 1。"
+            },
+            {
+              "do": "按链式法则把两条通路相加",
+              "math": "\\dfrac{\\partial z}{\\partial x}=2u\\ln v+\\dfrac{u^{2}}{v}",
+              "why": "每条通路是沿路的偏导连乘，两条通路的结果再相加，这就是多元链式法则与一元的最大区别。"
+            },
+            {
+              "do": "把中间变量换回 x 与 y",
+              "math": "\\dfrac{\\partial z}{\\partial x}=2\\left(x+y\\right)\\ln\\left(x-y\\right)+\\dfrac{\\left(x+y\\right)^{2}}{x-y}",
+              "why": "最后的结果必须只含自变量，$u=x+y$、$v=x-y$ 代回即可；对数要求 $x-y>0$ 才有意义。"
+            }
+          ],
+          "read": "读题：z 通过两个中间变量依赖 x，所以从 z 到 x 有两条通路，链式法则要把两条通路的贡献相加。",
+          "check": "结果里一项是对数、一项是分式，分别对应 z 对 u 与 z 对 v 的偏导，两条通路都没有漏掉。",
+          "answer": "$\\dfrac{\\partial z}{\\partial x}=2u\\ln v+\\dfrac{u^{2}}{v}=2\\left(x+y\\right)\\ln\\left(x-y\\right)+\\dfrac{\\left(x+y\\right)^{2}}{x-y}$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "抽象复合函数一阶偏导",
+        "statement": "设 $z=f(x^{2}+y^{2})$，其中 $f$ 可导，求 $\\dfrac{\\partial z}{\\partial x}$ 与 $\\dfrac{\\partial z}{\\partial y}$。",
+        "hints": [
+          "提示1 方向：只有一个槽位，中间变量 $u=x^{2}+y^{2}$，所以每个偏导只有一条通路、只有一项。",
+          "提示2 关键一步：$z_x=f'(u)\\cdot u_x=f'(x^{2}+y^{2})\\cdot 2x$。",
+          "提示3 完整解答：$\\dfrac{\\partial z}{\\partial x}=2x f'(x^{2}+y^{2})$，$\\dfrac{\\partial z}{\\partial y}=2y f'(x^{2}+y^{2})$。"
+        ],
+        "answer": "$\\dfrac{\\partial z}{\\partial x}=2x f'(x^{2}+y^{2})$，$\\dfrac{\\partial z}{\\partial y}=2y f'(x^{2}+y^{2})$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "设出中间变量并说明只有一个槽位",
+              "math": "u=x^{2}+y^{2},\\qquad z=f(u)",
+              "why": "括号里整体是一个中间变量，f 只对它求导一次，所以链式法则不会出现两项相加。"
+            },
+            {
+              "do": "对 x 用链式法则",
+              "math": "\\dfrac{\\partial z}{\\partial x}=f'(u)\\cdot2x",
+              "why": "外层求导得 $f'$，内层对 x 求偏导得 $2x$（$y^{2}$ 视为常数），两者相乘。"
+            },
+            {
+              "do": "对 y 用链式法则",
+              "math": "\\dfrac{\\partial z}{\\partial y}=f'(u)\\cdot2y",
+              "why": "内层对 y 求偏导得 $2y$，外层导数仍然是同一个 $f'$，结构完全对称。"
+            },
+            {
+              "do": "写回显式形式",
+              "math": "z_x=2x f'\\left(x^{2}+y^{2}\\right),\\qquad z_y=2y f'\\left(x^{2}+y^{2}\\right)",
+              "why": "习惯上把中间变量直接写回自变量，读题时就知道外层导数在哪个点上取值。"
+            }
+          ],
+          "read": "读题：$z=f(x^{2}+y^{2})$ 只有一个中间变量槽位，所以每个偏导只有一条通路、只有一项。",
+          "check": "取 $f(u)=u$ 检验：$z=x^{2}+y^{2}$，$z_x=2x$，与公式给出的 $2x\\cdot1$ 一致。",
+          "answer": "$\\dfrac{\\partial z}{\\partial x}=2x f'\\left(x^{2}+y^{2}\\right)$，$\\dfrac{\\partial z}{\\partial y}=2y f'\\left(x^{2}+y^{2}\\right)$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "进阶",
+        "topic": "抽象复合函数二阶偏导",
+        "statement": "设 $z=f(x+y,\\,xy)$，其中 $f$ 具有二阶连续偏导数，求 $\\dfrac{\\partial^{2}z}{\\partial x\\partial y}$。",
+        "hints": [
+          "提示1 方向：两个槽位，第一个装 $x+y$、第二个装 $xy$；先求 $z_x$，再对 $y$ 求一次偏导。",
+          "提示2 关键一步：$u=x+y$、$v=xy$，所以 $u_x=1$、$v_x=y$，得 $z_x=f'_{1}+y f'_{2}$；再求导时 $f'_{1}$ 与乘积 $y f'_{2}$ 都要各自展开。",
+          "提示3 完整解答：$z_{xy}=\\left(f''_{11}\\cdot 1+f''_{12}\\cdot x\\right)+\\left[f'_{2}+y\\left(f''_{21}\\cdot 1+f''_{22}\\cdot x\\right)\\right]=f'_{2}+f''_{11}+(x+y)f''_{12}+xy\\,f'“_{22}$（已用 $f”'_{12}=f''_{21}$ 合并）。"
+        ],
+        "answer": "$z_{xy}=\\left(f''_{11}\\cdot 1+f''_{12}\\cdot x\\right)+\\left[f'_{2}+y\\left(f''_{21}\\cdot 1+f''_{22}\\cdot x\\right)\\right]=f'_{2}+f''_{11}+(x+y)f''_{12}+xy\\,f'“_{22}$（已用 $f”'_{12}=f''_{21}$ 合并）。",
+        "solution": {
+          "steps": [
+            {
+              "do": "设两个中间变量并求一阶偏导",
+              "math": "u=x+y,\\ v=xy,\\qquad \\dfrac{\\partial z}{\\partial x}=f'_{1}+y f'_{2}",
+              "why": "第一个槽位对 x 的偏导是 1、第二个槽位对 x 的偏导是 y，所以两项分别是 $f'_{1}$ 与 $y f'_{2}$。"
+            },
+            {
+              "do": "对第一项再求 y 的偏导",
+              "math": "\\dfrac{\\partial}{\\partial y}f'_{1}=f''_{11}\\cdot1+f''_{12}\\cdot x",
+              "why": "$f'_{1}$ 仍是两个槽位的函数，对它求 y 的偏导必须把两个槽位各自的偏导都算进去。"
+            },
+            {
+              "do": "对第二项用乘积法则",
+              "math": "\\dfrac{\\partial}{\\partial y}\\left(y f'_{2}\\right)=f'_{2}+y\\left(f''_{21}+x f''_{22}\\right)",
+              "why": "前面有因子 y 必须用乘积法则；括号里同样要对两个槽位分别求偏导，第二个槽位对 y 的偏导是 x。"
+            },
+            {
+              "do": "合并同类项并利用混合偏导相等",
+              "math": "z_{xy}=f'_{2}+f''_{11}+\\left(x+y\\right)f''_{12}+xy\\,f''_{22}",
+              "why": "$f'“_{12}$ 与 $f”'_{21}$ 相等可以合并成一项，系数是 x 加 y；四项分别对应导数落在哪个槽位上。"
+            }
+          ],
+          "read": "读题：两个槽位的抽象函数求二阶混合偏导，先求一阶偏导，再对 y 求导时要同时展开外层与内层。",
+          "check": "四项分别对应：只对第二个槽位求导、两次都落在第一个槽位、各落一次、两次都落在第二个槽位，四种组合齐全，没有遗漏。",
+          "answer": "$\\dfrac{\\partial^{2}z}{\\partial x\\partial y}=f'_{2}+f''_{11}+\\left(x+y\\right)f''_{12}+xy\\,f''_{22}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "入门",
+        "topic": "显式复合函数的链式法则",
+        "statement": "设 $z=u^{2}v$，而 $u=x+y$、$v=x-y$，求 $\\dfrac{\\partial z}{\\partial x}$ 与 $\\dfrac{\\partial z}{\\partial y}$，并求它们在点 $(1,1)$ 处的值。",
+        "hints": [
+          "提示1 方向：先画依赖树——$z$ 依赖 $u$、$v$，$u$、$v$ 又都依赖 $x$、$y$，所以从 $z$ 到 $x$ 有两条通路。",
+          "提示2 关键一步：$\\dfrac{\\partial z}{\\partial x}=\\dfrac{\\partial z}{\\partial u}\\dfrac{\\partial u}{\\partial x}+\\dfrac{\\partial z}{\\partial v}\\dfrac{\\partial v}{\\partial x}=2uv\\cdot1+u^{2}\\cdot1$；求 $\\dfrac{\\partial z}{\\partial y}$ 时两条通路分别乘 $\\dfrac{\\partial u}{\\partial y}=1$ 与 $\\dfrac{\\partial v}{\\partial y}=-1$，注意后一项带负号。",
+          "提示3 完整解答：$\\dfrac{\\partial z}{\\partial x}=2uv+u^{2}$，$\\dfrac{\\partial z}{\\partial y}=2uv-u^{2}$。代回 $u=x+y$、$v=x-y$：$\\dfrac{\\partial z}{\\partial x}=2(x+y)(x-y)+(x+y)^{2}=3x^{2}+2xy-y^{2}$，$\\dfrac{\\partial z}{\\partial y}=2(x+y)(x-y)-(x+y)^{2}=x^{2}-2xy-3y^{2}$。在 $(1,1)$ 处两者分别为 $4$ 与 $-4$。"
+        ],
+        "answer": "$\\dfrac{\\partial z}{\\partial x}=3x^{2}+2xy-y^{2}$，$\\dfrac{\\partial z}{\\partial y}=x^{2}-2xy-3y^{2}$；在点 $(1,1)$ 处 $\\dfrac{\\partial z}{\\partial x}=4$、$\\dfrac{\\partial z}{\\partial y}=-4$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "stem": "设 $z=u^{2}v$，而 $u=x+y$、$v=x-{{a}}y$，求 $\\dfrac{\\partial z}{\\partial x}$ 在点 $(1,1)$ 处的值。",
+          "hints": [
+            "提示1 方向：从 $z$ 到 $x$ 有两条通路，$\\dfrac{\\partial z}{\\partial x}=2uv\\cdot1+u^{2}\\cdot1$。",
+            "提示2 关键一步：代回得 $\\dfrac{\\partial z}{\\partial x}=2(x+y)(x-{{a}}y)+(x+y)^{2}$，再把 $x=1$、$y=1$ 代入。",
+            "提示3 完整解答：$\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=2\\cdot2\\cdot(1-{{a}})+4=8-4\\times{{a}}$。"
+          ],
+          "answerTex": "$\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=8-4\\times{{a}}$",
+          "answerExpr": "8-4*a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "确认从 z 到 x 的两条通路",
+              "math": "\\dfrac{\\partial z}{\\partial x}=2uv\\cdot1+u^{2}\\cdot1",
+              "why": "z 对 u 的偏导是 $2uv$、对 v 的偏导是 $u^{2}$；u、v 对 x 的偏导都是 1，所以两项直接相加。"
+            },
+            {
+              "do": "代入 u、v 的表达式",
+              "math": "\\dfrac{\\partial z}{\\partial x}=2\\left(x+y\\right)\\left(x-{{a}}y\\right)+\\left(x+y\\right)^{2}",
+              "why": "把 $u=x+y$、$v=x-{{a}}y$ 代回，得到一个只含 x、y 的表达式，里面带着参数 {{a}}。"
+            },
+            {
+              "do": "在点 $(1,1)$ 处先取 u、v 的值",
+              "math": "u=2,\\qquad v=1-{{a}}",
+              "why": "先算中间变量的值比直接展开整式更快，也避免展开时符号出错。"
+            },
+            {
+              "do": "代回算出偏导值",
+              "math": "\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=2\\cdot2\\cdot\\left(1-{{a}}\\right)+4=8-4{{a}}",
+              "why": "第一项是两个 2 乘 $1-{{a}}$ 再乘 2，第二项是 u 的平方等于 4，合并后就是页面给出的数值。"
+            }
+          ],
+          "read": "读题：显式复合函数求偏导，两条通路相加，然后在指定点代入。",
+          "check": "参数 {{a}} 只出现在 $v=x-{{a}}y$ 里，所以结果中 {{a}} 只以负一次幂的形式出现：{{a}} 增大时该点处对 x 的偏导线性减小。",
+          "answer": "$\\dfrac{\\partial z}{\\partial x}=2uv+u^{2}=2\\left(x+y\\right)\\left(x-{{a}}y\\right)+\\left(x+y\\right)^{2}$，在 $(1,1)$ 处等于 $8-4{{a}}$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "一元中间变量的全导数",
+        "statement": "设 $z=u^{2}+v^{2}$，而 $u=\\sin t$、$v=\\cos t$，求全导数 $\\dfrac{dz}{dt}$，并说明这里为什么不用偏导记号。",
+        "hints": [
+          "提示1 方向：自始至终只有一个自变量 $t$，所以用全导数记号 $\\dfrac{dz}{dt}$，按链式法则逐段相乘再相加。",
+          "提示2 关键一步：$\\dfrac{dz}{dt}=\\dfrac{\\partial z}{\\partial u}\\dfrac{du}{dt}+\\dfrac{\\partial z}{\\partial v}\\dfrac{dv}{dt}=2u\\cos t+2v\\cdot(-\\sin t)$。",
+          "提示3 完整解答：代入 $u=\\sin t$、$v=\\cos t$ 得 $\\dfrac{dz}{dt}=2\\sin t\\cos t-2\\cos t\\sin t=0$。这里 $z=\\sin^{2}t+\\cos^{2}t=1$ 恒成立，导数当然是 $0$。只有 $t$ 一个自变量，所以不能写 $\\dfrac{\\partial z}{\\partial t}$。"
+        ],
+        "answer": "$\\dfrac{dz}{dt}=2u\\cos t-2v\\sin t=2\\sin t\\cos t-2\\cos t\\sin t=0$。因为 $z=\\sin^{2}t+\\cos^{2}t=1$ 是常数，导数为零；也因为只有一个自变量 $t$，故用全导数记号 $\\dfrac{dz}{dt}$ 而不用偏导记号。",
+        "solution": {
+          "steps": [
+            {
+              "do": "指出只有一个自变量，应当用全导数记号",
+              "math": "z=z\\left(t\\right) \\Longrightarrow \\dfrac{dz}{dt}",
+              "why": "偏导记号用于多个自变量并存的情形；这里最终只剩 t 一个自变量，所以写 $\\dfrac{dz}{dt}$ 才准确。"
+            },
+            {
+              "do": "按链式法则写全导数",
+              "math": "\\dfrac{dz}{dt}=2u\\cdot\\cos t+2v\\cdot\\left(-\\sin t\\right)",
+              "why": "两条通路：z 对 u 的偏导乘 u 对 t 的导数，加上 z 对 v 的偏导乘 v 对 t 的导数，后一项带负号。"
+            },
+            {
+              "do": "代入 u、v 的表达式",
+              "math": "\\dfrac{dz}{dt}=2\\sin t\\cos t-2\\cos t\\sin t",
+              "why": "$u=\\sin t$、$v=\\cos t$ 代回后两项的结构完全相同，只是符号相反。"
+            },
+            {
+              "do": "合并得零并说明原因",
+              "math": "\\dfrac{dz}{dt}=0",
+              "why": "两项相消为零，与 $z=\\sin^{2}t+\\cos^{2}t=1$ 恒为常数的事实一致。"
+            }
+          ],
+          "read": "读题：u、v 都只由 t 决定，所以 z 实质上只是 t 的一元函数，要用全导数而不是偏导。",
+          "check": "先化简再求导：$z=1$，导数为 0，与链式法则算出的结果相同，说明两条通路的符号没有弄错。",
+          "answer": "$\\dfrac{dz}{dt}=2u\\cos t-2v\\sin t=2\\sin t\\cos t-2\\cos t\\sin t=0$；因为 $z=\\sin^{2}t+\\cos^{2}t=1$ 是常数，且只有一个自变量，故用全导数记号。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "由一个方程确定的隐函数求偏导",
+        "statement": "设由方程 $xyz=2\\ (xy\\ne 0)$ 确定隐函数 $z=z(x,y)$。求 $\\dfrac{\\partial z}{\\partial x}$ 与 $\\dfrac{\\partial z}{\\partial y}$，并求 $\\dfrac{\\partial z}{\\partial x}$ 在点 $(1,1)$ 处的值。",
+        "hints": [
+          "提示1 方向：把方程整理成 $F(x,y,z)=xyz-2=0$，先算三个偏导 $F'_x=yz$、$F'_y=xz$、$F'_z=xy$。",
+          "提示2 关键一步：套公式 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}=-\\dfrac{yz}{xy}=-\\dfrac{z}{x}$，同理 $\\dfrac{\\partial z}{\\partial y}=-\\dfrac{z}{y}$。或者在 $xyz=2$ 两边直接对 $x$ 求偏导（把 $z$ 看成 $x$、$y$ 的函数）得 $yz+xy\\dfrac{\\partial z}{\\partial x}=0$，也能解出同一个结果。",
+          "提示3 完整解答：在点 $(1,1)$ 处由原方程 $1\\cdot1\\cdot z=2$ 解得 $z=2$，代入 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{z}{x}$ 得 $\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=-2$。"
+        ],
+        "answer": "$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}=-\\dfrac{yz}{xy}=-\\dfrac{z}{x}$，$\\dfrac{\\partial z}{\\partial y}=-\\dfrac{xz}{xy}=-\\dfrac{z}{y}$。在点 $(1,1)$ 处由 $xyz=2$ 得 $z=2$，故 $\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=-\\dfrac{2}{1}=-2$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "stem": "设由方程 $xyz={{a}}\\ (xy\\ne 0)$ 确定隐函数 $z=z(x,y)$，求 $\\dfrac{\\partial z}{\\partial x}$，并求它在点 $(1,1)$ 处的值。",
+          "hints": [
+            "提示1 方向：$F=xyz-{{a}}$，三个偏导是 $F'_x=yz$、$F'_z=xy$。",
+            "提示2 关键一步：$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{yz}{xy}=-\\dfrac{z}{x}$。",
+            "提示3 完整解答：在 $(1,1)$ 处由原方程得 $z={{a}}$，故 $\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=-{{a}}$。"
+          ],
+          "answerTex": "$\\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=-{{a}}$",
+          "answerExpr": "-a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "构造 F 并算出两个需要的偏导",
+              "math": "F=xyz-{{a}},\\qquad F'_x=yz,\\qquad F'_z=xy",
+              "why": "把方程移到一边成一元零形式；对 x 求偏导时 y、z 视为常数，对 z 求偏导时 x、y 视为常数。"
+            },
+            {
+              "do": "套隐函数求导公式",
+              "math": "\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}=-\\dfrac{yz}{xy}=-\\dfrac{z}{x}",
+              "why": "公式带一个负号，这是隐函数求导最容易漏的地方；分子分母同约去 y 后结果很简洁。"
+            },
+            {
+              "do": "在原方程两边直接对 x 求偏导做核对",
+              "math": "yz+xy\\dfrac{\\partial z}{\\partial x}=0 \\Longrightarrow \\dfrac{\\partial z}{\\partial x}=-\\dfrac{z}{x}",
+              "why": "把 z 看成 x、y 的函数，用乘积法则直接求导，解出的式子与公式法完全相同。"
+            },
+            {
+              "do": "在点 $(1,1)$ 处先求 z 再代入",
+              "math": "z={{a}},\\qquad \\dfrac{\\partial z}{\\partial x}\\Big|_{(1,1)}=-{{a}}",
+              "why": "原方程在 $(1,1)$ 处给出 $z={{a}}$，代入 $-\\dfrac{z}{x}$ 且 $x=1$ 就得到页面显示的数值。"
+            }
+          ],
+          "read": "读题：由一个方程确定隐函数，先整理成 $F=0$ 的形式，再套隐函数求导公式。",
+          "check": "两种做法给出同一个表达式，说明负号与约分的处理都正确；参数 {{a}} 越大，该点处的偏导越负。",
+          "answer": "$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_x}{F'_z}=-\\dfrac{z}{x}$，在 $(1,1)$ 处由原方程得 $z={{a}}$，故 $\\dfrac{\\partial z}{\\partial x}=-{{a}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 把 $f'_{1}$ 理解成「对 $x$ 求导」，把 $f'_{2}$ 理解成「对 $y$ 求导」。",
+        "right": "✅ $f'_{1}$、$f'_{2}$ 的下标指的是第一个、第二个槽位（中间变量），与自变量叫什么名字没有对应关系。",
+        "why": "在 $z=f(xy,x+y)$ 里，第一个槽位是 $xy$，第二个槽位是 $x+y$，两个槽位里都含 $x$，所以 $z_x=y f'_{1}+f'_{2}$，两项都对 $x$ 有贡献。把下标当成自变量名字就会漏项。"
+      },
+      {
+        "wrong": "❌ 一阶偏导求出含 $f'_{1}$ 的式子后，对它求二阶偏导时直接当成普通函数求导，忘了它还是复合函数。",
+        "right": "✅ $f'_{1}$ 仍然是那两个槽位的抽象函数，必须再走一次链式法则：$\\dfrac{\\partial}{\\partial y}f'_{1}=f''_{11}u_y+f''_{12}v_y$。",
+        "why": "这是抽象复合二阶偏导最容易丢分的地方。漏掉这一层，等于只做了一半的题。"
+      },
+      {
+        "wrong": "❌ 二阶偏导算完写成 $y f''_{12}+x f''_{21}$ 就交卷。",
+        "right": "✅ 用二阶混合偏导连续这一条件把两项合并成 $(x+y)f''_{12}$。",
+        "why": "题目写「具有二阶连续偏导数」就是在提示你可以合并。不合并会被判为未化简，白白丢分。"
+      },
+      {
+        "wrong": "❌ 隐函数求偏导时漏掉公式里的负号，或者把分母错写成 $F'_x$。",
+        "right": "✅ 记牢 $\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_{x}}{F'_{z}}$：分子是对要求偏导的那个自变量求偏导，分母是对因变量（被解出的那个变量）求偏导，前面有负号。",
+        "why": "分母若写成 $F'_x$ 会算出恒等于 1 这种荒谬结果；负号漏掉则整个答案的符号都反了。"
+      },
+      {
+        "wrong": "❌ 当 $z=f(u,v)$、$u=u(t)$、$v=v(t)$ 时，写成 $\\dfrac{\\partial z}{\\partial t}$。",
+        "right": "✅ 此时 $z$ 本质上是 $t$ 的一元函数，应该写全导数 $\\dfrac{dz}{dt}$。",
+        "why": "符号要与函数的自变量个数匹配：一元用 d，多元用偏导符号。混用符号在解答题里会被扣分。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "链式法则：沿依赖树的每条通路逐段相乘，再把所有通路的项相加；只有一条通路时用全导数 $\\dfrac{dz}{dt}$，多条时用偏导数 $\\dfrac{\\partial z}{\\partial x}$",
+      "抽象复合函数用槽位记号 $f'_{1},f'_{2},f''_{11},f'“_{12}$；二阶混合偏导连续时 $f”'_{12}=f''_{21}$，必须合并成一项",
+      "隐函数求导：一个方程确定一个函数，$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F'_{x}}{F'_{z}}$，分子对自变量求偏导、分母对因变量求偏导、前面带负号"
+    ],
+    "mostForgotten": "对 $f'_{1}$、$f'_{2}$ 再求一次偏导时忘记它们仍然是复合函数（漏掉再展开链式法则这一层）；以及算出 $f'“_{12}$ 与 $f”'_{21}$ 后忘记合并。",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "链式法则",
+        "plain": "复合函数求导时逐段相乘、多条通路相加的规则"
+      },
+      {
+        "term": "变量依赖树",
+        "plain": "把「谁依赖谁」画成一棵树，通路条数就是项数"
+      },
+      {
+        "term": "全导数",
+        "plain": "最终变量只依赖一个自变量、所有中间变化都计入时的导数，用 d 表示"
+      },
+      {
+        "term": "槽位记号",
+        "plain": "把抽象函数对第一个、第二个位置上的量的偏导记成带下标的写法"
+      },
+      {
+        "term": "混合偏导",
+        "plain": "两个不同变量各求一次偏导得到的二阶偏导，连续时两种次序结果相同"
+      },
+      {
+        "term": "隐函数",
+        "plain": "不写成显式公式、只由方程确定的函数"
+      },
+      {
+        "term": "全微分形式不变性",
+        "plain": "不论变量是自变量还是中间变量，全微分都写成偏微分之和"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l13-s03",
+        "why": "下一节用偏导数讨论多元函数的极值与最值"
+      }
+    ],
+    "crossBook": [
+      {
+        "book": "gaoshu",
+        "target": "gs-l18-s01",
+        "why": "曲线、曲面的切向量与法向量都要用隐函数求导"
+      }
+    ],
+    "dependsOn": [
+      "gs-l13-s01"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；标准定义与公式按考研数学通用结论撰写，原书扫描文本层失真未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

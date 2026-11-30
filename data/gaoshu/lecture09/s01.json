@@ -1,0 +1,783 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l09-s01",
+  "bookId": "gaoshu",
+  "lectureNo": 9,
+  "sectionNo": "一",
+  "title": "基本积分公式与凑微分法",
+  "nav": {
+    "prev": "gs-l08-s04",
+    "next": "gs-l09-s02"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      230,
+      233
+    ],
+    "pdfPages": [
+      236,
+      239
+    ],
+    "verification": "基于文本层提取"
+  },
+  "oneLiner": "积分计算的根基是10组基本公式；凑微分法是复合函数求导的逆用。",
+  "whyLearn": {
+    "hook": "求导是“已知原函数求导数”；积分是“已知导数求原函数”。10 组基本公式就是导数公式的倒过来的版本，必须牢记。",
+    "body": "本讲是积分学的计算篇。所有复杂积分最终都要化为基本积分公式。核心方法：①基本积分公式（倒过来的导数公式）；②凑微分法（复合函数求导逆用）。",
+    "lifeExamples": [
+      {
+        "concept": "基本公式",
+        "example": "$\\int \\cos xdx=\\sin x+C$（因为$(\\sin x)'=\\cos x$）"
+      },
+      {
+        "concept": "凑微分",
+        "example": "$\\int x\\cdot f(x^2)dx=1/2\\int f(u)du$，令$u=x^2$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "需要导数公式和链式法则。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "导数公式",
+        "quiz": "$(\\sin x)'=$？",
+        "options": [
+          "cos x",
+          "$-\\cos x$",
+          "sin x",
+          "$-\\sin x$"
+        ],
+        "answer": 0,
+        "explain": "导数公式反过来就是积分公式。",
+        "ifWrong": "回看第4讲第一节"
+      },
+      {
+        "id": "P2",
+        "skill": "链式法则",
+        "quiz": "$[f(x^2)]'=$？",
+        "options": [
+          "$f'(x^2)$",
+          "$2x\\cdot f'(x^2)$",
+          "$f(x^2)$",
+          "$2x\\cdot f(x^2)$"
+        ],
+        "answer": 1,
+        "explain": "链式法则：外导×内导。",
+        "ifWrong": "回看第4讲第一节"
+      },
+      {
+        "id": "P3",
+        "skill": "微分形式不变性（凑微分的依据）",
+        "quiz": "$d(x^2)=$？",
+        "options": [
+          "x dx",
+          "2x dx",
+          "$x^2 dx$",
+          "2 dx"
+        ],
+        "answer": 1,
+        "explain": "$d(x^2)=2x dx$，所以 $x dx=d(x^2)/2$。凑微分就是把被积表达式里的 x dx 反过来写成某个函数的微分，这是本节所有套路的基础。",
+        "ifWrong": "回去复习第3讲第四节（微分的概念）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "基本公式是根基；凑微分法是“拿一部分放到 d 后面”。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "10 组基本公式",
+          "text": "$\\int x^\\alpha dx=x^{\\alpha +1}/(\\alpha +1)+C$（$\\alpha \\ne -1$）；$\\int 1/x dx=\\ln |x|+C$；$\\int e^xdx=e^x+C$；$\\int a^xdx=a^x/\\ln a+C$；$\\int \\sin xdx=-\\cos x+C$；$\\int \\cos xdx=\\sin x+C$；$\\int \\tan xdx=-\\ln |\\cos x|+C$；$\\int \\sec ^2xdx=\\tan x+C$；$\\int 1/(1+x^2)dx=\\arctan x+C$；$\\int 1/\\sqrt{1-x^2}dx=\\arcsin x+C$。还有双曲函数和几个特殊积分。"
+        },
+        {
+          "topic": "凑微分法",
+          "text": "当被积函数比较复杂时，拿出一部分放到 d 后面去。若能凑成 $\\int f(v)dv$ 的形式，则凑微分成功。比如 $\\int x\\cdot f(x^2)dx=1/2\\int f(u)du$，令 $u=x^2$。"
+        },
+        {
+          "topic": "常用凑微分公式",
+          "text": "$xdx=1/2 d(x^2)$；dx/x=d(ln x)；$e^xdx=d(e^x)$；$a^xdx=1/\\ln a\\cdot d(a^x)$；$\\sin xdx=d(-\\cos x)$；cos xdx=d(sin x)；$\\sec ^2xdx=d(\\tan x)$；$\\csc ^2xdx=d(-\\cot x)$；$1/(1+x^2)dx=d(\\arctan x)$；$1/\\sqrt{1-x^2}dx=d(\\arcsin x)$。"
+        },
+        {
+          "topic": "公式来源",
+          "text": "基本积分公式的来源：$[F(x)]'=f(x) \\Rightarrow \\int f(x)dx=F(x)+C$。即求导公式反过来就是积分公式。这是积分计算的基础。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "10 组基本积分公式",
+          "latex": "\\int x^\\alpha\\,dx=\\frac{x^{\\alpha+1}}{\\alpha+1}+C\\ (\\alpha\\ne-1);\\quad \\int\\frac1x\\,dx=\\ln|x|+C;\\quad \\int e^x\\,dx=e^x+C;\\quad \\int a^x\\,dx=\\frac{a^x}{\\ln a}+C",
+          "symbolExplain": [
+            {
+              "sym": "α",
+              "mean": "任意实数（除 −1）"
+            },
+            {
+              "sym": "a>0",
+              "mean": "底数大于 0 且不等于 1"
+            },
+            {
+              "sym": "C",
+              "mean": "任意常数"
+            }
+          ]
+        },
+        {
+          "name": "三角函数积分公式",
+          "latex": "\\int\\sin x\\,dx=-\\cos x+C;\\quad \\int\\cos x\\,dx=\\sin x+C;\\quad \\int\\tan x\\,dx=-\\ln|\\cos x|+C;\\quad \\int\\sec^2x\\,dx=\\tan x+C",
+          "symbolExplain": [
+            {
+              "sym": "tan x",
+              "mean": "正切函数"
+            },
+            {
+              "sym": "sec x",
+              "mean": "正割函数 = 1/cos x"
+            }
+          ]
+        },
+        {
+          "name": "反三角函数积分公式",
+          "latex": "\\int\\frac1{1+x^2}\\,dx=\\arctan x+C;\\quad \\int\\frac1{\\sqrt{1-x^2}}\\,dx=\\arcsin x+C",
+          "symbolExplain": [
+            {
+              "sym": "arctan",
+              "mean": "反正切函数"
+            },
+            {
+              "sym": "arcsin",
+              "mean": "反正弦函数"
+            }
+          ]
+        },
+        {
+          "name": "凑微分法",
+          "latex": "\\int f[g(x)]\\,dx \\xrightarrow{\\text{令 }u=g(x)}\\int f(u)\\,du",
+          "symbolExplain": [
+            {
+              "sym": "u=g(x)",
+              "mean": "换元"
+            },
+            {
+              "sym": "凑微分",
+              "mean": "把一部分放到 d 后面去"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "公式来源",
+          "text": "基本积分公式的来源：$[F(x)]'=f(x) \\Rightarrow \\int f(x)dx=F(x)+C$。所有积分计算最终都要化为基本公式。"
+        },
+        {
+          "topic": "凑微分法的本质",
+          "text": "$\\int f[g(x)]g'(x)dx=\\int f(u)du$，令 u=g(x)。这是复合函数求导的逆运算。"
+        }
+      ],
+      "sourceNote": "与原书一致"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "∫x^αdx",
+        "mean": "幂函数积分",
+        "example": "$\\int x^2dx=x^3/3+C$"
+      },
+      {
+        "sym": "∫1/x dx",
+        "mean": "对数积分",
+        "example": "$\\int 1/xdx=\\ln |x|+C$"
+      },
+      {
+        "sym": "∫f[g(x)]dx",
+        "mean": "复合函数积分",
+        "example": "$\\int \\sin (x^2)dx$"
+      },
+      {
+        "sym": "u=g(x)",
+        "mean": "换元变量",
+        "example": "令$u=x^2$"
+      },
+      {
+        "sym": "凑微分",
+        "mean": "把一部分放到 d 后面",
+        "example": "$\\int xf(x^2)dx=1/2\\int f(u)du$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "一道例题。",
+    "list": [
+      {
+        "no": "例9.1",
+        "bookPage": 233,
+        "statement": "求不定积分（原书为复杂形式，此处整理为代表性例题）。",
+        "answer": "见步骤",
+        "topic": "凑微分法的应用",
+        "breakdown": {
+          "read": "原书例 9.1 是凑微分法的示例，被积函数含有复合结构。",
+          "idea": "把复杂部分求导，若能凑成 $\\int f(u)du$ 的形式，则凑微分成功。",
+          "steps": [
+            {
+              "do": "识别复合结构",
+              "latex": "\\int f[g(x)]\\,dx",
+              "why": "找复合结构"
+            },
+            {
+              "do": "令 u=g(x)",
+              "latex": "u=g(x)\\Rightarrow du=g'(x)\\,dx",
+              "why": "换元"
+            },
+            {
+              "do": "凑微分",
+              "latex": "\\int f[g(x)]\\,dx \\to \\int f(u)\\,du",
+              "why": "化为基本公式"
+            }
+          ],
+          "check": "若 $g'(x)$ 不在被积函数中，需通过代数变形凑出来。",
+          "method": "原书“方法总结”：当被积函数比较复杂时，拿出一部分放到 d 后面去，若能凑成 $\\int f(v)dv$ 的形式，则凑微分成功。"
+        }
+      },
+      {
+        "no": "例补9.1（AI 补充典例·凑微分法的完整流程）",
+        "bookPage": 232,
+        "statement": "求不定积分 $\\int x e^{x^2}\\,dx$。",
+        "answer": "$\\dfrac{1}{2}e^{x^2}+C$",
+        "topic": "凑微分法（把一部分搬进微分号）",
+        "breakdown": {
+          "read": "被积函数是 x 乘 $e^{x^2}$。直接积分积不出来，但注意到 x dx 和 $d(x^2)$ 只差一个常数因子——这正是“凑微分”的信号。",
+          "idea": "凑微分的思路是：先对复杂的那部分求微分，看它和式子里的另一部分差多少倍，然后补上常数因子，把式子整体变成 $\\int e^u du$ 这种基本形式。",
+          "steps": [
+            {
+              "do": "先算复杂部分 $x^2$ 的微分",
+              "latex": "d(x^2) = 2x\\,dx \\;\\Longrightarrow\\; x\\,dx = \\frac{1}{2}\\,d(x^2)",
+              "why": "要看能不能“凑”，就得先知道 $d(x^2)$ 等于什么。算出来发现它比式子里的 x dx 多一个 2，所以反过来 x dx 就是 $d(x^2)$ 的一半。"
+            },
+            {
+              "do": "把 x dx 换成 $(1/2)d(x^2)$，常数提到积分号外",
+              "latex": "\\int x e^{x^2}\\,dx = \\frac{1}{2}\\int e^{x^2}\\,d(x^2)",
+              "why": "这一步就是“把 x 的部分全部搬进微分号里”。搬完之后，被积函数里不再出现单独的 x，只剩 $e^{x^2}$ 和 $d(x^2)$，两者是配套的。"
+            },
+            {
+              "do": "令 $u = x^2$，化为基本积分形式",
+              "latex": "\\frac{1}{2}\\int e^{u}\\,du",
+              "why": "把重复出现的那一坨起个名字叫 u，式子的形状就一目了然了。这一步只是看着更清楚，也可不换元直接算。"
+            },
+            {
+              "do": "用基本积分公式",
+              "latex": "\\frac{1}{2}\\int e^{u}\\,du = \\frac{1}{2}e^{u}+C",
+              "why": "e^u 的原函数就是它自己，这是最基本的积分公式之一。别忘了加任意常数 C。"
+            },
+            {
+              "do": "回代 $u = x^2$，把答案换回原来的变量",
+              "latex": "\\frac{1}{2}e^{x^2}+C",
+              "why": "不定积分的结果必须是关于原自变量 x 的函数，不能留着中间变量 u。"
+            }
+          ],
+          "check": "把结果求导验算：$(\\frac{1}{2}e^{x^2})' = \\frac{1}{2}\\cdot e^{x^2}\\cdot 2x = x e^{x^2}$，恰好是被积函数 ✓。",
+          "method": "凑微分法的动作分解：① 找出复合结构里“里面那一层”（这里是 $x^2$）；② 算它的微分 $d(x^2)=2x dx$；③ 把式子里对应的部分替换掉，差的常数因子提到积分号外；④ 化成基本公式积分；⑤ 回代。"
+        }
+      }
+    ]
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节的题分成两类：一类是“裸的”基本公式（被积函数没有复合结构，套表即可），一类是凑微分（被积函数里藏着“内层函数 + 它的导数”）。判断标准就是看被积函数是不是基本初等函数本身。",
+    "types": [
+      {
+        "name": "题型 1：直接套基本公式（基本函数或它的常数倍）",
+        "pattern": "被积函数是幂、指、对数、三角、反三角这些基本函数本身或它们的常数倍，例如 $\\int x^3dx$、$\\int5\\cos x\\,dx$。没有复合、没有乘积、没有分式结构。",
+        "steps": [
+          "第 1 步：对照基本公式表对号入座（幂函数要看指数，三角要看是 $\\sin$ 还是 $\\cos$）。",
+          "第 2 步：常数因子提到积分号外，和差拆开分别积分。",
+          "第 3 步：算完补常数 $C$，再求导验算一次。"
+        ],
+        "traps": "幂函数积分时指数加一后忘记除以新指数（$\\int x^3dx$ 写成 $x^4+C$）；$\\int\\cos x\\,dx$ 写成 $-\\sin x+C$（符号记反）。",
+        "example": "练习 E1、E2"
+      },
+      {
+        "name": "题型 2：凑微分（复合函数乘上内层函数的导数）",
+        "pattern": "被积函数长成“复合函数 × 内层导数”的样子，例如 $x\\cos(x^2)$、$e^x\\sin(e^x)$、$3x^2\\sqrt{1+x^3}$。看到两个因子中有一个正好是另一个的内层导数（差一个常数），就是凑微分。",
+        "steps": [
+          "第 1 步：看出内层函数 $g(x)$，并算出它的导数 $g'(x)$。",
+          "第 2 步：把 $g'(x)dx$ 凑成 $dg(x)$（差常数就补系数，例如 $x\\,dx=\\dfrac12d(x^2)$）。",
+          "第 3 步：换元 $u=g(x)$，化成基本积分算出来。",
+          "第 4 步：回代 $u=g(x)$，再补 $C$。"
+        ],
+        "traps": "凑微分时漏掉系数（$x\\,dx$ 当成 $d(x^2)$，少了一个 $\\dfrac12$）；换元后忘记回代（答案里留着 $u$）；把乘积拆成两个积分分别积（$\\int x\\cos x^2dx$ 不能拆成 $\\int x\\,dx\\cdot\\int\\cos x^2dx$）。",
+        "example": "练习 E3、E4"
+      },
+      {
+        "name": "题型 3：对数型凑微分（分子是分母的导数）",
+        "pattern": "被积函数是分式，且分子恰好是分母的导数（差常数因子），例如 $\\dfrac{x^2}{1+x^3}$、$\\dfrac{1}{x\\ln x}$、$\\dfrac{\\cos x}{1+\\sin x}$。",
+        "steps": [
+          "第 1 步：设分母为 $u=g(x)$，算 $g'(x)$ 并与分子对照。",
+          "第 2 步：把分子凑成 $dg(x)$，把积分变成 $\\int\\dfrac{du}{u}$。",
+          "第 3 步：套 $\\int\\dfrac{du}{u}=\\ln|u|+C$，回代并补 $C$。"
+        ],
+        "traps": "忘掉对数里的绝对值（$\\ln|u|$ 写成 $\\ln u$）；分子与分母的导数差一个常数时忘记补那个系数（$\\dfrac{x^2}{1+x^3}$ 的系数是 $\\dfrac13$）；把分母的导数算错（$1+x^3$ 的导数是 $3x^2$，不是 $x^2$）。",
+        "example": "练习 E6"
+      },
+      {
+        "name": "题型 4：内层是线性函数（f(ax+b) 的积分要除以 a）",
+        "pattern": "被积函数是复合结构但内层是一次式，例如 $e^{2x}$、$\\sin(3x+1)$、$\\dfrac{1}{2x-5}$。",
+        "steps": [
+          "第 1 步：把 $a\\,dx$ 凑成 $d(ax+b)$，即 $dx=\\dfrac1a d(ax+b)$。",
+          "第 2 步：按基本公式积分（例如 $\\int e^{u}du=e^u+C$）。",
+          "第 3 步：结果前面补上系数 $\\dfrac1a$，回代 $u=ax+b$。"
+        ],
+        "traps": "忘记除以 $a$（把 $\\int e^{2x}dx$ 写成 $e^{2x}+C$，正确结果是 $\\dfrac12e^{2x}+C$）；把 $\\int\\dfrac{dx}{2x-5}$ 写成 $\\ln|2x-5|+C$（应为 $\\dfrac12\\ln|2x-5|+C$）。",
+        "example": "练习 E5"
+      },
+      {
+        "name": "题型 5：由原函数条件定常数并求点值",
+        "pattern": "题目说“$F(x)$ 是 $f(x)$ 的一个原函数，且 $F(0)=1$，求 $F(1)$”这类，先积分带出 $C$，再用条件定 $C$。",
+        "steps": [
+          "第 1 步：先完成积分，得到 $F(x)=F_0(x)+C$。",
+          "第 2 步：把条件（$F(0)=1$ 之类）代进去解出 $C$。",
+          "第 3 步：把要求的点代进确定的 $F(x)$，按题目要求保留小数。",
+          "第 4 步：回头检查——确定的 $F$ 求导应等于 $f$，且条件确实满足。"
+        ],
+        "traps": "定 $C$ 时把已经写出来的 $C$ 又加一遍；把条件 $F(0)=1$ 代成 $x=1$；忘记题目要求的保留位数。",
+        "example": "练习 E5、E6"
+      }
+    ],
+    "closing": "先看被积函数“是不是基本函数”：是就套表，不是就找内层函数与它的导数凑微分；只要内层是一次式，结果前面别忘了除以那个系数 $a$。",
+    "aiMarked": true
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "基本公式",
+        "statement": "$\\int x^3dx=$？",
+        "hints": [
+          "提示1 方向：直接套幂函数积分公式，指数加一再除以新指数；不定积分别忘常数 C。",
+          "提示2 关键一步：用 $\\int x^\\alpha dx=x^{\\alpha +1}/(\\alpha +1)+C$，这里 $\\alpha =3$，指数变成 4，分母也变成 4。",
+          "提示3 完整解答：$\\int x^3dx=x^4/4+C$。验算：$(x^4/4)'=4x^3/4=x^3$ ✓。"
+        ],
+        "answer": "$\\int x^3dx=x^4/4+C$。验算：$(x^4/4)'=4x^3/4=x^3$ ✓。",
+        "variants": {
+          "params": {
+            "c": [
+              1,
+              4
+            ]
+          },
+          "stem": "求不定积分 $\\int {{c}}x^3\\,dx$。",
+          "hints": [
+            "提示1 方向：用幂函数积分公式 $\\int x^ndx=\\dfrac{x^{n+1}}{n+1}+C$，这里 $n=3$，指数加 $1$ 变成 $4$。",
+            "提示2 关键一步：常数系数 ${{c}}$ 可以提到积分号外：$\\int {{c}}x^3dx={{c}}\\int x^3dx={{c}}\\cdot\\dfrac{x^4}{4}+C$，最后别忘记常数 $C$。",
+            "提示3 完整解答：$\\int {{c}}x^3dx=\\dfrac{{{c}}}{4}x^4+C$。验算：把 $\\dfrac{{{c}}}{4}x^4$ 求导得 ${{c}}x^3$，与被积函数一致；取 $C=0$、$x=1$ 得 $F(1)=\\dfrac{{{c}}}{4}$（页面数值即此值）。"
+          ],
+          "answerTex": "$\\int {{c}}x^3\\,dx=\\dfrac{{{c}}}{4}x^4+C$",
+          "answerExpr": "c/4",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把常数系数 $ {{c}}$ 提到积分号外",
+              "math": "\\int {{c}}x^{3}\\,dx={{c}}\\int x^{3}\\,dx",
+              "why": "积分对常数因子是线性的，先把常数提出来，后面整理系数时只剩幂函数一项，不容易算错。"
+            },
+            {
+              "do": "对 $x^{3}$ 套幂函数公式，指数加一、分母也换成新指数",
+              "math": "\\int x^{3}\\,dx=\\dfrac{x^{3+1}}{3+1}+C=\\dfrac{x^{4}}{4}+C",
+              "why": "幂函数公式要求指数加一后再除以这个新指数，分母必须跟着指数一起变，否则求导回去会多出因子。"
+            },
+            {
+              "do": "把常数乘回分子，写成紧凑的系数形式",
+              "math": "{{c}}\\cdot\\dfrac{x^{4}}{4}+C=\\dfrac{{{c}}}{4}x^{4}+C",
+              "why": "常数与分数相乘只乘分子；写成系数 $ {{c}}/4$ 以后，求导时正好还原成被积函数 $ {{c}}x^{3}$。"
+            }
+          ],
+          "read": "求 $ {{c}}x^{3}$ 的不定积分。被积函数是幂函数乘一个常数系数，直接套幂函数积分公式，指数加一再除以新指数。",
+          "check": "对 $\\dfrac{{{c}}}{4}x^{4}+C$ 求导得 $4\\cdot\\dfrac{{{c}}}{4}x^{3}={{c}}x^{3}$，与被积函数一致；取 $x=1$、$C=0$ 时原函数值为 $ {{c}}/4$，与页面给出的数值吻合。",
+          "answer": "$\\displaystyle\\int {{c}}x^{3}\\,dx=\\dfrac{{{c}}}{4}x^{4}+C$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "三角积分",
+        "statement": "$\\int \\cos xdx=$？",
+        "hints": [
+          "提示1 方向：这是最基础的三角积分，把求导公式倒过来用即可。",
+          "提示2 关键一步：回忆 $(\\sin x)'=\\cos x$，所以原函数取 sin x，符号为正。",
+          "提示3 完整解答：因为 $(\\sin x)'=\\cos x$，所以 $\\int \\cos xdx=\\sin x+C$。注意不是 $-\\sin x+C$（那是 $(\\cos x)'$ 取了相反数）。"
+        ],
+        "answer": "因为 $(\\sin x)'=\\cos x$，所以 $\\int \\cos xdx=\\sin x+C$。注意不是 $-\\sin x+C$（那是 $(\\cos x)'$ 取了相反数）。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "求不定积分 $\\int {{a}}\\cos x\\,dx$。",
+          "hints": [
+            "提示1 方向：基本公式是 $\\int\\cos x\\,dx=\\sin x+C$。注意符号：$\\sin x$ 的导数是 $\\cos x$，而 $-\\sin x$ 的导数是 $-\\cos x$，符号错了就全错。",
+            "提示2 关键一步：常数因子 ${{a}}$ 提到积分号外：$\\int {{a}}\\cos x\\,dx={{a}}\\int\\cos x\\,dx={{a}}\\sin x+C$。",
+            "提示3 完整解答：$\\int {{a}}\\cos x\\,dx={{a}}\\sin x+C$。验算：对 ${{a}}\\sin x+C$ 求导得 ${{a}}\\cos x$，与被积函数一致；取 $C=0$、$x=\\dfrac{\\pi}{2}$，得 $F\\left(\\dfrac{\\pi}{2}\\right)={{a}}$（页面数值即此值）。"
+          ],
+          "answerTex": "$\\int {{a}}\\cos x\\,dx={{a}}\\sin x+C$",
+          "answerExpr": "a",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "回忆正弦的导数，确认余弦的原函数",
+              "math": "\\left(\\sin x\\right)^{\\prime}=\\cos x",
+              "why": "求导与积分互为逆运算，把这条求导公式倒着读，就知道余弦的原函数是正弦，而不是负正弦。"
+            },
+            {
+              "do": "把常数因子 $ {{a}}$ 移到积分号前",
+              "math": "\\int {{a}}\\cos x\\,dx={{a}}\\int\\cos x\\,dx",
+              "why": "常数乘一个函数再积分，等于常数乘这个函数的积分，这是积分线性性质里最基本的一条。"
+            },
+            {
+              "do": "代入基本公式并补上任意常数",
+              "math": "{{a}}\\int\\cos x\\,dx={{a}}\\sin x+C",
+              "why": "不定积分给出的是全体原函数，它们彼此只差一个常数，所以末尾必须写上 $C$ 才算完整。"
+            }
+          ],
+          "read": "求 $ {{a}}\\cos x$ 的不定积分。核心公式是 $\\int\\cos x\\,dx=\\sin x+C$，符号取正，常数系数可以提到积分号外。",
+          "check": "对 $ {{a}}\\sin x+C$ 求导得 $ {{a}}\\cos x$，回到被积函数；在 $x=\\dfrac{\\pi}{2}$ 处正弦取 1，原函数值恰好等于系数 $ {{a}}$。",
+          "answer": "$\\displaystyle\\int {{a}}\\cos x\\,dx={{a}}\\sin x+C$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "凑微分",
+        "statement": "求 $\\int x\\cdot \\cos (x^2)dx$。",
+        "hints": [
+          "提示1 方向：被积函数里出现了 $x^2$ 与它的导数因子 x，这是典型的凑微分结构：把 x dx 凑成 $d(x^2)$。",
+          "提示2 关键一步：令 $u=x^2$，则 du=2x dx，即 x dx=du/2，于是原积分化为 $1/2\\int \\cos u du=1/2 \\sin u+C$。",
+          "提示3 完整解答：令 $u=x^2, du=2xdx$：$\\int x \\cos (x^2)dx=1/2\\int \\cos u du=1/2 \\sin u+C=1/2 \\sin (x^2)+C$。验算：对 $1/2 \\sin (x^2)$ 求导得 $1/2\\cdot \\cos (x^2)\\cdot 2x=x \\cos (x^2)$ ✓，答案 $=1/2 \\sin (x^2)+C$。"
+        ],
+        "answer": "令 $u=x^2, du=2xdx$：$\\int x \\cos (x^2)dx=1/2\\int \\cos u du=1/2 \\sin u+C=1/2 \\sin (x^2)+C$。验算：对 $1/2 \\sin (x^2)$ 求导得 $1/2\\cdot \\cos (x^2)\\cdot 2x=x \\cos (x^2)$ ✓，答案 $=1/2 \\sin (x^2)+C$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "求不定积分 $\\int x\\cos({{a}}x^2)\\,dx$。",
+          "hints": [
+            "提示1 方向：这是凑微分：$x\\,dx=\\dfrac{1}{2}d(x^2)$，所以要把 $x^2$ 这一整块看成新变量。",
+            "提示2 关键一步：令 $u={{a}}x^2$，则 $du=2\\cdot{{a}}x\\,dx$，即 $x\\,dx=\\dfrac{du}{2\\cdot{{a}}}$，积分化为 $\\dfrac{1}{2\\cdot{{a}}}\\int\\cos u\\,du$。",
+            "提示3 完整解答：$\\int x\\cos({{a}}x^2)dx=\\dfrac{1}{2\\cdot{{a}}}\\sin({{a}}x^2)+C$。验算：对它求导得 $x\\cos({{a}}x^2)$，与被积函数一致；取 $C=0$、$x=1$ 得 $F(1)=\\dfrac{\\sin {{a}}}{2\\cdot{{a}}}$（页面数值即此值）。"
+          ],
+          "answerTex": "$\\int x\\cos({{a}}x^2)\\,dx=\\dfrac{1}{2\\cdot{{a}}}\\sin({{a}}x^2)+C$",
+          "answerExpr": "Math.sin(a)/(2*a)",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "计算内层微分，把 $x,dx$ 配成内层微分的一部分",
+              "math": "d\\left({{a}}x^{2}\\right)=2\\cdot{{a}}\\,x\\,dx\\quad\\Longrightarrow\\quad x\\,dx=\\dfrac{d\\left({{a}}x^{2}\\right)}{2\\cdot{{a}}}",
+              "why": "被积式里同时出现内层 $ {{a}}x^{2}$ 和它的导数因子 $x$，把 $x\\,dx$ 整体配成内层微分，才能把内层当成一个新变量。"
+            },
+            {
+              "do": "令 $u$ 等于整个内层，写出换元后的积分",
+              "math": "u={{a}}x^{2},\\qquad\\int x\\cos\\left({{a}}x^{2}\\right)dx=\\dfrac{1}{2\\cdot{{a}}}\\int\\cos u\\,du",
+              "why": "换元后积分里只剩 $\\cos u$ 与 $du$，外层的 $x$ 被微分关系完全吸收，不会留下混杂两种变量的式子。"
+            },
+            {
+              "do": "用基本公式积出正弦",
+              "math": "\\dfrac{1}{2\\cdot{{a}}}\\int\\cos u\\,du=\\dfrac{1}{2\\cdot{{a}}}\\sin u+C",
+              "why": "余弦的原函数是正弦，前面那个 $1/(2a)$ 是微分关系带出来的系数，必须原样保留，不能省略。"
+            },
+            {
+              "do": "把 $u$ 换回原来的内层 $ {{a}}x^{2}$",
+              "math": "\\int x\\cos\\left({{a}}x^{2}\\right)dx=\\dfrac{1}{2\\cdot{{a}}}\\sin\\left({{a}}x^{2}\\right)+C",
+              "why": "题目自变量是 $x$，答案必须用 $x$ 表示；换元只是中间手段，最终结果不能留着 $u$。"
+            }
+          ],
+          "read": "求 $\\int x\\cos\\left({{a}}x^{2}\\right)dx$。内层 $ {{a}}x^{2}$ 的导数是 $2\\cdot{{a}}x$，与外面的因子 $x$ 只差一个常数，属于典型的凑微分（第一类换元）。",
+          "check": "对 $\\dfrac{1}{2\\cdot{{a}}}\\sin\\left({{a}}x^{2}\\right)$ 求导得 $\\dfrac{1}{2\\cdot{{a}}}\\cos\\left({{a}}x^{2}\\right)\\cdot2\\cdot{{a}}x=x\\cos\\left({{a}}x^{2}\\right)$，与被积函数完全一致。",
+          "answer": "$\\displaystyle\\int x\\cos\\left({{a}}x^{2}\\right)dx=\\dfrac{1}{2\\cdot{{a}}}\\sin\\left({{a}}x^{2}\\right)+C$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "综合",
+        "statement": "求 $\\int e^x\\cdot \\sin (e^x)dx$。",
+        "hints": [
+          "提示1 方向：$e^x$ 既是因子、又是 $e^x$ 的导数，把 $e^xdx$ 凑成 $d(e^x)$，再换元。",
+          "提示2 关键一步：令 $u=e^x$，$du=e^xdx$，原积分化为 $\\int \\sin u du=-\\cos u+C$。",
+          "提示3 完整解答：令 $u=e^x, du=e^xdx$：$\\int e^xsin(e^x)dx=\\int \\sin u du=-\\cos u+C=-\\cos (e^x)+C$。验算：对 $-\\cos (e^x)$ 求导得 $\\sin (e^x)\\cdot e^x$ ✓，答案 $=-\\cos (e^x)+C$。"
+        ],
+        "answer": "令 $u=e^x, du=e^xdx$：$\\int e^xsin(e^x)dx=\\int \\sin u du=-\\cos u+C=-\\cos (e^x)+C$。验算：对 $-\\cos (e^x)$ 求导得 $\\sin (e^x)\\cdot e^x$ ✓，答案 $=-\\cos (e^x)+C$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "求不定积分 $\\int e^x\\sin({{a}}e^x)\\,dx$。",
+          "hints": [
+            "提示1 方向：凑微分：$e^xdx=d(e^x)$，把 $e^x$ 这一整块当新变量；现在整块是 ${{a}}e^x$，微分时会多出一个因子 ${{a}}$。",
+            "提示2 关键一步：令 $u={{a}}e^x$，则 $du={{a}}e^xdx$，即 $e^xdx=\\dfrac{du}{{{a}}}$，积分化为 $\\dfrac{1}{{{a}}}\\int\\sin u\\,du$。",
+            "提示3 完整解答：$\\int e^x\\sin({{a}}e^x)dx=-\\dfrac{\\cos({{a}}e^x)}{{{a}}}+C$。验算：对它求导得 $e^x\\sin({{a}}e^x)$，与被积函数一致；取 $C=0$、$x=1$ 得 $F(1)=-\\dfrac{\\cos({{a}}e)}{{{a}}}$（页面数值即此值，这里 $e$ 是自然对数的底）。"
+          ],
+          "answerTex": "$\\int e^x\\sin({{a}}e^x)\\,dx=-\\dfrac{\\cos({{a}}e^x)}{{{a}}}+C$",
+          "answerExpr": "-Math.cos(a*Math.E)/a",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "计算内层微分，看 $e^{x}dx$ 占其中的几分之几",
+              "math": "d\\left({{a}}e^{x}\\right)={{a}}e^{x}\\,dx\\quad\\Longrightarrow\\quad e^{x}\\,dx=\\dfrac{d\\left({{a}}e^{x}\\right)}{{{a}}}",
+              "why": "内层求导会多出一个因子 $ {{a}}$，所以 $e^{x}dx$ 只等于内层微分的 $1/a$，这个系数必须补在积分号外面。"
+            },
+            {
+              "do": "令 $u$ 等于内层，改写整个积分",
+              "math": "u={{a}}e^{x},\\qquad\\int e^{x}\\sin\\left({{a}}e^{x}\\right)dx=\\dfrac{1}{{{a}}}\\int\\sin u\\,du",
+              "why": "换元后只剩 $\\sin u\\,du$，原来那个 $e^{x}$ 被微分关系吸收干净，被积式变成纯正弦，可以套基本公式。"
+            },
+            {
+              "do": "用基本公式积出负余弦",
+              "math": "\\dfrac{1}{{{a}}}\\int\\sin u\\,du=-\\dfrac{1}{{{a}}}\\cos u+C",
+              "why": "正弦的原函数是负余弦，这个负号来自公式本身，漏掉它整道题就会差一个符号。"
+            },
+            {
+              "do": "把 $u$ 换回内层并整理",
+              "math": "\\int e^{x}\\sin\\left({{a}}e^{x}\\right)dx=-\\dfrac{\\cos\\left({{a}}e^{x}\\right)}{{{a}}}+C",
+              "why": "结果要写回自变量 $x$，前面的 $1/a$ 与负号都要保留，这样才便于求导验算。"
+            }
+          ],
+          "read": "求 $\\int e^{x}\\sin\\left({{a}}e^{x}\\right)dx$。$e^{x}$ 既是因子，又是内层 $ {{a}}e^{x}$ 导数的一部分，把 $e^{x}dx$ 凑成内层微分再换元。",
+          "check": "对结果求导：$-\\dfrac{1}{{{a}}}\\cdot\\left(-\\sin\\left({{a}}e^{x}\\right)\\right)\\cdot{{a}}e^{x}=e^{x}\\sin\\left({{a}}e^{x}\\right)$，两个系数相消，正好回到被积函数。",
+          "answer": "$\\displaystyle\\int e^{x}\\sin\\left({{a}}e^{x}\\right)dx=-\\dfrac{\\cos\\left({{a}}e^{x}\\right)}{{{a}}}+C$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "线性内层（要除以系数）加初始条件",
+        "statement": "设 $F(x)$ 是 $f(x)=e^{2x}$ 的一个原函数，且 $F(0)=1$。求 $F(1)$ 的近似值（保留两位小数，参考 $e^2\\approx7.389056$）。",
+        "hints": [
+          "提示1 方向：先积分求原函数。内层是一次式 $2x$，所以 $\\int e^{2x}dx=\\dfrac12e^{2x}+C$——系数 $\\dfrac12$ 来自 $dx=\\dfrac12d(2x)$，不能漏。",
+          "提示2 关键一步：由 $F(0)=1$ 得 $\\dfrac12e^0+C=1$，即 $\\dfrac12+C=1$，所以 $C=\\dfrac12$，于是 $F(x)=\\dfrac12e^{2x}+\\dfrac12$。",
+          "提示3 完整解答：$F(1)=\\dfrac12e^{2}+\\dfrac12\\approx\\dfrac{7.389056}{2}+0.5=3.694528+0.5=4.194528$，保留两位小数为 4.19。检验：$F(0)=\\dfrac12+\\dfrac12=1$ ✓，且 $F'(x)=e^{2x}$ ✓，两个条件都对上。"
+        ],
+        "answer": "由 $\\int e^{2x}dx=\\dfrac12e^{2x}+C$ 与 $F(0)=1$ 得 $C=\\dfrac12$，故 $F(x)=\\dfrac12e^{2x}+\\dfrac12$，$F(1)=\\dfrac12(e^2+1)\\approx4.19$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ],
+            "b": [
+              1,
+              3
+            ]
+          },
+          "stem": "设 $F(x)$ 是 $f(x)=e^{{{a}}x}$ 的一个原函数，且 $F(0)={{b}}$。求 $F(1)$（保留两位小数）。",
+          "hints": [
+            "提示1 方向：$\\int e^{{{a}}x}dx=\\dfrac{1}{{{a}}}e^{{{a}}x}+C$，系数是内层导数的倒数。",
+            "提示2 关键一步：由 $F(0)={{b}}$ 得 $\\dfrac{1}{{{a}}}+C={{b}}$，所以 $C={{b}}-\\dfrac{1}{{{a}}}$。",
+            "提示3 完整解答：$F(1)=\\dfrac{e^{{{a}}}}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}$。检验：$F(0)=\\dfrac{1}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}={{b}}$ ✓，而且 $F'=e^{{{a}}x}$ ✓。"
+          ],
+          "answerTex": "$F(x)=\\dfrac{1}{{{a}}}e^{{{a}}x}+{{b}}-\\dfrac{1}{{{a}}}$，$F(1)=\\dfrac{e^{{{a}}}}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}$",
+          "answerExpr": "Math.exp(a)/a + b - 1/a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "先积出含任意常数的一般原函数",
+              "math": "F(x)=\\int e^{{{a}}x}\\,dx=\\dfrac{1}{{{a}}}e^{{{a}}x}+C",
+              "why": "内层是 $ {{a}}x$，微分时多出因子 $ {{a}}$，所以原函数前面要配 $1/a$，与 $\\int e^{2x}dx$ 要乘 $1/2$ 是同一个道理。"
+            },
+            {
+              "do": "把 $F(0)={{b}}$ 代入，解出常数 $C$",
+              "math": "\\dfrac{1}{{{a}}}e^{0}+C=\\dfrac{1}{{{a}}}+C={{b}}\\quad\\Longrightarrow\\quad C={{b}}-\\dfrac{1}{{{a}}}",
+              "why": "初始条件只用来确定那一个常数；因为 $e^{0}=1$，方程立刻退化成关于 $C$ 的一次方程，可以直接解出。"
+            },
+            {
+              "do": "把 $C$ 代回，写出满足初始条件的原函数",
+              "math": "F(x)=\\dfrac{1}{{{a}}}e^{{{a}}x}+{{b}}-\\dfrac{1}{{{a}}}",
+              "why": "代回后得到的是满足初始条件的唯一原函数，而不再是原先那整族函数，这一步才把条件真正消化掉。"
+            },
+            {
+              "do": "令 $x=1$ 得到目标值",
+              "math": "F(1)=\\dfrac{e^{{{a}}}}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}",
+              "why": "题目只问原函数在一点的取值，把 $x=1$ 代入已确定的表达式即可，不需要再做任何积分。"
+            }
+          ],
+          "read": "已知 $F$ 是 $e^{{{a}}x}$ 的一个原函数且 $F(0)={{b}}$，求 $F(1)$。先积出带常数的一般原函数，再用初始条件定出那个常数。",
+          "check": "$F(0)=\\dfrac{1}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}={{b}}$ 与条件相符，且 $F^{\\prime}(x)=e^{{{a}}x}$ 也与题意相符；两个条件同时满足，说明表达式正确。",
+          "answer": "$F(x)=\\dfrac{1}{{{a}}}e^{{{a}}x}+{{b}}-\\dfrac{1}{{{a}}}$，故 $F(1)=\\dfrac{e^{{{a}}}}{{{a}}}+{{b}}-\\dfrac{1}{{{a}}}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "对数型凑微分并求点值",
+        "statement": "设 $F(x)=\\int\\dfrac{x^2}{1+x^3}\\,dx$，且 $F(0)=0$。求 $F(1)$（保留四位小数，参考 $\\ln2\\approx0.6931$）。",
+        "hints": [
+          "提示1 方向：分母 $1+x^3$ 的导数是 $3x^2$，正好与分子 $x^2$ 只差常数 3，这是对数型凑微分：$\\int\\dfrac{g'(x)}{g(x)}dx=\\ln|g(x)|+C$。",
+          "提示2 关键一步：$\\int\\dfrac{x^2}{1+x^3}dx=\\dfrac13\\int\\dfrac{3x^2}{1+x^3}dx=\\dfrac13\\ln|1+x^3|+C$；把那个 $\\dfrac13$ 补上就不会错。",
+          "提示3 完整解答：由 $F(0)=0$ 得 $\\dfrac13\\ln1+C=0$，所以 $C=0$，$F(x)=\\dfrac13\\ln(1+x^3)$。于是 $F(1)=\\dfrac13\\ln2\\approx\\dfrac{0.6931}{3}\\approx0.2310$。检验：对 $\\dfrac13\\ln(1+x^3)$ 求导得 $\\dfrac13\\cdot\\dfrac{3x^2}{1+x^3}=\\dfrac{x^2}{1+x^3}$ ✓。"
+        ],
+        "answer": "$\\int\\dfrac{x^2}{1+x^3}dx=\\dfrac13\\ln|1+x^3|+C$，由 $F(0)=0$ 得 $C=0$，故 $F(1)=\\dfrac13\\ln2\\approx0.2310$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              5
+            ]
+          },
+          "stem": "设 $F(x)=\\int\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}\\,dx$，且 $F(0)=0$。求 $F(1)$（保留四位小数）。",
+          "hints": [
+            "提示1 方向：分母 $1+x^{{{a}}}$ 的导数是 ${{a}}x^{{{a}}-1}$，与分子只差常数 ${{a}}$，用对数型凑微分。",
+            "提示2 关键一步：$\\int\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}dx=\\dfrac{1}{{{a}}}\\int\\dfrac{{{a}}x^{{{a}}-1}}{1+x^{{{a}}}}dx=\\dfrac{1}{{{a}}}\\ln|1+x^{{{a}}}|+C$。",
+            "提示3 完整解答：由 $F(0)=0$ 得 $C=0$，故 $F(1)=\\dfrac{\\ln2}{{{a}}}\\approx\\dfrac{0.6931}{{{a}}}$。检验：把结果求导应回到 $\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}$。"
+          ],
+          "answerTex": "$F(1)=\\dfrac{\\ln2}{{{a}}}$",
+          "answerExpr": "Math.log(2)/a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "求分母的导数，与分子作比较",
+              "math": "\\left(1+x^{{{a}}}\\right)^{\\prime}={{a}}x^{{{a}}-1}",
+              "why": "分子与分母的导数只差一个常数因子 $ {{a}}$，这正是 $\\int g^{\\prime}/g\\,dx=\\ln|g|$ 型结构成立的条件。"
+            },
+            {
+              "do": "补出缺失的常数因子，写成对数型积分",
+              "math": "\\int\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}\\,dx=\\dfrac{1}{{{a}}}\\int\\dfrac{{{a}}x^{{{a}}-1}}{1+x^{{{a}}}}\\,dx",
+              "why": "分子里缺一个 $ {{a}}$，在积分号内外各乘一个 $ {{a}}$ 值不变，补上以后分子正好等于分母的导数。"
+            },
+            {
+              "do": "套用对数型公式积出结果",
+              "math": "\\dfrac{1}{{{a}}}\\ln\\left|1+x^{{{a}}}\\right|+C",
+              "why": "被积式已经是 $g^{\\prime}/g$ 的形式，它的原函数就是 $\\ln|g|$；绝对值保证分母取负值时结果仍然有意义。"
+            },
+            {
+              "do": "用 $F(0)=0$ 定出常数 $C$",
+              "math": "\\dfrac{1}{{{a}}}\\ln 1+C=0\\quad\\Longrightarrow\\quad C=0",
+              "why": "在 $x=0$ 处 $1+x^{{{a}}}=1$，对数为零，所以初始条件直接把常数压成 0，原函数被完全确定。"
+            },
+            {
+              "do": "令 $x=1$ 算出目标值",
+              "math": "F(1)=\\dfrac{1}{{{a}}}\\ln\\left(1+1\\right)=\\dfrac{\\ln 2}{{{a}}}",
+              "why": "把 $x=1$ 代入已确定的原函数，只剩 $\\ln 2$ 这个常数，再除以 $ {{a}}$ 就得到最终结果。"
+            }
+          ],
+          "read": "已知 $F(x)=\\int\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}\\,dx$ 且 $F(0)=0$，求 $F(1)$。分母 $1+x^{{{a}}}$ 的导数正好是 $ {{a}}x^{{{a}}-1}$，属于对数型凑微分。",
+          "check": "对 $\\dfrac{1}{{{a}}}\\ln\\left(1+x^{{{a}}}\\right)$ 求导得 $\\dfrac{1}{{{a}}}\\cdot\\dfrac{{{a}}x^{{{a}}-1}}{1+x^{{{a}}}}=\\dfrac{x^{{{a}}-1}}{1+x^{{{a}}}}$，与被积函数一致，也说明补上的系数没有遗漏。",
+          "answer": "$F(x)=\\dfrac{1}{{{a}}}\\ln\\left(1+x^{{{a}}}\\right)$，故 $F(1)=\\dfrac{\\ln 2}{{{a}}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "忘记加常数 C",
+        "right": "不定积分必须加 C",
+        "why": "不定积分=全体原函数"
+      },
+      {
+        "wrong": "凑微分时漏掉系数",
+        "right": "$xdx=1/2 d(x^2)$，别忘了 1/2",
+        "why": "求导时有系数，凑微分时要除回来"
+      },
+      {
+        "wrong": "对 $\\int 1/x dx$ 忘记绝对值",
+        "right": "$\\int 1/x dx=\\ln |x|+C$",
+        "why": "x 可以是负数"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "10 组基本积分公式是根基，所有复杂积分最终化为基本公式",
+      "凑微分法：把一部分放到 d 后面，凑成 $\\int f(u)du$ 形式",
+      "常用凑微分：$xdx=1/2d(x^2)$、dx/x=d(ln x)、$e^xdx=d(e^x)$"
+    ],
+    "mostForgotten": "$\\int \\tan xdx=-\\ln |\\cos x|+C$；$\\int \\sec ^2xdx=\\tan x+C$",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "基本积分公式",
+        "plain": "倒过来的导数公式"
+      },
+      {
+        "term": "凑微分法",
+        "plain": "复合函数求导逆用"
+      },
+      {
+        "term": "换元",
+        "plain": "引入新变量化简"
+      },
+      {
+        "term": "常数 C",
+        "plain": "不定积分的任意常数"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l09-s02",
+        "why": "下一节是换元法和分部积分法"
+      }
+    ],
+    "crossBook": [],
+    "dependsOn": [
+      "gs-l08-s04"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；公式、例题基于原书文本层提取整理。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "AI补充（按考研数学通用结论撰写，未与原书逐字核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "AI补充典例（非原书例题编号）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书 PDF 为扫描件、文本层 OCR 公式失真，标准定义与公式按考研数学通用结论撰写"
+  }
+}

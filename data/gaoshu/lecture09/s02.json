@@ -1,0 +1,843 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l09-s02",
+  "bookId": "gaoshu",
+  "lectureNo": 9,
+  "sectionNo": "二",
+  "title": "换元法与分部积分法",
+  "nav": {
+    "prev": "gs-l09-s01",
+    "next": "gs-l09-s03"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      233,
+      239
+    ],
+    "pdfPages": [
+      239,
+      245
+    ],
+    "verification": "基于文本层提取"
+  },
+  "oneLiner": "换元法把复杂函数化简；分部积分法把两个函数乘积的积分拆开。",
+  "whyLearn": {
+    "hook": "当被积函数含有根式或反三角函数时，直接积分很难。换元法引入新变量把复杂部分化简。分部积分法像“乘积求导的逆运算”，把两个函数乘积的积分拆开。",
+    "body": "本节是积分计算的核心方法：①换元法（三角代换、根式代换、倒代换、复杂函数代换）；②分部积分法（选 u 原则、推广公式与表格）。掌握这些方法后，大部分积分题都能解。",
+    "lifeExamples": [
+      {
+        "concept": "三角代换",
+        "example": "含 $\\sqrt{a^2-x^2}$ 时，令 $x=a \\sin \\theta$，利用 $\\sin ^2\\theta +\\cos ^2\\theta =1$ 消去根号"
+      },
+      {
+        "concept": "分部积分",
+        "example": "$\\int xe^xdx$，令 $u=x, dv=e^xdx$"
+      },
+      {
+        "concept": "倒代换",
+        "example": "分母次数比分子高两次时，令 x=1/t"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "需要基本积分公式和链式法则。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "三角恒等式",
+        "quiz": "$\\sin ^2\\theta +\\cos ^2\\theta =$？",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "$\\sin 2\\theta$"
+        ],
+        "answer": 1,
+        "explain": "三角代换的核心恒等式。",
+        "ifWrong": "先去复习【补基础·三角恒等式】"
+      },
+      {
+        "id": "P2",
+        "skill": "乘积求导",
+        "quiz": "$(uv)'=$？",
+        "options": [
+          "$u'v'$",
+          "$u'v+uv'$",
+          "$uv'$",
+          "$u'v$"
+        ],
+        "answer": 1,
+        "explain": "分部积分法是乘积求导的逆运算。",
+        "ifWrong": "回看第4讲第一节"
+      },
+      {
+        "id": "P3",
+        "skill": "基本积分公式（分部积分里的 v）",
+        "quiz": "$\\int e^xdx=$？",
+        "options": [
+          "$e^x+C$",
+          "$xe^x+C$",
+          "$e^x/x+C$",
+          "ln x+C"
+        ],
+        "answer": 0,
+        "explain": "$e^x$ 的原函数还是 $e^x$。分部积分法里 v 经常取 $e^x$ 或 sin x、cos x，这些基本积分公式必须能脱口而出。",
+        "ifWrong": "回去复习第9讲第一节（基本积分公式与凑微分法）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "换元法看“含什么根式”；分部积分法看“选哪个当 u”。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "换元法基本思想",
+          "text": "引入新的自变量 u，把原式化简。若被积函数不容易积分（比如含有根式或反三角函数），可以通过换元从 d 后面拿出一部分放到前面来。"
+        },
+        {
+          "topic": "三角代换",
+          "text": "含 $\\sqrt{a^2-x^2}$ 令 $x=a \\sin \\theta$；含 $\\sqrt{a^2+x^2}$ 令 $x=a \\tan \\theta$；含 $\\sqrt{x^2-a^2}$ 令 $x=a \\sec \\theta$。利用三角恒等式消去根号。"
+        },
+        {
+          "topic": "根式代换",
+          "text": "含 $\\sqrt[n]{ax+b}$ 时，令 $\\sqrt[n]{ax+b}=t$，即 $ax+b=t^n$，从而去掉根号。"
+        },
+        {
+          "topic": "倒代换",
+          "text": "分母次数比分子高两次及两次以上时，令 x=1/t。这样分母次数降低，积分更容易。"
+        },
+        {
+          "topic": "分部积分法",
+          "text": "$\\int u dv=uv-\\int v du$。选 u 的原则：微分后会“简单”些的函数取作 u；积分后会“简单”些的函数取作 v。"
+        },
+        {
+          "topic": "分部积分选 u 原则",
+          "text": "①被积函数为 P(x)e^{ax} 时，取 u=P(x)；②被积函数为 P(x)sin ax 或 P(x)cos ax 时，取 u=P(x)；③被积函数为 e^{ax}sin bx 时，两个因子都可取 u；④被积函数为 P(x)ln x、P(x)arcsin x、P(x)arctan x 时，分别取 u=ln x、u=arcsin x、u=arctan x。"
+        },
+        {
+          "topic": "分部积分推广公式",
+          "text": "设 u=u(x) 与 v=v(x) 具有直到第 n+1 阶连续导数，则 $\\int u\\cdot v^{(n+1)}dx=uv^{(n)}-u'v^{(n-1)}+$…$+(-1)^{n+1}\\int u^{(n+1)}\\cdot v dx$。可以用表格法快速计算。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "换元法",
+          "latex": "\\int f(x)\\,dx\\xrightarrow{x=g(u)}\\int f[g(u)]\\,g'(u)\\,du",
+          "symbolExplain": [
+            {
+              "sym": "x=g(u)",
+              "mean": "引入新变量"
+            },
+            {
+              "sym": "g′(u)",
+              "mean": "换元后多出的导数因子"
+            },
+            {
+              "sym": "回代",
+              "mean": "计算结束后用反函数 u=g⁻¹(x) 回代"
+            }
+          ]
+        },
+        {
+          "name": "三角代换",
+          "latex": "\\sqrt{a^2-x^2}\\Rightarrow x=a\\sin\\theta;\\quad \\sqrt{a^2+x^2}\\Rightarrow x=a\\tan\\theta;\\quad \\sqrt{x^2-a^2}\\Rightarrow x=a\\sec\\theta",
+          "symbolExplain": [
+            {
+              "sym": "消根号",
+              "mean": "利用 sin²θ+cos²θ=1 等恒等式"
+            },
+            {
+              "sym": "a>0",
+              "mean": "参数为正"
+            }
+          ]
+        },
+        {
+          "name": "分部积分法",
+          "latex": "\\int u\\,dv = uv - \\int v\\,du",
+          "symbolExplain": [
+            {
+              "sym": "选 u",
+              "mean": "微分后简单者取 u"
+            },
+            {
+              "sym": "选 v",
+              "mean": "积分后简单者取 v"
+            },
+            {
+              "sym": "推广公式",
+              "mean": "∫u·v^{(n+1)}dx=uv^{(n)}−u′v^{(n−1)}+…+(−1)ⁿ⁺¹∫u^{(n+1)}·v dx"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "换元法的条件",
+          "text": "x=g(u) 须是单调可导函数，且不要忘记计算结束后用反函数 $u=g^{-1}(x)$ 回代。"
+        },
+        {
+          "topic": "分部积分推广公式",
+          "text": "设 u=u(x) 与 v=v(x) 具有直到第 n+1 阶连续导数，则 $\\int u\\cdot v^{(n+1)}dx=uv^{(n)}-u'v^{(n-1)}+$…$+(-1)^{n+1}\\int u^{(n+1)}\\cdot v dx$。可用表格法：u 的各阶导数、v 的各阶原函数，左上右下错位相乘，符号相间。"
+        }
+      ],
+      "sourceNote": "与原书一致"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "x=g(u)",
+        "mean": "换元公式",
+        "example": "$x=\\sin \\theta$"
+      },
+      {
+        "sym": "∫u dv=uv−∫v du",
+        "mean": "分部积分公式",
+        "example": "$\\int xe^xdx=xe^x-\\int e^xdx$"
+      },
+      {
+        "sym": "√(a²−x²)",
+        "mean": "三角代换触发条件",
+        "example": "令 $x=a \\sin \\theta$"
+      },
+      {
+        "sym": "u",
+        "mean": "分部积分中要求导的函数",
+        "example": "$u=x, v=e^x$"
+      },
+      {
+        "sym": "v",
+        "mean": "分部积分中要积分的函数",
+        "example": "$v=e^x$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "多道例题（从文本层提取整理）。",
+    "list": [
+      {
+        "no": "例9.2",
+        "bookPage": 235,
+        "statement": "求不定积分 $\\int \\sqrt{a^2-x^2}dx$（a>0）。",
+        "answer": "见步骤",
+        "topic": "三角代换",
+        "breakdown": {
+          "read": "含 $\\sqrt{a^2-x^2}$，触发三角代换。",
+          "idea": "令 $x=a \\sin \\theta$，则 $dx=a \\cos \\theta d\\theta$，$\\sqrt{a^2-x^2}=a \\cos \\theta$。",
+          "steps": [
+            {
+              "do": "令 $x=a \\sin \\theta$",
+              "latex": "x=a\\sin\\theta,\\ dx=a\\cos\\theta\\,d\\theta",
+              "why": "三角代换"
+            },
+            {
+              "do": "代入",
+              "latex": "\\int\\sqrt{a^2-x^2}\\,dx=\\int a\\cos\\theta\\cdot a\\cos\\theta\\,d\\theta=a^2\\int\\cos^2\\theta\\,d\\theta",
+              "why": "化简"
+            },
+            {
+              "do": "用倍角公式",
+              "latex": "a^2\\int\\frac{1+\\cos2\\theta}{2}\\,d\\theta=\\frac{a^2}{2}\\theta+\\frac{a^2}{4}\\sin2\\theta+C",
+              "why": "$\\cos ^2\\theta =(1+cos2\\theta )/2$"
+            },
+            {
+              "do": "回代",
+              "latex": "\\theta=\\arcsin\\frac{x}{a},\\\\ \\sin2\\theta=2\\sin\\theta\\cos\\theta=2\\cdot\\frac{x}{a}\\cdot\\frac{\\sqrt{a^2-x^2}}{a}",
+              "why": "反函数回代"
+            }
+          ],
+          "check": "原书注：这个方法主要适用于求比较困难而化简后“简单”些的情形。",
+          "method": "原书“方法总结”：三角代换消去根号。"
+        }
+      },
+      {
+        "no": "例9.3",
+        "bookPage": 236,
+        "statement": "求不定积分 $\\int x\\cdot \\ln (1+x^2)dx$。",
+        "answer": "见步骤",
+        "topic": "分部积分法",
+        "breakdown": {
+          "read": "被积函数为 P(x)ln x 型，取 $u=\\ln (1+x^2)$。",
+          "idea": "令 $u=\\ln (1+x^2), dv=xdx$，则 $du=2x/(1+x^2)dx, v=x^2/2$。",
+          "steps": [
+            {
+              "do": "设 u, dv",
+              "latex": "u=\\ln(1+x^2),\\ dv=x\\,dx",
+              "why": "选 u 原则：ln 类取 u"
+            },
+            {
+              "do": "求 du, v",
+              "latex": "du=\\frac{2x}{1+x^2}\\,dx,\\ v=\\frac{x^2}{2}",
+              "why": "微分和积分"
+            },
+            {
+              "do": "套公式",
+              "latex": "\\int x\\ln(1+x^2)\\,dx=\\frac{x^2}{2}\\ln(1+x^2)-\\int\\frac{x^2}{2}\\cdot\\frac{2x}{1+x^2}\\,dx",
+              "why": "$\\int u dv=uv-\\int v du$"
+            },
+            {
+              "do": "化简",
+              "latex": "=\\frac{x^2}{2}\\ln(1+x^2)-\\int\\frac{x^3}{1+x^2}\\,dx",
+              "why": "整理"
+            },
+            {
+              "do": "继续积分",
+              "latex": "\\int\\frac{x^3}{1+x^2}\\,dx=\\frac12x^2-\\frac12\\ln(1+x^2)+C",
+              "why": "多项式除法或凑微分"
+            }
+          ],
+          "check": "原书“方法总结”：分部积分法。",
+          "method": "原书“分析”：被积函数为 P(x)ln x 型，取 u=ln x。"
+        }
+      }
+    ]
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节的两件工具分工很明确：被积函数是“两类函数的乘积”就用分部积分；被积函数里藏着根号（或复杂的内层结构）就用换元。拿到题先看有没有根号，再看是不是乘积。",
+    "types": [
+      {
+        "name": "题型 1：分部积分（幂函数乘超越函数）",
+        "pattern": "被积函数是两类不同函数的乘积，其中一类求导会越来越简单（$x^n$、$\\ln x$、$\\arctan x$），另一类容易积分（$e^{ax}$、$\\sin ax$、$\\cos ax$）。典型样子：$xe^x$、$x\\cos x$、$\\ln x$、$x\\ln x$。",
+        "steps": [
+          "第 1 步：按“反、对、幂、指、三”的先后顺序选 $u$（排在前的当 $u$，$\\ln$ 与反三角优先当 $u$）。",
+          "第 2 步：剩下的部分当 $dv$，积出一个原函数 $v$（这里不用加常数）。",
+          "第 3 步：套 $\\int u\\,dv=uv-\\int v\\,du$，注意中间的负号。",
+          "第 4 步：算完补 $C$，并求导验算。"
+        ],
+        "traps": "选反了：把 $x$ 当 $dv$、把 $e^x$ 当 $u$，结果积分越算次数越高；漏写 $uv-\\int v\\,du$ 里的负号；把 $v$ 求错（$dv=\\cos x\\,dx$ 时 $v=\\sin x$，不是 $-\\sin x$）。",
+        "example": "练习 E1、E4"
+      },
+      {
+        "name": "题型 2：三角代换（根号里是常数加减平方）",
+        "pattern": "被积函数里出现 $\\sqrt{a^2-x^2}$、$\\sqrt{a^2+x^2}$、$\\sqrt{x^2-a^2}$（或分母里含这类根式）。看到“常数减平方再开根号”就用 $x=a\\sin\\theta$。",
+        "steps": [
+          "第 1 步：按根号形状选代换：$a^2-x^2$ 用 $x=a\\sin\\theta$；$a^2+x^2$ 用 $x=a\\tan\\theta$；$x^2-a^2$ 用 $x=a\\sec\\theta$。",
+          "第 2 步：算出 $dx$，并把根式化简（$\\sqrt{a^2-a^2\\sin^2\\theta}=a\\cos\\theta$，注意 $\\theta$ 的范围保证非负）。",
+          "第 3 步：化成的三角积分用半角公式或凑微分算出来。",
+          "第 4 步：把 $\\theta$ 回代成 $x$ 的表达式（常用 $\\theta=\\arcsin\\dfrac xa$ 与直角三角形辅助）。"
+        ],
+        "traps": "不回代（答案里留着 $\\theta$）；换元后忘记乘 $dx$ 多出来的因子（$dx=a\\cos\\theta\\,d\\theta$）；化简根式时丢掉 $\\theta$ 范围导致的符号讨论。",
+        "example": "练习 E2、E5"
+      },
+      {
+        "name": "题型 3：循环分部积分（指数乘三角）",
+        "pattern": "被积函数是“指数函数乘三角函数”，例如 $e^x\\sin x$、$e^{2x}\\cos3x$。分部积分两次后会回到原来的积分，就把它当成未知数解出来。",
+        "steps": [
+          "第 1 步：第一次分部积分，$u$ 取三角函数、$dv$ 取指数函数。",
+          "第 2 步：第二次分部积分，$u$ 仍然取三角函数（两次保持同一类，才能回到原积分）。",
+          "第 3 步：出现 $I=\\cdots+kI$ 的形式，移项解出 $I=\\dfrac{\\cdots}{1-k}$。",
+          "第 4 步：补 $C$，并求导检验。"
+        ],
+        "traps": "两次分部积分中途换了 $u$ 的类型（回来的不是原积分，白算）；移项时除以的系数算错（$I$ 前面的系数是 $1+\\dfrac{1}{a^2}$ 这类，别丢项）。",
+        "example": "练习 E6"
+      },
+      {
+        "name": "题型 4：分部积分的推广（表格法，幂次较高）",
+        "pattern": "被积函数是 $x^n$ 乘 $e^{ax}$ 或 $\\sin ax$，且 $n\\ge2$，一次一次分部积分太慢。",
+        "steps": [
+          "第 1 步：把幂函数写在 $u$ 列，连续求导直到 0；把另一个因子写在 $v$ 列，连续积分。",
+          "第 2 步：左上右下错位相乘，符号按“+、−、+、−”交替。",
+          "第 3 步：把各项加起来补 $C$，再用求导验算。"
+        ],
+        "traps": "符号交错的起点记错（第一项是正号）；表格只列到幂函数的某一阶就停手（要一直列到 0）；漏掉最后那一项的符号。",
+        "example": "练习 E3"
+      },
+      {
+        "name": "题型 5：换元与分部积分的配合",
+        "pattern": "被积函数里既有复合结构又有乘积，例如 $x\\ln(1+x^2)$、$x\\sqrt{1+x}$、$\\dfrac{\\ln x}{x}$。",
+        "steps": [
+          "第 1 步：先用凑微分或换元把复合的部分简化（如 $x\\,dx=\\dfrac12d(1+x^2)$）。",
+          "第 2 步：剩下的部分若还是乘积，再用分部积分。",
+          "第 3 步：先换元的理由要写清（换完之后 $\\ln$ 里只剩一个字母，分部积分一次就能收工）。"
+        ],
+        "traps": "该换元却硬做分部（对 $x\\ln(1+x^2)$ 直接分部，$\\ln$ 里还留着一个复合函数，越算越长）；换元后忘记把积分上下限（定积分时）一起换掉。",
+        "example": "例题 例9.3"
+      }
+    ],
+    "closing": "先看有没有根号（有就用三角或根式代换），再看是不是两类函数相乘（是就用分部积分）；$u$ 的顺序按“反对幂指三”，两次分部积分要保持同一类才能回到原积分。",
+    "aiMarked": true
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "分部积分",
+        "statement": "求 $\\int xe^xdx$。",
+        "hints": [
+          "提示1 方向：被积函数是“幂函数×指数函数”的乘积，用分部积分，把幂函数 x 取作 u（求导后变简单）。",
+          "提示2 关键一步：取 $u=x, dv=e^xdx$，则 $du=dx, v=e^x$，代入公式后变成指数函数的简单积分。",
+          "提示3 完整解答：取 $u=x, dv=e^xdx \\Rightarrow du=dx, v=e^x$。$\\int xe^xdx=xe^x-\\int e^xdx=xe^x-e^x+C$。验算：对 $xe^x-e^x$ 求导得 $(e^x+xe^x)-e^x=xe^x$ ✓，所以 $=xe^x-e^x+C$。"
+        ],
+        "answer": "取 $u=x, dv=e^xdx \\Rightarrow du=dx, v=e^x$。$\\int xe^xdx=xe^x-\\int e^xdx=xe^x-e^x+C$。验算：对 $xe^x-e^x$ 求导得 $(e^x+xe^x)-e^x=xe^x$ ✓，所以 $=xe^x-e^x+C$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "用分部积分求 $\\int xe^{{{a}}x}\\,dx$。",
+          "hints": [
+            "提示1 方向：被积函数是「幂函数 $\\times$ 指数函数」，用分部积分：取 $u=x$（求导后降次）、$dv=e^{{{a}}x}dx$。",
+            "提示2 关键一步：$u=x$、$dv=e^{{{a}}x}dx$ ⇒ $du=dx$、$v=\\dfrac{e^{{{a}}x}}{{{a}}}$；代入 $\\int u\\,dv=uv-\\int v\\,du$ 得 $\\dfrac{xe^{{{a}}x}}{{{a}}}-\\dfrac{1}{{{a}}}\\int e^{{{a}}x}dx$。",
+            "提示3 完整解答：$\\int xe^{{{a}}x}dx=\\dfrac{xe^{{{a}}x}}{{{a}}}-\\dfrac{e^{{{a}}x}}{{{a}}^2}+C=e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^2}\\right)+C$。验算：对它求导得 $xe^{{{a}}x}$；取 $C=0$、$x=2$ 得 $F(2)=e^{2\\cdot{{a}}}\\left(\\dfrac{2}{{{a}}}-\\dfrac{1}{{{a}}^2}\\right)$（页面数值即此值）。"
+          ],
+          "answerTex": "$\\int xe^{{{a}}x}\\,dx=e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^2}\\right)+C$",
+          "answerExpr": "Math.exp(2*a)*(2/a-1/(a*a))",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "选定 $u$ 与 $dv$",
+              "math": "u=x,\\qquad dv=e^{{{a}}x}\\,dx",
+              "why": "幂函数 $x$ 求导后变成常数，指数函数积分后还是同类函数，这样选能让第二次积分比原来更简单。"
+            },
+            {
+              "do": "求出 $du$ 与 $v$",
+              "math": "du=dx,\\qquad v=\\dfrac{1}{{{a}}}e^{{{a}}x}",
+              "why": "$v$ 由 $dv$ 积分得到，内层 $ {{a}}x$ 的系数在积分时要取倒数，所以 $v$ 前面出现 $1/a$。"
+            },
+            {
+              "do": "代入分部积分公式",
+              "math": "\\int xe^{{{a}}x}\\,dx=\\dfrac{x}{{{a}}}e^{{{a}}x}-\\dfrac{1}{{{a}}}\\int e^{{{a}}x}\\,dx",
+              "why": "公式是 $\\int u\\,dv=uv-\\int v\\,du$，这里剩下的 $\\int v\\,du$ 已经不含 $x$，只是一个能直接套公式的指数积分。"
+            },
+            {
+              "do": "算出剩余的指数积分并整理成乘积形式",
+              "math": "\\dfrac{x}{{{a}}}e^{{{a}}x}-\\dfrac{1}{{{a}}}\\cdot\\dfrac{1}{{{a}}}e^{{{a}}x}+C=e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^{2}}\\right)+C",
+              "why": "第二次积分又带出一个 $1/a$，两次相乘得到 $1/a^{2}$；提出公因子 $e^{{{a}}x}$ 后答案最紧凑。"
+            }
+          ],
+          "read": "求 $\\int xe^{{{a}}x}\\,dx$。幂函数乘指数函数，用分部积分；关键是把 $x$ 取作 $u$，让它求导后降次。",
+          "check": "对 $e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^{2}}\\right)$ 求导得 $ {{a}}e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^{2}}\\right)+e^{{{a}}x}\\cdot\\dfrac{1}{{{a}}}=e^{{{a}}x}\\left(x-\\dfrac{1}{{{a}}}\\right)+\\dfrac{e^{{{a}}x}}{{{a}}}=xe^{{{a}}x}$，与被积函数一致。",
+          "answer": "$\\displaystyle\\int xe^{{{a}}x}\\,dx=e^{{{a}}x}\\left(\\dfrac{x}{{{a}}}-\\dfrac{1}{{{a}}^{2}}\\right)+C$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "三角代换",
+        "statement": "求 $\\int \\sqrt{1-x^2}dx$。",
+        "hints": [
+          "提示1 方向：被积函数含 $\\sqrt{1-x^2}$，这是“常数减变量平方”再开方的结构，用三角代换 $x=\\sin \\theta$ 把根号化掉。",
+          "提示2 关键一步：令 $x=\\sin \\theta$（$\\theta \\in [-\\pi /2,\\pi /2]$），则 $dx=\\cos \\theta d\\theta$，$\\sqrt{1-x^2}=\\cos \\theta$，原积分变成 $\\int \\cos ^2\\theta d\\theta$。",
+          "提示3 完整解答：令 $x=\\sin \\theta$：$\\int \\sqrt{1-x^2}dx=\\int \\cos ^2\\theta d\\theta =\\int (1+cos2\\theta )/2 d\\theta =\\theta /2+sin2\\theta /4+C$。回代 $\\theta =\\arcsin x$、$sin2\\theta =2sin \\theta \\cos \\theta =2x\\sqrt{1-x^2}$，得 $\\theta /2+sin2\\theta /4=(\\arcsin x)/2+x\\sqrt{1-x^2}/2$，所以 $=1/2(\\arcsin x+x\\sqrt{1-x^2})+C$。"
+        ],
+        "answer": "令 $x=\\sin \\theta$：$\\int \\sqrt{1-x^2}dx=\\int \\cos ^2\\theta d\\theta =\\int (1+cos2\\theta )/2 d\\theta =\\theta /2+sin2\\theta /4+C$。回代 $\\theta =\\arcsin x$、$sin2\\theta =2sin \\theta \\cos \\theta =2x\\sqrt{1-x^2}$，得 $\\theta /2+sin2\\theta /4=(\\arcsin x)/2+x\\sqrt{1-x^2}/2$，所以 $=1/2(\\arcsin x+x\\sqrt{1-x^2})+C$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "用三角代换求 $\\int\\sqrt{{{{a}}}^2-x^2}\\,dx$。",
+          "hints": [
+            "提示1 方向：被积函数里出现 $\\sqrt{{{{a}}}^2-x^2}$，用三角代换 $x={{a}}\\sin\\theta$，根号就能打开。",
+            "提示2 关键一步：$x={{a}}\\sin\\theta$ 时 $dx={{a}}\\cos\\theta\\,d\\theta$、$\\sqrt{{{{a}}}^2-x^2}={{a}}\\cos\\theta$，被积式化为 ${{a}}^2\\cos^2\\theta\\,d\\theta$，再用 $\\cos^2\\theta=\\dfrac{1+\\cos2\\theta}{2}$ 降次。",
+            "提示3 完整解答：$\\int\\sqrt{{{{a}}}^2-x^2}dx={{a}}^2\\left(\\dfrac{\\theta}{2}+\\dfrac{\\sin2\\theta}{4}\\right)+C$；回代 $\\theta=\\arcsin\\dfrac{x}{{{a}}}$、$\\sin2\\theta=\\dfrac{2x\\sqrt{{{{a}}}^2-x^2}}{{{a}}^2}$，整理得 $\\dfrac{{{{a}}}^2}{2}\\arcsin\\dfrac{x}{{{a}}}+\\dfrac{x}{2}\\sqrt{{{{a}}}^2-x^2}+C$。取 $C=0$、$x=1$ 代一下就能核对（页面数值即 $F(1)$）。"
+          ],
+          "answerTex": "$\\int\\sqrt{{{{a}}}^2-x^2}\\,dx=\\dfrac{{{{a}}}^2}{2}\\arcsin\\dfrac{x}{{{a}}}+\\dfrac{x}{2}\\sqrt{{{{a}}}^2-x^2}+C$",
+          "answerExpr": "Math.pow(a,2)/2*Math.asin(1/a)+Math.sqrt(a*a-1)/2",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "作三角代换，写出微分",
+              "math": "x={{a}}\\sin\\theta,\\qquad dx={{a}}\\cos\\theta\\,d\\theta",
+              "why": "换成正弦后 $ {{a}}^{2}-x^{2}$ 变成 $ {{a}}^{2}\\cos^{2}\\theta$，根号可以直接开出来，这是消去平方差的常用手段。"
+            },
+            {
+              "do": "化简根号",
+              "math": "\\sqrt{{{{a}}}^{2}-x^{2}}={{a}}\\cos\\theta",
+              "why": "因为 $ {{a}}^{2}-{{a}}^{2}\\sin^{2}\\theta={{a}}^{2}\\cos^{2}\\theta$，而在 $\\theta\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]$ 上余弦非负，开方不必加绝对值。"
+            },
+            {
+              "do": "把原积分化成关于 $\\theta$ 的余弦平方积分",
+              "math": "\\int\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx={{a}}^{2}\\int\\cos^{2}\\theta\\,d\\theta",
+              "why": "根号换成 $ {{a}}\\cos\\theta$、$dx$ 换成 $ {{a}}\\cos\\theta\\,d\\theta$，两个因子相乘得到 $ {{a}}^{2}\\cos^{2}\\theta$，常数 $ {{a}}^{2}$ 提到积分号外。"
+            },
+            {
+              "do": "用半角公式把平方降成一次",
+              "math": "\\cos^{2}\\theta=\\dfrac{1+\\cos 2\\theta}{2}\\quad\\Longrightarrow\\quad\\int\\cos^{2}\\theta\\,d\\theta=\\dfrac{\\theta}{2}+\\dfrac{\\sin 2\\theta}{4}+C",
+              "why": "平方项没有现成的基本公式，降成一次余弦之后每一项都能直接积分，这是三角积分最常用的处理。"
+            },
+            {
+              "do": "用二倍角把 $\\sin 2\\theta$ 换成 $x$ 的代数式",
+              "math": "\\sin 2\\theta=2\\sin\\theta\\cos\\theta=2\\cdot\\dfrac{x}{{{a}}}\\cdot\\dfrac{\\sqrt{{{{a}}}^{2}-x^{2}}}{{{a}}}",
+              "why": "回代时不能留下 $\\theta$ 的三角函数值，用 $\\sin\\theta=x/{{a}}$ 与 $\\cos\\theta=\\sqrt{{{{a}}}^{2}-x^{2}}/{{a}}$ 把二倍角全部代数化。"
+            },
+            {
+              "do": "合并系数写出最终答案",
+              "math": "\\dfrac{{{{a}}}^{2}}{2}\\arcsin\\dfrac{x}{{{a}}}+\\dfrac{x}{2}\\sqrt{{{{a}}}^{2}-x^{2}}+C",
+              "why": "把 $ {{a}}^{2}$ 乘进括号：反正弦项系数成 $ {{a}}^{2}/2$；正弦二倍角项里两个 $ {{a}}$ 相消，只剩下 $x/2$。"
+            }
+          ],
+          "read": "求 $\\int\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx$。根号里是常数平方减变量平方，用三角代换 $x={{a}}\\sin\\theta$ 把根号打开。",
+          "check": "分别求导再相加：$\\left(\\dfrac{{{{a}}}^{2}}{2}\\arcsin\\dfrac{x}{{{a}}}\\right)^{\\prime}=\\dfrac{{{{a}}}^{2}}{2\\sqrt{{{{a}}}^{2}-x^{2}}}$，而 $\\left(\\dfrac{x}{2}\\sqrt{{{{a}}}^{2}-x^{2}}\\right)^{\\prime}=\\dfrac{1}{2}\\sqrt{{{{a}}}^{2}-x^{2}}-\\dfrac{x^{2}}{2\\sqrt{{{{a}}}^{2}-x^{2}}}$，两项相加并把分子合并成 $ {{a}}^{2}-x^{2}$ 后，正好剩 $\\sqrt{{{{a}}}^{2}-x^{2}}$。",
+          "answer": "$\\displaystyle\\int\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx=\\dfrac{{{{a}}}^{2}}{2}\\arcsin\\dfrac{x}{{{a}}}+\\dfrac{x}{2}\\sqrt{{{{a}}}^{2}-x^{2}}+C$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "进阶",
+        "topic": "分部积分推广",
+        "statement": "求 $\\int x^3e^xdx$。",
+        "hints": [
+          "提示1 方向：幂函数×指数函数，用分部积分的推广（表格法）：$u=x^3$ 这一列连续求导直到 0，$v=e^x$ 这一列连续积分，符号 $+ - + -$ 交替。",
+          "提示2 关键一步：表格里 u 的一列为 $x^3\\to 3x^2\\to 6x\\to 6\\to 0$，v 的一列为 $e^x\\to e^x\\to e^x\\to e^x\\to e^x$，左上右下错位相乘、符号相间。",
+          "提示3 完整解答：取 $u=x^3, dv=e^xdx$，用推广公式（表格法）得 $=x^3e^x-3x^2e^x+6xe^x-6e^x+C$。验算：求导得 $(x^3+3x^2)e^x-(3x^2+6x)e^x+(6x+6)e^x-6e^x=x^3e^x$ ✓。"
+        ],
+        "answer": "取 $u=x^3, dv=e^xdx$，用推广公式（表格法）得 $=x^3e^x-3x^2e^x+6xe^x-6e^x+C$。验算：求导得 $(x^3+3x^2)e^x-(3x^2+6x)e^x+(6x+6)e^x-6e^x=x^3e^x$ ✓。",
+        "variants": {
+          "params": {
+            "c": [
+              1,
+              3
+            ]
+          },
+          "stem": "求不定积分 $\\int {{c}}x^3e^x\\,dx$。",
+          "hints": [
+            "提示1 方向：被积函数是「幂函数 $\\times$ 指数函数」，用分部积分（表格法）：$u=x^3$ 每求一次导就降一次，$dv=e^xdx$ 积分后不变。",
+            "提示2 关键一步：连续用三次分部积分（或直接列表格）得 $\\int x^3e^xdx=e^x\\left(x^3-3x^2+6x-6\\right)+C$；常数系数 ${{c}}$ 一直可以提到积分号外。",
+            "提示3 完整解答：$\\int {{c}}x^3e^xdx={{c}}\\int x^3e^xdx={{c}}e^x\\left(x^3-3x^2+6x-6\\right)+C$。验算：求导后交叉项抵消，正好回到 ${{c}}x^3e^x$；取 $C=0$、$x=1$ 得 $F(1)=-2\\cdot{{c}}e$（页面数值即此值）。"
+          ],
+          "answerTex": "$\\int {{c}}x^3e^x\\,dx={{c}}e^x\\left(x^3-3x^2+6x-6\\right)+C$",
+          "answerExpr": "-2*Math.E*c",
+          "answerNote": "核对用（取 C=0、代入提示 3 指明的点）"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "先把常数 $ {{c}}$ 提到积分号外",
+              "math": "\\int {{c}}x^{3}e^{x}\\,dx={{c}}\\int x^{3}e^{x}\\,dx",
+              "why": "常数不影响分部积分中 $u$ 与 $dv$ 的选择，先提出来可以避免后面每一步都拖着一个系数。"
+            },
+            {
+              "do": "列出 $u$ 这一列的逐次求导",
+              "math": "u:\\ x^{3}\\ \\to\\ 3x^{2}\\ \\to\\ 6x\\ \\to\\ 6\\ \\to\\ 0",
+              "why": "对幂函数反复求导最终一定归零，列到 0 就知道表格要写几行，这一题是四行相乘项。"
+            },
+            {
+              "do": "列出 $v$ 这一列的逐次积分",
+              "math": "v:\\ e^{x}\\ \\to\\ e^{x}\\ \\to\\ e^{x}\\ \\to\\ e^{x}",
+              "why": "$e^{x}$ 积分后保持不变，所以 $v$ 这一列每次都是 $e^{x}$，不会引入新的函数形式。"
+            },
+            {
+              "do": "按左上右下错位相乘、符号正负交替写出原函数",
+              "math": "\\int x^{3}e^{x}\\,dx=x^{3}e^{x}-3x^{2}e^{x}+6xe^{x}-6e^{x}+C",
+              "why": "表格法每一项是 $u$ 的第 $k$ 次导数乘 $v$ 的第 $k$ 次积分，符号交替来自分部积分公式每用一次就出现的那个负号。"
+            },
+            {
+              "do": "提出公因子并把常数乘回去",
+              "math": "{{c}}e^{x}\\left(x^{3}-3x^{2}+6x-6\\right)+C",
+              "why": "提公因子只是整理形式、便于求导验算；系数 $ {{c}}$ 与括号整体相乘，在验算时它保持不变。"
+            }
+          ],
+          "read": "求 $\\int {{c}}x^{3}e^{x}dx$。幂函数乘指数函数，用分部积分的表格法：$x^{3}$ 每求一次导就降一次，$e^{x}$ 积分后不变，符号正负交替。",
+          "check": "对括号内的式子求导得 $3x^{2}-6x+6$，再加上括号本身 $x^{3}-3x^{2}+6x-6$，两者相加恰为 $x^{3}$，乘上 $e^{x}$ 与 $ {{c}}$ 就回到被积函数。",
+          "answer": "$\\displaystyle\\int {{c}}x^{3}e^{x}\\,dx={{c}}e^{x}\\left(x^{3}-3x^{2}+6x-6\\right)+C$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "入门",
+        "topic": "分部积分（幂函数乘三角函数）的定积分",
+        "statement": "求 $\\int_0^{\\pi/2}x\\cos x\\,dx$。",
+        "hints": [
+          "提示1 方向：被积函数是“幂函数乘三角函数”，用分部积分，把幂函数 $x$ 取作 $u$（求导后变简单），三角函数部分留作 $dv$。",
+          "提示2 关键一步：取 $u=x$、$dv=\\cos x\\,dx$，则 $du=dx$、$v=\\sin x$，于是 $\\int x\\cos x\\,dx=x\\sin x-\\int\\sin x\\,dx=x\\sin x+\\cos x+C$。",
+          "提示3 完整解答：代入上下限：$\\left[x\\sin x+\\cos x\\right]_0^{\\pi/2}=\\left(\\dfrac{\\pi}{2}\\times1+0\\right)-(0+1)=\\dfrac{\\pi}{2}-1\\approx0.5708$。检验：对被积函数求原函数后再求导，得 $\\cos x-x\\sin x$ 的反向运算正确，且结果为正、量级小于 1，合理。"
+        ],
+        "answer": "$\\int x\\cos x\\,dx=x\\sin x+\\cos x+C$，故 $\\int_0^{\\pi/2}x\\cos x\\,dx=\\left[x\\sin x+\\cos x\\right]_0^{\\pi/2}=\\dfrac{\\pi}{2}-1\\approx0.5708$。",
+        "variants": {
+          "params": {
+            "k": [
+              1,
+              3
+            ]
+          },
+          "stem": "求 $\\int_0^{{{k}}\\pi/2}x\\cos x\\,dx$。",
+          "hints": [
+            "提示1 方向：幂函数乘三角函数，分部积分，取 $u=x$、$dv=\\cos x\\,dx$。",
+            "提示2 关键一步：原函数是 $x\\sin x+\\cos x$（因为 $\\int x\\cos x\\,dx=x\\sin x+\\cos x+C$）。",
+            "提示3 完整解答：$\\int_0^{{{k}}\\pi/2}x\\cos x\\,dx=\\dfrac{{{k}}\\pi}{2}\\sin\\dfrac{{{k}}\\pi}{2}+\\cos\\dfrac{{{k}}\\pi}{2}-1$。注意 $k$ 为偶数时 $\\sin\\dfrac{{{k}}\\pi}{2}=0$、$\\cos\\dfrac{{{k}}\\pi}{2}=\\pm1$，结果可能是负数，这很正常——定积分的值可正可负。"
+          ],
+          "answerTex": "$\\int_0^{{{k}}\\pi/2}x\\cos x\\,dx={{k}}\\dfrac{\\pi}{2}\\sin\\dfrac{{{k}}\\pi}{2}+\\cos\\dfrac{{{k}}\\pi}{2}-1$",
+          "answerExpr": "k*Math.PI/2*Math.sin(k*Math.PI/2) + Math.cos(k*Math.PI/2) - 1"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "选定 $u$ 与 $dv$，求出 $du$、$v$",
+              "math": "u=x,\\quad dv=\\cos x\\,dx\\quad\\Longrightarrow\\quad du=dx,\\quad v=\\sin x",
+              "why": "$x$ 求导降成常数，$\\cos x$ 积分成 $\\sin x$ 仍是三角函数，于是第二次积分变成 $\\int\\sin x\\,dx$，可以立刻写出。"
+            },
+            {
+              "do": "代入公式，在不定积分层面算完",
+              "math": "\\int x\\cos x\\,dx=x\\sin x-\\int\\sin x\\,dx=x\\sin x+\\cos x+C",
+              "why": "分部积分后剩下的 $\\int\\sin x\\,dx$ 前面带负号，而 $\\sin x$ 的原函数是 $-\\cos x$，两个负号相消变成加号。"
+            },
+            {
+              "do": "写出牛顿-莱布尼茨公式的形式",
+              "math": "\\left[x\\sin x+\\cos x\\right]_{0}^{{{k}}\\pi/2}",
+              "why": "定积分等于原函数在上限的值减去下限的值；常数 $C$ 在相减时抵消，所以这里不必写。"
+            },
+            {
+              "do": "分别算上限处与下限处的取值",
+              "math": "\\dfrac{{{k}}\\pi}{2}\\sin\\dfrac{{{k}}\\pi}{2}+\\cos\\dfrac{{{k}}\\pi}{2}-\\left(0\\cdot\\sin 0+\\cos 0\\right)",
+              "why": "上限处第一项要保留 $x$ 的因子；下限处 $x=0$ 使第一项消失、$\\cos 0=1$，所以要分开写清楚。"
+            },
+            {
+              "do": "化简常数项得到结果",
+              "math": "{{k}}\\dfrac{\\pi}{2}\\sin\\dfrac{{{k}}\\pi}{2}+\\cos\\dfrac{{{k}}\\pi}{2}-1",
+              "why": "下限贡献的 1 被减去，成为常数项 $-1$；其余项保留三角函数，用来体现结果会随 $ {{k}}$ 的奇偶而变号。"
+            }
+          ],
+          "read": "求 $\\int_{0}^{{{k}}\\pi/2}x\\cos x\\,dx$。幂函数乘三角函数的定积分，用分部积分取 $u=x$、$dv=\\cos x\\,dx$，再把上下限代进原函数。",
+          "check": "结果中的因子 $\\sin\\dfrac{{{k}}\\pi}{2}$ 在 $ {{k}}$ 为偶数时取 0，此时积分值只剩 $\\cos\\dfrac{{{k}}\\pi}{2}-1$，可能为负；这与 $\\cos x$ 在区间后半段变号、被积函数出现负值的图形一致。",
+          "answer": "$\\displaystyle\\int_{0}^{{{k}}\\pi/2}x\\cos x\\,dx={{k}}\\dfrac{\\pi}{2}\\sin\\dfrac{{{k}}\\pi}{2}+\\cos\\dfrac{{{k}}\\pi}{2}-1$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "三角代换的定积分（四分之一圆面积）",
+        "statement": "求 $\\int_0^{1}\\sqrt{1-x^2}\\,dx$。",
+        "hints": [
+          "提示1 方向：被积函数含 $\\sqrt{1-x^2}$（常数减平方再开根号），用三角代换 $x=\\sin\\theta$，并把上下限一起换成 $\\theta$ 的范围。",
+          "提示2 关键一步：$x=\\sin\\theta$（$0\\le\\theta\\le\\dfrac{\\pi}{2}$）时 $dx=\\cos\\theta\\,d\\theta$、$\\sqrt{1-x^2}=\\cos\\theta$（此范围内 $\\cos\\theta\\ge0$，不用加绝对值），所以原积分变成 $\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta$。",
+          "提示3 完整解答：$\\cos^2\\theta=\\dfrac{1+\\cos2\\theta}{2}$，故 $\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\dfrac12\\left[\\theta+\\dfrac{\\sin2\\theta}{2}\\right]_0^{\\pi/2}=\\dfrac12\\times\\dfrac{\\pi}{2}=\\dfrac{\\pi}{4}\\approx0.7854$。几何检验：这个积分就是单位圆在第一象限的面积（半径 1 的四分之一圆），$\\dfrac{\\pi}{4}$ 完全吻合。"
+        ],
+        "answer": "令 $x=\\sin\\theta$，原积分 $=\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\dfrac{\\pi}{4}\\approx0.7854$。几何上它正是单位圆第一象限的面积。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "求 $\\int_0^{{{a}}}\\sqrt{{{{a}}}^2-x^2}\\,dx$。",
+          "hints": [
+            "提示1 方向：根号里是 ${{a}}^2-x^2$，令 $x={{a}}\\sin\\theta$，上下限从 $0$ 到 $\\dfrac{\\pi}{2}$。",
+            "提示2 关键一步：$dx={{a}}\\cos\\theta\\,d\\theta$、$\\sqrt{{{{a}}}^2-x^2}={{a}}\\cos\\theta$，所以积分 $={{{a}}}^2\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta$。",
+            "提示3 完整解答：$\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta=\\dfrac{\\pi}{4}$，故原积分 $=\\dfrac{\\pi{{{a}}}^2}{4}$。几何检验：这是半径 ${{a}}$ 的四分之一圆面积。"
+          ],
+          "answerTex": "$\\int_0^{{{a}}}\\sqrt{{{{a}}}^2-x^2}\\,dx=\\dfrac{\\pi{{{a}}}^2}{4}$",
+          "answerExpr": "Math.PI*a*a/4"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "作代换，并同步换掉上下限",
+              "math": "x={{a}}\\sin\\theta,\\qquad x=0\\Rightarrow\\theta=0,\\quad x={{a}}\\Rightarrow\\theta=\\dfrac{\\pi}{2}",
+              "why": "定积分换元必须把上下限一起换成新变量，否则最后仍然拿 $x$ 的范围去代 $\\theta$ 的值，这是最常见的错误。"
+            },
+            {
+              "do": "化简微分与根号",
+              "math": "dx={{a}}\\cos\\theta\\,d\\theta,\\qquad\\sqrt{{{{a}}}^{2}-x^{2}}={{a}}\\cos\\theta",
+              "why": "代换把根号化成 $ {{a}}\\cos\\theta$，而在 $0$ 到 $\\dfrac{\\pi}{2}$ 上余弦非负，开方不需要加绝对值。"
+            },
+            {
+              "do": "写出换元后的定积分",
+              "math": "\\int_{0}^{\\pi/2}{{a}}^{2}\\cos^{2}\\theta\\,d\\theta",
+              "why": "两个 $ {{a}}\\cos\\theta$ 相乘得到 $ {{a}}^{2}\\cos^{2}\\theta$，常数 $ {{a}}^{2}$ 可以提到积分号外。"
+            },
+            {
+              "do": "用半角公式降低次数",
+              "math": "{{a}}^{2}\\int_{0}^{\\pi/2}\\dfrac{1+\\cos 2\\theta}{2}\\,d\\theta",
+              "why": "余弦平方没有直接公式，降成一次余弦之后每一项都能套基本积分公式。"
+            },
+            {
+              "do": "逐项积分并代入上下限",
+              "math": "\\dfrac{{{{a}}}^{2}}{2}\\left[\\theta+\\dfrac{\\sin 2\\theta}{2}\\right]_{0}^{\\pi/2}=\\dfrac{{{{a}}}^{2}}{2}\\cdot\\dfrac{\\pi}{2}",
+              "why": "上限 $\\theta=\\dfrac{\\pi}{2}$ 时 $\\sin\\pi=0$，下限 $\\theta=0$ 处两项都是 0，所以只剩下 $\\dfrac{\\pi}{2}$ 这一项。"
+            },
+            {
+              "do": "整理结果，并与几何面积对照",
+              "math": "\\int_{0}^{{{a}}}\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx=\\dfrac{\\pi{{a}}^{2}}{4}",
+              "why": "半径为 $ {{a}}$ 的整圆面积是 $\\pi{{a}}^{2}$，第一象限那一块正好是它的四分之一，代数结果与几何完全吻合。"
+            }
+          ],
+          "read": "求 $\\int_{0}^{{{a}}}\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx$。这是半径为 $ {{a}}$ 的四分之一圆面积，也可以用三角代换 $x={{a}}\\sin\\theta$ 严格算出来。",
+          "check": "被积函数在 $[0,{{a}}]$ 上从 $ {{a}}$ 单调降到 0，积分必然小于 $ {{a}}\\cdot{{a}}={{a}}^{2}$；而 $\\dfrac{\\pi{{a}}^{2}}{4}$ 的系数 $\\dfrac{\\pi}{4}$ 小于 1，所以它也小于 $ {{a}}^{2}$，量级合理。",
+          "answer": "$\\displaystyle\\int_{0}^{{{a}}}\\sqrt{{{{a}}}^{2}-x^{2}}\\,dx=\\dfrac{\\pi{{a}}^{2}}{4}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "循环分部积分（指数乘三角）",
+        "statement": "求 $\\int_0^{\\pi}e^{x}\\sin x\\,dx$（参考 $e^{\\pi}\\approx23.140693$，结果保留四位小数）。",
+        "hints": [
+          "提示1 方向：被积函数是“指数乘三角”，分部积分两次后会重新出现原来的积分，把它当一个未知数解方程。",
+          "提示2 关键一步：记 $I=\\int_0^{\\pi}e^{x}\\sin x\\,dx$。第一次取 $u=\\sin x$、$dv=e^{x}dx$，得 $I=\\left[e^{x}\\sin x\\right]_0^{\\pi}-\\int_0^{\\pi}e^{x}\\cos x\\,dx=0-J$，其中 $J=\\int_0^{\\pi}e^{x}\\cos x\\,dx$；第二次对 $J$ 取 $u=\\cos x$、$dv=e^{x}dx$，得 $J=\\left[e^{x}\\cos x\\right]_0^{\\pi}+\\int_0^{\\pi}e^{x}\\sin x\\,dx=-e^{\\pi}-1+I$。",
+          "提示3 完整解答：把 $J$ 代回：$I=-(-e^{\\pi}-1+I)=e^{\\pi}+1-I$，所以 $2I=e^{\\pi}+1$，$I=\\dfrac{e^{\\pi}+1}{2}\\approx\\dfrac{23.140693+1}{2}=12.0703465\\approx12.0703$。检验：$e^{x}\\sin x$ 在 $[0,\\pi]$ 上非负，积分必为正；这个值也比 $\\int_0^{\\pi}e^{x}dx=e^{\\pi}-1\\approx22.14$ 小，合理。"
+        ],
+        "answer": "两次分部积分得 $I=e^{\\pi}+1-I$，故 $I=\\dfrac{e^{\\pi}+1}{2}\\approx12.0703$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "求 $\\int_0^{\\pi}e^{{{a}}x}\\sin x\\,dx$。",
+          "hints": [
+            "提示1 方向：指数乘三角，分部积分两次回到原积分，注意 $v$ 会带出系数 $\\dfrac{1}{{{a}}}$。",
+            "提示2 关键一步：记 $I=\\int_0^{\\pi}e^{{{a}}x}\\sin x\\,dx$，两次分部积分后得 $I=\\dfrac{e^{{{a}}\\pi}+1}{{{a}}^2}-\\dfrac{I}{{{{a}}}^2}$。",
+            "提示3 完整解答：移项得 $I\\left(1+\\dfrac{1}{{{{a}}}^2}\\right)=\\dfrac{e^{{{a}}\\pi}+1}{{{{a}}}^2}$，所以 $I=\\dfrac{e^{{{a}}\\pi}+1}{{{{a}}}^2+1}$。检验：$a$ 越大指数增长越快，积分值也越大。"
+          ],
+          "answerTex": "$\\int_0^{\\pi}e^{{{a}}x}\\sin x\\,dx=\\dfrac{e^{{{a}}\\pi}+1}{{{{a}}}^2+1}$",
+          "answerExpr": "(Math.exp(a*Math.PI)+1)/(a*a+1)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "作万能代换，写出三个替换式",
+              "math": "t=\\tan\\dfrac{x}{2},\\qquad\\cos x=\\dfrac{1-t^{2}}{1+t^{2}},\\qquad dx=\\dfrac{2\\,dt}{1+t^{2}}",
+              "why": "万能代换用同一个有理变量 $t$ 同时表示 $\\sin x$、$\\cos x$ 与 $dx$，三角有理式就整体变成有理函数。"
+            },
+            {
+              "do": "把上下限一并换成 $t$ 的范围",
+              "math": "x=0\\Rightarrow t=0,\\qquad x=\\dfrac{\\pi}{2}\\Rightarrow t=\\tan\\dfrac{\\pi}{4}=1",
+              "why": "换元后积分变量已经变成 $t$，必须用 $t$ 的范围，否则代入的数值与原函数不匹配。"
+            },
+            {
+              "do": "把分母通分化简",
+              "math": "{{a}}+\\dfrac{1-t^{2}}{1+t^{2}}=\\dfrac{\\left({{a}}+1\\right)+\\left({{a}}-1\\right)t^{2}}{1+t^{2}}",
+              "why": "分母化成同一个分式后，与 $dx$ 里的 $1+t^{2}$ 正好约掉，被积式才变成最简的有理式。"
+            },
+            {
+              "do": "写出约分后的定积分",
+              "math": "\\int_{0}^{1}\\dfrac{2\\,dt}{\\left({{a}}+1\\right)+\\left({{a}}-1\\right)t^{2}}",
+              "why": "$1+t^{2}$ 被约掉，分子只剩 $dx$ 带来的 2，结构上已经是「常数加常数乘 $t^{2}$」的反正切型。"
+            },
+            {
+              "do": "提常数，套反正切公式",
+              "math": "\\dfrac{2}{{{a}}-1}\\int_{0}^{1}\\dfrac{dt}{\\dfrac{{{a}}+1}{{{a}}-1}+t^{2}}=\\dfrac{2}{\\sqrt{{{{a}}}^{2}-1}}\\left[\\arctan\\dfrac{t}{\\sqrt{\\dfrac{{{a}}+1}{{{a}}-1}}}\\right]_{0}^{1}",
+              "why": "提出 $ {{a}}-1$ 后剩下 $\\int dt/(T^{2}+t^{2})$ 的标准形式，原函数是 $\\arctan(t/T)$ 再乘 $1/T$，两个系数合并正好是 $2/\\sqrt{{{{a}}}^{2}-1}$。"
+            },
+            {
+              "do": "代入上下限并有理化，得到题目要求的形式",
+              "math": "\\dfrac{2}{\\sqrt{{{{a}}}^{2}-1}}\\arctan\\sqrt{\\dfrac{{{a}}-1}{{{a}}+1}}",
+              "why": "$t=0$ 时反正切为 0；$t=1$ 时把 $1\\big/\\sqrt{\\dfrac{{{a}}+1}{{{a}}-1}}$ 的分子分母颠倒，就得到 $\\sqrt{\\dfrac{{{a}}-1}{{{a}}+1}}$。"
+            }
+          ],
+          "read": "求 $\\int_{0}^{\\pi/2}\\dfrac{dx}{{{a}}+\\cos x}$。分母含 $\\cos x$ 又凑不出微分，改用万能代换 $t=\\tan\\dfrac{x}{2}$ 把它化成有理函数的积分。",
+          "check": "被积函数介于 $\\dfrac{1}{{{a}}+1}$ 与 $\\dfrac{1}{{{a}}}$ 之间，乘以区间长 $\\dfrac{\\pi}{2}$，结果必然落在 $\\dfrac{\\pi}{2({{a}}+1)}$ 与 $\\dfrac{\\pi}{2\\cdot{{a}}}$ 之间；反正切给出的值也落在这个范围内。",
+          "answer": "$\\displaystyle\\int_{0}^{\\pi/2}\\dfrac{dx}{{{a}}+\\cos x}=\\dfrac{2}{\\sqrt{{{{a}}}^{2}-1}}\\arctan\\sqrt{\\dfrac{{{a}}-1}{{{a}}+1}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "换元后忘记回代",
+        "right": "计算结束后用反函数回代",
+        "why": "结果必须是原变量 x 的函数"
+      },
+      {
+        "wrong": "分部积分选 u 选错",
+        "right": "微分后简单者取 u，积分后简单者取 v",
+        "why": "选错会导致循环积分"
+      },
+      {
+        "wrong": "忘记换元后多出的导数因子",
+        "right": "$\\int f[g(u)]g'(u)du$",
+        "why": "$dx=g'(u)du$ 不可漏"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "换元法：三角代换（$\\sqrt{a^2-x^2}\\to x=a \\sin \\theta$）、根式代换、倒代换",
+      "分部积分法：$\\int u dv=uv-\\int v du$；选 u 原则：微分后简单者取 u",
+      "分部积分推广公式：表格法快速计算高阶导数情形"
+    ],
+    "mostForgotten": "换元后必须回代；分部积分选 u 原则",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "换元法",
+        "plain": "引入新变量化简积分"
+      },
+      {
+        "term": "三角代换",
+        "plain": "用三角函数消根号"
+      },
+      {
+        "term": "倒代换",
+        "plain": "令 x=1/t 化简高次分母"
+      },
+      {
+        "term": "分部积分法",
+        "plain": "$\\int u dv=uv-\\int v du$"
+      },
+      {
+        "term": "选 u 原则",
+        "plain": "微分后简单者取 u"
+      },
+      {
+        "term": "表格法",
+        "plain": "分部积分推广公式的速算方法"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l09-s03",
+        "why": "下一节是有理函数与定积分计算"
+      }
+    ],
+    "crossBook": [],
+    "dependsOn": [
+      "gs-l09-s01"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；公式、例题基于原书文本层提取整理。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "AI补充（按考研数学通用结论撰写，未与原书逐字核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "AI补充典例（非原书例题编号）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书 PDF 为扫描件、文本层 OCR 公式失真，标准定义与公式按考研数学通用结论撰写"
+  }
+}

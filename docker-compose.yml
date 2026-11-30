@@ -1,0 +1,18 @@
+services:
+  hoshishio:
+    build: .
+    container_name: hoshishio
+    restart: unless-stopped
+    ports:
+      # 默认只绑定本机，请在前面放 Caddy/Nginx 做 HTTPS 反代；
+      # 不要在公网直接暴露 3000，否则 BYOK Key 会走明文 HTTP。
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - server/.env
+    environment:
+      - HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,578 @@
+/* v9 · 学习链路：知识点学习 #/kp、随堂练习 #/practice、今日复习 #/review、错题复习 #/wrongs
+   负责人：子智能体 C。所有规则限定在 body[data-page] 之下，不影响其他页面。
+   断点：手机 ≤860 · 平板 861–1024 · 桌面 ≥1025。颜色与间距只用 base.css / theme.css 的令牌。 */
+
+/* ---------- 0. 公共：UI 标题与数字不用 Times 衬线 ---------- */
+body[data-page="kp"] h1,
+body[data-page="practice"] h1,
+body[data-page="review"] h1,
+body[data-page="wrongs"] h1,
+body[data-page="kp"] .kp-side-card b,
+body[data-page="kp"] .toc-idx,
+body[data-page="practice"] .pm-cell b,
+body[data-page="review"] .rv-stat b,
+body[data-page="review"] .rv-goal-pct,
+body[data-page="review"] .rv-end-stat b,
+body[data-page="wrongs"] .wr-stat b,
+body[data-page="wrongs"] .wr-seg-n,
+body[data-page="wrongs"] .wr-streak-count {
+  font-family: var(--font-cn);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 1. 知识点学习 #/kp ---------- */
+/* 学习页与底部五栏互斥：只保留 [目录] [这步没看懂] [下一节] 52px 工具条 */
+body[data-page="kp"] .tabbar { display: none !important; }
+/* PC ≥1025：左 260px 粘性目录（默认只展开当前讲）+ 右侧 760px 阅读卡 */
+body[data-page="kp"] .kp-toc-btn { display: none; }
+body[data-page="kp"] .kp-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 32px; }
+body[data-page="kp"] .kp-toc {
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  min-width: 0;
+}
+body[data-page="kp"] .kp-body {
+  max-width: 760px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  font-size: 16px;
+  line-height: 1.85;
+}
+body[data-page="kp"] .kp-title-row {
+  align-items: flex-start;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+body[data-page="kp"] .kp-title-row > div:first-child { min-width: 0; flex: 1 1 300px; }
+body[data-page="kp"] .kp-title-row h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+body[data-page="kp"] .kp-title-actions { flex-shrink: 0; gap: 8px; }
+body[data-page="kp"] .kp-title-actions .btn,
+body[data-page="kp"] .kp-title-actions .ask-btn { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* 正文：16px / 1.85，段距 16px，最后一段不留底边距 */
+body[data-page="kp"] .kp-body { overflow-wrap: anywhere; word-break: break-word; }
+body[data-page="kp"] .kp-body p,
+body[data-page="kp"] .kp-body .def-line {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: .02em;
+}
+body[data-page="kp"] .kp-body p:last-child,
+body[data-page="kp"] .kp-body .def-line:last-child { margin-bottom: 0; }
+/* 兜底：阅读卡最后一项仍留 8px，滚动到底时不会贴住卡片下边框 */
+body[data-page="kp"] .kp-body > :last-child { margin-bottom: 8px; }
+body[data-page="kp"] .kp-body .block { margin: 28px 0; }
+body[data-page="kp"] .kp-body .block > h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.4;
+  min-width: 0;
+}
+body[data-page="kp"] .kp-body .block > h3 .ask-btn { flex-shrink: 0; margin-left: auto; }
+
+/* 段落标题：标题独占剩余宽度，「这段没懂」固定 30px 高、不挤占标题 */
+body[data-page="kp"] .deep-section { margin: 0 0 28px; }
+body[data-page="kp"] .deep-section + .deep-section { padding-top: 24px; border-top: 1px dashed var(--border-subtle); }
+body[data-page="kp"] .deep-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.45;
+  min-width: 0;
+}
+body[data-page="kp"] .deep-h > span:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+body[data-page="kp"] .deep-h .deep-num { flex: none; }
+body[data-page="kp"] .deep-h .ask-btn { flex-shrink: 0; margin-left: auto; }
+body[data-page="kp"] .ask-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+body[data-page="kp"] .ask-btn .icon { width: 14px; height: 14px; }
+
+/* 公式：外层 max-width:100%，右侧预留 34px 给 ⤢；长公式只在自己的滚动条里，
+   不把整张卡片撑宽。⤢ 常驻右下角 28×28，不压住公式内容。 */
+body[data-page="kp"] .formula-zoom-wrap { position: relative; max-width: 100%; min-width: 0; margin: 12px 0; padding-right: 34px; }
+body[data-page="kp"] .formula-zoom-wrap > .katex-block { margin: 0; padding-bottom: 6px; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+body[data-page="kp"] .deep-formula {
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: var(--bg-surface-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+body[data-page="kp"] .deep-formula .df-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body[data-page="kp"] .deep-formula .katex-block { margin: 6px 0 2px; }
+body[data-page="kp"] .formula-zoom-wrap > .kx-note { padding-right: 36px; }
+body[data-page="kp"] .fz-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  opacity: 1;
+}
+/* 平板与手机 ≤1024：目录收进抽屉，阅读区占满宽度，左上角「☰ 目录」40px；
+   底部 52px 学习工具条贴底（平板没有五栏导航，手机也隐藏五栏），与 tabbar 互斥。 */
+@media (max-width: 1024px) {
+  body[data-page="kp"] .kp-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body[data-page="kp"] .kp-toc { display: none; }
+  body[data-page="kp"] .kp-toc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 14px;
+    margin: 0 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  body[data-page="kp"] .kp-toc-btn:hover { color: var(--brand-primary); border-color: var(--brand-primary); }
+  body[data-page="kp"] .kp-body { max-width: 100%; }
+  body[data-page="kp"] .assistant-fab,
+  body[data-page="kp"] .as-root .assistant-fab { display: none !important; }
+
+  /* 工具条 52px + 24px 呼吸位 + 设备安全区，滚动到底最后一行不会被遮住 */
+  body[data-page="kp"] #view {
+    padding-bottom: calc(52px + 24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body[data-page="kp"] .kp-mobile-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 6px;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto;
+    transform: none;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    height: 52px;
+    padding: 4px;
+    z-index: 46;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    /* 二级工具条保持实底：液态玻璃只给一级顶栏/底栏 */
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--shadow-float);
+  }
+  body[data-page="kp"] .kp-mobile-bar > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 40px;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    min-width: 0;
+  }
+  body[data-page="kp"] .kp-mobile-bar .icon { width: 16px; height: 16px; flex: none; }
+  body[data-page="kp"] .kp-mobile-bar .kmb-ask {
+    background: var(--brand-gradient);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: var(--brand-shadow);
+  }
+  body[data-page="kp"] .kp-mobile-bar button[disabled] { opacity: .5; }
+}
+
+/* 手机 ≤860：工具条离底 10px；正文末尾多留 24px；隐藏正文末尾重复翻页行 */
+@media (max-width: 860px) {
+  body[data-page="kp"] #view { padding: 12px 12px 0; padding-bottom: calc(52px + 24px + env(safe-area-inset-bottom, 0px)); }
+  body[data-page="kp"] .kp-body { padding: 16px 16px 24px; border-radius: 14px; }
+  body[data-page="kp"] .kp-title-row h1 { font-size: 20px; }
+  body[data-page="kp"] .kp-body .block > h3,
+  body[data-page="kp"] .deep-h { font-size: 16px; }
+  body[data-page="kp"] .kp-nav-row { display: none; }
+  body[data-page="kp"] .kp-mobile-bar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 段落「这步没看懂」：手机高 30、flex-shrink:0，不挤占标题 */
+  body[data-page="kp"] .deep-h .ask-btn,
+  body[data-page="kp"] .kp-body .block > h3 .ask-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  body[data-page="kp"] .deep-formula .df-top .ask-btn { height: 30px; font-size: 12px; flex-shrink: 0; }
+}
+
+/* 左侧目录：粘性、独立滚动；章节列表行只在当前讲展开 */
+body[data-page="kp"] .kp-toc { flex-direction: column; gap: 12px; min-width: 0; }
+body[data-page="kp"] .toc-card { padding: 12px; border-radius: 14px; min-width: 0; }
+body[data-page="kp"] .toc-item { min-width: 0; font-size: 14px; }
+body[data-page="kp"] .toc-item span:last-child { min-width: 0; overflow-wrap: anywhere; }
+body[data-page="kp"] .kp-side-card { min-width: 0; }
+
+/* ==========================================================================
+   随堂练习 #/practice：居中单栏 760px；选项单列全宽
+   ========================================================================== */
+body[data-page="practice"] .practice-page { max-width: 760px; margin: 0 auto; min-width: 0; }
+body[data-page="practice"] .practice-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px 22px;
+  margin: 0 0 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+body[data-page="practice"] .practice-hero h1 { margin: 6px 0 4px; font-size: 24px; line-height: 1.35; font-weight: 700; }
+body[data-page="practice"] .practice-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+body[data-page="practice"] .practice-summary {
+  margin: 0 0 20px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="practice"] .practice-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+body[data-page="practice"] .pm-cell { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+body[data-page="practice"] .pm-cell b { font-size: 20px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+body[data-page="practice"] .practice-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* 题卡：内边距 24px（手机 16px） */
+body[data-page="practice"] .practice-card {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+body[data-page="practice"] .practice-card.key-active { border-color: color-mix(in srgb, var(--brand-primary) 35%, var(--border-subtle)); }
+body[data-page="practice"] .practice-q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; min-width: 0; }
+body[data-page="practice"] .practice-q-meta .spacer { flex: 1 1 auto; }
+body[data-page="practice"] .practice-q-no { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+body[data-page="practice"] .practice-stem { font-size: 16px; line-height: 1.85; margin-bottom: 16px; min-width: 0; overflow-wrap: anywhere; }
+body[data-page="practice"] .practice-stem p { margin: 0; }
+
+/* 选项：单列全宽、min-height 46、左侧 28×28 徽标固定不收缩 */
+body[data-page="practice"] .practice-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+body[data-page="practice"] .practice-opt {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+body[data-page="practice"] .practice-opt:hover { border-color: var(--brand-primary); background: var(--brand-tint); }
+body[data-page="practice"] .practice-opt > span:last-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+body[data-page="practice"] .practice-opt .k {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+body[data-page="practice"] .practice-opt.on {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+  box-shadow: inset 0 0 0 1px var(--brand-primary);
+}
+body[data-page="practice"] .practice-opt.on .k { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+body[data-page="practice"] .practice-opt.right { border-color: var(--sem-ok); background: var(--sem-ok-bg); }
+body[data-page="practice"] .practice-opt.right .k { background: var(--sem-ok); border-color: var(--sem-ok); color: #fff; }
+body[data-page="practice"] .practice-opt.wrong { border-color: var(--sem-err); background: var(--sem-err-bg); }
+body[data-page="practice"] .practice-opt.wrong .k { background: var(--sem-err); border-color: var(--sem-err); color: #fff; }
+
+body[data-page="practice"] .practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; min-width: 0; }
+body[data-page="practice"] .practice-actions .hs-btn { flex-shrink: 0; }
+body[data-page="practice"] .practice-actions .practice-status { margin-left: auto; font-size: 18px; font-weight: 700; }
+body[data-page="practice"] .practice-actions kbd { font-size: 11px; opacity: .75; }
+
+/* 提交后解析抽屉：顶部结果横幅 + 四段式解析纵向排列 */
+body[data-page="practice"] .practice-feedback { min-width: 0; }
+body[data-page="practice"] .practice-feedback .feedback {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-hover);
+}
+body[data-page="practice"] .practice-feedback .feedback.ok { background: var(--sem-ok-bg); border-color: color-mix(in srgb, var(--sem-ok) 40%, var(--border-subtle)); }
+body[data-page="practice"] .practice-feedback .feedback.bad { background: var(--sem-err-bg); border-color: color-mix(in srgb, var(--sem-err) 40%, var(--border-subtle)); }
+body[data-page="practice"] .fb-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+body[data-page="practice"] .fb-head > b { font-size: 17px; font-weight: 700; }
+body[data-page="practice"] .fb-ic { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-surface); flex: none; }
+body[data-page="practice"] .feedback.ok .fb-ic { color: var(--sem-ok); }
+body[data-page="practice"] .feedback.bad .fb-ic { color: var(--sem-err); }
+body[data-page="practice"] .fb-answer {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 15px;
+  line-height: 1.75;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page="practice"] .fb-answer > b { display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary); margin-bottom: 4px; }
+body[data-page="practice"] .fb-answer > b::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--brand-primary); }
+body[data-page="practice"] .fb-prose { white-space: pre-wrap; }
+body[data-page="practice"] .fb-answer .steps { margin: 8px 0 0; padding-left: 20px; }
+body[data-page="practice"] .fb-answer .steps .why { font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+
+@media (max-width: 860px) {
+  body[data-page="practice"] .practice-hero { padding: 16px; }
+  body[data-page="practice"] .practice-hero h1 { font-size: 20px; }
+  body[data-page="practice"] .practice-card { padding: 16px; }
+  body[data-page="practice"] .practice-summary { padding: 14px 16px; }
+  body[data-page="practice"] .practice-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="practice"] .practice-actions .practice-status { margin-left: 0; }
+}
+
+/* ==========================================================================
+   今日复习 #/review、错题复习 #/wrongs：居中单栏卡片流 760px
+   只改版式与颜色，不新增交互。
+   ========================================================================== */
+body[data-page="review"] .rv-page,
+body[data-page="wrongs"] .wr-page { max-width: 760px; margin: 0 auto; min-width: 0; }
+body[data-page="wrongs"] .wr-page { max-width: 760px; }
+body[data-page="review"] .rv-hero,
+body[data-page="wrongs"] .wr-page-head { margin-bottom: 16px; min-width: 0; }
+body[data-page="review"] .rv-card,
+body[data-page="review"] .rp-card,
+body[data-page="wrongs"] .wr-card,
+body[data-page="wrongs"] .wr-filter-card,
+body[data-page="wrongs"] .wr-empty {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+body[data-page="review"] .rv-card,
+body[data-page="review"] .rp-card { padding: 22px; }
+body[data-page="wrongs"] .wr-list { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+body[data-page="wrongs"] .wr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+body[data-page="review"] .rv-stat b,
+body[data-page="wrongs"] .wr-stat b { font-size: 22px; line-height: 1.2; white-space: nowrap; }
+
+/* 错题斩杀进度用通关绿 sem-ok */
+body[data-page="wrongs"] .wr-stat.is-ok { border-color: var(--sem-ok-bg); }
+body[data-page="wrongs"] .wr-stat.is-ok b { color: var(--sem-ok); }
+body[data-page="wrongs"] .wr-streak-count { color: var(--sem-ok); }
+body[data-page="review"] .rv-dot.on,
+body[data-page="wrongs"] .wr-dot.on { background: var(--sem-ok); border-color: var(--sem-ok); }
+body[data-page="review"] .rv-opt.correct,
+body[data-page="wrongs"] .wr-opt.correct { border-color: var(--sem-ok); background: var(--sem-ok-bg); }
+body[data-page="review"] .rv-opt.wrong,
+body[data-page="wrongs"] .wr-opt.wrong { border-color: var(--sem-err); background: var(--sem-err-bg); }
+
+/* 选项对比度：边框 border-strong，底色 bg-surface-hover */
+body[data-page="review"] .rv-opt,
+body[data-page="wrongs"] .wr-opt {
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface-hover);
+}
+body[data-page="review"] .rv-opt .k,
+body[data-page="wrongs"] .wr-opt .k {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+/* 手机 ≤860：卡片内边距 16，统计两列 */
+@media (max-width: 860px) {
+  body[data-page="review"] .rv-card,
+  body[data-page="review"] .rp-card,
+  body[data-page="wrongs"] .wr-card,
+  body[data-page="wrongs"] .wr-filter-card,
+  body[data-page="wrongs"] .wr-empty { padding: 16px; }
+  body[data-page="wrongs"] .wr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="review"] .rv-hero h1,
+  body[data-page="wrongs"] .wr-page-head h1 { font-size: 20px; }
+}
+
+/* 设计调整：不再在页头重复放置圆形看板娘头像。
+   保留首页/手账的全身立绘与右下角问汐悬浮球作为角色锚点。 */
+
+/* ==========================================================================
+   知识点页控件归一：标题操作 36/40，段落「没懂」32/40，公式微按钮同族
+   ========================================================================== */
+body[data-page="kp"] .kp-title-actions .btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+body[data-page="kp"] .kp-title-actions .ask-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+/* 段落里的「这里没懂」：柔和品牌底、无描边，不再像输入框 */
+body[data-page="kp"] .ask-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface));
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  gap: 5px;
+}
+@media (hover: hover) {
+  body[data-page="kp"] .ask-btn:hover {
+    color: var(--brand-primary);
+    border-color: transparent;
+    background: var(--brand-tint);
+  }
+}
+body[data-page="kp"] .ask-btn .icon { width: 14px; height: 14px; }
+body[data-page="kp"] .deep-formula .df-top .ask-btn { height: 32px; }
+
+/* 目录「显示更多章节」：去掉廉价虚线，做成安静的次级按钮 */
+body[data-page="kp"] .toc-more-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface-hover);
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  body[data-page="kp"] .toc-more-btn:hover { background: color-mix(in srgb, var(--brand-primary) 10%, var(--bg-surface)); border-color: transparent; }
+}
+
+/* 公式「让汐修正」与放大按钮 */
+body[data-page="kp"] .tex-fix {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+body[data-page="kp"] .fz-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+body[data-page="kp"] .formula-zoom-wrap { padding-right: 38px; }
+
+/* 随堂练习的「问汐」不拉满整行，避免变成一条巨大的灰条 */
+body[data-page="practice"] .practice-q-meta .ask-btn { flex: 0 0 auto; }
+
+@media (max-width: 860px) {
+  body[data-page="kp"] .kp-title-actions { width: 100%; gap: 8px; }
+  body[data-page="kp"] .kp-title-actions .btn,
+  body[data-page="kp"] .kp-title-actions .ask-btn {
+    height: 40px;
+    padding: 0 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  body[data-page="kp"] .kp-title-actions .btn .icon,
+  body[data-page="kp"] .kp-title-actions .ask-btn .icon { width: 15px; height: 15px; }
+  body[data-page="kp"] .kp-body .ask-btn,
+  body[data-page="kp"] .deep-h .ask-btn,
+  body[data-page="kp"] .kp-body .block > h3 .ask-btn,
+  body[data-page="kp"] .deep-formula .df-top .ask-btn {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  body[data-page="kp"] .tex-fix {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+  body[data-page="kp"] .fz-btn { width: 40px; height: 40px; border-radius: 10px; }
+  body[data-page="kp"] .formula-zoom-wrap { padding-right: 48px; }
+  body[data-page="kp"] .toc-more-btn { min-height: 40px; font-size: 13px; }
+  body[data-page="practice"] .practice-q-meta .ask-btn { flex: 0 0 auto; }
+}

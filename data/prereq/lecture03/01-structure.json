@@ -1,0 +1,29 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "prereq-l03",
+  "bookId": "prereq",
+  "lectureNo": 3,
+  "title": "数列与计数",
+  "source": { "bookPages": [1, 1], "pdfPages": [1, 1] },
+  "examInfo": {
+    "typicalQuestions": "本专区不考试，只为看懂正课做准备",
+    "questionTypes": ["速补"],
+    "keyDifficulties": ["把初中高中学过但忘了的东西快速捡回来", "通项公式里的 n−1", "等比求和公式的条件 q≠1", "分清有序与无序"]
+  },
+  "sections": [
+    { "no": "一", "title": "数列初步与求和", "bookPages": [1, 1], "file": "s01.json", "status": "done",
+      "children": ["数列与项", "等差数列", "等比数列", "求和公式与常用结论"],
+      "examples": ["例补3.1（典例·等差数列）", "例补3.2（典例·等比数列求和）"] },
+    { "no": "二", "title": "排列组合与二项式定理", "bookPages": [1, 1], "file": "s02.json", "status": "done",
+      "children": ["分类加法与分步乘法", "排列数与组合数", "阶乘", "二项式定理与二项式系数"],
+      "examples": ["例补3.3（典例·排列与组合）", "例补3.4（典例·二项式展开）"] }
+  ],
+  "exercisePart": { "title": "无原书习题", "bookPages": [1, 1], "status": "pending", "location": "速补专区为 AI 编写，无原书内容" },
+  "crossBookDeps": [
+    { "from": "prereq-l03 数列", "to": "gs-l02 数列极限", "note": "正课第2讲研究的对象就是本节这类数列" },
+    { "from": "prereq-l03 二项式", "to": "gs-l16 无穷级数", "note": "幂级数展开式的系数与二项式系数同源" }
+  ],
+  "checklist": { "description": "待核对清单", "items": [
+    { "id": "PQ-C3", "page": "无对应原书页", "issue": "本专区全部为 AI 补充内容，无原书对应章节", "impact": "无", "action": "无需核对" }
+  ], "resolvedDuringSample": [] }
+}

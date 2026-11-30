@@ -1,0 +1,70 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "gs-l03",
+  "bookId": "gaoshu",
+  "lectureNo": 3,
+  "title": "一元函数微分学的概念",
+  "source": { "bookPages": [99, 118], "pdfPages": [105, 124], "note": "PDF页 = 书页 + 6" },
+  "examInfo": {
+    "typicalQuestions": "一元函数微分学的概念",
+    "questionTypes": ["选择题", "填空题"],
+    "keyDifficulties": ["高阶导数的计算", "导数几何意义的应用", "可导充要条件的应用"]
+  },
+  "sections": [
+    {
+      "no": "一",
+      "title": "导数的定义与可导性",
+      "bookPages": [100, 104],
+      "file": "s01.json",
+      "status": "done",
+      "children": ["增量与导数的定义（书p100）", "广义化与等价写法（书p101）", "单侧导数与可导充要条件（书p101）", "可导必连续（书p101-102）", "奇偶性/周期性与导数（例3.1，书p102-103）"],
+      "examples": ["例3.1(p102)", "例3.2(p103)", "例3.3(p104)", "例3.4(p104)"]
+    },
+    {
+      "no": "二",
+      "title": "导数的几何意义与不可导情形",
+      "bookPages": [105, 110],
+      "file": "s02.json",
+      "status": "done",
+      "children": ["切线/法线方程、角点（书p109）", "无穷导数与垂直切线（书p110）", "|f(x)| 的可导性判定（书p107-109）", "根式因子的不可导点（例3.6，书p105-106）"],
+      "examples": ["例3.5(p105)", "例3.6(p105-106)", "例3.7(p109)", "例3.8(p110)"]
+    },
+    {
+      "no": "三",
+      "title": "高阶导数",
+      "bookPages": [111, 112],
+      "file": "s03.json",
+      "status": "done",
+      "children": ["二阶与 n 阶导数定义（书p111）", "高阶可导的蕴含关系（书p111）", "极值第二充分条件（例3.9，书p111-112）"],
+      "examples": ["例3.9(p111)"]
+    },
+    {
+      "no": "四",
+      "title": "微分的概念",
+      "bookPages": [112, 114],
+      "file": "s04.json",
+      "status": "done",
+      "children": ["正方形面积引例（书p112）", "可微的定义与线性主部（书p112-113）", "可微⇔可导（书p113）", "微分的几何意义（书p113）"],
+      "examples": ["例3.10(p113)", "例3.11(p114)"]
+    }
+  ],
+  "exercisePart": {
+    "title": "基础习题精练",
+    "bookPages": [115, 118],
+    "status": "done",
+    "location": "s04.json 的 extraPractice 字段（AI 重写的同类练习 9 道，非原书习题原文）",
+    "note": "原书习题精练位于书p115-118；因原书习题受版权保护未收录原文，已按同一知识点、同等难度重写同类练习 9 道"
+  },
+  "crossBookDeps": [
+    { "from": "gs-l03 导数", "to": "gs-l04 导数计算", "note": "本讲给定义，下一讲给全部计算规则" },
+    { "from": "gs-l03 微分", "to": "gailv（概率论）", "note": "概率密度与期望的计算要用微分记号 dx" }
+  ],
+  "checklist": {
+    "description": "待核对清单",
+    "items": [
+      { "id": "L03-C1", "page": "书p103 注1/注2", "issue": "原书“注例1/注例2”为小字手写体批注，已按印刷体转写，个别字迹有歧义", "impact": "不影响方法", "action": "如需要可 300dpi 放大复核" },
+      { "id": "L03-C2", "page": "书p106 例3.6", "issue": "原书因式分解步骤较长，个别中间式排版有省略号，已补全", "impact": "已补全并验证", "action": "已处理" }
+    ],
+    "resolvedDuringSample": []
+  }
+}

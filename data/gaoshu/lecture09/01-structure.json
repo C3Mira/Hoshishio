@@ -1,0 +1,134 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "gs-l09",
+  "bookId": "gaoshu",
+  "lectureNo": 9,
+  "title": "一元函数积分学的计算",
+  "source": {
+    "bookPages": [
+      230,
+      262
+    ],
+    "pdfPages": [
+      236,
+      268
+    ]
+  },
+  "examInfo": {
+    "typicalQuestions": "不定积分、定积分、变限积分和反常积分的计算",
+    "questionTypes": [
+      "选择题",
+      "填空题",
+      "解答题"
+    ],
+    "keyDifficulties": [
+      "定积分和反常积分的计算",
+      "积分的计算和结论"
+    ]
+  },
+  "sections": [
+    {
+      "no": "一",
+      "title": "基本积分公式与凑微分法",
+      "bookPages": [
+        230,
+        233
+      ],
+      "file": "s01.json",
+      "status": "done",
+      "children": [
+        "10组基本积分公式",
+        "凑微分法（复合函数求导逆用）"
+      ],
+      "examples": [
+        "例9.1(p233)"
+      ]
+    },
+    {
+      "no": "二",
+      "title": "换元法与分部积分法",
+      "bookPages": [
+        233,
+        239
+      ],
+      "file": "s02.json",
+      "status": "done",
+      "children": [
+        "换元法（三角代换、根式代换、倒代换、复杂函数代换）",
+        "分部积分法（选u原则、推广公式与表格）"
+      ],
+      "examples": [
+        "例9.2(p235)",
+        "例9.3(p236)",
+        "例9.4-9.8(p237-239)"
+      ]
+    },
+    {
+      "no": "三",
+      "title": "有理函数、三角有理式与定积分计算",
+      "bookPages": [
+        239,
+        253
+      ],
+      "file": "s03.json",
+      "status": "done",
+      "children": [
+        "有理函数积分（部分分式分解）",
+        "三角函数有理式（万能公式）",
+        "定积分计算（牛顿-莱布尼茨公式、换元、分部）",
+        "定积分性质（偶奇、周期、区间再现、华里士公式）"
+      ],
+      "examples": [
+        "例9.9(p240)",
+        "例9.10(p242)",
+        "例9.11(p243)",
+        "例9.12(p245)",
+        "例9.16(p246)",
+        "例9.17(p246)"
+      ]
+    }
+  ],
+  "exercisePart": {
+    "title": "基础习题精练",
+    "bookPages": [
+      254,
+      262
+    ],
+    "status": "pending",
+    "location": "待下一轮补充"
+  },
+  "crossBookDeps": [
+    {
+      "from": "gs-l09 积分计算",
+      "to": "gs-l10~l12",
+      "note": "后面积分应用全部依赖本讲的计算能力"
+    }
+  ],
+  "checklist": {
+    "description": "待核对清单",
+    "items": [
+      {
+        "id": "L09-C1",
+        "page": "书p230-253",
+        "issue": "本讲内容基于文本层提取，公式中个别上下标可能因 OCR 误差有偏差",
+        "impact": "公式细节",
+        "action": "建议与纸质书核对关键公式"
+      },
+      {
+        "id": "L09-C2",
+        "page": "书p254-262",
+        "issue": "基础习题精练部分尚未逐题提取",
+        "impact": "习题部分",
+        "action": "下一轮补充"
+      },
+      {
+        "id": "L09-FIX1",
+        "page": "高数 9-3 / E3",
+        "issue": "变式题干 $\\int_{-a}^{a}\\times cx^3\\,dx$ 多了一个乘号，已删除",
+        "impact": "影响题干可读性，答案 0 不受影响",
+        "action": "已修正（2026-11-27 解析复核）"
+      }
+    ],
+    "resolvedDuringSample": []
+  }
+}

@@ -1,0 +1,1009 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l14-s02",
+  "bookId": "gaoshu",
+  "lectureNo": 14,
+  "sectionNo": "二",
+  "title": "二重积分的计算（直角坐标系、极坐标系、换元法）",
+  "nav": {
+    "prev": "gs-l14-s01",
+    "next": "gs-l14-s03"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      352,
+      366
+    ],
+    "pdfPages": [
+      358,
+      372
+    ],
+    "verification": "基于文本层结构提取 + 考研数学通用结论核对（原书为扫描件，公式未逐字校对）"
+  },
+  "oneLiner": "直角坐标下把区域看成 X 型或 Y 型，先积一个变量后积另一个；遇到圆域或含 $x^2+y^2$ 的被积函数就换极坐标，换的时候千万别漏乘 r。",
+  "whyLearn": {
+    "hook": "古人算圆的面积，不会去数小方格，而是把圆切成很多细窄的扇形环再拼起来——这其实就是 $\\displaystyle\\iint_D f(r\\cos\\theta,r\\sin\\theta)\\,r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$ 的雏形，那个多出来的 $r$ 正是「环的半径越大，环周长越长」。",
+    "body": "上一节只回答了二重积分「是什么」，本节解决「怎么算」。核心是把二重积分化成两次一元定积分（累次积分），而化法的关键是正确写出上下限。直角坐标下要判断区域是 X 型还是 Y 型，并会用「后积先定限，限内画条线，先交写下限，后交写上限」这四句口诀定限；遇到圆域、扇形域或含 $x^2+y^2$ 的被积函数，换极坐标能省掉一大半工作量；当两种坐标都不好用时，一般换元法（雅可比行列式）是最后的手段。",
+    "lifeExamples": [
+      {
+        "concept": "先积哪个变量",
+        "example": "切西瓜时，你可以先沿竖直方向切成片，再在每一片里横着切；也可以先横着切再竖着切，切的顺序不同但西瓜总量一样。"
+      },
+      {
+        "concept": "交换积分次序",
+        "example": "一件行李要装进行李箱，先放大的还是先塞小的都能装满，但某个顺序会让过程轻松很多；算不出来的时候换个顺序试一试。"
+      },
+      {
+        "concept": "极坐标里的那个 r",
+        "example": "同样是一个很小的角度和一小段半径围出的扇形环，半径越大这块环越「长」，面积也越大，所以乘上半径 r 才是真正的面积。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "开始前，先做 3 道小题热热身。答错可以回去补基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "常见区域的上边界函数",
+        "quiz": "区域 $\\{(x,y)\\mid x^2+y^2\\le1,\\ y\\ge0\\}$ 中，$y$ 的上边界函数是什么？",
+        "options": [
+          "$y=1$",
+          "$y=\\sqrt{1-x^{2}}$",
+          "$y=1-x$",
+          "$y=\\sqrt{1+x^{2}}$"
+        ],
+        "answer": 1,
+        "explain": "由 $x^2+y^2\\le1$ 且 $y\\ge0$ 得 $0\\le y\\le\\sqrt{1-x^{2}}$，所以上边界是 $y=\\sqrt{1-x^{2}}$，$x$ 的范围是 $[-1,1]$。",
+        "ifWrong": "回看第4讲：圆、半圆的不等式表示"
+      },
+      {
+        "id": "P2",
+        "skill": "内层积分时把另一个变量看成常数",
+        "quiz": "计算 $\\displaystyle\\int_{0}^{x}(x+y)\\,\\mathrm{d}y$（$x$ 视为常数）。",
+        "options": [
+          "$\\frac{3}{2}x^{2}$",
+          "$\\frac{1}{2}x^{2}$",
+          "$x^{2}$",
+          "$\\frac{1}{2}x^{3}$"
+        ],
+        "answer": 0,
+        "explain": "对 $y$ 积分时 $x$ 是常数：$\\displaystyle\\int_0^x(x+y)\\,\\mathrm{d}y=\\left[xy+\\frac{y^{2}}{2}\\right]_0^{x}=x^{2}+\\frac{x^{2}}{2}=\\frac{3}{2}x^{2}$。二重积分内层积分后，结果里只应剩下外层变量的函数。",
+        "ifWrong": "回看第8讲：定积分的计算"
+      },
+      {
+        "id": "P3",
+        "skill": "直角坐标与极坐标互化",
+        "quiz": "把 $x^2+y^2=2x$ 化为极坐标方程，结果是？",
+        "options": [
+          "$r=2$",
+          "$r=2\\cos\\theta$",
+          "$r=2\\sin\\theta$",
+          "$r=\\cos\\theta$"
+        ],
+        "answer": 1,
+        "explain": "代入 $x=r\\cos\\theta$、$y=r\\sin\\theta$ 得 $r^{2}=2r\\cos\\theta$，约去 $r>0$ 得 $r=2\\cos\\theta$。这就是「x 轴方向的偏心圆」，圆心在 $(1,0)$、半径为 1。",
+        "ifWrong": "回看第4讲：极坐标与直角坐标的互化"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "本节按「直角坐标 → 极坐标 → 一般换元」三步讲清所有算法。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "X 型与 Y 型的区别就是切的刀口方向",
+          "text": "直角坐标下算二重积分，实际是「切成条再量」。X 型区域：先用竖直刀把区域切成一条条竖长条，每个长条的下端是下边界、上端是上边界，条的高度由两个函数之差给出，长度方向再沿横轴累加，所以先对纵坐标积分、后对横坐标积分。Y 型区域：改用水平刀切成一条条横长条，条的两端由左右边界给出，于是先对横坐标积分、后对纵坐标积分。选哪一种，取决于哪种切法能让「一条线只穿过区域的两段边界」。"
+        },
+        {
+          "topic": "定限四句口诀怎么用",
+          "text": "后积的那个变量先定限：因为它的范围是一段固定的数区间，看区域最左最右（或最下最上）就知道。定了外层的限以后，在限内任意画一条平行于先积变量的直线（先积纵坐标就画竖线，先积横坐标就画横线），这条线进入区域时碰到的边界就是下限，离开区域时碰到的边界就是上限。这两句话合起来就是：「后积先定限，限内画条线，先交写下限，后交写上限」。"
+        },
+        {
+          "topic": "为什么要换极坐标",
+          "text": "两件事会让你想换极坐标：一是区域是圆、圆环、扇形这类「绕着一个点转出来」的图形，用直角坐标写上下限会出现根号、要分很多段；二是被积函数里出现「两个变量的平方和」。换成极坐标后，圆域变成半径与角度的简单范围，平方和变成半径的平方，整块区域一目了然。"
+        },
+        {
+          "topic": "极坐标里的 r 是从哪来的",
+          "text": "用夹角很小的一条射线和夹角稍微大一点的射线，再配上一段半径的内圆弧和一段半径的外圆弧，就能围出一小块。这块的两条「上下边」是半径差、两条「左右边」是半径乘角度差，所以它的面积是半径乘半径差乘角度差，也就是「半径」乘「半径微元」乘「角度微元」。这就是面积元素里那个多出来的半径因子的来历，它不能省。"
+        },
+        {
+          "topic": "三类圆域怎么一眼认出",
+          "text": "圆心在极点（原点）的圆，角度转满一整圈。圆心在水平轴上、过极点的圆，图形全在竖直轴的右侧，角度从负九十度到正九十度，半径随角度按余弦变化。圆心在竖直轴上、过极点的圆，图形全在水平轴的上方，角度从零到一百八十度，半径随角度按正弦变化。记住这三幅图，定限就不会乱。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "X 型区域（先对 y 积分，后对 x 积分）",
+          "latex": "D=\\{(x,y)\\mid a\\le x\\le b,\\ y_1(x)\\le y\\le y_2(x)\\}\\ \\Longrightarrow\\ \\iint_{D} f(x,y)\\,\\mathrm{d}\\sigma=\\int_{a}^{b}\\!\\mathrm{d}x\\int_{y_1(x)}^{y_2(x)} f(x,y)\\,\\mathrm{d}y",
+          "symbolExplain": [
+            {
+              "sym": "[a,b]",
+              "read": "外层变量 x 的范围",
+              "mean": "区域在 x 轴上的投影，是两个常数"
+            },
+            {
+              "sym": "y_1(x), y_2(x)",
+              "read": "下边界、上边界",
+              "mean": "竖直线穿过区域时先交、后交的曲线"
+            },
+            {
+              "sym": "判定条件",
+              "read": "穿过 D 且平行于 y 轴的直线",
+              "mean": "与区域边界相交不多于两点，就可以用 X 型"
+            }
+          ],
+          "sourceNote": "原书直角坐标下第一种情形"
+        },
+        {
+          "name": "Y 型区域（先对 x 积分，后对 y 积分）",
+          "latex": "D=\\{(x,y)\\mid c\\le y\\le d,\\ x_1(y)\\le x\\le x_2(y)\\}\\ \\Longrightarrow\\ \\iint_{D} f(x,y)\\,\\mathrm{d}\\sigma=\\int_{c}^{d}\\!\\mathrm{d}y\\int_{x_1(y)}^{x_2(y)} f(x,y)\\,\\mathrm{d}x",
+          "symbolExplain": [
+            {
+              "sym": "[c,d]",
+              "read": "外层变量 y 的范围",
+              "mean": "区域在 y 轴上的投影，是两个常数"
+            },
+            {
+              "sym": "x_1(y), x_2(y)",
+              "read": "左边界、右边界",
+              "mean": "水平线穿过区域时先交、后交的曲线"
+            },
+            {
+              "sym": "判定条件",
+              "read": "穿过 D 且平行于 x 轴的直线",
+              "mean": "与区域边界相交不多于两点，就可以用 Y 型"
+            }
+          ],
+          "sourceNote": "原书直角坐标下第二种情形"
+        },
+        {
+          "name": "定限口诀与交换积分次序",
+          "latex": "\\text{后积先定限，限内画条线，先交写下限，后交写上限}",
+          "symbolExplain": [
+            {
+              "sym": "后积先定限",
+              "read": "最后积分的变量先写上下限",
+              "mean": "它的范围一定是常数"
+            },
+            {
+              "sym": "限内画条线",
+              "read": "在已定范围内画一条平行于先积变量的直线",
+              "mean": "这条线要从区域的一头穿到另一头"
+            },
+            {
+              "sym": "交换积分次序",
+              "read": "把累次积分的先后顺序对调",
+              "mean": "必须先画出积分区域，用另一型重新定限，绝不能只把两个积分号对调"
+            }
+          ],
+          "sourceNote": "原书强调交换次序一定要先确定积分区域再重写"
+        },
+        {
+          "name": "极坐标系下的计算公式",
+          "latex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad \\mathrm{d}x\\,\\mathrm{d}y=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta;\\qquad \\iint_{D} f(x,y)\\,\\mathrm{d}x\\,\\mathrm{d}y=\\int_{\\alpha}^{\\beta}\\!\\mathrm{d}\\theta\\int_{r_1(\\theta)}^{r_2(\\theta)} f(r\\cos\\theta,r\\sin\\theta)\\,r\\,\\mathrm{d}r",
+          "symbolExplain": [
+            {
+              "sym": "r",
+              "read": "极径",
+              "mean": "点到极点（原点）的距离，取值范围从 0 到该方向上区域的外边界"
+            },
+            {
+              "sym": "θ",
+              "read": "极角",
+              "mean": "从 x 轴正半轴逆时针转过的角度"
+            },
+            {
+              "sym": "r dr dθ",
+              "read": "极坐标下的面积元素",
+              "mean": "dσ=r dr dθ，这个 r 一定不能漏"
+            },
+            {
+              "sym": "先 θ 后 r",
+              "read": "一般先积 r、后积 θ",
+              "mean": "外层 θ 的范围是固定角度区间，内层 r 的上下限是角度的函数"
+            }
+          ],
+          "sourceNote": "原书极坐标系下的计算公式与三种极点位置情形"
+        },
+        {
+          "name": "三类圆域的定限模板",
+          "latex": "\\text{原点圆}\\ (x^2+y^2\\le a^2):\\ \\theta\\in[0,2\\pi];\\quad \\text{x 轴偏心圆}\\ (r=2a\\cos\\theta):\\ \\theta\\in\\left[-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right],\\ r\\in[0,2a\\cos\\theta];\\quad \\text{y 轴偏心圆}\\ (r=2a\\sin\\theta):\\ \\theta\\in[0,\\pi],\\ r\\in[0,2a\\sin\\theta]",
+          "symbolExplain": [
+            {
+              "sym": "原点圆",
+              "read": "圆心在极点",
+              "mean": "转满一圈，半径从 0 到 a"
+            },
+            {
+              "sym": "x 轴偏心圆",
+              "read": "圆心在 (a,0)、过原点",
+              "mean": "整个圆在 y 轴右侧，角度从 −π/2 到 π/2，外边界 r=2a cosθ"
+            },
+            {
+              "sym": "y 轴偏心圆",
+              "read": "圆心在 (0,a)、过原点",
+              "mean": "整个圆在 x 轴上方，角度从 0 到 π，外边界 r=2a sinθ"
+            },
+            {
+              "sym": "极点位置",
+              "read": "极点在区域外部 / 边界上 / 内部",
+              "mean": "三种情形只是 θ 与 r 的定限不同，公式本身一样"
+            }
+          ],
+          "sourceNote": "原书极坐标三种情形 + 偏心圆模板"
+        },
+        {
+          "name": "一般换元法（雅可比行列式）",
+          "latex": "x=x(u,v),\\ y=y(u,v)\\ \\Longrightarrow\\ \\iint_{D} f(x,y)\\,\\mathrm{d}x\\,\\mathrm{d}y=\\iint_{D'} f\\big(x(u,v),y(u,v)\\big)\\,\\big|J\\big|\\,\\mathrm{d}u\\,\\mathrm{d}v,\\qquad J=\\frac{\\partial(x,y)}{\\partial(u,v)}=\\begin{vmatrix}\\dfrac{\\partial x}{\\partial u} & \\dfrac{\\partial x}{\\partial v}\\\\[8pt] \\dfrac{\\partial y}{\\partial u} & \\dfrac{\\partial y}{\\partial v}\\end{vmatrix}",
+          "symbolExplain": [
+            {
+              "sym": "J",
+              "read": "雅可比行列式",
+              "mean": "换元时面积被拉伸或压缩的倍数"
+            },
+            {
+              "sym": "|J|",
+              "read": "雅可比行列式的绝对值",
+              "mean": "倍数不能是负数，所以外面要加绝对值"
+            },
+            {
+              "sym": "一对一映射",
+              "read": "新旧变量一一对应",
+              "mean": "x(u,v), y(u,v) 有一阶连续偏导数且行列式不为零"
+            },
+            {
+              "sym": "极坐标",
+              "read": "换元法的一个特例",
+              "mean": "取 x=r cosθ, y=r sinθ，算出 |J|=r，正是那个不能漏的 r"
+            }
+          ],
+          "sourceNote": "原书换元法部分：与一元换元一脉相承"
+        }
+      ],
+      "sourceNote": "原书第14讲第二节核心公式（直角坐标、极坐标、换元法）"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "累次积分为什么能化成两次一元积分",
+          "text": "设 D 是 X 型区域，把 [a,b] 分成若干小段，对每一个固定的 x，先沿竖直方向把 f(x,y) 对 y 从下边界积到上边界，得到关于 x 的函数 g(x)；再对 g(x) 在 [a,b] 上积分。这样做的本质是「先沿一条竖线把这一条上所有的竖直细条加起来，再把所有竖线的结果加起来」，两次求和与定义中的一次整体求和等价，因此结果一致。"
+        },
+        {
+          "topic": "极坐标面积元素的推导",
+          "text": "取极点附近一小块区域：由夹角 θ 到 $\\theta +\\Delta \\theta$ 的两条射线、半径 r 到 $r+\\Delta r$ 的两条圆弧围成。它的面积介于两个扇形面积之差之间：内扇形面积等于半径乘半径差乘角度差的形式，外扇形略大，当 $\\Delta r\\to 0$、$\\Delta \\theta \\to 0$ 时两者之比趋于 1，于是这块小面积等价于 $r \\Delta r \\Delta \\theta$。因此面积元素是 $r dr d\\theta$。这也说明极坐标换元的雅可比行列式的绝对值正好等于 r。"
+        },
+        {
+          "topic": "一般换元的条件与极坐标的验证",
+          "text": "使用一般换元法必须满足：x(u,v)、y(u,v) 在区域上有一阶连续偏导数；映射是一对一的（在新区域内不重叠）；雅可比行列式在区域内不为零。验证极坐标：$x=r \\cos \\theta$、$y=r \\sin \\theta$，其雅可比行列式等于 $rcos^2\\theta +rsin^2\\theta =r$，取绝对值仍是 r，与几何推导得到的面积元素完全吻合。"
+        },
+        {
+          "topic": "什么时候必须交换积分次序",
+          "text": "当内层积分的被积函数没有初等原函数时（例如被积函数中出现 e 的负平方次幂、正弦与横坐标之比的函数等），先对那个变量积分是走不通的，必须把区域画出来、换成另一种次序，让这个「积不出来的部分」落到外层以外，使它变成常数乘以容易积分的函数。判断的依据是：内层积分的结果里应当只剩下外层变量。"
+        }
+      ],
+      "sourceNote": "本节严谨版按考研数学通用结论整理（原书扫描件对应段落 OCR 失真）"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "∫ₐᵇ dx ∫_{y₁(x)}^{y₂(x)} f dy",
+        "read": "先对 y 后对 x 的累次积分",
+        "mean": "X 型区域的算法，外层是常数限",
+        "example": "区域为三角形时常用"
+      },
+      {
+        "sym": "∫_c^d dy ∫_{x₁(y)}^{x₂(y)} f dx",
+        "read": "先对 x 后对 y 的累次积分",
+        "mean": "Y 型区域的算法",
+        "example": "交换次序后常常变成这种"
+      },
+      {
+        "sym": "r, θ",
+        "read": "极径、极角",
+        "mean": "极坐标的两个新变量",
+        "example": "$x=r\\cos\\theta,\\ y=r\\sin\\theta$"
+      },
+      {
+        "sym": "r dr dθ",
+        "read": "极坐标面积元素",
+        "mean": "dσ=r dr dθ，那个 r 不能漏",
+        "example": "$\\iint_D r\\cdot r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$"
+      },
+      {
+        "sym": "r=2a cosθ",
+        "read": "x 轴偏心圆的极坐标方程",
+        "mean": "圆心在 (a,0)、过原点、半径 a 的圆",
+        "example": "$x^2+y^2\\le 2x$"
+      },
+      {
+        "sym": "r=2a sinθ",
+        "read": "y 轴偏心圆的极坐标方程",
+        "mean": "圆心在 (0,a)、过原点、半径 a 的圆",
+        "example": "$x^2+y^2\\le 2y$"
+      },
+      {
+        "sym": "J",
+        "read": "雅可比行列式",
+        "mean": "换元时面积的伸缩倍数，取绝对值",
+        "example": "极坐标换元时 $|J|=r$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节全部内容都是“怎么算”：先选坐标系，再定限，再一层层积。按“直角坐标还是极坐标”“有没有偏心圆”“要不要换次序或换元”分成五类，认出图形就知道该走哪条路。",
+    "types": [
+      {
+        "name": "题型 1：直角坐标定限直接计算（X 型 / Y 型）",
+        "pattern": "区域由两条曲线或几条直线围成（如抛物线 $y=x^{2}$ 与直线 $y=x$、或某个三角形），被积函数是多项式一类的初等函数，题面出现“由 ⋯ 与 ⋯ 所围成”。",
+        "steps": [
+          "第 1 步：画出区域，联立两条边界求交点，把区域的顶点坐标都标出来。",
+          "第 2 步：决定先积哪个变量。竖着切、每条竖线只穿过区域两次就选 X 型（先对 $y$ 积）；横着切才干净就选 Y 型（先对 $x$ 积）。",
+          "第 3 步：按口诀定限——后积的那个变量先定限（看区域最左最右或最下最上，一定是常数），然后在限内画一条平行于先积变量的线，进去时碰到的边界写下限、出来时碰到的边界写上限。",
+          "第 4 步：算内层积分时把外层变量当常数；算完内层的结果里只应剩下外层变量，再把它当变量积外层。",
+          "第 5 步：这一步“切开、一块块累加”的动作与第 10 讲把平面图形切成细条算面积完全一致，只是那里的“一条”是面积微元、这里的“一块”是积分微元。"
+        ],
+        "traps": "上下限写反，把先交到的边界写成上限；以及把区域当成矩形，上下限定成两个常数，例如求 $y=x^{2}$ 与 $y=x$ 所围区域时写成 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{1}f\\,\\mathrm{d}y$，正确内层上限是 $x$、下限是 $x^{2}$。",
+        "example": "练习 E1、E5，例14.4"
+      },
+      {
+        "name": "题型 2：交换积分次序",
+        "pattern": "两种情形：一是题目直接要求“交换积分次序”；二是内层被积函数积不出来——出现 $e^{-y^{2}}$、$\\dfrac{\\sin y}{y}$、$\\cos(x^{2})$ 这类没有初等原函数的式子。",
+        "steps": [
+          "第 1 步：从原累次积分的上下限反推出积分区域 $D$ 并画图。外层限是区域的最左最右（或最下最上），内层限是两条边界曲线。",
+          "第 2 步：把同一个区域按另一种类型重新描述——原来先积 $y$ 的改成先积 $x$，原来先积 $x$ 的改成先积 $y$。",
+          "第 3 步：用同一个口诀重新定限，写出新的累次积分；若题目要求算值，再往下积。"
+        ],
+        "traps": "只把两个积分号对调、上下限照抄——交换次序必须重新定限。例如 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}y\\int_{y}^{1}f(x,y)\\,\\mathrm{d}x$ 交换后应写成 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x}f(x,y)\\,\\mathrm{d}y$，不是 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{x}^{1}f\\,\\mathrm{d}y$；另一个错是把原积分的区域画错，导致新限也错。",
+        "example": "练习 E2、E6，例14.5"
+      },
+      {
+        "name": "题型 3：极坐标计算（原点圆与被积函数含平方和）",
+        "pattern": "区域是圆心在原点的圆、圆环、扇形（$x^{2}+y^{2}\\le a^{2}$），或者被积函数里出现 $x^{2}+y^{2}$、$\\sqrt{x^{2}+y^{2}}$、$e^{-(x^{2}+y^{2})}$。两个条件满足一个就该换极坐标。",
+        "steps": [
+          "第 1 步：代换 $x=r\\cos\\theta$、$y=r\\sin\\theta$。被积函数里的 $x^{2}+y^{2}$ 变成 $r^{2}$，$\\sqrt{x^{2}+y^{2}}$ 变成 $r$。",
+          "第 2 步：面积元素换成 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$。这个 $r$ 是极坐标面积元素自带的，绝对不能漏。",
+          "第 3 步：定限。原点圆取 $\\theta\\in[0,2\\pi]$、$r\\in[0,a]$；扇形区域按实际张角取 $\\theta$ 的范围。",
+          "第 4 步：先对 $r$ 积（此时 $r\\,\\mathrm{d}r$ 刚好凑成 $\\dfrac12\\mathrm{d}(r^{2})$，这一步总是好算），再对 $\\theta$ 积。"
+        ],
+        "traps": "面积元素写成 $\\mathrm{d}r\\,\\mathrm{d}\\theta$ 漏掉 $r$——被积函数本身含平方和时（如 $\\displaystyle\\iint_{D}(x^{2}+y^{2})\\,\\mathrm{d}\\sigma$）换元后括号里还带一个 $r^{2}$，加上面积元素的 $r$ 一共要出现 $r^{3}$，写成 $r^{2}$ 就少了一个；以及把 $x^{2}+y^{2}\\le a^{2}$ 的半径写错成 $a$ 与 $a^{2}$ 混用。",
+        "example": "练习 E3，例14.6"
+      },
+      {
+        "name": "题型 4：极坐标计算（偏心圆）",
+        "pattern": "区域方程形如 $x^{2}+y^{2}\\le 2ax$ 或 $x^{2}+y^{2}\\le 2ay$，也就是圆周经过原点、圆心在坐标轴上的圆；或者区域是这种圆的一部分（配合 $y\\ge 0$、$x\\ge0$ 之类的附加条件）。",
+        "steps": [
+          "第 1 步：把区域方程配方或用极坐标代换。$x^{2}+y^{2}=2ax$ 在极坐标下化简为 $r=2a\\cos\\theta$，$x^{2}+y^{2}=2ay$ 化简为 $r=2a\\sin\\theta$。",
+          "第 2 步：按模板定 $\\theta$ 的范围。$r=2a\\cos\\theta$ 的图形完全在 $y$ 轴右侧，取 $\\theta\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]$；$r=2a\\sin\\theta$ 的图形完全在 $x$ 轴上方，取 $\\theta\\in[0,\\pi]$。",
+          "第 3 步：对 $r$ 的积分从 $0$ 积到 $2a\\cos\\theta$（或 $2a\\sin\\theta$），这个上限随 $\\theta$ 变化，不能写成常数。",
+          "第 4 步：附带 $y\\ge0$ 这类条件时，把 $\\theta$ 的范围按条件再截一段（例如 $r=2a\\cos\\theta$ 配 $y\\ge0$ 就取 $\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$）。"
+        ],
+        "traps": "把偏心圆的 $\\theta$ 范围按原点圆的 $[0,2\\pi]$ 或“看着像半圆就取 $\\pi$”来猜，导致区域圈多或圈少；以及把 $r$ 的上限写成常数 $2a$——$r=2a\\cos\\theta$ 里的 $r$ 随角度变化，写成常数就是把圆换成了另一个区域。",
+        "example": "练习 E7，例14.6"
+      },
+      {
+        "name": "题型 5：一般换元法（雅可比行列式）",
+        "pattern": "被积函数或区域边界里反复出现 $x+y$、$x-y$、$\\dfrac{y}{x}$、$\\dfrac{x}{x+y}$ 这类组合量，用直角坐标写不干净、用极坐标也不对路。看到这种组合量就该换元。",
+        "steps": [
+          "第 1 步：把组合量设成新变量 $u$、$v$（例如 $u=x+y$、$v=y$），并反解出 $x$、$y$ 关于 $u$、$v$ 的表达式。",
+          "第 2 步：算雅可比行列式 $J=\\dfrac{\\partial(x,y)}{\\partial(u,v)}$，最后一定要取绝对值。",
+          "第 3 步：把原区域的三条或四条边界用 $u$、$v$ 重新写一遍，画出新区域 $D'$，一般会变成一个矩形或三角形，定限立刻简单了。",
+          "第 4 步：把积分写成 $\\displaystyle\\iint_{D'}f\\big(x(u,v),y(u,v)\\big)\\,|J|\\,\\mathrm{d}u\\,\\mathrm{d}v$，按 X 型或 Y 型定限算出来。"
+        ],
+        "traps": "雅可比忘了取绝对值，算出的行列式是负的也照抄进去，结果整体反号；以及把 $\\dfrac{\\partial(x,y)}{\\partial(u,v)}$ 与它的倒数弄混——若手里写的是 $u$、$v$ 关于 $x$、$y$ 的式子，直接求出的行列式要取倒数才是换元公式里的 $J$。",
+        "example": "练习 E4"
+      }
+    ],
+    "closing": "一句话记住：先看区域是圆还是曲线围成的图形（圆换极坐标、曲线围成用直角坐标），再看组合量要不要换元；定限永远用“后积先定限、限内画条线、先交写下限、后交写上限”，极坐标别忘了那个 $r$。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】覆盖直角坐标定限、交换积分次序、极坐标计算三类常考题型。",
+    "list": [
+      {
+        "no": "例14.4（典例·直角坐标计算）",
+        "bookPage": 347,
+        "statement": "计算 $\\displaystyle\\iint_{D}\\big(x+y\\big)\\,\\mathrm{d}\\sigma$，其中 $D$ 由抛物线 $y=x^{2}$ 与直线 $y=x$ 围成。",
+        "answer": "$\\dfrac{3}{20}$",
+        "topic": "直角坐标下 X 型区域定限与计算",
+        "breakdown": {
+          "read": "📖读题：区域由两条曲线围成。先找交点：令 $x^{2}=x$ 得 $x=0$ 或 $x=1$，交点为 $(0,0)$ 与 $(1,1)$。在 $0<x<1$ 内，直线 $y=x$ 在抛物线 $y=x^{2}$ 的上方。",
+          "idea": "💡想思路：区域既能看成 X 型也能看成 Y 型，这里先用 X 型做。X 型的做法是：先定 x 的范围（最左到最右），再在范围内画竖线，竖线先碰到抛物线（下限）、后碰到直线（上限）。",
+          "steps": [
+            {
+              "do": "定外层变量 x 的范围",
+              "latex": "0\\le x\\le 1",
+              "why": "两条曲线只在 x=0 与 x=1 相交，区域在 x 轴上的投影就是 [0,1]"
+            },
+            {
+              "do": "在范围内画竖线定内层上下限",
+              "latex": "x^{2}\\le y\\le x",
+              "why": "竖线自下而上先穿过抛物线 $y=x^{2}$（下限），后穿过直线 $y=x$（上限）"
+            },
+            {
+              "do": "写出累次积分",
+              "latex": "\\iint_D (x+y)\\,\\mathrm{d}\\sigma=\\int_{0}^{1}\\!\\mathrm{d}x\\int_{x^{2}}^{x}(x+y)\\,\\mathrm{d}y",
+              "why": "X 型公式：先对 y 积分（此时 x 视为常数）"
+            },
+            {
+              "do": "算内层积分（对 y）",
+              "latex": "\\int_{x^{2}}^{x}(x+y)\\,\\mathrm{d}y=\\left[xy+\\frac{y^{2}}{2}\\right]_{x^{2}}^{x}=\\left(x^{2}+\\frac{x^{2}}{2}\\right)-\\left(x^{3}+\\frac{x^{4}}{2}\\right)=\\frac{3}{2}x^{2}-x^{3}-\\frac{1}{2}x^{4}",
+              "why": "对 y 积分时 x 是常数，积分后结果里只剩 x"
+            },
+            {
+              "do": "算外层积分（对 x）",
+              "latex": "\\int_{0}^{1}\\left(\\frac{3}{2}x^{2}-x^{3}-\\frac{1}{2}x^{4}\\right)\\mathrm{d}x=\\frac{3}{2}\\cdot\\frac{1}{3}-\\frac{1}{4}-\\frac{1}{2}\\cdot\\frac{1}{5}=\\frac{1}{2}-\\frac{1}{4}-\\frac{1}{10}=\\frac{3}{20}",
+              "why": "逐项用幂函数积分公式"
+            }
+          ],
+          "check": "改用 Y 型复核：$0\\le y\\le1$，左边界 $x=y$、右边界 $x=\\sqrt{y}$，即 $\\displaystyle\\int_0^1\\!\\mathrm{d}y\\int_{y}^{\\sqrt{y}}(x+y)\\,\\mathrm{d}x$，算出来同样是 $\\frac{3}{20}$。两种定限方式结果一致，说明定限没有错。",
+          "method": "直角坐标计算四步：①画区域草图并求交点；②判断用 X 型还是 Y 型（哪个让一条线只穿两次边界）；③按口诀定限；④先内层后外层逐次积分。"
+        }
+      },
+      {
+        "no": "例14.5（典例·交换积分次序）",
+        "bookPage": 348,
+        "statement": "计算 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{x}^{1} e^{-y^{2}}\\,\\mathrm{d}y$。",
+        "answer": "$\\dfrac{1}{2}\\left(1-e^{-1}\\right)=\\dfrac{e-1}{2e}$",
+        "topic": "交换积分次序（被积函数先积不出来时）",
+        "breakdown": {
+          "read": "📖读题：给出的顺序是先对 y、后对 x。被积函数是 $e^{-y^{2}}$，这个函数关于 y 的原函数不是初等函数，也就是说先对 y 积分这条路走不通。",
+          "idea": "💡想思路：既然 $e^{-y^{2}}$ 对 y 积不出来，那就把它放到外层去，改成先对 x 积分。内层先对 x 积分时 $e^{-y^{2}}$ 被当作常数直接提出，问题就变得很简单。交换次序必须先画出积分区域，再重新定限。",
+          "steps": [
+            {
+              "do": "由原积分式读出积分区域",
+              "latex": "0\\le x\\le 1,\\quad x\\le y\\le 1",
+              "why": "外层是 x 从 0 到 1，内层是 y 从 x 到 1，合起来就是这块区域"
+            },
+            {
+              "do": "画出区域并换一种描述方式",
+              "latex": "0\\le y\\le 1,\\quad 0\\le x\\le y",
+              "why": "区域是顶点为 (0,0)、(1,0)、(1,1) 的三角形；改按 Y 型描述，水平线自左向右先碰 x=0、后碰 x=y"
+            },
+            {
+              "do": "按新次序写出累次积分",
+              "latex": "\\int_{0}^{1}\\!\\mathrm{d}x\\int_{x}^{1}e^{-y^{2}}\\,\\mathrm{d}y=\\int_{0}^{1}\\!\\mathrm{d}y\\int_{0}^{y} e^{-y^{2}}\\,\\mathrm{d}x",
+              "why": "外层换成 y（常数限），内层换成 x"
+            },
+            {
+              "do": "算内层积分（对 x，被积函数不含 x）",
+              "latex": "\\int_{0}^{y} e^{-y^{2}}\\,\\mathrm{d}x=y\\,e^{-y^{2}}",
+              "why": "$e^{-y^{2}}$ 对 x 而言是常数，内层积分等于常数乘区间长度 y"
+            },
+            {
+              "do": "算外层积分（对 y，凑微分）",
+              "latex": "\\int_{0}^{1} y\\,e^{-y^{2}}\\,\\mathrm{d}y=\\left[-\\frac{1}{2}e^{-y^{2}}\\right]_{0}^{1}=\\frac{1}{2}\\left(1-e^{-1}\\right)",
+              "why": "注意到 $y\\,\\mathrm{d}y=\\mathrm{d}\\left(-\\frac{1}{2}e^{-y^{2}}\\right)$ 前的系数，用凑微分法"
+            }
+          ],
+          "check": "结果 $\\frac{1}{2}(1-e^{-1})\\approx0.316$ 为正数，与「被积函数 $e^{-y^{2}}$ 在整个区域内恒正，故积分值必为正」这一保号性判断一致。",
+          "method": "当内层积分的被积函数没有初等原函数时，一律考虑交换积分次序。步骤是：由原式读出区域 → 画图 → 用另一种类型重新定限 → 重新积分。切忌只把两个积分号的位置对调而不改上下限。"
+        }
+      },
+      {
+        "no": "例14.6（典例·极坐标计算）",
+        "bookPage": 355,
+        "statement": "计算 $\\displaystyle\\iint_{D}\\sqrt{x^{2}+y^{2}}\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 2x\\}$。",
+        "answer": "$\\dfrac{32}{9}$",
+        "topic": "极坐标下偏心圆区域的计算",
+        "breakdown": {
+          "read": "📖读题：区域 $x^{2}+y^{2}\\le 2x$ 配方得 $(x-1)^{2}+y^{2}\\le 1$，是圆心在 $(1,0)$、半径为 1 的圆盘。被积函数 $\\sqrt{x^{2}+y^{2}}$ 只含平方和。圆域加平方和，这是典型的「必须换极坐标」的信号。",
+          "idea": "💡想思路：换极坐标后，被积函数变成 $r$，面积元素是 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，两者相乘变成 $r^{2}$，形式非常干净。区域 $x^{2}+y^{2}\\le 2x$ 化为 $r\\le 2\\cos\\theta$，属于「x 轴偏心圆」模板，角度范围是 $[-\\pi/2,\\pi/2]$。",
+          "steps": [
+            {
+              "do": "把区域化为极坐标方程",
+              "latex": "r^{2}\\le 2r\\cos\\theta\\ \\Longrightarrow\\ r\\le 2\\cos\\theta",
+              "why": "代入 $x=r\\cos\\theta$、$y=r\\sin\\theta$ 后约去 $r>0$"
+            },
+            {
+              "do": "按偏心圆模板定限",
+              "latex": "-\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2},\\qquad 0\\le r\\le 2\\cos\\theta",
+              "why": "x 轴偏心圆整体在 y 轴右侧，角度从 $-\\pi /2$ 转到 $\\pi /2$，外边界 $r=2\\cos\\theta$"
+            },
+            {
+              "do": "写出极坐标累次积分（注意乘 r）",
+              "latex": "\\iint_{D}\\sqrt{x^{2}+y^{2}}\\,\\mathrm{d}\\sigma=\\int_{-\\pi/2}^{\\pi/2}\\!\\mathrm{d}\\theta\\int_{0}^{2\\cos\\theta} r\\cdot r\\,\\mathrm{d}r",
+              "why": "被积函数 $\\sqrt{x^2+y^2}=r$，面积元素 $\\mathrm{d}\\sigma=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，所以是 $r\\cdot r$"
+            },
+            {
+              "do": "算内层积分",
+              "latex": "\\int_{0}^{2\\cos\\theta} r^{2}\\,\\mathrm{d}r=\\frac{(2\\cos\\theta)^{3}}{3}=\\frac{8}{3}\\cos^{3}\\theta",
+              "why": "幂函数积分，上限代入"
+            },
+            {
+              "do": "算外层积分（用华里士公式）",
+              "latex": "\\frac{8}{3}\\int_{-\\pi/2}^{\\pi/2}\\cos^{3}\\theta\\,\\mathrm{d}\\theta=\\frac{8}{3}\\cdot\\frac{4}{3}=\\frac{32}{9}",
+              "why": "$\\cos^{3}\\theta$ 为偶函数，$\\displaystyle\\int_{-\\pi/2}^{\\pi/2}\\cos^{3}\\theta\\,\\mathrm{d}\\theta=2\\int_{0}^{\\pi/2}\\cos^{3}\\theta\\,\\mathrm{d}\\theta=2\\cdot\\frac{2}{3}=\\frac{4}{3}$"
+            }
+          ],
+          "check": "结果 $\\frac{32}{9}\\approx3.56$ 是正数，符合「被积函数 $\\sqrt{x^2+y^2}\\ge0$」的保号性判断。若忘了乘 r，结果会变成 $\\displaystyle\\int_{-\\pi/2}^{\\pi/2}\\int_{0}^{2\\cos\\theta} r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta=\\frac{8}{3}\\int\\cos^{2}\\theta\\,\\mathrm{d}\\theta=\\frac{4\\pi}{3}\\approx4.19$，这个值恰好也是正的、形状也「看着合理」，所以漏乘 r 的错误非常隐蔽，必须靠检查量纲和重新推导来防。",
+          "method": "极坐标计算四步：①看区域是否圆、圆环、扇形，被积函数是否含 $x^{2}+y^{2}$；②把区域边界化为极坐标方程，对号入座三类模板；③定 θ 与 r 的上下限；④写累次积分时务必带上 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$ 中的 r。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习，由易到难。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "X 型区域直接计算",
+        "statement": "计算 $\\displaystyle\\iint_{D} x\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le 1,\\ 0\\le y\\le x\\}$。",
+        "hints": [
+          "提示1 方向：区域已经是 X 型（x 的范围是常数，y 的上下限是 x 的函数），直接写累次积分。",
+          "提示2 关键一步：$\\displaystyle\\iint_D x\\,\\mathrm{d}\\sigma=\\int_0^1\\!\\mathrm{d}x\\int_0^{x} x\\,\\mathrm{d}y$，内层对 y 积分时 x 是常数。",
+          "提示3 完整解答：内层 $=\\displaystyle\\int_0^x x\\,\\mathrm{d}y=x\\cdot x=x^{2}$，外层 $=\\displaystyle\\int_0^1 x^{2}\\,\\mathrm{d}x=\\frac{1}{3}$。"
+        ],
+        "answer": "内层 $=\\displaystyle\\int_0^x x\\,\\mathrm{d}y=x\\cdot x=x^{2}$，外层 $=\\displaystyle\\int_0^1 x^{2}\\,\\mathrm{d}x=\\frac{1}{3}$。",
+        "variants": {
+          "params": {
+            "k": [
+              1,
+              4
+            ],
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\iint_{D} {{k}}x\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le {{a}},\\ 0\\le y\\le x\\}$。",
+          "hints": [
+            "提示1 方向：区域已经是 X 型（$x$ 的范围是常数，$y$ 的上下限是 $x$ 的函数），直接写累次积分。",
+            "提示2 关键一步：$\\displaystyle\\iint_D {{k}}x\\,\\mathrm{d}\\sigma=\\int_0^{{{a}}}\\!\\mathrm{d}x\\int_0^{x} {{k}}x\\,\\mathrm{d}y$，内层对 $y$ 积分时 ${{k}}x$ 是常数，得 ${{k}}x\\cdot x={{k}}x^{2}$。",
+            "提示3 完整解答：外层 $\\displaystyle\\int_0^{{{a}}}\\times {{k}}x^{2}\\,\\mathrm{d}x=\\dfrac{{{k}}}{3}{{a}}^{3}$（数值见下方）。"
+          ],
+          "answerTex": "$\\iint_D {{k}}x\\,\\mathrm{d}\\sigma=\\dfrac{{{k}}\\cdot {{a}}^{3}}{3}$",
+          "answerExpr": "k*Math.pow(a,3)/3"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "按 X 型写出累次积分",
+              "math": "\\iint_{D}{{k}}x\\,\\mathrm{d}\\sigma=\\int_0^{{a}}\\!\\mathrm{d}x\\int_0^{x}{{k}}x\\,\\mathrm{d}y",
+              "why": "先对 y、后对 x，内外层的上下限必须与区域描述对应：x 的限是常数，y 的限含 x。"
+            },
+            {
+              "do": "内层对 y 积分，把 kx 看成常数",
+              "math": "\\int_0^{x}{{k}}x\\,\\mathrm{d}y={{k}}x\\cdot x={{k}}x^{2}",
+              "why": "内层的积分变量是 y，被积函数里没有 y，所以等于被积函数乘上区间长度 x。"
+            },
+            {
+              "do": "外层对 x 积分",
+              "math": "\\int_0^{{a}}{{k}}x^{2}\\,\\mathrm{d}x=\\dfrac{{{k}}}{3}{{a}}^{3}",
+              "why": "幂函数积分把指数加一再作除数，上限代入后得到 a 的三次方除以 3。"
+            }
+          ],
+          "read": "区域已经写成 X 型：x 从 0 到 {{a}}，每条竖线上 y 从 0 到 x，直接化成累次积分即可。",
+          "check": "换用 Y 型核对：$\\int_0^{{a}}\\!\\mathrm{d}y\\int_y^{{a}}{{k}}x\\,\\mathrm{d}x=\\int_0^{{a}}\\dfrac{{{k}}\\left({{a}}^{2}-y^{2}\\right)}{2}\\,\\mathrm{d}y=\\dfrac{{{k}}}{3}{{a}}^{3}$，两种次序结果相同。",
+          "answer": "$\\displaystyle\\iint_{D}{{k}}x\\,\\mathrm{d}\\sigma=\\dfrac{{{k}}\\cdot {{a}}^{3}}{3}$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "交换积分次序",
+        "statement": "交换积分次序：$\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}y\\int_{y}^{1} f(x,y)\\,\\mathrm{d}x$，改写成先对 y、后对 x 的累次积分。",
+        "hints": [
+          "提示1 方向：先由原式读出区域，画图后再重新定限，不能只把积分号对调。",
+          "提示2 关键一步：原区域是 $0\\le y\\le1,\\ y\\le x\\le1$，换成 X 型描述为 $0\\le x\\le1,\\ 0\\le y\\le x$。",
+          "提示3 完整解答：$\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x} f(x,y)\\,\\mathrm{d}y$。"
+        ],
+        "answer": "$\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x} f(x,y)\\,\\mathrm{d}y$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "由原上下限读出区域",
+              "math": "D:\\ 0\\le y\\le 1,\\quad y\\le x\\le 1",
+              "why": "外层是 y、内层是 x，所以 y 的范围是常数区间，x 的下限由 y 决定、上限固定为 1。"
+            },
+            {
+              "do": "把区域改写成 X 型的描述",
+              "math": "D:\\ 0\\le x\\le 1,\\quad 0\\le y\\le x",
+              "why": "由 y≤x≤1 可知 y 不超过 x 且 x 不超过 1，反过来就是先定 x，再让 y 从 0 走到 x，仍是同一个三角形。"
+            },
+            {
+              "do": "按新描述写出累次积分",
+              "math": "\\int_0^{1}\\!\\mathrm{d}x\\int_0^{x}f(x,y)\\,\\mathrm{d}y",
+              "why": "新的外层是 x、内层是 y，内层上限是 x，与第二步的区域描述一一对应。"
+            }
+          ],
+          "read": "交换次序不能只把两个积分号对调，要先由原上下限画出区域，再按新的切割方向重新定限。",
+          "check": "取 f=1 核对两边的面积：原式 $=\\int_0^{1}(1-y)\\,\\mathrm{d}y=\\dfrac12$，新式 $=\\int_0^{1}x\\,\\mathrm{d}x=\\dfrac12$，两者一致。",
+          "answer": "$\\displaystyle\\int_0^{1}\\!\\mathrm{d}x\\int_0^{x}f(x,y)\\,\\mathrm{d}y$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "极坐标计算（原点圆）",
+        "statement": "计算 $\\displaystyle\\iint_{D} e^{-(x^{2}+y^{2})}\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 1,\\ x\\ge0,\\ y\\ge0\\}$。",
+        "hints": [
+          "提示1 方向：区域是四分之一单位圆盘，被积函数只含平方和，用极坐标。",
+          "提示2 关键一步：$\\theta\\in\\left[0,\\frac{\\pi}{2}\\right]$，$r\\in[0,1]$，且 $\\mathrm{d}\\sigma=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，被积函数变成 $e^{-r^{2}}$，所以是 $e^{-r^{2}}r\\,\\mathrm{d}r$。",
+          "提示3 完整解答：$\\displaystyle\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^1 e^{-r^{2}}r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\cdot\\left[-\\frac{1}{2}e^{-r^{2}}\\right]_0^1=\\frac{\\pi}{2}\\left(\\frac{1}{2}-\\frac{1}{2e}\\right)=\\frac{\\pi}{4}\\left(1-e^{-1}\\right)$。"
+        ],
+        "answer": "$\\displaystyle\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^1 e^{-r^{2}}r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\cdot\\left[-\\frac{1}{2}e^{-r^{2}}\\right]_0^1=\\frac{\\pi}{2}\\left(\\frac{1}{2}-\\frac{1}{2e}\\right)=\\frac{\\pi}{4}\\left(1-e^{-1}\\right)$。",
+        "variants": {
+          "params": {
+            "c": [
+              1,
+              3
+            ],
+            "R": [
+              1,
+              3
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\iint_{D} e^{-{{c}}(x^{2}+y^{2})}\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le {{R}}^{2},\\ x\\ge 0,\\ y\\ge 0\\}$。",
+          "hints": [
+            "提示1 方向：区域是四分之一圆盘，被积函数只含平方和，用极坐标。",
+            "提示2 关键一步：$\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$，$r\\in[0,{{R}}]$，且 $\\mathrm{d}\\sigma=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，被积函数变成 $e^{-{{c}}r^{2}}r$。",
+            "提示3 完整解答：$\\displaystyle\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^{{{R}}} e^{-{{c}}r^{2}}r\\,\\mathrm{d}r=\\dfrac{\\pi}{2}\\left[-\\dfrac{1}{2\\times {{c}}}e^{-{{c}}r^{2}}\\right]_0^{{{R}}}=\\dfrac{\\pi}{4\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)$（数值见下方）。"
+          ],
+          "answerTex": "$I=\\dfrac{\\pi}{4\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)$",
+          "answerExpr": "Math.PI*(1-Math.exp(-c*R*R))/(4*c)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出极坐标替换与面积元素",
+              "math": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad \\mathrm{d}\\sigma=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta",
+              "why": "极坐标的雅可比是 r，所以面积元素多出一个 r，这一项后面正好用来凑微分。"
+            },
+            {
+              "do": "定出 r 与 θ 的范围",
+              "math": "0\\le\\theta\\le\\dfrac{\\pi}{2},\\quad 0\\le r\\le {{R}}",
+              "why": "第一象限对应 θ 从 0 到 π/2，半径为 {{R}} 的圆给出 r 的上限。"
+            },
+            {
+              "do": "把被积函数与面积元素合成关于 r 的式子",
+              "math": "e^{-{{c}}(x^{2}+y^{2})}\\,\\mathrm{d}\\sigma=e^{-{{c}}r^{2}}r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta",
+              "why": "x²+y² 在极坐标下就是 r²，再乘上面积元素里的那个 r。"
+            },
+            {
+              "do": "先对 r 积分，用凑微分",
+              "math": "\\int_0^{{R}}e^{-{{c}}r^{2}}r\\,\\mathrm{d}r=\\left[-\\dfrac{1}{2\\times {{c}}}e^{-{{c}}r^{2}}\\right]_0^{{R}}=\\dfrac{1}{2\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)",
+              "why": "r dr 恰好是 e 的指数微分的一部分，凑微分后原函数带系数 -1/(2c)。"
+            },
+            {
+              "do": "再对 θ 积分",
+              "math": "I=\\dfrac{\\pi}{2}\\cdot\\dfrac{1}{2\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)=\\dfrac{\\pi}{4\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)",
+              "why": "被积函数与 θ 无关，对 θ 积分只是乘上区间长度 π/2。"
+            }
+          ],
+          "read": "区域是四分之一圆盘，被积函数只依赖 x²+y²，用极坐标能把指数和面积元素一起简化。",
+          "check": "对 r 的原函数求导核对：$\\dfrac{\\mathrm{d}}{\\mathrm{d}r}\\left[-\\dfrac{1}{2\\times {{c}}}e^{-{{c}}r^{2}}\\right]=r\\,e^{-{{c}}r^{2}}$，与原被积函数相同，说明原函数找对了。",
+          "answer": "$I=\\dfrac{\\pi}{4\\times {{c}}}\\left(1-e^{-{{c}}\\times {{R}}^{2}}\\right)$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "一般换元法（雅可比）",
+        "statement": "设 $D=\\{(x,y)\\mid 0\\le x\\le 1-y,\\ 0\\le y\\le 1\\}$，用换元 $u=x+y,\\ v=y$ 计算 $\\displaystyle\\iint_{D} e^{\\frac{x}{x+y}}\\,\\mathrm{d}\\sigma$。",
+        "hints": [
+          "提示1 方向：被积函数中 $\\frac{x}{x+y}$ 里的 $x+y$ 提示把 $x+y$ 整体设为一个新变量；换元后要乘以雅可比行列式的绝对值。",
+          "提示2 关键一步：由 $u=x+y,\\ v=y$ 解出 $x=u-v,\\ y=v$，雅可比行列式 $J=\\begin{vmatrix}1 & -1\\\\ 0 & 1\\end{vmatrix}=1$，故 $|J|=1$；新区域为 $0\\le v\\le u\\le1$，被积函数 $e^{\\frac{u-v}{u}}=e^{1-\\frac{v}{u}}$。",
+          "提示3 完整解答：$\\displaystyle\\iint_D e^{\\frac{x}{x+y}}\\,\\mathrm{d}\\sigma=\\int_0^1\\!\\mathrm{d}u\\int_0^{u} e^{1-\\frac{v}{u}}\\,\\mathrm{d}v$。内层 $=\\displaystyle\\left[-u\\,e^{1-\\frac{v}{u}}\\right]_0^{u}=u\\big(e^{1}-e^{0}\\big)=u(e-1)$，外层 $=\\displaystyle\\int_0^1 u(e-1)\\,\\mathrm{d}u=\\frac{1}{2}(e-1)=\\frac{e-1}{2}\\approx0.8591$。注意 $-u\\,e^{1-v/u}$ 在 $v=0$ 处是 $-ue$，在 $v=u$ 处是 $-u e^{0}$，两者相减得 $u(e-1)$——符号容易丢，务必回代验算。"
+        ],
+        "answer": "$\\displaystyle\\iint_D e^{\\frac{x}{x+y}}\\,\\mathrm{d}\\sigma=\\int_0^1\\!\\mathrm{d}u\\int_0^{u} e^{1-\\frac{v}{u}}\\,\\mathrm{d}v$。内层 $=\\displaystyle\\left[-u\\,e^{1-\\frac{v}{u}}\\right]_0^{u}=u\\big(e^{1}-e^{0}\\big)=u(e-1)$，外层 $=\\displaystyle\\int_0^1 u(e-1)\\,\\mathrm{d}u=\\frac{1}{2}(e-1)=\\frac{e-1}{2}\\approx0.8591$。注意 $-u\\,e^{1-v/u}$ 在 $v=0$ 处是 $-ue$，在 $v=u$ 处是 $-u e^{0}$，两者相减得 $u(e-1)$——符号容易丢，务必回代验算。",
+        "solution": {
+          "steps": [
+            {
+              "do": "设定换元并反解出 x、y",
+              "math": "u=x+y,\\quad v=y\\ \\Longrightarrow\\ x=u-v,\\quad y=v",
+              "why": "把 x+y 整体拿走，剩下的 y 直接作第二个变量；反解是为了算雅可比和确定新区域。"
+            },
+            {
+              "do": "算雅可比行列式",
+              "math": "J=\\begin{vmatrix}\\dfrac{\\partial x}{\\partial u} & \\dfrac{\\partial x}{\\partial v}\\\\ \\dfrac{\\partial y}{\\partial u} & \\dfrac{\\partial y}{\\partial v}\\end{vmatrix}=\\begin{vmatrix}1 & -1\\\\ 0 & 1\\end{vmatrix}=1",
+              "why": "换元公式要求面积元素乘上雅可比的绝对值，这里行列式等于 1，所以 dσ 与 dudv 相等。"
+            },
+            {
+              "do": "把区域翻译成 u、v 的语言",
+              "math": "0\\le v\\le u\\le 1",
+              "why": "x≥0 给出 u-v≥0 即 v≤u，x+y≤1 给出 u≤1，y≥0 给出 v≥0，三条合起来就是这个链式不等式。"
+            },
+            {
+              "do": "化简被积函数",
+              "math": "e^{\\frac{x}{x+y}}=e^{\\frac{u-v}{u}}=e^{1-\\frac{v}{u}}",
+              "why": "分子分母都换成 u、v 后约掉公共因子，指数上的结构变得更清楚。"
+            },
+            {
+              "do": "写出累次积分，并对 v 求原函数",
+              "math": "\\int_0^{1}\\!\\mathrm{d}u\\int_0^{u}e^{1-\\frac{v}{u}}\\,\\mathrm{d}v=\\int_0^{1}\\left[-u\\,e^{1-\\frac{v}{u}}\\right]_{v=0}^{v=u}\\mathrm{d}u",
+              "why": "固定 u 时积分变量是 v，指数 1-v/u 对 v 的系数是 -1/u，所以原函数要乘 -u。"
+            },
+            {
+              "do": "代入上下限，再对 u 积分",
+              "math": "\\int_0^{1}u(e-1)\\,\\mathrm{d}u=\\dfrac{e-1}{2}",
+              "why": "上限 v=u 给 -u，下限 v=0 给 -ue，相减得 u(e-1)；再对 u 积分就是二分之一。"
+            }
+          ],
+          "read": "被积函数里出现 x/(x+y)，提示把 x+y 整体设成新变量；换元后要用雅可比行列式的绝对值修正面积元素。",
+          "check": "数值核对：$\\dfrac{e-1}{2}\\approx0.8591$。被积函数在区域上介于 1 与 e 之间，而区域面积为 $\\dfrac12$，积分应落在 $\\dfrac12$ 与 $\\dfrac{e}{2}$ 之间，结果确实在区间内。",
+          "answer": "$\\displaystyle\\iint_{D}e^{\\frac{x}{x+y}}\\,\\mathrm{d}\\sigma=\\dfrac{e-1}{2}\\approx0.8591$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "入门",
+        "topic": "直角坐标 X 型定限与计算",
+        "statement": "计算 $\\displaystyle\\iint_{D}\\big(x^{2}+y\\big)\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le 1,\\ 0\\le y\\le x\\}$。",
+        "hints": [
+          "提示1 方向：这个区域竖着切很干净——$x$ 的范围是 $[0,1]$，每条竖线上 $y$ 从 $0$ 到 $x$，所以写成 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x}$. ",
+          "提示2 关键一步：先对 $y$ 积，此时 $x^{2}$ 是常数：$\\displaystyle\\int_{0}^{x}(x^{2}+y)\\,\\mathrm{d}y=\\left[x^{2}y+\\dfrac{y^{2}}{2}\\right]_{0}^{x}=x^{3}+\\dfrac{x^{2}}{2}$。",
+          "提示3 完整解答：$\\displaystyle\\iint_{D}(x^{2}+y)\\,\\mathrm{d}\\sigma=\\int_{0}^{1}\\left(x^{3}+\\dfrac{x^{2}}{2}\\right)\\mathrm{d}x=\\dfrac{1}{4}+\\dfrac{1}{6}=\\dfrac{5}{12}$。"
+        ],
+        "answer": "$\\displaystyle\\iint_{D}(x^{2}+y)\\,\\mathrm{d}\\sigma=\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x}(x^{2}+y)\\,\\mathrm{d}y=\\int_{0}^{1}\\left(x^{3}+\\dfrac{x^{2}}{2}\\right)\\mathrm{d}x=\\dfrac14+\\dfrac16=\\dfrac{5}{12}$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\iint_{D}\\big(x^{2}+y\\big)\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le {{a}},\\ 0\\le y\\le x\\}$。",
+          "hints": [
+            "提示1 方向：区域仍是三角形，竖着切写成 $\\displaystyle\\int_{0}^{{{a}}}\\!\\mathrm{d}x\\int_{0}^{x}$. ",
+            "提示2 关键一步：内层积分 $\\displaystyle\\int_{0}^{x}(x^{2}+y)\\,\\mathrm{d}y=x^{3}+\\dfrac{x^{2}}{2}$，与外面无关。",
+            "提示3 完整解答：外层积分得 $\\left[\\dfrac{x^{4}}{4}+\\dfrac{x^{3}}{6}\\right]_{0}^{{{a}}}=\\dfrac{{{a}}^{4}}{4}+\\dfrac{{{a}}^{3}}{6}$。"
+          ],
+          "answerTex": "$\\dfrac{{{a}}^{4}}{4}+\\dfrac{{{a}}^{3}}{6}$",
+          "answerExpr": "Math.pow(a,4)/4+Math.pow(a,3)/6"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写成先对 y 后对 x 的累次积分",
+              "math": "\\iint_{D}(x^{2}+y)\\,\\mathrm{d}\\sigma=\\int_0^{{a}}\\!\\mathrm{d}x\\int_0^{x}(x^{2}+y)\\,\\mathrm{d}y",
+              "why": "x 的范围是常数区间，每条竖线上 y 从 0 走到直线 y=x，正好符合 X 型的写法。"
+            },
+            {
+              "do": "内层对 y 积分，x 视为常数",
+              "math": "\\int_0^{x}(x^{2}+y)\\,\\mathrm{d}y=x^{2}\\cdot x+\\dfrac{x^{2}}{2}=x^{3}+\\dfrac{x^{2}}{2}",
+              "why": "x² 对 y 是常数，乘区间长度 x 得 x³；y 的积分给出 y²/2，上限 x 代入得 x²/2。"
+            },
+            {
+              "do": "外层对 x 积分",
+              "math": "\\int_0^{{a}}\\left(x^{3}+\\dfrac{x^{2}}{2}\\right)\\mathrm{d}x=\\dfrac{{{a}}^{4}}{4}+\\dfrac{{{a}}^{3}}{6}",
+              "why": "两项分别用幂函数公式，上限 {{a}} 代入后就是这两个分式相加。"
+            }
+          ],
+          "read": "区域是直角三角形，竖着切最方便；被积函数是 x² 与 y 之和，内层对 y 积分时 x² 当常数。",
+          "check": "换 Y 型核对：$\\int_0^{{a}}\\!\\mathrm{d}y\\int_y^{{a}}(x^{2}+y)\\,\\mathrm{d}x=\\int_0^{{a}}\\left(\\dfrac{{{a}}^{3}-y^{3}}{3}+y({{a}}-y)\\right)\\mathrm{d}y=\\dfrac{{{a}}^{4}}{4}+\\dfrac{{{a}}^{3}}{6}$，结果一致。",
+          "answer": "$\\displaystyle\\iint_{D}(x^{2}+y)\\,\\mathrm{d}\\sigma=\\dfrac{{{a}}^{4}}{4}+\\dfrac{{{a}}^{3}}{6}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "交换积分次序后再算",
+        "statement": "计算 $\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}y\\int_{y}^{1}\\cos\\big(x^{2}\\big)\\,\\mathrm{d}x$。",
+        "hints": [
+          "提示1 方向：内层是 $\\cos(x^{2})$ 对 $x$ 积分，没有初等原函数，直接积走不通，必须先交换积分次序。先由上下限把区域画出来：$0\\le y\\le 1$、$y\\le x\\le 1$，是一个三角形。",
+          "提示2 关键一步：同一个三角形改成先对 $y$ 积分——$x$ 从 $0$ 到 $1$，每条竖线上 $y$ 从 $0$ 到 $x$，所以原式 $=\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x}\\cos(x^{2})\\,\\mathrm{d}y$。",
+          "提示3 完整解答：内层 $\\displaystyle\\int_{0}^{x}\\cos(x^{2})\\,\\mathrm{d}y=x\\cos(x^{2})$，于是原式 $=\\displaystyle\\int_{0}^{1}x\\cos(x^{2})\\,\\mathrm{d}x=\\left[\\dfrac{\\sin(x^{2})}{2}\\right]_{0}^{1}=\\dfrac{\\sin 1}{2}$。"
+        ],
+        "answer": "原式 $=\\displaystyle\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{x}\\cos(x^{2})\\,\\mathrm{d}y=\\int_{0}^{1}x\\cos(x^{2})\\,\\mathrm{d}x=\\dfrac{\\sin 1}{2}\\approx0.4207$。关键一步是交换次序——$\\cos(x^{2})$ 对 $x$ 积不出来，交换后它变成常数（对 $y$ 而言），内层积分直接给出 $x\\cos(x^{2})$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\int_{0}^{{{a}}}\\!\\mathrm{d}y\\int_{y}^{{{a}}}\\cos\\big(x^{2}\\big)\\,\\mathrm{d}x\\ ({{a}}>0)$。",
+          "hints": [
+            "提示1 方向：区域是 $0\\le y\\le {{a}}$、$y\\le x\\le {{a}}$ 对应的三角形，内层积不出来，先交换次序。",
+            "提示2 关键一步：交换后 $\\displaystyle\\int_{0}^{{{a}}}\\!\\mathrm{d}x\\int_{0}^{x}\\cos(x^{2})\\,\\mathrm{d}y$，内层等于 $x\\cos(x^{2})$。",
+            "提示3 完整解答：原式 $=\\displaystyle\\int_{0}^{{{a}}}x\\cos(x^{2})\\,\\mathrm{d}x=\\left[\\dfrac{\\sin(x^{2})}{2}\\right]_{0}^{{{a}}}=\\dfrac{\\sin({{a}}^{2})}{2}$。"
+          ],
+          "answerTex": "$\\dfrac{\\sin({{a}}^{2})}{2}$",
+          "answerExpr": "Math.sin(a*a)/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "由上下限写出区域",
+              "math": "D:\\ 0\\le y\\le {{a}},\\quad y\\le x\\le {{a}}",
+              "why": "外层 y 的限是常数，内层 x 从直线 x=y 到 x=a，合起来是以 (0,0)、(a,0)、(a,a) 为顶点的三角形。"
+            },
+            {
+              "do": "把区域改写成先对 y 积分的形式",
+              "math": "D:\\ 0\\le x\\le {{a}},\\quad 0\\le y\\le x",
+              "why": "同一个三角形换一个方向看：x 从 0 到 a，每条竖线上 y 从 0 到 x。"
+            },
+            {
+              "do": "写出交换后的内层积分并算出来",
+              "math": "\\int_0^{x}\\cos(x^{2})\\,\\mathrm{d}y=x\\cos(x^{2})",
+              "why": "内层积分变量是 y，cos(x²) 对它来说是常数，乘上区间长度 x。"
+            },
+            {
+              "do": "对 x 凑微分求积分",
+              "math": "\\int_0^{{a}}x\\cos(x^{2})\\,\\mathrm{d}x=\\left[\\dfrac{\\sin(x^{2})}{2}\\right]_0^{{a}}=\\dfrac{\\sin({{a}}^{2})}{2}",
+              "why": "x dx 正是 (1/2)d(x²)，所以原函数是 sin(x²)/2，再代入上下限。"
+            }
+          ],
+          "read": "内层是 cos(x²) 对 x 积分，没有初等原函数，只能先交换次序；先由上下限认出区域是三角形。",
+          "check": "对结果求导核对：$\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left[\\dfrac{\\sin(x^{2})}{2}\\right]=x\\cos(x^{2})$，正是交换次序后得到的被积函数。",
+          "answer": "$\\displaystyle\\int_0^{{a}}\\!\\mathrm{d}y\\int_y^{{a}}\\cos(x^{2})\\,\\mathrm{d}x=\\dfrac{\\sin({{a}}^{2})}{2}$。"
+        }
+      },
+      {
+        "id": "E7",
+        "level": "进阶",
+        "topic": "极坐标（偏心圆区域）",
+        "statement": "计算 $\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 2x,\\ y\\ge0\\}$。",
+        "hints": [
+          "提示1 方向：边界 $x^{2}+y^{2}=2x$ 是圆周经过原点的偏心圆，换极坐标后化为 $r=2\\cos\\theta$；再加上 $y\\ge0$，说明这是圆的上半部分。",
+          "提示2 关键一步：$y\\ge0$ 对应 $\\theta\\in[0,\\pi]$ 里的哪一段？圆心在 $(1,0)$、$r=2\\cos\\theta$，图形在 $y$ 轴右侧，取 $\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$，$r$ 从 $0$ 到 $2\\cos\\theta$。被积函数 $y=r\\sin\\theta$，面积元素 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$。",
+          "提示3 完整解答：$\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\int_{0}^{\\pi/2}\\!\\mathrm{d}\\theta\\int_{0}^{2\\cos\\theta}r\\sin\\theta\\cdot r\\,\\mathrm{d}r=\\int_{0}^{\\pi/2}\\sin\\theta\\cdot\\dfrac{(2\\cos\\theta)^{3}}{3}\\,\\mathrm{d}\\theta=\\dfrac{8}{3}\\int_{0}^{\\pi/2}\\sin\\theta\\cos^{3}\\theta\\,\\mathrm{d}\\theta$。令 $u=\\cos\\theta$，得 $\\displaystyle\\int_{0}^{1}u^{3}\\,\\mathrm{d}u=\\dfrac14$，所以原式 $=\\dfrac{8}{3}\\cdot\\dfrac14=\\dfrac{2}{3}$。"
+        ],
+        "answer": "$\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\dfrac{2}{3}$。做法：换极坐标得 $r=2\\cos\\theta$、$\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$，$\\displaystyle\\int_{0}^{\\pi/2}\\!\\mathrm{d}\\theta\\int_{0}^{2\\cos\\theta}r^{2}\\sin\\theta\\,\\mathrm{d}r=\\dfrac{8}{3}\\int_{0}^{\\pi/2}\\sin\\theta\\cos^{3}\\theta\\,\\mathrm{d}\\theta=\\dfrac{8}{3}\\cdot\\dfrac14=\\dfrac23$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              4
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le {{a}}x,\\ y\\ge0\\}$。",
+          "hints": [
+            "提示1 方向：$x^{2}+y^{2}={{a}}x$ 在极坐标下是 $r={{a}}\\cos\\theta$；配 $y\\ge0$ 取 $\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$。",
+            "提示2 关键一步：$\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\int_{0}^{\\pi/2}\\!\\mathrm{d}\\theta\\int_{0}^{{{a}}\\cos\\theta}r^{2}\\sin\\theta\\,\\mathrm{d}r=\\dfrac{{{a}}^{3}}{3}\\int_{0}^{\\pi/2}\\sin\\theta\\cos^{3}\\theta\\,\\mathrm{d}\\theta$。",
+            "提示3 完整解答：$\\displaystyle\\int_{0}^{\\pi/2}\\sin\\theta\\cos^{3}\\theta\\,\\mathrm{d}\\theta=\\dfrac14$，故原式 $=\\dfrac{{{a}}^{3}}{12}$。"
+          ],
+          "answerTex": "$\\dfrac{{{a}}^{3}}{12}$",
+          "answerExpr": "Math.pow(a,3)/12"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把边界方程换成极坐标",
+              "math": "r^{2}={{a}}r\\cos\\theta\\ \\Longrightarrow\\ r={{a}}\\cos\\theta",
+              "why": "代入 x=r cosθ 与 x²+y²=r² 后约去一个 r，剩下 r=0 对应原点，不影响定限，于是得到 r 的上限。"
+            },
+            {
+              "do": "定出 θ 的范围",
+              "math": "0\\le\\theta\\le\\dfrac{\\pi}{2}",
+              "why": "圆心在 (a/2,0)、整个圆落在 y 轴右侧，再取 y≥0 的上半部分，所以 θ 从 0 到 π/2。"
+            },
+            {
+              "do": "写出被积函数与面积元素",
+              "math": "y\\,\\mathrm{d}\\sigma=r\\sin\\theta\\cdot r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta=r^{2}\\sin\\theta\\,\\mathrm{d}r\\,\\mathrm{d}\\theta",
+              "why": "y=r sinθ，面积元素是 r dr dθ，两者相乘得到 r² sinθ。"
+            },
+            {
+              "do": "先对 r 积分",
+              "math": "\\int_0^{{{a}}\\cos\\theta}r^{2}\\sin\\theta\\,\\mathrm{d}r=\\dfrac{{{a}}^{3}}{3}\\sin\\theta\\cos^{3}\\theta",
+              "why": "sinθ 对 r 是常数，r² 积分给 r³/3，上限 a cosθ 代入后出现 cos³θ。"
+            },
+            {
+              "do": "再对 θ 积分，用换元 u=cosθ",
+              "math": "\\int_0^{\\pi/2}\\sin\\theta\\cos^{3}\\theta\\,\\mathrm{d}\\theta=\\int_0^{1}u^{3}\\,\\mathrm{d}u=\\dfrac14",
+              "why": "令 u=cosθ，则 du=-sinθ dθ，θ 从 0 到 π/2 对应 u 从 1 到 0，换向产生的负号与 du 的负号相消。"
+            },
+            {
+              "do": "两个系数相乘",
+              "math": "\\dfrac{{{a}}^{3}}{3}\\cdot\\dfrac14=\\dfrac{{{a}}^{3}}{12}",
+              "why": "把第 4 步提出来的 a³/3 与第 5 步的 1/4 相乘即得。"
+            }
+          ],
+          "read": "边界 x²+y²=ax 是过原点的偏心圆，换成极坐标后变成 r=a cosθ；再用 y≥0 定出 θ 的范围。",
+          "check": "用形心公式核对：区域是圆心 $\\left(\\dfrac{{{a}}}{2},0\\right)$、半径 $\\dfrac{{{a}}}{2}$ 的上半圆，面积 $\\dfrac{\\pi {{a}}^{2}}{8}$，形心纵坐标 $\\dfrac{2\\times {{a}}}{3\\pi}$，两者相乘得 $\\dfrac{{{a}}^{3}}{12}$，与积分结果相同。",
+          "answer": "$\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\dfrac{{{a}}^{3}}{12}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 极坐标换元时写成 $\\mathrm{d}x\\,\\mathrm{d}y=\\mathrm{d}r\\,\\mathrm{d}\\theta$，漏乘 r",
+        "right": "✅ $\\mathrm{d}x\\,\\mathrm{d}y=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，累次积分里必须出现 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$",
+        "why": "极坐标下的面积元素是 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$，那个 r 来自「半径越大、同样角度对应的弧长越长、这块扇形环面积越大」。漏乘 r 时结果往往仍是正数、长得也合理，错误极难自查，所以写极坐标积分时要把带 r 的写法当作习惯动作。若被积函数含 $x^{2}+y^{2}$，换元后还会再出现一个 r，共两个 r，这是最容易少写一个的地方。"
+      },
+      {
+        "wrong": "❌ 交换积分次序时只把两个积分号对调，上下限照抄",
+        "right": "✅ 先由原式确定积分区域并画图，然后按另一种类型（X 型 ↔ Y 型）重新定限",
+        "why": "累次积分的上下限是「区域在这一方向上的投影或边界」，换了积分顺序，区域的描述方式完全变了，照抄上下限会围出一个与原来完全不同的区域。"
+      },
+      {
+        "wrong": "❌ 极坐标定限时把 θ 的范围按「看着像半圆就取 π」来猜",
+        "right": "✅ 按三类模板定限：原点圆 $\\theta \\in [0,2\\pi ]$；x 轴偏心圆 $\\theta \\in [-\\pi /2,\\pi /2]$；y 轴偏心圆 $\\theta \\in [0,\\pi ]$",
+        "why": "θ 的范围由「区域从哪个角度进入、从哪个角度离开」决定，偏心圆的圆心不在原点，角度不可能只有 π 那么一段。写错 θ 范围是极坐标计算最常见的失分点。"
+      },
+      {
+        "wrong": "❌ 内层积分里把外层变量当成常数写对了，但算完内层后忘了把外层变量当作变量继续积",
+        "right": "✅ 内层积分的结果中只应剩下外层变量，外层积分再把它当变量处理",
+        "why": "两次积分的对象不同：内层对先积变量积分，另一个变量是常数；外层再对后积变量积分。如果内层结果里还残留先积变量，说明内层没有把上限代入，一定算错了。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "直角坐标：判 X 型（先 y 后 x）还是 Y 型（先 x 后 y），口诀「后积先定限，限内画条线，先交写下限，后交写上限」",
+      "交换积分次序必须先画区域图再重新定限，绝不能只对调两个积分号；被积函数没有初等原函数时就要换次序",
+      "极坐标：$x=r \\cos \\theta$，$y=r \\sin \\theta$，$d\\sigma =r dr d\\theta$（别漏乘 r）；三类圆域模板——原点圆 $[0,2\\pi ]$、x 轴偏心圆 $[-\\pi /2,\\pi /2] r=2a \\cos \\theta$、y 轴偏心圆 $[0,\\pi ] r=2a \\sin \\theta$"
+    ],
+    "mostForgotten": "极坐标面积元素里的 r（被积函数含平方和时还会有第二个 r，共两个）；以及一般换元法里雅可比行列式必须取绝对值。",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "累次积分",
+        "plain": "把二重积分化成两次一元定积分，一层一层往里算"
+      },
+      {
+        "term": "X 型区域",
+        "plain": "用竖直刀切，每一条竖线只穿过区域两次的那种区域；先对纵坐标积分"
+      },
+      {
+        "term": "Y 型区域",
+        "plain": "用水平刀切，每一条横线只穿过区域两次的那种区域；先对横坐标积分"
+      },
+      {
+        "term": "偏心圆",
+        "plain": "圆周经过极点（原点）的圆，圆心不在极点，极坐标方程里会出现余弦或正弦"
+      },
+      {
+        "term": "雅可比行列式",
+        "plain": "换元时新旧坐标围出的小块面积之间的比例系数，取绝对值后乘在积分里"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l14-s03",
+        "why": "本节解决「怎么算」，下一节讲对称性技巧与旋转体体积公式"
+      }
+    ],
+    "crossBook": [
+      {
+        "from": "gs-l13 定积分应用（形心与旋转体体积）",
+        "to": "gs-l14-s02 极坐标与换元法",
+        "note": "第13讲用定积分求旋转体体积，本质是被积函数与截面积的一维累加；本节把「面积微元」讲透，是理解旋转体体积公式的基础"
+      }
+    ],
+    "dependsOn": [
+      "gs-l14-s01"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；标准定义与公式按考研数学通用结论撰写，原书扫描文本层严重失真，未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

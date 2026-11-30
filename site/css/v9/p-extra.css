@@ -1,0 +1,550 @@
+/* ==========================================================================
+   v9 · 社区 / 后台 / 指南   限定 body[data-page="community|admin|guide"]
+   组件类复用 base.css；这里只写页面版式。
+   ========================================================================== */
+
+/* ---------- 指南 #/guide ---------- */
+body[data-page="guide"] .gd-page { max-width: 960px; margin: 0 auto; min-width: 0; }
+
+body[data-page="guide"] .gd-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 0;
+  align-items: center;
+  padding: 24px 28px 24px 16px;
+  overflow: visible;
+  background:
+    radial-gradient(420px 200px at 0% 0%, var(--brand-tint), transparent 70%),
+    radial-gradient(360px 180px at 100% 100%, var(--sem-gold-bg), transparent 72%),
+    var(--bg-surface);
+}
+body[data-page="guide"] .gd-hero-art {
+  position: relative;
+  display: block;
+  align-self: stretch;
+  min-height: 320px;
+  border-radius: 50%;
+  /* 只保留柔和光晕，不画硬边框，立绘可以自然出框 */
+  background: radial-gradient(60% 58% at 50% 58%, var(--brand-tint), transparent 72%);
+  overflow: visible;
+}
+body[data-page="guide"] .gd-hero-art img {
+  position: absolute;
+  left: 60px;
+  bottom: -20px;
+  width: 250px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: bottom;
+  /* 越过 art 框右侧，压到正文磨砂玻璃垫下 */
+  filter: drop-shadow(0 10px 22px rgba(20, 24, 60, .08));
+}
+body[data-page="guide"] .gd-hero-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 55%, transparent);
+  border-radius: 18px;
+  /* 正文磨砂玻璃垫：立绘与文字重叠时保证正文清晰 */
+  background: rgba(255, 255, 255, .74);
+  background: color-mix(in srgb, var(--bg-surface) 74%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+body[data-page="guide"] .gd-hero-body h2 { margin: 8px 0 6px; font-size: 22px; line-height: 1.4; }
+body[data-page="guide"] .gd-hero-body p {
+  margin: 0 0 16px;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+body[data-page="guide"] .gd-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+body[data-page="guide"] .gd-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: none;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body[data-page="guide"] .gd-steps > * {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="guide"] .gd-num {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+body[data-page="guide"] .gd-step-body {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+body[data-page="guide"] .gd-step-body b,
+body[data-page="guide"] .gd-step-body h3 {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+body[data-page="guide"] .gd-step-body p { margin: 0; }
+body[data-page="guide"] .gd-entry { margin-top: 10px; }
+
+body[data-page="guide"] .gd-tips { margin-top: 16px; }
+body[data-page="guide"] .gd-tips h2 { margin: 0 0 4px; font-size: 17px; }
+body[data-page="guide"] .gd-tips ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.85;
+}
+body[data-page="guide"] .gd-tips code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-hover);
+  font-family: var(--font-latin), var(--font-cn), monospace;
+  font-size: 13px;
+}
+body[data-page="guide"] .gd-tips-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 1024px) {
+  body[data-page="guide"] .gd-hero { grid-template-columns: 250px minmax(0, 1fr); gap: 0; padding: 20px 22px 20px 14px; }
+  body[data-page="guide"] .gd-hero-art { min-height: 300px; }
+  body[data-page="guide"] .gd-hero-art img { left: 36px; bottom: -16px; width: 218px; }
+  body[data-page="guide"] .gd-hero-body { padding: 14px 16px; }
+}
+@media (max-width: 860px) {
+  body[data-page="guide"] .gd-hero { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
+  body[data-page="guide"] .gd-hero-art {
+    min-height: 268px;
+    background: radial-gradient(58% 60% at 50% 54%, var(--brand-tint), transparent 72%);
+  }
+  body[data-page="guide"] .gd-hero-art img {
+    left: calc(50% + 14px);
+    bottom: -10px;
+    width: 198px;
+    transform: translateX(-50%);
+  }
+  body[data-page="guide"] .gd-hero-body { padding: 14px; }
+  body[data-page="guide"] .gd-hero-body h2 { font-size: 19px; }
+  body[data-page="guide"] .gd-hero-body p { font-size: 14px; margin-bottom: 12px; }
+  body[data-page="guide"] .gd-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  body[data-page="guide"] .gd-hero-actions .hs-btn { width: 100%; }
+  body[data-page="guide"] .gd-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  body[data-page="guide"] .gd-steps > * { padding: 14px; }
+  body[data-page="guide"] .gd-tips { margin-top: 12px; }
+  body[data-page="guide"] .gd-tips-actions .hs-btn { flex: 1 1 auto; }
+}
+
+/* ---------- 社区 #/community ---------- */
+body[data-page="community"] .cm-page { min-width: 0; }
+body[data-page="community"] .cm-hero-stat {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="community"] .cm-hero-stat b {
+  font-family: var(--font-cn), system-ui, sans-serif;
+  font-weight: 700;
+}
+body[data-page="community"] .cm-field { min-width: 0; }
+body[data-page="community"] .cm-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  background: var(--sem-gold-bg);
+  border-color: color-mix(in srgb, var(--sem-gold) 26%, var(--border-subtle));
+}
+body[data-page="community"] .cm-banner > .icon { flex: none; width: 20px; height: 20px; color: var(--sem-gold); margin-top: 2px; }
+body[data-page="community"] .cm-banner p { margin: 2px 0 0; }
+
+/* ---------- 后台 #/admin ---------- */
+body[data-page="admin"] .adm-rule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+body[data-page="admin"] .adm-rule-row > * { min-width: 0; }
+body[data-page="admin"] .adm-error { margin-bottom: 14px; }
+
+/* ---------- 手机底栏留白：60px 底栏 + 8px 悬浮间距 + 24px 呼吸 + 安全区 ---------- */
+@media (max-width: 860px) {
+  body[data-page="shelf"] #view,
+  body[data-page="stats"] #view,
+  body[data-page="settings"] #view,
+  body[data-page="timetable"] #view,
+  body[data-page="community"] #view,
+  body[data-page="admin"] #view,
+  body[data-page="guide"] #view {
+    padding-bottom: calc(var(--v9-tabbar-h, 60px) + 8px + 24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- 社区 / 后台 / 指南：不显示右下角圆形看板娘悬浮球 ---------- */
+body[data-page="community"] .assistant-fab,
+body[data-page="admin"] .assistant-fab,
+body[data-page="guide"] .assistant-fab { display: none !important; }
+
+/* ==========================================================================
+   全局遗留控件归一
+   只处理尺寸、圆角、语义色与触控高度，不改变页面版式与 HTML。
+   ========================================================================== */
+
+/* 旧 .btn.sm / button.sm：桌面 34，手机 40；与 hs-btn 同族。
+   用 html body 提高权重，压过 p-final 的 .btn.sm（p-final 后加载）。 */
+html body .btn.sm,
+html body button.sm {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 5px;
+  line-height: 1;
+}
+html body .btn.sm .icon,
+html body button.sm .icon { width: 15px; height: 15px; }
+
+/* 课程卡操作按钮：桌面 34，手机 40（首页最近学习 / 课程库共用） */
+@media (min-width: 861px) {
+  .course-actions .hs-btn {
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 860px) {
+  html body .btn.sm,
+  html body button.sm {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .hs-btn-sm {
+    height: 40px;
+    min-width: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .hs-btn-sm.hs-btn-icon { width: 40px; padding: 0; }
+  .btn { min-height: 40px; }
+  .chip {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .seg { padding: 4px; border-radius: 12px; }
+  .seg button {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 13.5px;
+  }
+  .course-actions .hs-btn {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  .ask-btn {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+}
+
+/* 分段控件桌面 32（旧 ui-system 仍是 28），手机统一 40 */
+.seg button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* 语义按钮统一实底：柔和 / 危险不再直接使用半透明令牌 */
+.hs-btn.hs-btn-soft {
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+  border-color: transparent;
+}
+.hs-btn.hs-btn-danger {
+  background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+  border-color: transparent;
+  color: var(--sem-err);
+}
+.chip.on {
+  background: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-surface));
+  border-color: var(--brand-primary);
+}
+@media (hover: hover) {
+  .hs-btn.hs-btn-soft:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--brand-primary) 15%, var(--bg-surface));
+    border-color: transparent;
+    color: var(--brand-primary);
+  }
+  .chip:hover {
+    background: color-mix(in srgb, var(--brand-primary) 7%, var(--bg-surface));
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+  .chip.on:hover {
+    background: color-mix(in srgb, var(--brand-primary) 16%, var(--bg-surface));
+  }
+}
+
+/* ==========================================================================
+   液态玻璃只留给一级外壳（#topbar / #tabbar）。
+   卡片、按钮、筛选条、多选条、下拉与浮层一律实底，禁用 backdrop-filter。
+   p-final 的玻璃规则在 p-extra 之后加载，因此这里用更高权重 + !important。
+   ========================================================================== */
+
+/* 按钮 / 图标按钮 / 搜索胶囊 */
+html body.liquid-glass .hs-btn,
+html body.liquid-glass .btn,
+html body.liquid-glass .icon-btn,
+html body.liquid-glass .search-pill {
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html body.liquid-glass .hs-btn.hs-btn-ghost,
+html body.liquid-glass .btn.ghost,
+html body.liquid-glass button.ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html body.liquid-glass .hs-btn.hs-btn-soft {
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+  border-color: transparent;
+}
+html body.liquid-glass .hs-btn.hs-btn-danger {
+  background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+  border-color: transparent;
+  color: var(--sem-err);
+}
+html body.liquid-glass .hs-btn.hs-btn-primary,
+html body.liquid-glass .hs-btn.primary,
+html body.liquid-glass .btn.primary,
+html body.liquid-glass button.primary {
+  background: var(--brand-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* 普通卡片：实底、无模糊 */
+html body.liquid-glass .card,
+html body.liquid-glass .hs-card,
+html body.liquid-glass .hp-card,
+html body.liquid-glass .stat-tile,
+html body.liquid-glass .compact-course,
+html body.liquid-glass .shelf-toolbar {
+  background: var(--bg-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 下拉、弹窗、抽屉、批量条：实底、无模糊 */
+html body.liquid-glass #modal,
+html body.liquid-glass .theme-pop,
+html body.liquid-glass .shelf-batch,
+html body.liquid-glass .assistant-drawer,
+html body.liquid-glass .as-drawer,
+html body.liquid-glass .drawer,
+html body.liquid-glass .music-panel {
+  background: var(--bg-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 警告 / 提示类卡片保留语义色（仍为不透明实底混色） */
+html body.liquid-glass .card.warn {
+  background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface)) !important;
+}
+html body.liquid-glass .cm-banner {
+  background: color-mix(in srgb, var(--sem-gold) 12%, var(--bg-surface)) !important;
+}
+
+/* ---------- 多选复选框：课程库 + AI 出卷记录统一外观 ---------- */
+.course-card .cc-check,
+.course-row .cc-check,
+.exam-ai-check input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: #fff;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .14s var(--ease-smooth), border-color .14s var(--ease-smooth);
+}
+.course-card .cc-check::before,
+.course-row .cc-check::before,
+.exam-ai-check input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px) scale(0);
+  transform-origin: center;
+  transition: transform .12s var(--ease-tactile);
+}
+.course-card .cc-check:checked,
+.course-row .cc-check:checked,
+.exam-ai-check input[type="checkbox"]:checked {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+.course-card .cc-check:checked::before,
+.course-row .cc-check:checked::before,
+.exam-ai-check input[type="checkbox"]:checked::before {
+  transform: rotate(-45deg) translateY(-1px) scale(1);
+}
+.course-card .cc-check:focus-visible,
+.course-row .cc-check:focus-visible,
+.exam-ai-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* 选中的课程卡：品牌描边 + 轻微品牌底，替代只有 1px 边框的状态 */
+.course-card.is-selected,
+.course-row.is-selected {
+  border-color: var(--brand-primary);
+  background: color-mix(in srgb, var(--brand-primary) 5%, var(--bg-surface));
+  box-shadow: 0 0 0 1px var(--brand-primary), var(--shadow-card);
+}
+
+@media (max-width: 860px) {
+  .course-card .cc-check,
+  .course-row .cc-check,
+  .exam-ai-check input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+}
+
+/* ---------- 社区：把文字链接式操作拉回按钮层级 ---------- */
+body[data-page="community"] .cm-statbar .cm-upload-entry {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-primary) 11%, var(--bg-surface));
+  color: var(--brand-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+body[data-page="community"] .cm-toolbar .cm-filter-row .seg button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+body[data-page="community"] .cm-toolbar .cm-filter-row select#cm-sort {
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+body[data-page="community"] .cm-toolbar .cm-filter-row #cm-reset {
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+body[data-page="community"] .cm-toolbar .cm-chips .chip {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+body[data-page="community"] .cm-upload-card .hs-btn#cm-upload-toggle {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  body[data-page="community"] .cm-toolbar .cm-filter-row .seg button {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  body[data-page="community"] .cm-toolbar .cm-chips .chip {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  body[data-page="community"] .cm-upload-card .hs-btn#cm-upload-toggle {
+    height: 40px;
+  }
+}
+
+/* ---------- 后台：手机端页签与行内操作 40px（admin.css 动态加载，权重需更高） ---------- */
+@media (max-width: 860px) {
+  body[data-page="admin"] .adm-tabs.card button {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  body[data-page="admin"] .adm-page .adm-item-actions .hs-btn {
+    min-height: 40px;
+    height: 40px;
+  }
+}
+
+/* 分段按钮的桌面 32 规则在上面，这里用更高权重补手机 40（settings/其他页共用） */
+@media (max-width: 860px) {
+  html body .seg button {
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-size: 13.5px;
+  }
+}

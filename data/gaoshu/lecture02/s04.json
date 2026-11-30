@@ -1,0 +1,976 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l02-s04",
+  "bookId": "gaoshu",
+  "lectureNo": 2,
+  "sectionNo": "四",
+  "title": "夹逼准则",
+  "nav": {
+    "prev": "gs-l02-s03",
+    "next": "gs-l02-s05"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      85,
+      89
+    ],
+    "pdfPages": [
+      91,
+      95
+    ],
+    "verification": "书页85-89 逐页视觉精读；例2.9-2.11 逐步核对，放缩不等式逐条抄录"
+  },
+  "oneLiner": "找不到它自己，就把它的上下两个“邻居”找出来，两边都夹到同一个数，它只能跟过去。",
+  "whyLearn": {
+    "hook": "想知道一栋楼有多高，但爬不上去。你可以请两个人：一个站在楼顶抛绳子（上界），一个站地上量影子（下界），两个结果都指向 30 米——那楼就是 30 米。夹逼准则就是“上下都算出来，自然就定了”。",
+    "body": "当数列本身的表达式根本没法直接求极限时（比如和式 $1/(n^2+1)+2/(n^2+2)+$…$+n/(n^2+n)$，或者 $^n√(a_1^n+$…$+a_m^n)$），夹逼准则是唯一出路。核心动作只有一个：放缩——把每一项放大或缩小成一样的东西，让和变得能算。考研里这类题出得非常多，属于必须掌握的基本功。",
+    "lifeExamples": [
+      {
+        "concept": "夹逼",
+        "example": "三个人并排走，两人在两侧、一人在中间；两侧的都走到同一个点，中间那个也只能到那个点"
+      },
+      {
+        "concept": "放缩",
+        "example": "算总价时把每件商品都按最贵的算，得到一个上界；按最便宜的算得到下界"
+      },
+      {
+        "concept": "ⁿ√n→∞ 时的极限 1",
+        "example": "n 次根号把 n 的增长完全压平——根号次数越多，结果越接近 1"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "本节依赖不等式和“两边同趋同值”的直觉。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "分数比较",
+        "quiz": "$1/(n^2+1)$ 与 $1/(n^2+n)$ 哪个大（n>1）？",
+        "options": [
+          "前者大",
+          "后者大",
+          "一样大",
+          "无法比较"
+        ],
+        "answer": 0,
+        "explain": "分母小的分数大。$n^2+1<n^2+n$，所以 $1/(n^2+1)>1/(n^2+n)$。例2.9 放缩就靠这个。",
+        "ifWrong": "先去复习【补基础·分数比较】（链接：basic/fraction）"
+      },
+      {
+        "id": "P2",
+        "skill": "均值不等式",
+        "quiz": "若 ab=9 且 a,b>0，则 a+b 的最小值是？",
+        "options": [
+          "6",
+          "9",
+          "3",
+          "18"
+        ],
+        "answer": 0,
+        "explain": "$a+b\\ge 2\\sqrt{ab}=6$。均值不等式在放缩里非常常用。",
+        "ifWrong": "回看第1讲第一节【均值不等式】"
+      },
+      {
+        "id": "P3",
+        "skill": "ⁿ√n 的极限",
+        "quiz": "$\\lim_{n\\to \\infty} \\sqrt[n]{n} =$ ？",
+        "options": [
+          "1",
+          "e",
+          "∞",
+          "0"
+        ],
+        "answer": 0,
+        "explain": "$\\sqrt[n]{n}\\to 1$（虽然 n 很大，但开 n 次方后几乎被压平）。这是常用结论。",
+        "ifWrong": "回看第1讲第四节【抓大头】"
+      },
+      {
+        "id": "P4",
+        "skill": "求和",
+        "quiz": "1+2+…+n = ？",
+        "options": [
+          "n(n+1)/2",
+          "$n^2$",
+          "$n(n-1)/2$",
+          "n!"
+        ],
+        "answer": 0,
+        "explain": "等差数列求和公式 = n(n+1)/2。例2.9 要用。",
+        "ifWrong": "回看第一节【常用求和公式】"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "重点是“怎么放缩”，公式本身很简单。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "夹逼：两边夹住",
+          "text": "找一个比它小的数列 $y_n$，再找一个比它大的数列 $z_n$，如果 $y_n$ 和 $z_n$ 都趋于同一个数 a，那么夹在中间的 $x_n$ 也只能趋于 a——它没有别的选择。注意：两个“邻居”必须真的存在极限，光说“两者的差趋于 0”不够。"
+        },
+        {
+          "topic": "放缩：把每项变成一样",
+          "text": "常见难题是：和式里的每一项分母都不一样（$n^2+1$、$n^2+2$、…、$n^2+n$），没法直接加。技巧是：把分母全部换成最大的 $n^2+n$（得到下界），或全部换成最小的 $n^2+1$（得到上界）。这样每一段都变一样了，就能用“项数×单项”算出来。"
+        },
+        {
+          "topic": "统一口径",
+          "text": "放缩的黄金原则：宁可粗糙，只要能算。上界要比它“不小于”，下界要比它“不大于”，并且两者极限相同。如果夹得太松、两边极限不同，就白做了。"
+        },
+        {
+          "topic": "根号型：抓最大",
+          "text": "$^n√(a_1^n+$…$+a_m^n)$ 这种式子，随着 n 变大，最大的那个 $a_i^n$ 会压倒其他所有项。所以极限就是 $\\max \\{a_1,$…$,a_m\\}$。用夹逼可以证明：下界取 max 本身，上界取 $\\max \\cdot \\sqrt[n]{m}$（因为 $\\sqrt[n]{m}\\to 1$）。"
+        },
+        {
+          "topic": "压缩映射：越靠越近",
+          "text": "这是夹逼的一个副产品：如果每一步都让“与目标的距离”缩小一个固定比例（乘上一个小于 1 的 k），那么距离会按 $k, k^2, k^3$…飞快变小，最后必然趋于 0。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "夹逼准则（迫敛定理）",
+          "latex": "\\exists n_0,\\ n>n_0\\ \\text{时}\\ y_n\\le x_n\\le z_n,\\quad \\text{且}\\lim y_n=\\lim z_n=a\\ \\Rightarrow\\ \\lim x_n=a",
+          "symbolExplain": [
+            {
+              "sym": "yₙ ≤ xₙ ≤ zₙ",
+              "mean": "夹住；从某项起即可，不需要从第一项起"
+            },
+            {
+              "sym": "lim yₙ = lim zₙ = a",
+              "mean": "两边各自的极限存在且相等"
+            },
+            {
+              "sym": "结论",
+              "mean": "中间那个的极限存在，且等于 a"
+            },
+            {
+              "sym": "必要条件",
+              "mean": "必须两边极限存在；只知道 lim(zₙ−yₙ)=0 不够"
+            }
+          ]
+        },
+        {
+          "name": "放缩方法①：简单放大缩小",
+          "latex": "n\\cdot u_{\\min}\\le u_1+u_2+\\cdots+u_n\\le n\\cdot u_{\\max}",
+          "symbolExplain": [
+            {
+              "sym": "u_min",
+              "mean": "这 n 项中最小的那个"
+            },
+            {
+              "sym": "u_max",
+              "mean": "最大的那个"
+            },
+            {
+              "sym": "用途",
+              "mean": "所有项都放大到最大项、缩小到最小项"
+            }
+          ]
+        },
+        {
+          "name": "常用不等式（放缩弹药库）",
+          "latex": "|a\\pm b|\\le|a|+|b|;\\quad \\sqrt{ab}\\le\\frac{a+b}{2}\\le\\sqrt{\\frac{a^2+b^2}{2}};\\quad \\sin x<x<\\tan x\\ (0<x<\\tfrac\\pi2);\\quad e^x\\ge1+x;\\quad x-1\\ge\\ln x\\ (x>0)",
+          "symbolExplain": [
+            {
+              "sym": "|a±b|≤|a|+|b|",
+              "mean": "三角不等式，可推广到 n 项"
+            },
+            {
+              "sym": "√(ab)≤(a+b)/2",
+              "mean": "均值不等式（原书例2.1、例2.11 都用）"
+            },
+            {
+              "sym": "sin x<x<tan x",
+              "mean": "0<x<π/2 时"
+            },
+            {
+              "sym": "eˣ≥1+x",
+              "mean": "常用；取等号仅在 x=0"
+            },
+            {
+              "sym": "x−1≥ln x",
+              "mean": "x>0 时（等价于 ln x≤x−1）"
+            }
+          ]
+        },
+        {
+          "name": "放缩方法②：压缩映射原理",
+          "latex": "|x_{n+1}-a|\\le k|x_n-a|,\\ 0<k<1\\ \\Rightarrow\\ x_n\\to a",
+          "symbolExplain": [
+            {
+              "sym": "k",
+              "mean": "压缩比，必须严格小于 1"
+            },
+            {
+              "sym": "推导",
+              "mean": "|xₙ−a|≤k^n|x₁−a|，右边→0，由夹逼得结论"
+            },
+            {
+              "sym": "原理二",
+              "mean": "若 xₙ₊₁=f(xₙ)，f 可导且 |f′(x)|≤k<1，a 是 f(x)=x 的唯一解，则 xₙ→a（拉格朗日中值定理）"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "准则与不等式与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "夹逼准则的反例",
+          "text": "原书强调：设任意 x，有 $h(x)\\le f(x)\\le g(x)$ 且 $\\lim [g(x)-h(x)]=0$，lim f(x) 未必存在。例：x>0 时 h=x+1/(x+1)，f=x+2/(x+1)，g=x+3/(x+1)，有 h<f<g 且 $g-h=2/(x+1)\\to 0$，但 $f=x+2/(x+1)\\to +\\infty$，极限不存在。原因：g 与 h 各自都趋于 $+\\infty$（不存在）。"
+        },
+        {
+          "topic": "夹逼的证明",
+          "text": "设 $\\lim y_n=\\lim z_n=a$。$\\forall \\varepsilon >0$，存在 $N_1$，$n>N_1$ 时 $y_n>a-\\varepsilon$；存在 $N_2$，$n>N_2$ 时 $z_n<a+\\varepsilon$。取 $N=\\max {n_0,N_1,N_2}$，n>N 时 $a-\\varepsilon <y_n\\le x_n\\le z_n<a+\\varepsilon$，即 $|x_n-a|<\\varepsilon$。"
+        },
+        {
+          "topic": "例2.10 的结论",
+          "text": "$\\lim ^n√(a_1^n+$…$+a_m^n)=\\max \\{a_1,$…$,a_m\\}$（$a_i\\ge 0$）。证明：设 $a=\\max {a_i}$，则 $a^n\\le \\Sigma a_i^n\\le m\\cdot a^n$，两边开 n 次方：$a\\le \\sqrt[n]{\\Sigma a_i^n}\\le a\\cdot \\sqrt[n]{m}$，而 $\\sqrt[n]{m}\\to 1$，夹逼得结论。推论：0<a<b 时 $\\lim (a^{-n}+b^{-n})^{-1/n}=1/a$；$0\\le x\\le \\pi /2$ 时 $\\lim \\sqrt[n]{\\sin ^nx+\\cos ^nx}=\\cos x$（$0\\le x\\le \\pi /4$）、sin x（$\\pi /4<x\\le \\pi /2$）。"
+        },
+        {
+          "topic": "例2.11 的“三式”",
+          "text": "原书提出读递推题的三件套：① 约束式（题设条件）；② 关系式（递推关系）；③ 定义式（要求的极限）。例2.11 中，$\\cos a_n-a_n=\\cos b_n$ 是关系式，$\\lim b_n=0$ 是约束式，求 $\\lim a_n$ 是定义式。由 $\\cos a_n-\\cos b_n=a_n>0$，得 $a_n<b_n$，夹逼 $a_n\\to 0$。"
+        },
+        {
+          "topic": "压缩映射原理二",
+          "text": "若 $x_{n+1}=f(x_n)$，f 可导，a 是 f(x)=x 的唯一解，且 $|f'(x)|\\le k<1$，则由拉格朗日中值定理 $|x_{n+1}-a|=|f(x_n)-f(a)|=|f'(\\xi )||x_n-a|\\le k|x_n-a|$，由原理一得 $x_n\\to a$。"
+        }
+      ],
+      "sourceNote": "与原书一致，补充证明细节"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "yₙ≤xₙ≤zₙ",
+        "read": "$y_n$ 不大于 $x_n$ 不大于 $z_n$",
+        "mean": "夹逼的夹住条件",
+        "example": "$n/(n^2+n)\\le \\Sigma i/(n^2+i)\\le n/(n^2+1)$"
+      },
+      {
+        "sym": "lim yₙ=lim zₙ=a",
+        "mean": "两边极限相同",
+        "example": "都趋于 1/2"
+      },
+      {
+        "sym": "n→∞",
+        "read": "n 趋于无穷",
+        "mean": "考虑 n 充分大时的趋势"
+      },
+      {
+        "sym": "ⁿ√m",
+        "read": "m 的 n 次根",
+        "mean": "m^{1/n}",
+        "example": "$\\sqrt[n]{2}\\to 1$"
+      },
+      {
+        "sym": "max{aᵢ}",
+        "read": "最大值",
+        "mean": "a₁,…,aₘ 中最大的",
+        "example": "max{1,2,3}=3"
+      },
+      {
+        "sym": "k",
+        "mean": "压缩比（0<k<1）",
+        "example": "距离每次缩为原来的 0.8"
+      },
+      {
+        "sym": "ξ",
+        "read": "克西",
+        "mean": "中值定理里的中间点",
+        "example": "$\\xi \\in (a,x_n)$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "夹逼准则只有一句话——两边夹到同一个数，中间那个只能跟过去；考试里常考 $n$ 项和的分母放缩、$n$ 次根号抓最大项、以及压缩映射型的递推数列。",
+    "types": [
+      {
+        "name": "题型 1：n 项和的分母放缩（把分母统一）",
+        "pattern": "和式形如 $\\sum\\limits_{k=1}^{n}\\frac{k}{n^{2}+n+k}$ 或 $\\sum\\limits_{k=1}^{n}\\frac{1}{\\sqrt{n^{2}+k}}$，每一项的分母都不同，项数恰好是 $n$。看到“$n$ 项求和、分母带 $k$”，就把分母统一成同两个。",
+        "steps": [
+          "第 1 步：对分母找上下界：$n^{2}+1\\le n^{2}+k\\le n^{2}+n$，注意分母越大分数越小，所以上下界要对应写反。",
+          "第 2 步：求和：每一项都换成统一分母后乘上项数 $n$，得到两边 $\\frac{n\\cdot(\\text{最小项})}{\\text{最大分母}}$ 与 $\\frac{n\\cdot(\\text{最大项})}{\\text{最小分母}}$。",
+          "第 3 步：两边同除以最高次幂（或分子有理化）求极限；两边极限相等时夹逼成功，中间和式的极限就等于它。"
+        ],
+        "traps": "放缩方向弄反——把上界写成 $\\frac{n}{\\sqrt{n^{2}+1}}$ 却忘了分母越小分数越大；以及项数数错，把 $n$ 项当成 $n+1$ 项或漏掉某一项，导致两边极限不相等。",
+        "example": "例2.9、练习 E3、E5"
+      },
+      {
+        "name": "题型 2：n 次根号型，抓最大项",
+        "pattern": "题目出现 $\\sqrt[n]{a_1^{n}+a_2^{n}+\\cdots+a_m^{n}}$（$a_i$ 都是正常数）。看到“$n$ 次根号里是好几个数的 $n$ 次幂之和”，就抓最大项。",
+        "steps": [
+          "第 1 步：设 $M=\\max\\{a_1,\\cdots,a_m\\}$，写出两边：$M^{n}\\le a_1^{n}+\\cdots+a_m^{n}\\le mM^{n}$。",
+          "第 2 步：开 $n$ 次方得 $M\\le\\sqrt[n]{a_1^{n}+\\cdots+a_m^{n}}\\le M\\sqrt[n]{m}$。",
+          "第 3 步：用 $\\sqrt[n]{m}\\to1$（$m$ 是常数，常数开 $n$ 次方趋于 1）夹逼，得极限为 $M$。"
+        ],
+        "traps": "只写一句“取最大项”就完事（必须写出上下界，并用 $\\sqrt[n]{m}\\to1$ 说明右端也趋于 $M$）；以及把项数 $m$ 与最大项 $M$ 混用，写出 $m\\sqrt[n]{M}$。",
+        "example": "例2.10、练习 E2"
+      },
+      {
+        "name": "题型 3：有界因子被无穷小压住",
+        "pattern": "式子里出现 $\\frac{\\sin n}{n}$、$\\frac{(-1)^{n}}{n}$、$\\frac{\\cos n}{n^{2}}$，分子是振荡但有界的因子。看到“有界 × 无穷小”，答案就是 0。",
+        "steps": [
+          "第 1 步：用 $|\\sin n|\\le1$ 这类不等式把整体压住：$0\\le\\left|\\frac{\\sin n}{n}\\right|\\le\\frac1n$。",
+          "第 2 步：两端都趋于 0。",
+          "第 3 步：由夹逼准则得整体趋于 0（也就是“有界量乘无穷小量仍是无穷小量”）。"
+        ],
+        "traps": "因为 $\\sin n$ 不收敛就说 $\\frac{\\sin n}{n}$ 不收敛（$\\sin n$ 有界，被 $\\frac1n$ 压住了）；以及把结论错记成“有界 × 有界 = 有界”，从而算不出极限。",
+        "example": "练习 E1"
+      },
+      {
+        "name": "题型 4：压缩映射型（相邻两项距离按固定比例缩小）",
+        "pattern": "题目给出 $|x_{n+1}-a|\\le k|x_n-a|$（$0<k<1$），或给出递推 $x_{n+1}=f(x_n)$ 而 $|f'(x)|\\le k<1$，要求证明 $x_n\\to a$。看到“误差按比例缩小”，就是压缩映射。",
+        "steps": [
+          "第 1 步：把不等式反复递推：$|x_n-a|\\le k|x_{n-1}-a|\\le\\cdots\\le k^{\\,n-1}|x_1-a|$（一共递推 $n-1$ 次）。",
+          "第 2 步：利用 $0<k<1$ 时 $k^{\\,n-1}\\to0$。",
+          "第 3 步：由 $0\\le|x_n-a|\\le k^{\\,n-1}|x_1-a|\\to0$ 夹逼得 $x_n\\to a$；若 $a$ 未知，先解 $a=f(a)$ 求出它。"
+        ],
+        "traps": "递推次数写错（从 $|x_1-a|$ 出发递推到 $|x_n-a|$ 是 $n-1$ 次，写成 $n$ 次不影响结论但要一致）；以及把 $k=1$ 也当成压缩（必须严格 $k<1$，$|f'|\\le\\frac14$ 这类结论才是压缩）。",
+        "example": "练习 E4、E6"
+      },
+      {
+        "name": "题型 5：三式联动（三角 + 递推 + 等价无穷小）",
+        "pattern": "题目给出两个数列的方程，如 $\\cos a_n-a_n=\\cos b_n$ 且 $\\lim b_n=0$，要求求 $\\lim a_n$ 与 $\\lim\\frac{a_n}{b_n^{2}}$。看到“一个方程里同时有 $a_n$ 与 $b_n$、又问比值”，就是三式联动。",
+        "steps": [
+          "第 1 步：用 $\\cos$ 的单调性把 $a_n$ 夹住：$\\cos b_n\\to1$ 且 $\\cos a_n=\\cos b_n+a_n>\\cos b_n$，故 $\\cos a_n>\\cos b_n$，由 $\\cos$ 在 $[0,\\pi]$ 上递减得 $a_n<b_n$，再用 $\\cos a_n\\le1$ 得 $a_n\\to0$。",
+          "第 2 步：把 $\\cos$ 展开到二阶：$\\cos a_n=1-\\frac{a_n^{2}}{2}+o(a_n^{2})$，代入方程得 $1-\\frac{a_n^{2}}{2}-a_n=1-\\frac{b_n^{2}}{2}+o(b_n^{2})$。",
+          "第 3 步：整理成 $a_n\\approx\\frac{b_n^{2}}{2}$（首阶项），取极限得 $\\frac{a_n}{b_n^{2}}\\to\\frac12$。"
+        ],
+        "traps": "把 $\\cos a_n$ 直接近似成 1（只能得到 $a_n\\approx b_n^{2}/2 - a_n$ 这种循环关系，算不出比值），必须展开到二阶项；以及忘记先用夹逼说明 $a_n\\to0$ 就直接展开。",
+        "example": "例2.11"
+      }
+    ],
+    "closing": "一句话记住：夹逼准则的两边必须各自有极限且相等——“两边之差趋于 0”不是夹逼成功的理由；放缩弹药库里最常用的三个是均值不等式、$|\\sin|\\le1$、$\\sqrt[n]{a}\\to1$。这里的放缩功夫在第 6 讲证明数列不等式时还要再用。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "三道例题：例2.9 放缩求和、例2.10 根号型抓最大、例2.11 三角型三式。",
+    "list": [
+      {
+        "no": "例2.9",
+        "bookPage": 87,
+        "statement": "$\\lim_{n\\to \\infty}[1/(n^2+n+1)+2/(n^2+n+2)+$…$+n/(n^2+n+n)]=$____。",
+        "statementLatex": "\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\frac{i}{n^2+n+i}",
+        "answer": "1/2",
+        "topic": "分母不同：把分母放缩成一样",
+        "breakdown": {
+          "read": "n 项相加，每一项的分母 $n^2+n+i$ 都不一样（i 从 1 到 n）。不能直接求和，通分更不可能。",
+          "idea": "把分母“统一”：每一项的分母都介于 $n^2+n+1$ 与 $n^2+n+n$ 之间。取最小的分母得最大项、最大的分母得最小项，于是整个和就能夹住了（原书“分析”栏）。",
+          "steps": [
+            {
+              "do": "确定分母范围",
+              "latex": "n^2+n+1\\le n^2+n+i\\le n^2+2n",
+              "why": "i 从 1 到 n，分母从 $n^2+n+1$ 增大到 $n^2+2n$"
+            },
+            {
+              "do": "把每项缩小",
+              "latex": "\\frac{i}{n^2+n+i}\\ge\\frac{i}{n^2+2n}",
+              "why": "分母取最大，分数取最小"
+            },
+            {
+              "do": "求和得下界",
+              "latex": "\\sum\\frac{i}{n^2+n+i}\\ge\\frac{1+2+\\cdots+n}{n^2+2n}=\\frac{n(n+1)}{2(n^2+2n)}",
+              "why": "分子求和为 n(n+1)/2"
+            },
+            {
+              "do": "同理得上界",
+              "latex": "\\le\\frac{n(n+1)}{2(n^2+n+1)}",
+              "why": "分母取最小，分数取最大"
+            },
+            {
+              "do": "两边求极限",
+              "latex": "\\lim\\frac{n(n+1)}{2(n^2+2n)}=\\lim\\frac{n(n+1)}{2(n^2+n+1)}=\\frac12",
+              "why": "都是 $n^2$ 的同阶多项式，抓大头：$n^2/(2n^2)=1/2$"
+            },
+            {
+              "do": "夹逼得结果",
+              "latex": "\\lim= \\frac12",
+              "why": "两边都趋于 1/2，中间只能趋于 1/2"
+            }
+          ],
+          "check": "取 n=10 数值估算：$\\Sigma i/(100+10+i) \\approx (1/111+2/112+$…$+10/120) \\approx 0.0090+0.0179+0.0263+0.0345+0.0425+0.0504+0.0581+0.0657+0.0732+0.0806 \\approx 0.458$，正在往 0.5 靠拢 ✓",
+          "method": "原书“分析”：分母不一样不能相加减，通分又太复杂，故可以利用放缩将分母化成相同的。需要注意：分母越大，分数越小。",
+          "formulaUsed": [
+            "Σi=n(n+1)/2",
+            "放缩：分母取极值"
+          ]
+        }
+      },
+      {
+        "no": "例2.10",
+        "bookPage": 88,
+        "statement": "求极限 $\\lim_{n\\to \\infty} ^n√(a_1^n+a_2^n+$…$+a_m^n)$，其中 $a_i$（i=1,2,…,m）都是非负数。",
+        "statementLatex": "\\lim_{n\\to\\infty}\\sqrt[n]{a_1^n+a_2^n+\\cdots+a_m^n}",
+        "answer": "$\\max \\{a_1,a_2,$…$,a_m\\}$",
+        "answerLatex": "\\max\\{a_1,a_2,\\cdots,a_m\\}",
+        "topic": "根号型：抓最大的那个",
+        "breakdown": {
+          "read": "m 个数各取 n 次方再相加，再开 n 次根。n 越大，最大的那个数的 n 次方会把其他项完全压住。",
+          "idea": "设最大的是 a。那么 $a^n$ 是最小可能（只有一项），$m\\cdot a^n$ 是最大可能（每项都不超过 a）。两边都是 $a^n$ 的倍数，开 n 次根后倍数变成 $\\sqrt[n]{m}\\to 1$，就夹住了。",
+          "steps": [
+            {
+              "do": "设 $a=\\max \\{a_1,$…$,a_m\\}$",
+              "why": "找“带头大哥”"
+            },
+            {
+              "do": "写下界",
+              "latex": "a_1^n+\\cdots+a_m^n\\ge a^n",
+              "why": "至少有一项等于 $a^n$"
+            },
+            {
+              "do": "写上界",
+              "latex": "a_1^n+\\cdots+a_m^n\\le m\\cdot a^n",
+              "why": "每一项都不超过 $a^n$，共 m 项"
+            },
+            {
+              "do": "开 n 次根",
+              "latex": "a\\le\\sqrt[n]{a_1^n+\\cdots+a_m^n}\\le a\\cdot\\sqrt[n]{m}",
+              "why": "不等式两边开 n 次根（都非负）"
+            },
+            {
+              "do": "$\\sqrt[n]{m}\\to 1$",
+              "latex": "\\lim a\\cdot\\sqrt[n]{m}=a",
+              "why": "$\\sqrt[n]{m}\\to 1$（m 固定，$n\\to \\infty$）"
+            },
+            {
+              "do": "夹逼",
+              "latex": "\\lim=a=\\max\\{a_1,\\cdots,a_m\\}",
+              "why": "两边都趋于 a"
+            }
+          ],
+          "check": "取 $a_1=1, a_2=2, a_3=0.5$：n=20 时 $\\sqrt[n]{1+2^{20}+0.5^{20}}=^n√(1048576+$…$)\\approx 2.0000$ ✓ 就是最大值 2",
+          "method": "原书“注”：这是一个结论，应当记住。推论：0<a<b 时 $\\lim (a^{-n}+b^{-n})^{-1/n}=1/a$；$0\\le x\\le \\pi /2$ 时 $\\lim \\sqrt[n]{\\sin ^nx+\\cos ^nx}=\\cos x$（$0\\le x\\le \\pi /4$）、sin x（$\\pi /4<x\\le \\pi /2$）；$\\lim \\sqrt[n]{1+|x|^{3n}}=1$（$|x|\\le 1$）、$|x|^3$（|x|>1）。",
+          "formulaUsed": [
+            "aⁿ≤Σaᵢⁿ≤m·aⁿ",
+            "ⁿ√m→1"
+          ]
+        }
+      },
+      {
+        "no": "例2.11",
+        "bookPage": 88,
+        "statement": "设 $0<a_n<\\pi /2$，$0<b_n<\\pi /2$，$\\cos a_n-a_n=\\cos b_n$，且 $\\lim_{n\\to \\infty}b_n=0$，求 $\\lim_{n\\to \\infty}a_n$，$\\lim_{n\\to \\infty}a_n/b_n^2$。",
+        "statementLatex": "\\cos a_n-a_n=\\cos b_n,\\quad \\lim b_n=0",
+        "answer": "$\\lim a_n=0$；$\\lim a_n/b_n^2=1/2$",
+        "answerLatex": "\\lim a_n=0;\\quad \\lim\\frac{a_n}{b_n^2}=\\frac12",
+        "topic": "三角型：三式联动 + 夹逼 + 等价无穷小",
+        "breakdown": {
+          "read": "题目给了三样东西：约束式（$\\lim b_n=0$）、关系式（$\\cos a_n-a_n=\\cos b_n$）、目标式（求 $\\lim a_n$ 和 $\\lim a_n/b_n^2$）。",
+          "idea": "① 先由关系式看出 $a_n<b_n$（因为 $\\cos a_n-\\cos b_n=a_n>0$，而 cos 在 $(0,\\pi /2)$ 递减）；② 由 $b_n\\to 0$ 夹出 $a_n\\to 0$；③ 第二问把关系式变形，用 $1-\\cos t\\sim t^2/2$。",
+          "steps": [
+            {
+              "do": "移项",
+              "latex": "\\cos a_n-\\cos b_n=a_n>0",
+              "why": "由关系式直接得到"
+            },
+            {
+              "do": "用 cos 单调性",
+              "latex": "\\cos a_n>\\cos b_n\\Rightarrow a_n<b_n",
+              "why": "cos 在 $(0,\\pi /2)$ 上单调递减：值大的角小"
+            },
+            {
+              "do": "夹逼",
+              "latex": "0<a_n<b_n\\to0\\Rightarrow\\lim a_n=0",
+              "why": "左边 0，右边 0，中间只能是 0"
+            },
+            {
+              "do": "第二问：变形凑 $1-\\cos$",
+              "latex": "\\frac{a_n}{b_n^2}=\\frac{1-\\cos b_n}{b_n^2}\\cdot\\frac{a_n}{1-\\cos b_n}",
+              "why": "用 $a_n=\\cos a_n-\\cos b_n$ 的思路，把 $1-\\cos b_n$ 作为桥梁（原书写法："
+            },
+            {
+              "do": "第一因子$\\to 1/2$",
+              "latex": "\\frac{1-\\cos b_n}{b_n^2}\\to\\frac12",
+              "why": "$1-\\cos t\\sim t^2/2$"
+            },
+            {
+              "do": "第二因子$\\to 1$",
+              "latex": "\\frac{a_n}{1-\\cos b_n}=\\frac{1}{1-\\cos a_n-a_n+\\cdots}",
+              "why": "原书处理：把 $1-\\cos b_n=1-\\cos a_n+a_n$，再除以 $a_n$ 得 $(1-\\cos a_n)/a_n+1\\to 1$（因为 $1-\\cos a_n\\sim a_n^2/2$，除以 $a_n\\to 0$）"
+            },
+            {
+              "do": "合并",
+              "latex": "\\lim\\frac{a_n}{b_n^2}=\\frac12\\cdot1=\\frac12",
+              "why": "两因子极限相乘"
+            }
+          ],
+          "check": "取极小 $a_n$：$\\cos a_n-a_n\\approx 1-a_n^2/2-a_n=\\cos b_n\\approx 1-b_n^2/2 \\Rightarrow b_n^2\\approx a_n^2+2a_n\\approx 2a_n \\Rightarrow a_n/b_n^2\\approx 1/2$ ✓ 与答案一致",
+          "method": "原书“分析”：（1）分清约束式、关系式、定义式；（2）做一至两步的逆运算；（3）联想一些经典形式。",
+          "formulaUsed": [
+            "cos 在 (0,π/2) 单调递减",
+            "1−cos t~t²/2",
+            "夹逼准则"
+          ]
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "简单夹逼",
+        "statement": "求 $\\lim_{n\\to \\infty} \\sin n/n$。",
+        "hints": [
+          "方向：sin n 随 n 摆动但始终有界，把它夹在 $\\pm 1/n$ 之间，用夹逼准则。",
+          "关键一步：因为 $|\\sin n|\\le 1$，所以 $0\\le |\\sin n/n|\\le 1/n$。",
+          "完整解答：因为 $|\\sin n|\\le 1$，所以 $0\\le |\\sin n/n|\\le 1/n$。$n\\to \\infty$ 时 $1/n\\to 0$，由夹逼准则得 $|\\sin n/n|\\to 0$，故 $\\lim_{n\\to \\infty}\\sin n/n=0$。"
+        ],
+        "answer": "因为 $|\\sin n|\\le 1$，所以 $0\\le |\\sin n/n|\\le 1/n$。$n\\to \\infty$ 时 $1/n\\to 0$，由夹逼准则得 $|\\sin n/n|\\to 0$，故 $\\lim_{n\\to \\infty}\\sin n/n=0$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "给正弦函数找界",
+              "math": "|\\sin n|\\le1",
+              "why": "正弦的取值永远在 $-1$ 与 $1$ 之间，与 $n$ 无关，这是可以拿来夹逼的关键。"
+            },
+            {
+              "do": "把原式夹在两条曲线之间",
+              "math": "0\\le\\left|\\dfrac{\\sin n}{n}\\right|\\le\\dfrac1n",
+              "why": "分子取绝对值不超过 $1$，分母是正数 $n$，所以整体绝对值不超过 $\\dfrac1n$。"
+            },
+            {
+              "do": "求两端极限",
+              "math": "\\lim_{n\\to\\infty}0=0,\\qquad \\lim_{n\\to\\infty}\\dfrac1n=0",
+              "why": "左端是常数 $0$，右端分母趋于无穷所以趋于 $0$，两个极限相等。"
+            },
+            {
+              "do": "由夹逼准则得结论",
+              "math": "\\left|\\dfrac{\\sin n}{n}\\right|\\to0\\ \\Rightarrow\\ \\dfrac{\\sin n}{n}\\to0",
+              "why": "绝对值趋于 $0$ 等价于原数趋于 $0$，所以原极限是 $0$。"
+            }
+          ],
+          "read": "要求 $\\lim\\dfrac{\\sin n}{n}$，正弦随 $n$ 摆动没有极限，但被 $1$ 限制住，用夹逼准则。",
+          "check": "取 $n=100$：$\\dfrac{\\sin100}{100}$ 的绝对值不超过 $0.01$，确实很小，与极限为 $0$ 相符。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\dfrac{\\sin n}{n}=0$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "根号抓最大",
+        "statement": "求 $\\lim_{n\\to \\infty} \\sqrt[n]{3^n+4^n}$。",
+        "hints": [
+          "方向：根号里是两个指数相加，抓最大项 $4^n$，把它放大成 $2\\cdot 4^n$、缩小成 $4^n$，两端同时开 n 次方。",
+          "关键一步：由 $4^n<3^n+4^n\\le 2\\cdot 4^n$ 得 $4<\\sqrt[n]{3^n+4^n}\\le 4\\cdot \\sqrt[n]{2}$；而 $\\sqrt[n]{2}\\to 1$。",
+          "完整解答：因为 $4^n<3^n+4^n\\le 4^n+4^n=2\\cdot 4^n$，开 n 次方得 $4<\\sqrt[n]{3^n+4^n}\\le 4\\cdot \\sqrt[n]{2}$。$n\\to \\infty$ 时 $\\sqrt[n]{2}\\to 1$（$\\sqrt[n]{a}\\to 1$，a>0 为常数），由夹逼准则原极限为 4。"
+        ],
+        "answer": "因为 $4^n<3^n+4^n\\le 4^n+4^n=2\\cdot 4^n$，开 n 次方得 $4<\\sqrt[n]{3^n+4^n}\\le 4\\cdot \\sqrt[n]{2}$。$n\\to \\infty$ 时 $\\sqrt[n]{2}\\to 1$（$\\sqrt[n]{a}\\to 1$，a>0 为常数），由夹逼准则原极限为 4。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              9
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to \\infty}\\sqrt[n]{{{a}}^{n}+{{b}}^{n}}$。",
+          "hints": [
+            "提示1 方向：两个正数的 $n$ 次方之和再开 $n$ 次方，用夹逼准则：把两个底数中较大的那个记成 $M$，结果由 $M$ 决定。",
+            "提示2 关键一步：设 $M=\\max\\{{{a}},{{b}}\\}$，则 $M^{n}\\le {{a}}^{n}+{{b}}^{n}\\le 2M^{n}$，开 $n$ 次方得 $M\\le \\sqrt[n]{{{a}}^{n}+{{b}}^{n}}\\le M\\sqrt[n]{2}$。",
+            "提示3 完整解答：$\\sqrt[n]{2}\\to 1$（常数开 $n$ 次方趋于 1），由夹逼准则原式极限为 $M=\\max\\{{{a}},{{b}}\\}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to \\infty}\\sqrt[n]{{{a}}^{n}+{{b}}^{n}}=\\max\\{{{a}},{{b}}\\}$",
+          "answerExpr": "Math.max(a,b)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "记下两个底数中较大的一个",
+              "math": "M=\\max\\{{{a}},{{b}}\\}",
+              "why": "被开方数里占主导的是 $n$ 次方增长最快的那一项，也就是底数较大的那一项。"
+            },
+            {
+              "do": "用 $M^{n}$ 给出下界",
+              "math": "M^{n}\\le{{a}}^{n}+{{b}}^{n}",
+              "why": "两项都非负，其中至少有一项等于 $M^{n}$，再加上另一项只会使它变大。"
+            },
+            {
+              "do": "用 $2M^{n}$ 给出上界",
+              "math": "{{a}}^{n}+{{b}}^{n}\\le M^{n}+M^{n}=2M^{n}",
+              "why": "另一项的底数不超过 $M$，所以它的 $n$ 次方也不超过 $M^{n}$。"
+            },
+            {
+              "do": "对不等式三端同时开 $n$ 次方",
+              "math": "M\\le\\sqrt[n]{{{a}}^{n}+{{b}}^{n}}\\le M\\sqrt[n]{2}",
+              "why": "开方是单调运算，且 $\\sqrt[n]{M^{n}}=M$，右端 $2M^{n}$ 开方后多出因子 $\\sqrt[n]{2}$。"
+            },
+            {
+              "do": "求两端极限并用夹逼准则",
+              "math": "\\sqrt[n]{2}\\to1\\ \\Rightarrow\\ \\text{原式}\\to M=\\max\\{{{a}},{{b}}\\}",
+              "why": "常数开 $n$ 次方趋于 $1$，两端都趋于 $M$，夹在中间的量也只能趋于 $M$。"
+            }
+          ],
+          "read": "根号里是两个正数的 $n$ 次方相加，再开 $n$ 次方，结果由较大的那个底数决定，用夹逼准则证明。",
+          "check": "当两个底数相等时，$\\max$ 就是它们本身，被开方数是 $2M^{n}$，极限仍是 $M$，结果没有冲突。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\sqrt[n]{{{a}}^{n}+{{b}}^{n}}=\\max\\{{{a}},{{b}}\\}$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "分母放缩",
+        "statement": "求 $\\lim_{n\\to \\infty}(1/\\sqrt{n^2+1}+1/\\sqrt{n^2+2}+$…$+1/\\sqrt{n^2+n})$。",
+        "hints": [
+          "方向：n 项相加、分母各不相同，用夹逼准则：把每项的分母统一换成最小的和最大的那个，再乘项数 n。",
+          "关键一步：每项介于 $1/\\sqrt{n^2+n}$ 与 $1/\\sqrt{n^2+1}$ 之间，n 项求和后在两端各乘 n。",
+          "完整解答：k=1,2,…,n 时 $\\sqrt{n^2+1}\\le \\sqrt{n^2+k}\\le \\sqrt{n^2+n}$，故 $1/\\sqrt{n^2+n}\\le 1/\\sqrt{n^2+k}\\le 1/\\sqrt{n^2+1}$。求和得 $n/\\sqrt{n^2+n}\\le$原式$\\le n/\\sqrt{n^2+1}$。而 $n/\\sqrt{n^2+n}=1/\\sqrt{1+1/n}\\to 1$，$n/\\sqrt{n^2+1}=1/\\sqrt{1+1/n^2}\\to 1$，由夹逼准则原式极限为 1。"
+        ],
+        "answer": "k=1,2,…,n 时 $\\sqrt{n^2+1}\\le \\sqrt{n^2+k}\\le \\sqrt{n^2+n}$，故 $1/\\sqrt{n^2+n}\\le 1/\\sqrt{n^2+k}\\le 1/\\sqrt{n^2+1}$。求和得 $n/\\sqrt{n^2+n}\\le$原式$\\le n/\\sqrt{n^2+1}$。而 $n/\\sqrt{n^2+n}=1/\\sqrt{1+1/n}\\to 1$，$n/\\sqrt{n^2+1}=1/\\sqrt{1+1/n^2}\\to 1$，由夹逼准则原式极限为 1。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to \\infty}\\left(\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}+\\dfrac{1}{\\sqrt{{{a}}n^{2}+2}}+\\cdots+\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\right)$。",
+          "hints": [
+            "提示1 方向：和式的项数随 $n$ 变，先把每一项的分母统一换成最大分母与最小分母，把整个和夹在 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}$ 与 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}$ 之间。",
+            "提示2 关键一步：$1\\le k\\le n$ 时 ${{a}}n^{2}+1\\le {{a}}n^{2}+k\\le {{a}}n^{2}+n$，取倒数后 $n$ 项相加得 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}\\le$ 原式 $\\le \\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}$。",
+            "提示3 完整解答：$\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n}}}\\to \\dfrac{1}{\\sqrt{{{a}}}}$，$\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n^{2}}}}\\to \\dfrac{1}{\\sqrt{{{a}}}}$，由夹逼准则原式极限为 $\\dfrac{1}{\\sqrt{{{a}}}}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to \\infty}\\left(\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}+\\cdots+\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\right)=\\dfrac{1}{\\sqrt{{{a}}}}$",
+          "answerExpr": "1/Math.sqrt(a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "找出分母的取值范围",
+              "math": "{{a}}n^{2}+1\\le{{a}}n^{2}+k\\le{{a}}n^{2}+n\\quad(1\\le k\\le n)",
+              "why": "$k$ 最小取 $1$、最大取 $n$，所以分母夹在这两个端点之间。"
+            },
+            {
+              "do": "取倒数翻转不等号",
+              "math": "\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\le\\dfrac{1}{\\sqrt{{{a}}n^{2}+k}}\\le\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}",
+              "why": "分母越大分数越小，所以取倒数后不等式方向反过来。"
+            },
+            {
+              "do": "把 $n$ 项相加",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}\\le S_n\\le\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}",
+              "why": "每一对不等式都成立，把 $n$ 个同向不等式相加，两端各乘上项数 $n$。"
+            },
+            {
+              "do": "求左端极限",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac1n}}\\to\\dfrac{1}{\\sqrt{{{a}}}}",
+              "why": "分子分母同除以 $n$，分母里出现 $\\frac1n\\to0$，整体趋于 $\\dfrac{1}{\\sqrt{{{a}}}}$。"
+            },
+            {
+              "do": "求右端极限并夹逼",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac1{n^{2}}}}\\to\\dfrac{1}{\\sqrt{{{a}}}}",
+              "why": "右端同样除以 $n$，$\\frac1{n^{2}}\\to0$，两端极限相同，由夹逼准则原和式极限为 $\\dfrac{1}{\\sqrt{{{a}}}}$。"
+            }
+          ],
+          "read": "和式有 $n$ 项且分母各不相同，把分母统一成最大与最小两个，把整个和夹住，再用夹逼准则。",
+          "check": "当 $ {{a}}=1$ 时两端都趋于 $1$，与经典结果 $\\lim\\sum\\dfrac1{\\sqrt{n^{2}+k}}=1$ 一致。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}+\\cdots+\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\right)=\\dfrac{1}{\\sqrt{{{a}}}}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "压缩映射",
+        "statement": "若 $|x_{n+1}-a|\\le (1/2)|x_n-a|$，证明 $x_n\\to a$。",
+        "hints": [
+          "方向：把条件不等式一层层递推下去，把 $|x_n-a|$ 压到与初始距离 $|x_1-a|$ 和 $(1/2)^{n-1}$ 有关。",
+          "关键一步：反复用条件 $n-1$ 次得 $|x_n-a|\\le (1/2)^{n-1}|x_1-a|$，右端是一个趋于 0 的等比量。",
+          "完整解答：反复递推：$|x_n-a|\\le (1/2)|x_{n-1}-a|\\le$…$\\le (1/2)^{n-1}|x_1-a|$。于是 $0\\le |x_n-a|\\le (1/2)^{n-1}|x_1-a|$。因为公比为 1/2 的等比数列趋于 0，右端$\\to 0$，由夹逼准则 $|x_n-a|\\to 0$，即 $x_n\\to a$。"
+        ],
+        "answer": "反复递推：$|x_n-a|\\le (1/2)|x_{n-1}-a|\\le$…$\\le (1/2)^{n-1}|x_1-a|$。于是 $0\\le |x_n-a|\\le (1/2)^{n-1}|x_1-a|$。因为公比为 1/2 的等比数列趋于 0，右端$\\to 0$，由夹逼准则 $|x_n-a|\\to 0$，即 $x_n\\to a$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把条件写成相邻一步的估计",
+              "math": "|x_{n+1}-a|\\le\\dfrac12|x_n-a|",
+              "why": "这是题目给的压缩关系，每一步距离至少缩小一半。"
+            },
+            {
+              "do": "反复使用条件 $n-1$ 次",
+              "math": "|x_n-a|\\le\\dfrac12|x_{n-1}-a|\\le\\cdots\\le\\left(\\dfrac12\\right)^{n-1}|x_1-a|",
+              "why": "每往前推一步就多乘一个 $\\dfrac12$，推到头就得到与初始距离的关系。"
+            },
+            {
+              "do": "补上非负下界",
+              "math": "0\\le|x_n-a|\\le\\left(\\dfrac12\\right)^{n-1}|x_1-a|",
+              "why": "绝对值本身非负，左边补 $0$ 才能形成完整的夹逼结构。"
+            },
+            {
+              "do": "求右端的极限",
+              "math": "\\left(\\dfrac12\\right)^{n-1}|x_1-a|\\to0",
+              "why": "初值 $|x_1-a|$ 是固定数，等比因子公比为 $\\dfrac12$，随 $n$ 增大趋于 $0$。"
+            },
+            {
+              "do": "由夹逼准则得 $x_n\\to a$",
+              "math": "|x_n-a|\\to0\\ \\Rightarrow\\ x_n\\to a",
+              "why": "距离趋于 $0$ 就是 $x_n$ 与 $a$ 无限接近，即数列收敛于 $a$。"
+            }
+          ],
+          "read": "条件给出相邻两项到 $a$ 的距离按 $\\dfrac12$ 缩小，反复递推把距离压到初值，再用夹逼准则。",
+          "check": "这个结论不依赖 $a$ 与 $x_1$ 的具体值，只要求缩小的比例固定小于 $1$，这正是压缩映射的思想。",
+          "answer": "由 $0\\le|x_n-a|\\le\\left(\\dfrac12\\right)^{n-1}|x_1-a|\\to0$，得 $x_n\\to a$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "n 项和的分母放缩（夹逼）",
+        "statement": "求 $\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{n}{n^{2}+1}+\\dfrac{n}{n^{2}+2}+\\cdots+\\dfrac{n}{n^{2}+n}\\right)$。",
+        "hints": [
+          "方向：和式有 $n$ 项，每一项的分母都不同，先把分母统一成同一个——分母最小是 $n^{2}+1$、最大是 $n^{2}+n$，据此把每一项夹住。",
+          "关键一步：$\\dfrac{n}{n^{2}+n}\\le\\dfrac{n}{n^{2}+k}\\le\\dfrac{n}{n^{2}+1}$（分母越大分数越小），$n$ 项求和得 $\\dfrac{n^{2}}{n^{2}+n}\\le S_n\\le\\dfrac{n^{2}}{n^{2}+1}$。",
+          "完整解答：由上述两边，$\\dfrac{n^{2}}{n^{2}+n}=\\dfrac{1}{1+\\frac1n}\\to1$，$\\dfrac{n^{2}}{n^{2}+1}=\\dfrac{1}{1+\\frac{1}{n^{2}}}\\to1$，两边极限相同，由夹逼准则原极限为 1。"
+        ],
+        "answer": "由上述两边，$\\dfrac{n^{2}}{n^{2}+n}=\\dfrac{1}{1+\\frac1n}\\to1$，$\\dfrac{n^{2}}{n^{2}+1}=\\dfrac{1}{1+\\frac{1}{n^{2}}}\\to1$，两边极限相同，由夹逼准则原极限为 1。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              6
+            ],
+            "b": [
+              1,
+              6
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{{{a}}n}{{{b}}n^{2}+k}$。",
+          "hints": [
+            "提示1 方向：$n$ 项和、分母都不同，按 $k$ 的范围把分母统一：${{b}}n^{2}+1\\le {{b}}n^{2}+k\\le {{b}}n^{2}+n$。",
+            "提示2 关键一步：$\\dfrac{{{a}}n}{{{b}}n^{2}+n}\\le\\dfrac{{{a}}n}{{{b}}n^{2}+k}\\le\\dfrac{{{a}}n}{{{b}}n^{2}+1}$，$n$ 项求和得 $\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+n}\\le S_n\\le\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+1}$。",
+            "提示3 完整解答：$\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+n}=\\dfrac{{{a}}}{{{b}}+\\frac1n}\\to\\dfrac{{{a}}}{{{b}}}$，$\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+1}=\\dfrac{{{a}}}{{{b}}+\\frac{1}{n^{2}}}\\to\\dfrac{{{a}}}{{{b}}}$，两边极限相同，故原极限为 $\\dfrac{{{a}}}{{{b}}}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{{{a}}n}{{{b}}n^{2}+k}=\\dfrac{{{a}}}{{{b}}}$",
+          "answerExpr": "a/b"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "确定分母的取值范围",
+              "math": "{{b}}n^{2}+1\\le{{b}}n^{2}+k\\le{{b}}n^{2}+n",
+              "why": "$k$ 从 $1$ 变到 $n$，分母的值随 $k$ 增大而增大，两端就是最小与最大。"
+            },
+            {
+              "do": "把每一项夹住",
+              "math": "\\dfrac{{{a}}n}{{{b}}n^{2}+n}\\le\\dfrac{{{a}}n}{{{b}}n^{2}+k}\\le\\dfrac{{{a}}n}{{{b}}n^{2}+1}",
+              "why": "分子都是同一个正数 $ {{a}}n$，分母越大分数越小，所以不等号方向与分母相反。"
+            },
+            {
+              "do": "$n$ 项相加得到 $S_n$ 的界",
+              "math": "\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+n}\\le S_n\\le\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+1}",
+              "why": "把 $n$ 个同向不等式相加，每一端都相当于乘上项数 $n$。"
+            },
+            {
+              "do": "求左端极限",
+              "math": "\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+n}=\\dfrac{{{a}}}{{{b}}+\\frac1n}\\to\\dfrac{{{a}}}{{{b}}}",
+              "why": "分子分母同除以 $n^{2}$，分母中 $\\frac1n\\to0$，极限是 $\\dfrac{{{a}}}{{{b}}}$。"
+            },
+            {
+              "do": "求右端极限并用夹逼准则",
+              "math": "\\dfrac{{{a}}n^{2}}{{{b}}n^{2}+1}=\\dfrac{{{a}}}{{{b}}+\\frac1{n^{2}}}\\to\\dfrac{{{a}}}{{{b}}}",
+              "why": "右端同理趋于 $\\dfrac{{{a}}}{{{b}}}$，两端相同，原和式极限就是 $\\dfrac{{{a}}}{{{b}}}$。"
+            }
+          ],
+          "read": "和式有 $n$ 项、分母各不相同，先把分母换成最小值与最大值，再乘项数，用夹逼准则。",
+          "check": "当 $ {{a}}={{b}}$ 时极限为 $1$，与题面原始版本（每项为 $\\dfrac{n}{n^{2}+k}$）的结果 $1$ 相符。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\sum_{k=1}^{n}\\dfrac{{{a}}n}{{{b}}n^{2}+k}=\\dfrac{{{a}}}{{{b}}}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "压缩映射型递推数列的收敛性",
+        "statement": "设 $x_1=1$，$x_{n+1}=\\dfrac{x_n}{2}+1$（$n=1,2,\\cdots$）。证明 $\\{x_n\\}$ 收敛，并求 $\\lim\\limits_{n\\to\\infty}x_n$。",
+        "hints": [
+          "方向：先猜极限——设 $\\lim x_n=a$，在递推式两边取极限得 $a=\\dfrac a2+1$，解出 $a=2$；再用“相邻两项到 $a$ 的距离按固定比例缩小”来证明收敛。",
+          "关键一步：把递推式两边减去 $a=2$：$x_{n+1}-2=\\dfrac{x_n}{2}+1-2=\\dfrac12(x_n-2)$，于是 $|x_{n+1}-2|=\\dfrac12|x_n-2|\\le\\cdots\\le\\left(\\dfrac12\\right)^{n-1}|x_1-2|=\\left(\\dfrac12\\right)^{n-1}$。",
+          "完整解答：由上一步 $0\\le|x_n-2|\\le\\left(\\dfrac12\\right)^{n-1}$，而 $\\left(\\dfrac12\\right)^{n-1}\\to0$，由夹逼准则 $|x_n-2|\\to0$，即 $x_n\\to2$，所以数列收敛且 $\\lim\\limits_{n\\to\\infty}x_n=2$。检验：$x_1=1$，$x_2=1.5$，$x_3=1.75$，确实越来越接近 2。"
+        ],
+        "answer": "由上一步 $0\\le|x_n-2|\\le\\left(\\dfrac12\\right)^{n-1}$，而 $\\left(\\dfrac12\\right)^{n-1}\\to0$，由夹逼准则 $|x_n-2|\\to0$，即 $x_n\\to2$，所以数列收敛且 $\\lim\\limits_{n\\to\\infty}x_n=2$。检验：$x_1=1$，$x_2=1.5$，$x_3=1.75$，确实越来越接近 2。",
+        "variants": {
+          "params": {
+            "k": [
+              2,
+              5
+            ],
+            "c": [
+              1,
+              6
+            ]
+          },
+          "stem": "设 $x_1=1$，$x_{n+1}=\\dfrac{x_n}{{{k}}}+{{c}}$（$n=1,2,\\cdots$）。证明 $\\{x_n\\}$ 收敛，并求 $\\lim\\limits_{n\\to\\infty}x_n$。",
+          "hints": [
+            "提示1 方向：先猜极限：设 $\\lim x_n=a$，两边取极限得 $a=\\dfrac{a}{{{k}}}+{{c}}$，解得 $a=\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}$；再证明误差按 $\\dfrac{1}{{{k}}}$ 缩小。",
+            "提示2 关键一步：把递推式减去 $a$：$x_{n+1}-a=\\dfrac{1}{{{k}}}(x_n-a)$，反复递推得 $|x_n-a|\\le\\left(\\dfrac{1}{{{k}}}\\right)^{n-1}|x_1-a|$。",
+            "提示3 完整解答：因为 $\\dfrac{1}{{{k}}}\\le\\dfrac12<1$，$\\left(\\dfrac{1}{{{k}}}\\right)^{n-1}\\to0$，由夹逼准则 $x_n\\to a=\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}$，所以数列收敛且极限为 $\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to\\infty}x_n=\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}$",
+          "answerExpr": "c*k/(k-1)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "设极限为 $A$，先解方程猜出它",
+              "math": "A=\\dfrac{A}{{{k}}}+{{c}}\\ \\Rightarrow\\ A=\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}",
+              "why": "在递推式两边取极限（先假设收敛），解这个一元方程就得到唯一可能的极限值。"
+            },
+            {
+              "do": "把递推式两边同时减去 $A$",
+              "math": "x_{n+1}-A=\\dfrac{x_n}{{{k}}}+{{c}}-A",
+              "why": "减去同一个数不改变等式；这样做是为了让左边变成“到极限的距离”。"
+            },
+            {
+              "do": "利用 $ {{c}}=({{k}}-1)A$ 化简右边",
+              "math": "x_{n+1}-A=\\dfrac{1}{{{k}}}\\left(x_n-A\\right)",
+              "why": "把 $ {{c}}=({{k}}-1)A$ 代入，常数项与 $A$ 抵消，右边正好是误差乘以 $\\dfrac{1}{{{k}}}$。"
+            },
+            {
+              "do": "反复递推得到误差估计",
+              "math": "|x_n-A|=\\left(\\dfrac{1}{{{k}}}\\right)^{n-1}|x_1-A|",
+              "why": "每一步误差都乘 $\\dfrac{1}{{{k}}}$，推 $n-1$ 步就得到与初值的关系。"
+            },
+            {
+              "do": "说明误差趋于 0 并求极限",
+              "math": "\\dfrac{1}{{{k}}}\\le\\dfrac12<1\\ \\Rightarrow\\ \\left(\\dfrac{1}{{{k}}}\\right)^{n-1}\\to0\\ \\Rightarrow\\ x_n\\to A",
+              "why": "比例严格小于 $1$，等比因子趋于 $0$，由夹逼准则距离趋于 $0$，所以极限就是猜出的 $A$。"
+            }
+          ],
+          "read": "递推式是 $x_{n+1}=\\dfrac{x_n}{{{k}}}+{{c}}$，先猜极限，再把递推式减去极限，看出误差按 $\\dfrac{1}{{{k}}}$ 缩小。",
+          "check": "当 $ {{k}}=2$、$ {{c}}=1$ 时 $A=2$，前几项 $1,1.5,1.75$ 确实越来越接近 $2$。",
+          "answer": "数列收敛，$\\lim\\limits_{n\\to\\infty}x_n=\\dfrac{{{c}}\\cdot{{k}}}{{{k}}-1}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "只验证 $\\lim (z_n-y_n)=0$ 就说夹逼成功",
+        "right": "必须两边各自极限都存在且相等",
+        "why": "原书反例：h=x+1/(x+1)、g=x+3/(x+1)，差$\\to 0$ 但两者都$\\to \\infty$，中间 f 也不存在"
+      },
+      {
+        "wrong": "放缩太松，上下界极限不同",
+        "right": "放缩要到“两边同趋于一个值”",
+        "why": "夹逼的前提是两边极限相等；放缩不够紧就夹不出结果"
+      },
+      {
+        "wrong": "放缩时方向弄反（分母大反而认为分数大）",
+        "right": "分母越大，分数越小",
+        "why": "这是例2.9 最容易出错的地方，原书专门提醒"
+      },
+      {
+        "wrong": "根号型直接说“取最大项”就完事",
+        "right": "要写出上下界并用 $\\sqrt[n]{m}\\to 1$ 完成证明",
+        "why": "结论要证明；且大 m 时上界会多一个 $\\sqrt[n]{m}$ 因子，必须说明它$\\to 1$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "夹逼准则：$y_n\\le x_n\\le z_n$ 且两边极限同为一个值 $a \\Rightarrow x_n\\to a$；两边必须“各自存在”",
+      "放缩两招：① 分母/项数统一（各项放大缩小）；② 用不等式弹药库（均值、三角、sin x<x<tan x、$e^x\\ge 1+x$、$\\ln x\\le x-1$）",
+      "$^n√(a_1^n+$…$+a_m^n)\\to \\max {a_i}$；压缩映射：$|x_{n+1}-a|\\le k|x_n-a|$（0<k<1）$\\Rightarrow x_n\\to a$"
+    ],
+    "mostForgotten": "夹逼必须两边极限存在——只顾着证明“差趋于 0”是常见错误",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "夹逼准则",
+        "plain": "两边夹住，两边极限相同则中间相同"
+      },
+      {
+        "term": "迫敛定理",
+        "plain": "夹逼准则的另一个名字"
+      },
+      {
+        "term": "放缩",
+        "plain": "把表达式放大或缩小成容易算的形式"
+      },
+      {
+        "term": "上界 / 下界",
+        "plain": "比它大 / 比它小的参考数列"
+      },
+      {
+        "term": "压缩映射",
+        "plain": "每一步都把与目标的距离按固定比例缩小"
+      },
+      {
+        "term": "超标量",
+        "plain": "在同一题中起辅助作用的中间量"
+      },
+      {
+        "term": "约束式",
+        "plain": "题目给出的已知条件"
+      },
+      {
+        "term": "关系式",
+        "plain": "题目给出的递推/等式关系"
+      },
+      {
+        "term": "定义式",
+        "plain": "题目要求求的那个极限"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l02-s05",
+        "why": "单调有界准则与夹逼是判断收敛的两大准则"
+      },
+      {
+        "target": "gs-l16 无穷级数",
+        "why": "级数比较判别法本质是夹逼/放缩"
+      }
+    ],
+    "crossBook": [
+      {
+        "target": "gailv（概率论）",
+        "why": "大数定律证明中常用放缩与夹逼"
+      }
+    ],
+    "dependsOn": [
+      "gs-l02-s03"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；准则、不等式、例题来自原书。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "prereq-l02",
+  "bookId": "prereq",
+  "lectureNo": 2,
+  "title": "三角、向量与不等式",
+  "source": { "bookPages": [1, 1], "pdfPages": [1, 1] },
+  "examInfo": {
+    "typicalQuestions": "本专区不考试，只为看懂正课做准备",
+    "questionTypes": ["速补"],
+    "keyDifficulties": ["把初中高中学过但忘了的东西快速捡回来", "特殊角三角函数值与同角关系", "向量的坐标运算与数量积", "不等号方向与端点取舍"]
+  },
+  "sections": [
+    { "no": "一", "title": "三角函数与常用恒等式", "bookPages": [1, 1], "file": "s01.json", "status": "done",
+      "children": ["角度与弧度", "三角函数定义", "特殊角的值", "同角关系 sin²θ+cos²θ=1", "和角公式与倍角公式"],
+      "examples": ["例补2.1（典例·同角关系）", "例补2.2（典例·和角公式）"] },
+    { "no": "二", "title": "平面向量初步", "bookPages": [1, 1], "file": "s02.json", "status": "done",
+      "children": ["向量的含义", "坐标表示与模", "加减与数乘", "数量积与垂直判定"],
+      "examples": ["例补2.3（典例·坐标运算）", "例补2.4（典例·平行与垂直）"] },
+    { "no": "三", "title": "一元二次不等式与绝对值不等式", "bookPages": [1, 1], "file": "s03.json", "status": "done",
+      "children": ["因式分解法解一元二次不等式", "图像法与解集口诀", "绝对值不等式的几何意义", "端点取舍与区间写法"],
+      "examples": ["例补2.5（典例·一元二次不等式）", "例补2.6（典例·绝对值不等式）"] }
+  ],
+  "exercisePart": { "title": "无原书习题", "bookPages": [1, 1], "status": "pending", "location": "速补专区为 AI 编写，无原书内容" },
+  "crossBookDeps": [
+    { "from": "prereq-l02 三角函数", "to": "gs-l01 函数极限与连续", "note": "重要极限 lim(sin x)/x = 1 直接依赖三角函数与弧度制" },
+    { "from": "prereq-l02 向量", "to": "gs-l13 多元函数微分学", "note": "方向导数与梯度用向量的语言描述" }
+  ],
+  "checklist": { "description": "待核对清单", "items": [
+    { "id": "PQ-C2", "page": "无对应原书页", "issue": "本专区全部为 AI 补充内容，无原书对应章节", "impact": "无", "action": "无需核对" }
+  ], "resolvedDuringSample": [] }
+}

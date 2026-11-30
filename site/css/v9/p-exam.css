@@ -1,0 +1,706 @@
+/* v9 · 模拟考 (#/exam)  负责人：子智能体 D
+   覆盖列表页与考场页（#/exam/:id 答题 / 复盘）。
+   断点与 base.css 一致：手机 ≤860 · 平板 861–1024 · 桌面 ≥1025。
+   选择器统一加 body[data-page="exam"] 前缀，压过 css/exam.css 的同名旧规则。 */
+
+/* ---------- 0. 字体：UI 数字与标题用无衬线，题干保留阅读字体 ---------- */
+body[data-page="exam"] .exam-page,
+body[data-page="exam"] .exam-bar {
+  font-family: var(--font-cn), system-ui, sans-serif;
+}
+body[data-page="exam"] .exam-stem,
+body[data-page="exam"] .exam-ans-text,
+body[data-page="exam"] .exam-opt-text,
+body[data-page="exam"] .exfour-prose,
+body[data-page="exam"] .exfour-steps {
+  font-family: var(--font-latin), var(--font-cn), system-ui, sans-serif;
+}
+
+/* 考场与列表都不显示问汐悬浮球（不依赖 exam.css 的旧规则） */
+body[data-page="exam"] .assistant-fab { display: none !important; }
+
+/* ---------- 1. 考场状态条：吸顶 56px，左题名 · 中倒计时 · 右操作 ---------- */
+body[data-page="exam"] .exam-page-doing { max-width: var(--v9-canvas-max); }
+
+body[data-page="exam"] .exam-bar {
+  position: sticky;
+  top: var(--v9-topbar-h);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin: 0;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body[data-page="exam"] .exam-bar + .exam-layout { margin-top: 16px; }
+
+body[data-page="exam"] .exam-bar-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  line-height: 1.3;
+}
+body[data-page="exam"] .exam-bar-title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+body[data-page="exam"] .exam-bar-title .mini {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body[data-page="exam"] .exam-clock {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+body[data-page="exam"] .exam-clock > span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+body[data-page="exam"] .exam-clock > b {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+/* 剩余不足 5 分钟：数字变错题红并脉冲（只动 opacity） */
+body[data-page="exam"] .exam-clock.urgent { animation: none; }
+body[data-page="exam"] .exam-clock.urgent > b {
+  color: var(--sem-err);
+  animation: hsExamUrgent 1.2s var(--ease-smooth) infinite;
+}
+@keyframes hsExamUrgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+body[data-page="exam"] .exam-bar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+body[data-page="exam"] .exam-bar-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 12px;
+  min-width: 0;
+}
+body[data-page="exam"] .exam-prog {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+body[data-page="exam"] .exam-prog > span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+body[data-page="exam"] .exam-prog > b {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+/* 桌面答题卡常驻右侧，顶栏不再放「答题卡」按钮（元素保留，供 JS 绑定） */
+body[data-page="exam"] .exam-bar #exam-card-toggle { display: none; }
+
+/* ---------- 2. 答题区：桌面两栏，右侧 280px 粘性答题卡 ---------- */
+body[data-page="exam"] .exam-layout {
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+}
+body[data-page="exam"] .exam-main { min-width: 0; }
+
+body[data-page="exam"] .exam-intro,
+body[data-page="exam"] .exam-q {
+  padding: 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="exam"] .exam-intro { margin: 0 0 16px; }
+body[data-page="exam"] .exam-q { margin: 0 0 16px; }
+body[data-page="exam"] .exam-q-meta { gap: 8px; }
+body[data-page="exam"] .exam-q-no {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+body[data-page="exam"] .exam-stem {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+/* 选择题：单列全宽，min-height 46，左侧 28×28 字母徽标 */
+body[data-page="exam"] .exam-opts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+body[data-page="exam"] .exam-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease-smooth), background-color 0.16s var(--ease-smooth);
+}
+body[data-page="exam"] .exam-opt > span:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body[data-page="exam"] .exam-opt .k {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-surface-hover);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  body[data-page="exam"] .exam-opt:hover { border-color: var(--brand-primary); }
+}
+body[data-page="exam"] .exam-opt.on {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+}
+body[data-page="exam"] .exam-opt.on .k {
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+body[data-page="exam"] .exam-fill { min-height: 46px; font-size: 16px; }
+body[data-page="exam"] .exam-open { min-height: 180px; font-size: 16px; line-height: 1.7; }
+
+/* ---------- 3. 答题卡：5 列，未答白底灰框 / 已答淡蓝底 / 标疑金色小三角 ---------- */
+body[data-page="exam"] .exam-side {
+  top: calc(var(--v9-topbar-h) + 56px + 16px);
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="exam"] .exam-side-head b {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+body[data-page="exam"] .exam-side-stats {
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+body[data-page="exam"] .exam-side-stats span {
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--bg-surface-hover);
+  font-size: 13px;
+}
+body[data-page="exam"] .exam-side-stats b {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="exam"] .exam-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+body[data-page="exam"] .exam-grid-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform: none;
+}
+@media (hover: hover) {
+  body[data-page="exam"] .exam-grid-btn:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+    transform: none;
+  }
+}
+body[data-page="exam"] .exam-grid-btn:active { transform: scale(0.96); }
+body[data-page="exam"] .exam-grid-btn.answered {
+  background: var(--brand-tint);
+  border-color: transparent;
+  color: var(--brand-primary);
+}
+body[data-page="exam"] .exam-grid-btn.flagged::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  border-style: solid;
+  border-width: 9px 9px 0 0;
+  border-color: var(--sem-gold) var(--sem-gold) transparent transparent;
+}
+body[data-page="exam"] .exam-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+body[data-page="exam"] .exam-legend .lg {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  vertical-align: -1px;
+}
+body[data-page="exam"] .exam-legend .lg.done {
+  border-color: transparent;
+  background: var(--brand-tint);
+}
+body[data-page="exam"] .exam-legend .lg.flag {
+  width: 0;
+  height: 0;
+  margin-right: 8px;
+  border: 0;
+  border-style: solid;
+  border-width: 6px 6px 0 0;
+  border-color: var(--sem-gold) var(--sem-gold) transparent transparent;
+  border-radius: 0;
+  background: none;
+}
+body[data-page="exam"] .exam-side-submit { width: 100%; margin-top: 14px; }
+
+/* ---------- 4. 复盘页：四段式解析纵向分段，带小图标与语义色 ---------- */
+body[data-page="exam"] .exfour-badge { gap: 4px; }
+body[data-page="exam"] .exfour-badge .icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+body[data-page="exam"] .exfour-sec + .exfour-sec { margin-top: 12px; }
+
+/* ---------- 5. 平板与手机（≤1024）：单栏大字号 + 底部操作条 + 底部半屏答题卡 ---------- */
+@media (max-width: 1024px) {
+  body[data-page="exam"] .exam-bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  body[data-page="exam"] .exam-bar-actions { display: none; }
+  body[data-page="exam"] .exam-clock > b { font-size: 22px; }
+
+  body[data-page="exam"] .exam-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* 答题卡变底部半屏抽屉，默认移出视口，.open 时滑入 */
+  body[data-page="exam"] .exam-side {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    width: 100%;
+    max-height: 62vh;
+    max-height: 62dvh;
+    overflow: auto;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 20px 20px 0 0;
+    box-shadow: var(--shadow-float);
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.26s var(--ease-out-expo);
+  }
+  body[data-page="exam"] .exam-side.open { transform: translate3d(0, 0, 0); }
+  body[data-page="exam"] .exam-side-close { display: inline-flex; }
+  body[data-page="exam"] .exam-side-submit { margin-top: 12px; }
+
+  body[data-page="exam"] .exam-side-mask {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(18, 20, 32, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease-smooth);
+  }
+  body[data-page="exam"] .exam-side-mask.on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 底部固定操作条：左 答题卡 n/N · 中 草稿纸 · 右 交卷 */
+  body[data-page="exam"] .exam-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-float);
+  }
+  body[data-page="exam"] .exam-dock .hs-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  body[data-page="exam"] .exam-dock-count b { font-weight: 700; }
+
+  /* 考场页隐藏底部五宫格导航，把底部空间让给操作条；
+     66px 操作条 + 24px 呼吸位，滚动到底题干/选项不会被交卷条压住 */
+  body:has(#exam-bar) .tabbar { display: none; }
+  body:has(#exam-bar) #view {
+    padding-bottom: calc(66px + 24px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(#exam-bar) .toasts {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 860px) {
+  body[data-page="exam"] .exam-bar {
+    top: 52px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 14px;
+  }
+  /* 手机把已答数与交卷都交给底部操作条，顶栏只留题名和倒计时 */
+  body[data-page="exam"] .exam-bar-end { display: none; }
+  body[data-page="exam"] .exam-bar-title b { font-size: 15px; }
+  body[data-page="exam"] .exam-clock > b { font-size: 20px; }
+}
+
+/* ---------- 6. 列表页 (#/exam) ---------- */
+body[data-page="exam"] .exam-hero {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="exam"] .exam-hero::after { display: none; }
+/* 设计调整：页头不再重复放置圆形看板娘头像。 */
+body[data-page="exam"] .exam-paper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+body[data-page="exam"] .exam-paper-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+}
+body[data-page="exam"] .exam-paper-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+body[data-page="exam"] .exam-paper-meta .tag,
+body[data-page="exam"] .exam-part-chips .tag { font-variant-numeric: tabular-nums; }
+body[data-page="exam"] .exam-paper-foot { margin-top: auto; }
+body[data-page="exam"] .exam-hist-score b,
+body[data-page="exam"] .exam-metric b {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1024px) {
+  body[data-page="exam"] .exam-paper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  body[data-page="exam"] .exam-paper-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  body[data-page="exam"] .exam-paper-card { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="exam"] .exam-clock.urgent > b { animation: none; }
+  body[data-page="exam"] .exam-side,
+  body[data-page="exam"] .exam-side-mask { transition: none; }
+}
+
+/* ==========================================================================
+   7. 列表控制：出卷设置、AI 卷多选记录、历史记录
+   旧 exam.css 的 28–32px 控件在这里统一到 36/40，主次与危险色对齐 v9。
+   ========================================================================== */
+
+/* 题量步进器：40×40，与 v9 输入框基线同高 */
+body[data-page="exam"] .exam-stepper { gap: 8px; }
+body[data-page="exam"] .exam-step-btn {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+body[data-page="exam"] .exam-stepper input {
+  width: 56px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+/* 计分方式 / 时长等分段控件：不再 28px 细条 */
+body[data-page="exam"] .exam-score-mode button {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+body[data-page="exam"] .exam-duration-row { gap: 8px; }
+
+/* ---- AI 出卷记录：多选工具条 ---- */
+body[data-page="exam"] .exam-ai-history { padding: 12px 22px 8px; }
+body[data-page="exam"] .exam-ai-batch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface-hover);
+}
+body[data-page="exam"] .exam-ai-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+body[data-page="exam"] .exam-ai-all { font-weight: 600; color: var(--text-primary); }
+body[data-page="exam"] .exam-ai-batch #exam-ai-sel-count {
+  margin: 0 0 0 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+body[data-page="exam"] .exam-ai-batch #exam-ai-del-selected {
+  margin-left: auto;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+  color: var(--sem-err);
+  font-size: 13px;
+  font-weight: 600;
+}
+body[data-page="exam"] .exam-ai-batch #exam-ai-del-selected .icon { width: 15px; height: 15px; }
+body[data-page="exam"] .exam-ai-batch #exam-ai-del-selected:disabled { opacity: .45; }
+
+/* ---- AI 卷行 ---- */
+body[data-page="exam"] .exam-ai-row {
+  padding: 14px 0;
+  gap: 10px 14px;
+}
+body[data-page="exam"] .exam-ai-row > .exam-ai-check {
+  min-height: 40px;
+  align-self: center;
+  padding: 0 2px;
+}
+body[data-page="exam"] .exam-ai-row .exam-hist-actions { gap: 8px; }
+body[data-page="exam"] .exam-ai-row .hs-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+body[data-page="exam"] .exam-ai-row .exam-ai-del {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--text-muted);
+}
+@media (hover: hover) {
+  body[data-page="exam"] .exam-ai-row .exam-ai-del:hover {
+    color: var(--sem-err);
+    background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+    border-color: transparent;
+  }
+}
+
+/* ---- 普通历史记录：行内动作同样 36，删除图标不再 32×30 ---- */
+body[data-page="exam"] .exam-hist-row .hs-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+body[data-page="exam"] .exam-hist-del {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--text-muted);
+}
+@media (hover: hover) {
+  body[data-page="exam"] .exam-hist-del:hover {
+    color: var(--sem-err);
+    background: color-mix(in srgb, var(--sem-err) 10%, var(--bg-surface));
+    border-color: transparent;
+  }
+}
+
+/* 手机：触控 40；按钮保持内容宽度右对齐，不再拉成整行白条 */
+@media (max-width: 760px) {
+  body[data-page="exam"] .exam-step-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+  body[data-page="exam"] .exam-stepper input { width: 56px; height: 40px; }
+  body[data-page="exam"] .exam-score-mode button { height: 40px; min-height: 40px; }
+
+  /* 课程筛选胶囊 40 起，长课程名可自然两行 */
+  body[data-page="exam"] .exam-course-chip {
+    min-height: 40px;
+    padding: 8px 12px;
+    line-height: 1.55;
+  }
+
+  body[data-page="exam"] .exam-ai-batch { gap: 8px; padding: 8px; }
+  body[data-page="exam"] .exam-ai-batch #exam-ai-del-selected {
+    width: auto;
+    margin-left: auto;
+    height: 40px;
+    padding: 0 14px;
+  }
+  /* 手机行布局：勾选 | 标题 | 分数，动作单独一行右对齐 */
+  body[data-page="exam"] .exam-ai-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 10px;
+  }
+  body[data-page="exam"] .exam-ai-row > .exam-ai-check {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    padding-top: 4px;
+  }
+  body[data-page="exam"] .exam-ai-row-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body[data-page="exam"] .exam-ai-row .exam-hist-score {
+    grid-column: 3;
+    grid-row: 1;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0;
+  }
+  body[data-page="exam"] .exam-ai-row .exam-hist-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: auto;
+    justify-content: flex-end;
+  }
+  body[data-page="exam"] .exam-ai-row .exam-hist-actions .hs-btn,
+  body[data-page="exam"] .exam-hist-actions .hs-btn,
+  body[data-page="exam"] .exam-hist-actions .hs-btn:first-child {
+    flex: 0 0 auto;
+    width: auto;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+  body[data-page="exam"] .exam-ai-del,
+  body[data-page="exam"] .exam-hist-del {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  body[data-page="exam"] .exam-hist-row .hs-btn,
+  body[data-page="exam"] .exam-ai-row .hs-btn { font-size: 13.5px; }
+}

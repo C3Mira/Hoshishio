@@ -1,0 +1,1674 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l01-s05",
+  "bookId": "gaoshu",
+  "lectureNo": 1,
+  "sectionNo": "五",
+  "title": "计算（极限的计算）",
+  "nav": {
+    "prev": "gs-l01-s04",
+    "next": "gs-l01-s06"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      46,
+      63
+    ],
+    "pdfPages": [
+      52,
+      69
+    ],
+    "verification": "书页46-63 逐页视觉精读（18页）；例1.20-1.35 解法逐步核对，泰勒公式与等价无穷小表按原书抄录"
+  },
+  "oneLiner": "极限计算就三把工具：等价替换、洛必达、泰勒，先化简再动手。",
+  "whyLearn": {
+    "hook": "考试里“求这个极限等于几”的题，本质是同一件事的 7 种变装：0/0、$\\infty /\\infty$、$0\\cdot \\infty$、$\\infty -\\infty$、$\\infty ^0$、$0^0$、$1^\\infty$。认出是哪一种，就知道该用哪把工具——像医生看症状开药。",
+    "body": "这一节是第 1 讲的重头戏，也是整本高数最实用的技能：极限计算。后面的导数（第3-4讲）、积分（第8-9讲）、级数（第16讲）全都在反复求极限。原书把方法归纳成“三件套”：四则运算 + 等价无穷小、洛必达法则、泰勒公式，再加两个重要极限和夹逼准则。学会这节，考研极限题基本就稳了。",
+    "lifeExamples": [
+      {
+        "concept": "0/0 型",
+        "example": "两个人同时从 0 出发，比较谁快——要看“速度”而不是“位置”"
+      },
+      {
+        "concept": "抓大头",
+        "example": "比较 100 万亿加 5 和 100 万亿加 3：小数位不重要，最高位决定大小"
+      },
+      {
+        "concept": "泰勒公式",
+        "example": "把复杂函数“翻译”成多项式：像用几条直线段拼出任意曲线"
+      },
+      {
+        "concept": "1^∞ 型",
+        "example": "银行复利：1 元按 100% 年利率、无限次复利，最终不是无穷大，而是 $e\\approx 2.718$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "本节工具多，先自测 4 题确认基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "导数公式（高中/第4讲前置）",
+        "quiz": "$(\\sin x)' =$ ？",
+        "options": [
+          "cos x",
+          "$-\\cos x$",
+          "sin x",
+          "$-\\sin x$"
+        ],
+        "answer": 0,
+        "explain": "$(\\sin x)'=\\cos x$，$(\\cos x)'=-\\sin x$。洛必达法则要用导数。",
+        "ifWrong": "先去复习【补基础·基本求导公式】（链接：basic/derivative）"
+      },
+      {
+        "id": "P2",
+        "skill": "等价无穷小",
+        "quiz": "$x\\to 0$ 时，$1-\\cos x \\sim$ ？",
+        "options": [
+          "x",
+          "$x^2$",
+          "$x^2/2$",
+          "2x"
+        ],
+        "answer": 2,
+        "explain": "$1-\\cos x\\sim x^2/2$，这是最常用的等价无穷小之一。",
+        "ifWrong": "回看第四节【常用等价无穷小】"
+      },
+      {
+        "id": "P3",
+        "skill": "指数运算",
+        "quiz": "$(e^x)^2 =$ ？",
+        "options": [
+          "$e^{x^2}$",
+          "e^{2x}",
+          "2e^x",
+          "e^x"
+        ],
+        "answer": 1,
+        "explain": "$(e^x)^2=e^{2x}$。幂的幂，指数相乘。",
+        "ifWrong": "先去复习【补基础·指数运算】（链接：basic/exponent）"
+      },
+      {
+        "id": "P4",
+        "skill": "取整函数不等式",
+        "quiz": "对任意实数 x，[x] 与 x 的关系是？",
+        "options": [
+          "[x]=x",
+          "$x-1<[x]\\le x$",
+          "$[x]\\le x-1$",
+          "x<[x]"
+        ],
+        "answer": 1,
+        "explain": "取整是“向下取”，所以 $x-1<[x]\\le x$。例1.29 的夹逼就靠它。",
+        "ifWrong": "回看第二节【取整函数】"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "本节是“方法课”，建议先记流程（化简→判型→选工具），再看例题。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "极限计算的流程：先化简，再判型，后动手",
+          "text": "拿到极限题，别急着洛必达。第一步化简（提出极限不为 0 的因子、等价无穷小替换、通分、同除最高次、换元），很多题化简完就出来了；第二步判断是七种未定式里的哪一种；第三步选工具：0/0 或 $\\infty /\\infty$ 用洛必达或泰勒，$0\\cdot \\infty$ 化成 0/0，$\\infty -\\infty$ 通分或倒代换，幂指型用 e^{v ln u}。"
+        },
+        {
+          "topic": "洛必达：上下分别求导",
+          "text": "0/0 型，就像两个都在归零的量在赛跑，比较它们的“速度”（导数）。所以分子分母分别求导再算极限。只能用于 0/0 和 $\\infty /\\infty$，别的情况硬用会出错。而且求导后的极限不存在，不代表原来的不存在（原书给了 $x^2sin(1/x)$ 的反例）。"
+        },
+        {
+          "topic": "泰勒：把函数翻译成多项式",
+          "text": "泰勒公式说：任何光滑函数在 0 附近都能近似成 $a_0+a_1x+a_2x^2+$…。求极限时，把 sin x、e^x、ln(1+x) 都翻译成多项式，加减乘除变成初中运算，阶数一目了然。这是比洛必达更强大的工具。"
+        },
+        {
+          "topic": "展开到几阶：上下同阶、幂次最低",
+          "text": "两个原则：① 分式型（A/B），分母是 x 的几次，分子就展开到几次（上下同阶）；② 减法型（$A-B$），展开到“两个函数系数开始不一样”的最低次幂（幂次最低）。展开少了会算错，展开多了是浪费。"
+        },
+        {
+          "topic": "抓大头",
+          "text": "$x\\to \\infty$ 时，多项式的最高次项说了算（$x^3+x^2$ 约等于 $x^3$）；$x\\to 0$ 时，最低次项说了算（$x+x^2$ 约等于 x）。有理函数求极限，直接比较分子分母最高次：次数相同取系数比，分子高则 ∞，分母高则 0。"
+        },
+        {
+          "topic": "0·∞：把简单的那个放到分母",
+          "text": "$0\\cdot \\infty$ 型，把其中一个因子翻到分母上，变成 0/0 或 $\\infty /\\infty$。谁放分母有讲究：简单的（x、e^x、sin x）才放；复杂的（arctan x、arcsin x、ln x）放下边会越算越乱。"
+        },
+        {
+          "topic": "∞−∞：通分或倒代换",
+          "text": "有分母就通分；没分母就提公因式、或者令 t=1/x 把无穷变成 0。本质都是把“减法”变成“乘除”。"
+        },
+        {
+          "topic": "幂指型 ∞⁰、0⁰、1^∞：一律用 e 抬起来",
+          "text": "u(x)^{v(x)} 一律写成 e^{v ln u}，把指数上的极限算出来。$1^\\infty$ 型还有个快捷公式：$\\lim u^v = e^{\\lim v(u-1)}$，比硬算快很多。"
+        },
+        {
+          "topic": "夹逼：两边夹住",
+          "text": "当常规工具都失效（比如带取整函数），就用“两边夹”：找一个比它小的和一个比它大的，两者极限相同，它就只能等于这个值。原书称“迫敛定理”。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "极限四则运算",
+          "latex": "\\lim f=A,\\ \\lim g=B\\Rightarrow \\lim[kf\\pm lg]=kA\\pm lB;\\quad \\lim fg=AB;\\quad \\lim\\frac fg=\\frac AB\\ (B\\ne0)",
+          "symbolExplain": [
+            {
+              "sym": "k, l",
+              "mean": "常数"
+            },
+            {
+              "sym": "前提",
+              "mean": "各自的极限都存在且为实数"
+            },
+            {
+              "sym": "推论（例1.20）",
+              "mean": "若 lim f/g=A 且 lim g=0，则 lim f=0；若 A≠0 且 lim f=0，则 lim g=0"
+            }
+          ]
+        },
+        {
+          "name": "洛必达法则",
+          "latex": "\\lim\\frac{f(x)}{F(x)}=\\lim\\frac{f'(x)}{F'(x)}\\quad \\left(\\frac00\\ \\text{或}\\ \\frac\\infty\\infty\\right)",
+          "symbolExplain": [
+            {
+              "sym": "条件①",
+              "mean": "x→a（或∞）时 f、F 都趋于 0，或都趋于∞"
+            },
+            {
+              "sym": "条件②",
+              "mean": "f′、F′ 在去心邻域（或 |x|>X）存在且 F′≠0"
+            },
+            {
+              "sym": "条件③",
+              "mean": "lim f′/F′ 存在或为∞；此时原极限等于它"
+            },
+            {
+              "sym": "注意",
+              "mean": "只适用于 0/0、∞/∞；可连续使用；lim f′/F′ 不存在 ≠ 原极限不存在"
+            }
+          ]
+        },
+        {
+          "name": "泰勒公式（麦克劳林展开）",
+          "latex": "f(x)=f(0)+f'(0)x+\\frac{f''(0)}{2!}x^2+\\cdots+\\frac{f^{(n)}(0)}{n!}x^n+o(x^n)",
+          "symbolExplain": [
+            {
+              "sym": "n!",
+              "read": "n 的阶乘",
+              "mean": "1×2×…×n，如 3!=6"
+            },
+            {
+              "sym": "o(xⁿ)",
+              "read": "小 o",
+              "mean": "比 xⁿ 高阶的无穷小（误差项）"
+            },
+            {
+              "sym": "x=0 处",
+              "mean": "考研极限题绝大多数在 x=0 附近展开"
+            }
+          ]
+        },
+        {
+          "name": "八个必背泰勒公式（x→0）",
+          "latex": "\\sin x=x-\\frac{x^3}{3!}+o(x^3);\\ \\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+o(x^4);\\ \\arcsin x=x+\\frac{x^3}{3!}+o(x^3);\\ \\tan x=x+\\frac{x^3}{3}+o(x^3);\\ \\arctan x=x-\\frac{x^3}{3}+o(x^3);\\ \\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}+o(x^3);\\ e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+o(x^3);\\ (1+x)^\\alpha=1+\\alpha x+\\frac{\\alpha(\\alpha-1)}{2!}x^2+o(x^2)",
+          "symbolExplain": [
+            {
+              "sym": "α",
+              "mean": "任意实数（可为分数、负数）"
+            },
+            {
+              "sym": "记忆法",
+              "mean": "sin/cos 交替、阶乘分母；e^x 全正；ln 交替且分母无阶乘"
+            },
+            {
+              "sym": "必背",
+              "mean": "原书：8 个都要背，做到“一站直达”"
+            }
+          ]
+        },
+        {
+          "name": "差函数的等价无穷小（由泰勒导出）",
+          "latex": "x-\\sin x\\sim\\frac{x^3}{6};\\quad \\arcsin x-x\\sim\\frac{x^3}{6};\\quad \\tan x-x\\sim\\frac{x^3}{3};\\quad x-\\arctan x\\sim\\frac{x^3}{3};\\quad x-\\ln(1+x)\\sim\\frac{x^2}{2}",
+          "symbolExplain": [
+            {
+              "sym": "广义化",
+              "mean": "狗−sin狗~(1/6)狗³（狗→0）"
+            },
+            {
+              "sym": "用途",
+              "mean": "极限里出现这些“差”时直接替换，省去泰勒展开"
+            }
+          ]
+        },
+        {
+          "name": "无穷小 o 的运算",
+          "latex": "o(x^m)\\pm o(x^n)=o(x^{\\min(m,n)});\\quad o(x^m)\\cdot o(x^n)=o(x^{m+n});\\quad x^m\\cdot o(x^n)=o(x^{m+n});\\quad o(kx^n)=k\\,o(x^n)",
+          "symbolExplain": [
+            {
+              "sym": "低阶吸收",
+              "mean": "加法里，阶数低的（次数小的）说了算"
+            },
+            {
+              "sym": "乘法累加",
+              "mean": "乘法里阶数相加"
+            },
+            {
+              "sym": "常数因子",
+              "mean": "非零常数不影响阶数"
+            }
+          ]
+        },
+        {
+          "name": "泰勒展开的两个原则",
+          "latex": "\\text{① }\\frac AB\\text{ 型：上下同阶};\\quad \\text{② }A-B\\text{ 型：幂次最低}",
+          "symbolExplain": [
+            {
+              "sym": "上下同阶",
+              "mean": "分母是 x^k，分子展开到 x^k 为止"
+            },
+            {
+              "sym": "幂次最低",
+              "mean": "A、B 展开到系数开始不相等的最低次幂为止"
+            },
+            {
+              "sym": "示例",
+              "mean": "cos x−e^{−x²/2}：展开到 x⁴ 得 −x⁴/12+o(x⁴)"
+            }
+          ]
+        },
+        {
+          "name": "两个重要极限（含广义化）",
+          "latex": "\\lim_{x\\to0}\\frac{\\sin x}{x}=1;\\quad \\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^x=e;\\quad \\lim_{x\\to0}(1+x)^{\\frac1x}=e",
+          "symbolExplain": [
+            {
+              "sym": "广义化",
+              "mean": "lim_{狗→0} sin狗/狗=1；lim_{狗→∞}(1+1/狗)^狗=e"
+            },
+            {
+              "sym": "用途",
+              "mean": "1^∞ 型的理论来源；也是 e 的定义"
+            }
+          ]
+        },
+        {
+          "name": "夹逼准则（迫敛定理）",
+          "latex": "h(x)\\le f(x)\\le g(x),\\quad \\lim g=\\lim h=A\\Rightarrow \\lim f=A",
+          "symbolExplain": [
+            {
+              "sym": "条件",
+              "mean": "三函数同一定义域上，两边极限相同"
+            },
+            {
+              "sym": "注意",
+              "mean": "只知道 lim(g−h)=0 不够！必须两边极限各自存在（原书反例：h=x+1/(x+1), g=x+3/(x+1)）"
+            }
+          ]
+        },
+        {
+          "name": "七种未定式与对策",
+          "latex": "\\frac00,\\ \\frac\\infty\\infty,\\ 0\\cdot\\infty,\\ \\infty-\\infty,\\ \\infty^0,\\ 0^0,\\ 1^\\infty",
+          "symbolExplain": [
+            {
+              "sym": "0/0、∞/∞",
+              "mean": "洛必达 或 泰勒"
+            },
+            {
+              "sym": "0·∞",
+              "mean": "把简单的因子放分母，化成 0/0 或 ∞/∞"
+            },
+            {
+              "sym": "∞−∞",
+              "mean": "通分（有分母）或倒代换 t=1/x（无分母）"
+            },
+            {
+              "sym": "∞⁰、0⁰、1^∞",
+              "mean": "u^v=e^{v ln u}；1^∞ 可用快捷式 e^{lim v(u−1)}"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "方法、公式、例题与原书一致；八个泰勒公式按原书写法"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "洛必达法则的边界",
+          "text": "原书强调：① 一般只用于 0/0 或 $\\infty /\\infty$；② $\\lim f'/F'$ 不存在也不为∞时，不能推出原极限不存在——例如 $\\lim (x^2sin(1/x))/x$：原极限=lim x sin(1/x)=0 存在，但求导后 $(2x \\sin (1/x)-\\cos (1/x))$ 不存在。这是“很细致、很隐蔽”的坑。"
+        },
+        {
+          "topic": "抓大头的完整结论",
+          "text": "$lim_{x\\to \\infty }(a_n x^n+$…+a_0)/(b_m x^m+…+b_0) = a_n/b_m（n=m）；∞（n>m）；0（n<m）。$x\\to 0$ 时反过来抓最低次项：如 $|2x|=-2x$、$|x|=-x$（x<0 时去掉绝对值要变号）。"
+        },
+        {
+          "topic": "泰勒展开的阶数判断",
+          "text": "“上下同阶”：分母 x^k，则分子展开到 x^k（分母是 $x^2$ 就展开到 $x^2$，误差 $o(x^2)$ 除以 $x^2$ 仍趋于 0）。‘幂次最低’：$A-B$ 型中，两个展开式第一个系数不同的幂次就是主导项，例如 cos x 与 $e^{-x^2/2}$ 在 $x^2$ 处系数相同（都是 $-1/2$），到 $x^4$ 才分开（1/24 与 1/8），故差 $\\sim -x^4/12$。"
+        },
+        {
+          "topic": "无穷小运算的严格含义",
+          "text": "$o(x^m)\\pm o(x^n)=o(x^{\\min (m,n)})$：因为低阶项主导。$o(x^m)\\cdot o(x^n)=o(x^{m+n})$；$x^m\\cdot o(x^n)=o(x^{m+n})$；$o(kx^n)=k\\cdot o(x^n)$（$k\\ne 0$）。这些规则在泰勒展开合并同类项时必须正确书写。"
+        },
+        {
+          "topic": "夹逼准则的常见误用",
+          "text": "原书反例：h(x)=x+1/(x+1)，f(x)=x+2/(x+1)，g(x)=x+3/(x+1)，有 h<f<g 且 $\\lim (g-h)=0$，但 lim f 不存在（$f=x+2/(x+1)\\to \\infty$）。所以“两边差趋于 0”不能代替“两边极限存在且相等”。"
+        },
+        {
+          "topic": "幂指函数的统一处理",
+          "text": "u(x)^{v(x)}=e^{v(x)ln u(x)}（u>0）。$1^\\infty$ 型：$\\lim u^v=\\lim [1+(u-1)]^{1/(u-1)\\cdot (u-1)v}=e^{\\lim v(u-1)}$。注意整体“抄”进指数，不要只算部分。"
+        },
+        {
+          "topic": "取整函数的夹逼",
+          "text": "例1.29：$lim_{x\\to 0}x[10/x]=10$。利用 $x-1<[x]\\le x$ 得 $10-x<x[10/x]\\le 10$（x>0）与 $10\\le x[10/x]<10-x$（x<0），两边都趋于 10，故极限为 10。"
+        }
+      ],
+      "sourceNote": "与原书讲解一致，补充了推导细节"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "o(xⁿ)",
+        "read": "小 o x 的 n 次方",
+        "mean": "比 xⁿ 高阶的无穷小（误差项）",
+        "example": "$\\sin x=x-x^3/6+o(x^3)$"
+      },
+      {
+        "sym": "n!",
+        "read": "n 的阶乘",
+        "mean": "1×2×…×n",
+        "example": "3!=6，4!=24"
+      },
+      {
+        "sym": "∞/∞",
+        "read": "无穷比无穷型",
+        "mean": "未定式之一，可用洛必达",
+        "example": "$\\lim_{x\\to \\infty}x/e^x=0$"
+      },
+      {
+        "sym": "0·∞",
+        "read": "零乘无穷型",
+        "mean": "未定式，需化成 0/0 或 ∞/∞",
+        "example": "$\\lim_{x\\to 0^{+}}x \\ln x=0$"
+      },
+      {
+        "sym": "∞−∞",
+        "read": "无穷减无穷型",
+        "mean": "未定式，通分或倒代换",
+        "example": "$\\lim (1/\\ln (1+x)-1/x)=1/2$"
+      },
+      {
+        "sym": "1^∞",
+        "read": "1 的无穷次方型",
+        "mean": "未定式，结果常与 e 有关",
+        "example": "lim(1+1/x)^x=e"
+      },
+      {
+        "sym": "u^v",
+        "read": "u 的 v 次方（幂指函数）",
+        "mean": "底数和指数都含 x",
+        "example": "x^x=e^{xlnx}"
+      },
+      {
+        "sym": "≪",
+        "read": "远小于",
+        "mean": "增长速度的量级比较",
+        "example": "$x\\to +\\infty$ 时 ln x≪x≪e^x"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节是第 1 讲的主战场：极限计算题几乎每年都出，套路就是“先化简、再判型、后选工具”，工具一共三件——等价替换、洛必达、泰勒展开。",
+    "types": [
+      {
+        "name": "题型 1：七种未定式的判断与对策选择",
+        "pattern": "拿到极限式，把 $x$ 代入后发现“算不出来”（出现 $\\frac{0}{0}$、$\\frac{\\infty}{\\infty}$、$0\\cdot\\infty$、$\\infty-\\infty$、$1^{\\infty}$、$0^{0}$、$\\infty^{0}$）。看到代入后是这七种之一，就先定类型再选工具。",
+        "steps": [
+          "第 1 步：先化简：提出非零因子、把乘积中的常数项先算出来、能等价替换的整体换掉。",
+          "第 2 步：判断类型（七种之一），并想好对应的对策。",
+          "第 3 步：选工具并执行：$\\frac{0}{0}$ 与 $\\frac{\\infty}{\\infty}$ 用洛必达或泰勒；$0\\cdot\\infty$ 把简单因子下放成 $\\frac{0}{0}$；$\\infty-\\infty$ 通分或倒代换；幂指型先写 $e^{v\\ln u}$。"
+        ],
+        "traps": "不是 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$ 就用洛必达（例如 $\\frac{\\infty}{0}$ 型用它没有任何依据）；以及把 $1^{\\infty}$ 直接当成 1。",
+        "example": "练习 E4、E5、E6"
+      },
+      {
+        "name": "题型 2：0/0 型的等价替换与洛必达",
+        "pattern": "题目里 $x\\to0$，分子分母同时趋于 0，式子是分式或乘积。看到“分子分母都趋 0”，就先用等价无穷小整理，再用洛必达。",
+        "steps": [
+          "第 1 步：把分子分母中的因子整体替换等价无穷小（$\\sin5x\\sim5x$、$\\tan3x\\sim3x$、$e^{\\square}-1\\sim\\square$）。",
+          "第 2 步：约分后若仍为 $\\frac{0}{0}$，用洛必达法则：分别求分子分母的导数再取极限，每用一次都要重新确认还是 $\\frac{0}{0}$ 或 $\\frac{\\infty}{\\infty}$。",
+          "第 3 步：泰勒展开能更快收场时优先泰勒：$e^{x}=1+x+\\frac{x^{2}}{2}+o(x^{2})$ 等，展开到“分子分母同阶”为止。"
+        ],
+        "traps": "洛必达后算出的 $\\lim\\frac{f'(x)}{F'(x)}$ 不存在，就断定原极限不存在——不能反推，原极限可能仍然存在（如 $\\frac{x^{2}\\sin\\frac1x}{x}$）；以及泰勒展开阶数不够，$x-\\sin x$ 只展开到 $x$ 就看不出它是三阶。",
+        "example": "练习 E1、E3"
+      },
+      {
+        "name": "题型 3：x→∞ 时的抓大头（增长阶比较）",
+        "pattern": "自变量的趋向是 $\\infty$，式子里是多项式、对数、指数的混合，如 $\\frac{2x^{3}-x+1}{5x^{3}+2x^{2}}$，或选项里比较 $\\ln^{10}x$、$x$、$e^{x/10}$ 的大小。看到 $x\\to\\infty$ 就想抓大头。",
+        "steps": [
+          "第 1 步：分子分母同除以最高次幂（或增长阶最大的那一项），把每一项化成常数或趋于 0 的量。",
+          "第 2 步：用增长阶排序 $\\ln x\\ll x^{a}\\ll e^{x}$（$a>0$），据此判断每一项的去向。",
+          "第 3 步：分母最高次幂更高则极限为 0，分子分母同阶则为系数之比，分子更高则为 $\\infty$。"
+        ],
+        "traps": "只写“分子分母同除以 $x^{3}$”而不检查分母里是否真有 $x^{3}$ 项；以及把 $\\ln^{10}x$ 当成比 $x$ 增长更快（对数增长得最慢，$\\ln^{10}x\\ll x^{a}$）。",
+        "example": "例1.23、例1.25、练习 E2"
+      },
+      {
+        "name": "题型 4：夹逼准则（取整函数与 n 项和）",
+        "pattern": "题目里出现 $x[\\frac{10}{x}]$ 这种含取整号的乘积，或 $\\frac{1}{\\sqrt{n^{2}+1}}+\\cdots+\\frac{1}{\\sqrt{n^{2}+n}}$ 这种 $n$ 项求和。看到“每一项都夹在上下界之间”，就用夹逼准则。",
+        "steps": [
+          "第 1 步：对通项找上下界（如 $\\frac{1}{\\sqrt{n^{2}+n}}\\le\\frac{1}{\\sqrt{n^{2}+k}}\\le\\frac{1}{\\sqrt{n^{2}+1}}$）。",
+          "第 2 步：求和（项数要数清楚，取整函数则利用 $u-1<[u]\\le u$ 写出两边）。",
+          "第 3 步：分别求两边的极限，两者相等时才能下结论：原极限存在且等于这个共同值。"
+        ],
+        "traps": "只说一句“两边之差趋于 0”就下结论——必须两边各自的极限都存在且相等；以及取整函数放缩方向写错，把 $[u]\\le u$ 写成 $[u]\\ge u$。",
+        "example": "例1.29、练习 E8"
+      },
+      {
+        "name": "题型 5：反求参数（由已知极限定字母）",
+        "pattern": "题目说“$\\lim\\limits_{x\\to0}\\frac{\\sin x}{e^{x}-a}(\\cos x-b)=5$，求 $b$”，或“$e^{x}-(ax^{2}+bx+1)$ 是比 $x^{2}$ 高阶的无穷小，求 $a,b$”。看到“极限等于某个数/是比……高阶的无穷小”并且式子里带待定字母，就是本题型。",
+        "steps": [
+          "第 1 步：用四则运算的推论（脱帽法）：若 $\\lim\\frac{f}{g}=A\\ne0$ 且 $\\lim f=0$，则 $\\lim g=0$；由此列出分母或低次项必须为 0 的方程。",
+          "第 2 步：把函数按泰勒公式展开到题目指定的阶数（如“比 $x^{2}$ 高阶”就展开到 $x^{2}$ 项）。",
+          "第 3 步：令各非零低次幂的系数依次为 0，解方程组定出字母；最后代回验算。"
+        ],
+        "traps": "只比较最高次项系数，漏掉低次项也必须为 0 这组方程；以及先入为主地认为 $\\cos x-b\\to0$ 就一定是 $b=1$ 而不加推理。",
+        "example": "例1.21、例1.34、练习 E7"
+      },
+      {
+        "name": "题型 6：1^∞ 型（底数趋 1、指数趋无穷）",
+        "pattern": "底数写成 $1+\\square$（或整体趋于 1），指数趋于 $\\infty$，如 $(1+2x)^{1/x}$、$\\left[\\frac{e^{x}+e^{2x}+e^{3x}}{3}\\right]^{e/x}$。看到“括号里趋 1、指数上还有一个趋于无穷的量”，就是 $1^{\\infty}$。",
+        "steps": [
+          "第 1 步：写成 $u^{v}$ 的形式，确认 $u\\to1$、$v\\to\\infty$。",
+          "第 2 步：用标准结果 $\\lim u^{v}=e^{\\lim v(u-1)}$；算 $v(u-1)$ 的极限时常用 $\\ln u\\sim u-1$（$u\\to1$）。",
+          "第 3 步：算出 $v(u-1)$ 的极限 $A$，答案就是 $e^{A}$；指数上带系数的情形（如指数是 $\\frac{e}{x}$）要把系数一起放进去。"
+        ],
+        "traps": "直接写 $1^{\\infty}=1$；以及把公式记成 $e^{\\lim uv}$（是把 $u-1$ 乘 $v$，不是 $u$ 乘 $v$）；还有 $e$ 的指数上漏掉括号外的系数。",
+        "example": "例1.24、例1.33、练习 E6"
+      }
+    ],
+    "closing": "一句话记住：先化简（提非零因子、等价替换、通分、同除最高次、换元），再判七种类型，最后选工具（洛必达 / 泰勒 / 夹逼 / 两个重要极限）；八个泰勒公式必须背熟，展开原则是“分式上下同阶、减法幂次最低”。这套泰勒展开在第 4 讲求高阶导数、第 6 讲证明微分不等式时还要再用。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "本节例题多（例1.20-1.35），按题型分组拆解：四则运算、洛必达、三工具、七种未定式。",
+    "list": [
+      {
+        "no": "例1.20",
+        "bookPage": 46,
+        "statement": "证明：(1) 若 $\\lim_{x\\to x_0} f(x)/g(x)=A$，且 $\\lim_{x\\to x_0} g(x)=0$，则 lim f(x)=0；(2) 若 $\\lim f/g=A\\ne 0$，且 lim f(x)=0，则 lim g(x)=0。",
+        "answer": "证明见步骤",
+        "topic": "四则运算的推论（参数题的钥匙）",
+        "breakdown": {
+          "read": "已知的是“商的极限”，要推“分子/分母的极限”。需要把分子或分母单独“造”出来。",
+          "idea": "用恒等变形：$f=(f/g)\\cdot g$；g=(f/g)/(f/g) 的倒数形式——把未知的极限用已知的极限乘出来。",
+          "steps": [
+            {
+              "do": "(1) 把 f 写成乘积",
+              "latex": "f(x)=\\frac{f(x)}{g(x)}\\cdot g(x)",
+              "why": "恒等变形：乘一个除一个，值不变"
+            },
+            {
+              "do": "两边取极限，用四则运算",
+              "latex": "\\lim f=\\lim\\frac fg\\cdot\\lim g=A\\cdot0=0",
+              "why": "两个极限都存在（A 与 0），乘积的极限=极限的乘积"
+            },
+            {
+              "do": "(2) 把 g 写成商",
+              "latex": "g(x)=\\frac{f(x)}{f(x)/g(x)}",
+              "why": "同理：$g = f \\div (f/g)$"
+            },
+            {
+              "do": "两边取极限",
+              "latex": "\\lim g=\\frac{\\lim f}{\\lim(f/g)}=\\frac0A=0",
+              "why": "$A\\ne 0$，分母极限不为零，可以用商的法则"
+            }
+          ],
+          "check": "取 $f=x^2$、g=x（$x\\to 0$）：$f/g=x\\to 0=A$，$g\\to 0$，$f\\to 0$ ✓；反向取 f=x、$g=x^2$：$f/g=1/x\\to \\infty$ 不满足 A 有限，所以条件不可省",
+          "method": "原书注：以上结论非常重要，以后在有关参数的题目中可直接使用（见例1.21）。"
+        }
+      },
+      {
+        "no": "例1.21",
+        "bookPage": 46,
+        "statement": "设 $\\lim_{x\\to 0} [\\sin x/(e^x-a)]\\cdot (\\cos x-b)=5$，则 b=（ ）。$(A) -4$　$(B) -3$　$(C) -2$　$(D) -1$",
+        "answer": "$(A) -4$",
+        "topic": "反求参数：先用推论定 a，再算 b",
+        "breakdown": {
+          "read": "式子里有两个未知参数 a、b。极限是个非零有限数 5，说明分母 $(e^x-a)$ 在 $x\\to 0$ 时不能趋于 0（否则整体会爆掉）——这就能定 a。",
+          "idea": "用例1.20 的结论：若商的极限存在且分子趋于 0，则分母也趋于 0；反过来，分母若趋于 0 而极限非零，则分子也必须趋于 0。这里 $\\sin x\\to 0$，所以 $e^x-a$ 必须$\\to 0$，得 a=1。",
+          "steps": [
+            {
+              "do": "由极限非零且分子$\\to 0$，推分母$\\to 0$",
+              "latex": "\\lim_{x\\to0}(e^x-a)=0\\Rightarrow 1-a=0\\Rightarrow a=1",
+              "why": "若 $e^x-a$ 不趋于 0，分母有非零极限，而分子$\\to 0$，则整体极限应为 0，与 5 矛盾"
+            },
+            {
+              "do": "代入 a=1，化简",
+              "latex": "\\lim_{x\\to0}\\frac{\\sin x}{e^x-1}(\\cos x-b)",
+              "why": "a 已确定"
+            },
+            {
+              "do": "用等价无穷小",
+              "latex": "\\frac{\\sin x}{e^x-1}\\sim\\frac{x}{x}=1",
+              "why": "sin x~x，$e^x-1\\sim x$，比值$\\to 1$"
+            },
+            {
+              "do": "剩下部分取极限",
+              "latex": "\\lim_{x\\to0}(\\cos x-b)=1-b=5\\Rightarrow b=-4",
+              "why": "极限$=1\\cdot (1-b)=5$，解出 b"
+            }
+          ],
+          "check": "代回 $b=-4$：原式 $= \\lim [sinx/(e^x-1)](cosx+4)=1\\cdot 5=5$ ✓",
+          "method": "原书“方法总结”：若 $\\lim f/g=A\\ne 0$ 且 lim f=0，则 lim g=0。原书“公式”栏：$x\\to 0$ 时 $e^x-1\\sim x\\sim \\sin x$。",
+          "formulaUsed": [
+            "eˣ−1~x",
+            "sin x~x"
+          ]
+        }
+      },
+      {
+        "no": "例1.22",
+        "bookPage": 49,
+        "statement": "证明：(1) 当 $x\\to 0$ 时，$\\ln (x+\\sqrt{1+x^2})\\sim x$；(2) 当 $x\\to 0$ 时，$1-(\\cos x)^a \\sim (1/2)ax^2$（$a\\ne 0$）。",
+        "answer": "证明见步骤",
+        "topic": "洛必达法则证明等价无穷小",
+        "breakdown": {
+          "read": "要证两个量等价，就是证它们的比值极限为 1。都是 0/0 型，正好用洛必达。",
+          "idea": "比值 → 洛必达（上下求导）→ 化简 → 得 1。",
+          "steps": [
+            {
+              "do": "(1) 写比值，用洛必达",
+              "latex": "\\lim_{x\\to0}\\frac{\\ln(x+\\sqrt{1+x^2})}{x}\\xrightarrow{\\text{洛必达}}\\lim_{x\\to0}\\frac{\\frac{1}{\\sqrt{1+x^2}}}{1}=1",
+              "why": "$\\ln (x+\\sqrt{1+x^2})$ 的导数是 $1/\\sqrt{1+x^2}$（第一节例1.3 注③）；分母 x 的导数是 1"
+            },
+            {
+              "do": "(2) 写比值",
+              "latex": "\\lim_{x\\to0}\\frac{1-(\\cos x)^a}{\\frac12 ax^2}",
+              "why": "0/0 型"
+            },
+            {
+              "do": "洛必达求导",
+              "latex": "=\\lim_{x\\to0}\\frac{-a(\\cos x)^{a-1}(-\\sin x)}{ax}=\\lim_{x\\to0}(\\cos x)^{a-1}\\cdot\\frac{\\sin x}{x}",
+              "why": "分子求导：$-a(\\cos x)^{a-1}\\cdot (-\\sin x)$；分母求导：ax"
+            },
+            {
+              "do": "两个极限分别算",
+              "latex": "=1^{a-1}\\cdot1=1",
+              "why": "$(\\cos x)^{a-1}\\to 1$，$\\sin x/x\\to 1$，乘积$\\to 1$，故等价"
+            }
+          ],
+          "check": "取 a=1/2（即 $\\sqrt{c}os x$）：$1-\\sqrt{c}os x \\sim x^2/4$，与公式 $(1/2)(1/2)x^2=x^2/4$ 一致 ✓（原书注也给了这个特例）",
+          "method": "原书“方法总结”：用洛必达法则解决 0/0 型未定式。原书“公式”栏：$x\\to 0$ 时 $\\ln (x+\\sqrt{1+x^2})\\sim x\\sim \\sin x\\sim \\tan x\\sim \\arcsin x\\sim \\arctan x\\sim e^x-1\\sim \\ln (1+x)$。",
+          "formulaUsed": [
+            "洛必达法则",
+            "(cos x)^a 的导数"
+          ]
+        }
+      },
+      {
+        "no": "例1.23",
+        "bookPage": 49,
+        "statement": "设 $f(x)=\\ln ^{10}x$，g(x)=x，h(x)=e^{x/10}，则当 x 充分大时，有（ ）。(A) g<h<f　(B) h<g<f　(C) f<g<h　(D) g<f<h",
+        "answer": "(C) f<g<h",
+        "topic": "无穷大比阶：对数≪幂≪指数",
+        "breakdown": {
+          "read": "三个函数都趋于∞，比的是“谁长得更快”。",
+          "idea": "算两两比值的极限：g/f 与 h/g。若比值$\\to \\infty$，说明分子长得更快。",
+          "steps": [
+            {
+              "do": "比 g 与 f",
+              "latex": "\\lim_{x\\to\\infty}\\frac{g}{f}=\\lim\\frac{x}{\\ln^{10}x}=\\infty",
+              "why": "幂函数比对数（任意次幂）增长快；用洛必达可验证"
+            },
+            {
+              "do": "比 h 与 g",
+              "latex": "\\lim_{x\\to\\infty}\\frac{h}{g}=\\lim\\frac{e^{x/10}}{x}=\\infty",
+              "why": "指数比幂增长快"
+            },
+            {
+              "do": "排序",
+              "latex": "f\\ll g\\ll h",
+              "why": "两个比值都$\\to \\infty \\Rightarrow f<g<h$，选 (C)"
+            }
+          ],
+          "check": "取 $x=10^6$：$\\ln ^{10}x\\approx (13.8)^{10}\\approx 2.7e11$；x=1e6；e^{1e5} 巨大 $\\to f<g<h$ ✓",
+          "method": "原书注：$x\\to +\\infty$ 时 $\\ln ^\\alpha x$ ≪ $x^\\beta$ ≪ a^x（$\\alpha ,\\beta >0, a>1$）；$n\\to \\infty$ 时 $\\ln ^\\alpha n$ ≪ $n^\\beta$ ≪ a^n ≪ n! ≪ n^n。符号 ≪ 读“远小于”，要记住，考试直接用。"
+        }
+      },
+      {
+        "no": "例1.24",
+        "bookPage": 55,
+        "statement": "求 $\\lim_{x\\to 0} [(1+x)^{1/x}-e]/x$。",
+        "answer": "$-e/2$",
+        "answerLatex": "-\\frac e2",
+        "topic": "幂指函数 + 1^∞ 的精细展开",
+        "breakdown": {
+          "read": "分子是 $(1+x)^{1/x}-e$，是 0/0 型（$(1+x)^{1/x}\\to e$）。直接洛必达会很难，要先变形。",
+          "idea": "幂指函数一律用 e 抬起来：(1+x)^{1/x}=e^{ln(1+x)/x}。然后提出 e，凑成 $e^\\square -1$ 的形式用等价无穷小。",
+          "steps": [
+            {
+              "do": "用 e 抬起来",
+              "latex": "(1+x)^{1/x}=e^{\\frac{\\ln(1+x)}{x}}",
+              "why": "u^v=e^{v ln u}"
+            },
+            {
+              "do": "提出 e，凑 $e^\\square -1$",
+              "latex": "\\frac{e^{\\frac{\\ln(1+x)}{x}}-e}{x}=e\\cdot\\frac{e^{\\frac{\\ln(1+x)}{x}-1}-1}{x}",
+              "why": "分母提出常数 e；指数上减去 1"
+            },
+            {
+              "do": "用 $e^\\square -1\\sim \\square$",
+              "latex": "\\sim e\\cdot\\frac{\\frac{\\ln(1+x)}{x}-1}{x}=e\\cdot\\frac{\\ln(1+x)-x}{x^2}",
+              "why": "$\\square =\\ln (1+x)/x-1\\to 0$；通分整理"
+            },
+            {
+              "do": "用 $x-\\ln (1+x)\\sim x^2/2$",
+              "latex": "=e\\cdot\\frac{-\\frac{x^2}{2}}{x^2}=-\\frac e2",
+              "why": "$\\ln (1+x)=x-x^2/2+o(x^2)$，所以 $\\ln (1+x)-x\\sim -x^2/2$"
+            }
+          ],
+          "check": "取 x=0.01：$(1.01)^{100}\\approx 2.7048$，$e\\approx 2.71828$，差$\\approx -0.0135$；除以 0.01 得 $-1.35$；$-e/2\\approx -1.359$ ✓",
+          "method": "原书“方法总结”：碰到幂指函数，用 e 抬起来，u^v=e^{v ln u}。原书“公式”栏：$x\\to 0$ 时 $\\ln (1+x)-x\\sim -x^2/2$。",
+          "formulaUsed": [
+            "u^v=e^{v ln u}",
+            "e^□−1~□",
+            "x−ln(1+x)~x²/2"
+          ],
+          "bookNote": "原书注：f(x)=(1+x)^{1/x}（x>0）单调减少，lim_{x→0⁺}f(x)=e；且 (1+x)^{1/x}−e~−(e/2)x（x→0⁺）——这个结论就是本题。"
+        }
+      },
+      {
+        "no": "例1.25",
+        "bookPage": 56,
+        "statement": "求 $I=\\lim_{x\\to \\infty} (a_nx^n+$…$+a_1x+a_0)/(b_mx^m+$…$+b_1x+b_0)$，其中 $a_n\\ne 0$、$b_m\\ne 0$。",
+        "answer": "n=m 时 $a_n/b_m$；n>m 时 ∞；n<m 时 0",
+        "answerLatex": "\\begin{cases}a_n/b_m,&n=m\\\\ \\infty,&n>m\\\\ 0,&n<m\\end{cases}",
+        "topic": "抓大头：有理函数 x→∞ 的极限",
+        "breakdown": {
+          "read": "分子分母都是多项式，x 越来越大时，最高次项远远压过其他项。",
+          "idea": "分子分母同除以 x 的最高次幂，把“大头”露出来（原书“方法总结”：抓大头）。",
+          "steps": [
+            {
+              "do": "n=m：同除以 $x^n$",
+              "latex": "I=\\lim\\frac{a_n+\\frac{a_{n-1}}{x}+\\cdots+\\frac{a_0}{x^n}}{b_m+\\frac{b_{m-1}}{x}+\\cdots+\\frac{b_0}{x^m}}=\\frac{a_n}{b_m}",
+              "why": "所有低次项除以 $x^n$ 后都$\\to 0$"
+            },
+            {
+              "do": "n>m：同除以 $x^n$",
+              "latex": "I=\\lim\\frac{a_n+\\cdots}{x^{n-m}(b_m+\\cdots)}=\\infty",
+              "why": "分母里剩 $x^{n-m}\\to 0$ 的倒数 → 整体无穷大"
+            },
+            {
+              "do": "n<m：同除以 x^m",
+              "latex": "I=\\lim\\frac{a_n+\\cdots}{x^{m-n}(b_m+\\cdots)}=0",
+              "why": "分子相对分母小一个量级 $\\to 0$"
+            }
+          ],
+          "check": "$\\lim_{x\\to \\infty}(3x^2+x)/(2x^2-1)=3/2$ ✓；$\\lim_{x\\to \\infty}(x^3)/(x^2+1)=\\infty$ ✓；$\\lim_{x\\to \\infty}(x)/(x^2+1)=0$ ✓",
+          "method": "原书“方法总结”：抓大头。原书“注”：$x\\to \\infty$ 抓最高次项；$x\\to 0$ 则抓最低次项（如 $\\sqrt{4x^2+x-1}+x+1$ 与 $\\sqrt{x^2+\\sin x}$ 的题，x<0 时 $|2x|=-2x$、$|x|=-x$）。",
+          "formulaUsed": [
+            "同除以最高次幂"
+          ]
+        }
+      },
+      {
+        "no": "例1.26",
+        "bookPage": 57,
+        "statement": "设 $f(x)=\\lim_{n\\to \\infty} [x^2+nx(1-x)\\sin ^2\\pi x]/(1+n \\sin ^2\\pi x)$，则 f(x)=____。",
+        "answer": "$f(x)=x^2$（$x=0,\\pm 1,\\pm 2,$…）；$x(1-x)$（其他）",
+        "answerLatex": "f(x)=\\begin{cases}x^2,&x=0,\\pm1,\\pm2,\\cdots\\\\ x(1-x),&\\text{其他}\\end{cases}",
+        "topic": "含 n 的极限：看 n 的系数",
+        "breakdown": {
+          "read": "这是“用极限定义函数”：对每个固定的 x，让 $n\\to \\infty$ 求值。关键是谁带着 n、谁不带。",
+          "idea": "把分子分母按 n 的幂整理：分母是 $1+n\\cdot \\sin ^2\\pi x$。若 $\\sin ^2\\pi x=0$，n 项消失，直接得 $x^2$；若 $\\sin ^2\\pi x\\ne 0$，分子分母同除以 n，n 项主导，低阶项消失（原书“方法总结”：主要关注 n 前面的系数）。",
+          "steps": [
+            {
+              "do": "情形一：$\\sin \\pi x=0$",
+              "latex": "x=k\\pi?\\ \\text{即 }x\\in\\mathbb{Z}\\ (k\\text{ 整数})",
+              "why": "$\\sin \\pi x=0 \\Leftrightarrow x$ 为整数"
+            },
+            {
+              "do": "此时代入",
+              "latex": "f(x)=\\lim\\frac{x^2+nx(1-x)\\cdot0}{1+n\\cdot0}=x^2",
+              "why": "含 n 的项全部为 0，只剩 $x^2$"
+            },
+            {
+              "do": "情形二：$\\sin \\pi x\\ne 0$",
+              "latex": "f(x)=\\lim_{n\\to\\infty}\\frac{\\frac{x^2}{n}+x(1-x)\\sin^2\\pi x}{\\frac1n+\\sin^2\\pi x}=\\frac{x(1-x)\\sin^2\\pi x}{\\sin^2\\pi x}=x(1-x)",
+              "why": "分子分母同除以 n；$x^2/n$、$1/n\\to 0$，剩下系数比"
+            }
+          ],
+          "check": "取 x=1/2：$\\sin (\\pi /2)=1\\ne 0 \\to f=1/2\\cdot 1/2=1/4$；取 x=1：$\\sin \\pi =0 \\to f=1$ ✓",
+          "method": "原书“方法总结”：主要关注 n 前面的系数。原书“公式”栏：$\\lim_{n\\to \\infty}(n\\cdot 0)=0$。",
+          "formulaUsed": [
+            "同除以 n",
+            "sin πx=0 ⇔ x∈ℤ"
+          ]
+        }
+      },
+      {
+        "no": "例1.27",
+        "bookPage": 57,
+        "statement": "已知 $\\lim_{x\\to 0} [\\tan 2x+xf(x)]/\\sin x^3=0$，则 $\\lim_{x\\to 0} [2+f(x)]/x^2=$（ ）。(A) 13/9　(B) 4　(C) 10/3　$(D) -8/3$",
+        "answer": "$(D) -8/3$",
+        "topic": "脱帽法 / 泰勒：已知一个极限求另一个",
+        "breakdown": {
+          "read": "已知一个含 f(x) 的比值的极限，要求另一个含 f(x) 的比值的极限。核心是把 f(x) 解出来（或至少解出它的低阶部分）。",
+          "idea": "方法一（脱帽法）：极限为 $0 \\Rightarrow$ 比值 $= \\alpha (x)$（无穷小），解出 f(x)。方法二（泰勒）：把 tan 2x 展开，直接比较系数。",
+          "steps": [
+            {
+              "do": "脱帽",
+              "latex": "\\frac{\\tan2x+xf(x)}{x^3}=\\alpha(x),\\ \\alpha\\to0",
+              "why": "$\\sin x^3\\sim x^3$；极限为 0 意味着比值本身是无穷小"
+            },
+            {
+              "do": "解出 f(x)",
+              "latex": "f(x)=\\frac{x^3\\alpha(x)-\\tan2x}{x}",
+              "why": "移项、除以 x"
+            },
+            {
+              "do": "代入目标式",
+              "latex": "\\frac{2+f(x)}{x^2}=\\frac{2x-\\tan2x+x^3\\alpha(x)}{x^3}",
+              "why": "通分整理"
+            },
+            {
+              "do": "泰勒展开 tan2x",
+              "latex": "\\tan2x=2x+\\frac{(2x)^3}{3}+o(x^3)",
+              "why": "$\\tan u=u+u^3/3+o(u^3)$，u=2x"
+            },
+            {
+              "do": "代入相减",
+              "latex": "=\\frac{2x-\\left[2x+\\frac83x^3+o(x^3)\\right]+x^3\\alpha}{x^3}\\to-\\frac83",
+              "why": "2x 抵消，剩 $-8x^3/3 + o(x^3)$，除以 $x^3 \\to -8/3$，选 (D)"
+            }
+          ],
+          "check": "取 x=0.01：$tan0.02\\approx 0.02000267$；目标式$\\approx [2+f]/1e-4$；由 $f=(x^3\\alpha -tan2x)/x\\approx -0.02000267/0.01\\approx -2.000267+$…；$2+f\\approx -0.000267$；除以 $1e-4\\approx -2.67$，与 $-8/3\\approx -2.667$ ✓",
+          "method": "原书“方法总结”：①用好泰勒公式；②已知极限，用脱帽法可解出 f(x)。原书“公式”栏：狗$-\\tan$狗$\\sim -(1/3)$狗³。",
+          "formulaUsed": [
+            "tan u=u+u³/3+o(u³)",
+            "sin x³~x³",
+            "脱帽法"
+          ]
+        }
+      },
+      {
+        "no": "例1.28",
+        "bookPage": 58,
+        "statement": "求极限 $\\lim_{x\\to 1} \\ln x\\cdot \\ln (1-x)$。",
+        "answer": "0",
+        "topic": "0·∞ 型：把复杂因子放分母",
+        "breakdown": {
+          "read": "$x\\to 1$ 时 $\\ln x\\to 0$，$\\ln (1-x)\\to -\\infty$，是 $0\\cdot \\infty$ 型。不能直接洛必达，要先变成 0/0 或 $\\infty /\\infty$。",
+          "idea": "把其中一个因子翻到分母。原则：把“简单的”放分母？不对——原书说“设置分母有原则，简单因式才下放”，这里 ln x 是简单因式，$\\ln (1-x)$ 复杂，所以把 ln x 放到分母（1/ln x），得到 $\\infty /\\infty$…原书实际做法是换元。",
+          "steps": [
+            {
+              "do": "利用 $\\ln x=\\ln (1+(x-1))\\sim x-1$",
+              "latex": "\\ln x=\\ln(1+x-1)\\sim x-1\\ (x\\to1)",
+              "why": "广义化：ln(1+狗)~狗，狗$=x-1\\to 0$"
+            },
+            {
+              "do": "原式等价替换",
+              "latex": "\\lim_{x\\to1}\\ln x\\ln(1-x)=\\lim_{x\\to1}(x-1)\\ln(1-x)",
+              "why": "乘除因子可替换"
+            },
+            {
+              "do": "换元 $t=1-x\\to 0^{+}$",
+              "latex": "=\\lim_{t\\to0^+}(-t)\\ln t=0",
+              "why": "$t\\to 0^{+}$ 时 $t \\ln t\\to 0$（幂函数比对数快，抓大头/洛必达可证）"
+            }
+          ],
+          "check": "取 x=1.001：$ln1.001\\approx 0.001$，$\\ln (-0.001)=ln0.001\\approx -6.9$，乘积$\\approx -0.0069\\to 0$ ✓",
+          "method": "原书“分析”：$0\\cdot \\infty$ 型，主要思路是把 0 或 ∞ 放到分母；设置分母有原则，简单因式才下放（$x^\\alpha$、$e^\\square$、sin x 等），复杂因式（arctan x、arcsin x、ln x）不下放。原书注：$\\alpha >0$ 时 $\\lim_{x\\to 0^{+}}x^\\alpha \\ln x=0$（幂函数速度压过对数）。",
+          "formulaUsed": [
+            "ln(1+u)~u",
+            "t ln t→0 (t→0⁺)"
+          ]
+        }
+      },
+      {
+        "no": "例1.29",
+        "bookPage": 59,
+        "statement": "求 $I=\\lim_{x\\to 0} x[10/x]$，其中 $[\\cdot ]$ 为取整符号。",
+        "answer": "10",
+        "topic": "取整函数：夹逼准则",
+        "breakdown": {
+          "read": "$x\\to 0$ 时 $10/x\\to \\infty$，$[\\infty ]$ 没有定义，洛必达/泰勒都用不上。只能夹逼。",
+          "idea": "用取整的基本不等式 $x-1<[x]\\le x$，把 x[10/x] 夹在两边，两边极限相同则中间也相同（原书“分析”：用夹逼准则）。",
+          "steps": [
+            {
+              "do": "对 [10/x] 用不等式",
+              "latex": "\\frac{10}{x}-1<\\left[\\frac{10}{x}\\right]\\le\\frac{10}{x}",
+              "why": "取整：$u-1<[u]\\le u$，u=10/x"
+            },
+            {
+              "do": "x>0 时乘 x",
+              "latex": "10-x<x\\left[\\frac{10}{x}\\right]\\le10",
+              "why": "乘正数不变号；$x\\cdot (10/x)=10$"
+            },
+            {
+              "do": "x<0 时乘 x（变号）",
+              "latex": "10\\le x\\left[\\frac{10}{x}\\right]<10-x",
+              "why": "乘负数要翻转不等号；两边仍夹住 10"
+            },
+            {
+              "do": "两边取极限",
+              "latex": "\\lim(10-x)=10,\\ \\lim10=10\\Rightarrow I=10",
+              "why": "两侧极限都是 10，由夹逼准则中间也$\\to 10$"
+            }
+          ],
+          "check": "取 x=0.001：10/x=10000，[10000]=10000，$x\\cdot =10$ ✓；$x=-0.001$：$10/x=-10000$，$[-10000]=-10000$，乘积=10 ✓（注意负数取整仍等于自身）",
+          "method": "原书“分析”：该问题的解决用“夹逼准则”（当常规方法无法使用时，一定要想到“两边夹”）。",
+          "formulaUsed": [
+            "x−1<[x]≤x"
+          ]
+        }
+      },
+      {
+        "no": "例1.30",
+        "bookPage": 60,
+        "statement": "极限 $\\lim_{x\\to 0} [1/\\ln (1+x) - 1/x]=$（ ）。(A) 2　(B) 3/2　(C) 1　(D) 1/2",
+        "answer": "(D) 1/2",
+        "topic": "∞−∞ 型：通分",
+        "breakdown": {
+          "read": "$x\\to 0$ 时 $1/\\ln (1+x)\\to \\infty$，$1/x\\to \\infty$，是 $\\infty -\\infty$ 型。有分母，先通分。",
+          "idea": "通分变成 0/0，然后洛必达或泰勒（原书给了两种方法）。",
+          "steps": [
+            {
+              "do": "通分",
+              "latex": "\\frac{x-\\ln(1+x)}{x\\ln(1+x)}",
+              "why": "公分母 x ln(1+x)"
+            },
+            {
+              "do": "分母等价替换",
+              "latex": "x\\ln(1+x)\\sim x\\cdot x=x^2",
+              "why": "ln(1+x)~x，乘积因子可换"
+            },
+            {
+              "do": "分子用泰勒",
+              "latex": "x-\\ln(1+x)\\sim\\frac{x^2}{2}",
+              "why": "$\\ln (1+x)=x-x^2/2+o(x^2)$"
+            },
+            {
+              "do": "相除",
+              "latex": "\\frac{\\frac{x^2}{2}}{x^2}=\\frac12",
+              "why": "得 1/2，选 (D)"
+            }
+          ],
+          "check": "取 x=0.01：$1/ln1.01\\approx 100.5$，1/x=100，差$\\approx 0.5$ ✓",
+          "method": "原书“方法总结”：对于 $\\infty -\\infty$ 型且带分母的题目，常考虑通分；越复杂的情形，泰勒公式越能体现优势。"
+        }
+      },
+      {
+        "no": "例1.31",
+        "bookPage": 61,
+        "statement": "求极限 $\\lim_{x\\to +\\infty} [x^2(e^{1/x}-1)-x]$。",
+        "answer": "1/2",
+        "topic": "∞−∞ 型（无分母）：倒代换",
+        "breakdown": {
+          "read": "$x\\to \\infty$ 时 $x^2(e^{1/x}-1)\\sim x^2\\cdot (1/x)=x$，与 x 相减是 $\\infty -\\infty$。没有分母，直接通分也不行。",
+          "idea": "令 u=1/x，把 $x\\to \\infty$ 变成 $u\\to 0^{+}$，同时“造出”分母（原书“分析”：倒代换，造出分母）。",
+          "steps": [
+            {
+              "do": "提公因式 x",
+              "latex": "x\\left[x\\left(e^{1/x}-1\\right)-1\\right]",
+              "why": "先整理成乘积，便于换元"
+            },
+            {
+              "do": "令 u=1/x",
+              "latex": "=\\lim_{u\\to0^+}\\frac{e^u-1-u}{u^2}",
+              "why": "x=1/u，$x^2(e^{1/x}-1)-x=(e^u-1-u)/u^2$"
+            },
+            {
+              "do": "泰勒展开 e^u",
+              "latex": "e^u=1+u+\\frac{u^2}{2}+o(u^2)",
+              "why": "分子$=u^2/2+o(u^2)$"
+            },
+            {
+              "do": "相除",
+              "latex": "\\frac{\\frac{u^2}{2}}{u^2}=\\frac12",
+              "why": "极限 1/2"
+            }
+          ],
+          "check": "取 x=100：$x^2(e^{0.01}-1)-x\\approx 10000\\times 0.0100502-100\\approx 0.502$ ✓",
+          "method": "原书“分析”：对于 $\\infty -\\infty$ 型，若无分母可以考虑倒代换，造出分母，或者考虑提公因式出来。原书“注”：当 $u\\to 0$ 时 $e^u-1-u\\sim u^2/2$（也可直接用公式）。",
+          "formulaUsed": [
+            "u=1/x 倒代换",
+            "e^u=1+u+u²/2+o(u²)"
+          ]
+        }
+      },
+      {
+        "no": "例1.32",
+        "bookPage": 61,
+        "statement": "求极限 $\\lim_{x\\to +\\infty} (x+\\sqrt{1+x^2})^{1/x}$。",
+        "answer": "1",
+        "topic": "∞⁰ 型：e^{v ln u}",
+        "breakdown": {
+          "read": "底数 $x+\\sqrt{1+x^2}\\to \\infty$，指数 $1/x\\to 0$，是 $\\infty ^0$ 型。",
+          "idea": "幂指函数一律写成 e^{v ln u}，先算指数上的极限。",
+          "steps": [
+            {
+              "do": "改写",
+              "latex": "=\\exp\\left\\{\\lim_{x\\to+\\infty}\\frac{\\ln(x+\\sqrt{1+x^2})}{x}\\right\\}",
+              "why": "u^v=e^{v ln u}"
+            },
+            {
+              "do": "算指数上的极限",
+              "latex": "\\frac{\\ln(x+\\sqrt{1+x^2})}{x}\\sim\\frac{\\ln(2x)}{x}\\to0",
+              "why": "x 大时 $\\sqrt{1+x^2}\\approx x$，括号内$\\approx 2x$；对数增长远慢于 x（洛必达可验证）"
+            },
+            {
+              "do": "回到指数",
+              "latex": "e^0=1",
+              "why": "极限为 1"
+            }
+          ],
+          "check": "取 x=100：底数$\\approx 200.005$，1/x=0.01，$200^{0.01}=e^{0.01\\cdot ln200}=e^{0.053}\\approx 1.054\\to$趋向 1 ✓",
+          "method": "原书“分析”：这是 $\\infty ^0$ 型未定式，是幂指函数的极限；对 $\\infty ^0$ 和 $0^0$ 型，一般用恒等变形 lim u^v=e^{lim v ln u} 化成 0/0、$\\infty /\\infty$、$0\\cdot \\infty$ 再算。",
+          "formulaUsed": [
+            "u^v=e^{v ln u}"
+          ]
+        }
+      },
+      {
+        "no": "例1.33",
+        "bookPage": 62,
+        "statement": "求极限 $\\lim_{x\\to 0} [(e^x+e^{2x}+e^{3x})/3]^{e/x}$。",
+        "answer": "e^{2e}",
+        "answerLatex": "e^{2e}",
+        "topic": "1^∞ 型：用快捷公式 e^{lim v(u−1)}",
+        "breakdown": {
+          "read": "底数 $(e^x+e^{2x}+e^{3x})/3\\to 1$，指数 $e/x\\to \\infty$，是 $1^\\infty$ 型。",
+          "idea": "$1^\\infty$ 型有快捷公式：$\\lim u^v=e^{\\lim v(u-1)}$。比先取对数再算更快（原书“分析”）。",
+          "steps": [
+            {
+              "do": "套公式",
+              "latex": "\\text{原式}=\\exp\\left\\{\\lim_{x\\to0}\\frac ex\\left(\\frac{e^x+e^{2x}+e^{3x}}{3}-1\\right)\\right\\}",
+              "why": "$1^\\infty$：$e^{\\lim v(u-1)}$；v=e/x，u=(…)/3"
+            },
+            {
+              "do": "整理括号",
+              "latex": "=\\exp\\left\\{\\frac e3\\lim_{x\\to0}\\frac{(e^x-1)+(e^{2x}-1)+(e^{3x}-1)}{x}\\right\\}",
+              "why": "分子减 3 拆成三项各减 1"
+            },
+            {
+              "do": "逐项用 $e^\\square -1\\sim \\square$",
+              "latex": "\\frac{e^x-1}{x}\\to1,\\ \\frac{e^{2x}-1}{x}\\to2,\\ \\frac{e^{3x}-1}{x}\\to3",
+              "why": "$e^{kx}-1\\sim kx$"
+            },
+            {
+              "do": "合并",
+              "latex": "=e^{\\frac e3(1+2+3)}=e^{2e}",
+              "why": "1+2+3=6，6e/3=2e"
+            }
+          ],
+          "check": "取 x=0.01：底数$\\approx (1.01005+1.0202+1.03045)/3\\approx 1.0202$，指数 $e/0.01\\approx 271.8$，值$\\approx e^{0.0202\\times 271.8}=e^{5.49}\\approx 243$；$e^{2e}\\approx e^{5.4366}\\approx 229$ —— $x\\to 0$ 时收敛 ✓",
+          "method": "原书“注”：$1^\\infty$ 型可用 $\\lim u^v=e^{\\lim v(u-1)}$，由第二重要极限推导。整体“抄”进指数，不要只算指数部分 $\\lim v(u-1)$，免得忘记。",
+          "formulaUsed": [
+            "1^∞: lim u^v=e^{lim v(u−1)}",
+            "e^{kx}−1~kx"
+          ]
+        }
+      },
+      {
+        "no": "例1.34",
+        "bookPage": 62,
+        "statement": "设当 $x\\to 0$ 时，$e^x-(ax^2+bx+1)$ 是比 $x^2$ 高阶的无穷小，则（ ）。(A) a=1/2, b=1　(B) a=1, b=1　$(C) a=-1/2, b=-1$　$(D) a=-1, b=1$",
+        "answer": "(A) a=1/2, b=1",
+        "topic": "泰勒公式定参数",
+        "breakdown": {
+          "read": "“比 $x^2$ 高阶的无穷小”意思是 $[e^x-(ax^2+bx+1)]/x^2\\to 0$。分母是 $x^2$，分子展开到 $x^2$ 就够（上下同阶）。",
+          "idea": "把 $e^x$ 展开到 $x^2$，比较系数使 x、$x^2$ 项都消掉。",
+          "steps": [
+            {
+              "do": "展开 $e^x$",
+              "latex": "e^x=1+x+\\frac{x^2}{2}+o(x^2)",
+              "why": "泰勒公式，展开到 $x^2$（上下同阶原则）"
+            },
+            {
+              "do": "代入分子",
+              "latex": "e^x-(ax^2+bx+1)=\\left(\\frac12-a\\right)x^2+(1-b)x+o(x^2)",
+              "why": "1 与 1 抵消，x 项 $(1-b)x$，$x^2$ 项 $(1/2-a)x^2$"
+            },
+            {
+              "do": "除以 $x^2$ 取极限",
+              "latex": "\\lim_{x\\to0}\\frac{(\\frac12-a)x^2+(1-b)x+o(x^2)}{x^2}=0",
+              "why": "要极限为 0，x 项必须没有（否则 1/x 发散），$x^2$ 系数也必须为 0"
+            },
+            {
+              "do": "解出",
+              "latex": "1-b=0\\Rightarrow b=1;\\quad \\frac12-a=0\\Rightarrow a=\\frac12",
+              "why": "选 (A)"
+            }
+          ],
+          "check": "代回：$e^x-(x^2/2+x+1)=x^3/6+$…，确实比 $x^2$ 高阶 ✓",
+          "method": "原书“分析”：在无穷小比阶相关问题中，可优先考虑泰勒公式。原书“公式”栏：$e^x=1+x+x^2/2!+o(x^2)$。",
+          "formulaUsed": [
+            "eˣ=1+x+x²/2+o(x²)"
+          ]
+        }
+      },
+      {
+        "no": "例1.35",
+        "bookPage": 63,
+        "statement": "设函数 $f(x)=\\sin x/(1+x^2)$ 在 x=0 处的 3 次泰勒多项式为 $ax+bx^2+cx^3$，则（ ）。$(A) a=1, b=0, c=-7/6$　(B) a=1, b=0, c=7/6　$(C) a=-1, b=-1, c=-7/6$　$(D) a=-1, b=-1, c=7/6$",
+        "answer": "(A)",
+        "topic": "泰勒多项式：展开到 x³",
+        "breakdown": {
+          "read": "要求 3 次泰勒多项式，就是把 f 展开到 $x^3$ 项，读出系数。",
+          "idea": "sin x 展开到 $x^3$，$1/(1+x^2)$ 展开成 $1-x^2+x^4-$…，相乘保留到 $x^3$（高次项乘出来超过 $x^3$ 的丢掉）。",
+          "steps": [
+            {
+              "do": "展开 sin x",
+              "latex": "\\sin x=x-\\frac{x^3}{3!}+\\cdots=x-\\frac{x^3}{6}+\\cdots",
+              "why": "3!=6"
+            },
+            {
+              "do": "展开 $1/(1+x^2)$",
+              "latex": "\\frac{1}{1+x^2}=1-x^2+x^4-\\cdots",
+              "why": "等比级数 $1/(1+t)=1-t+t^2-$…，$t=x^2$"
+            },
+            {
+              "do": "相乘，只保留到 $x^3$",
+              "latex": "\\left(x-\\frac{x^3}{6}\\right)(1-x^2)=x-x^3-\\frac{x^3}{6}+\\cdots=x-\\frac76x^3+\\cdots",
+              "why": "$x\\cdot 1=x$；$x\\cdot (-x^2)=-x^3$；$(-x^3/6)\\cdot 1=-x^3/6$；合计 $-7x^3/6$"
+            },
+            {
+              "do": "对照系数",
+              "latex": "a=1,\\ b=0,\\ c=-\\frac76",
+              "why": "x 项系数 1，$x^2$ 项系数 0（没有 $x^2$ 项），$x^3$ 系数 $-7/6$，选 (A)"
+            }
+          ],
+          "check": "取 x=0.1：$f=0.099833/1.01\\approx 0.098845$；多项式 $0.1-7/6\\times 0.001\\approx 0.098833$，非常接近 ✓",
+          "method": "原书“注”：本题用泰勒展开相乘，注意“高次项乘出来超过 $x^3$ 的丢掉”。",
+          "formulaUsed": [
+            "sin x=x−x³/6+…",
+            "1/(1+x²)=1−x²+x⁴−…"
+          ]
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "按本节方法新增 8 道练习，覆盖七种未定式，每题 3 级提示。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "0/0 等价替换",
+        "statement": "求 $\\lim_{x\\to 0} \\sin 5x/\\tan 3x$。",
+        "hints": [
+          "方向：0/0 型，sin 与 tan 都能用等价无穷小替换，把两个函数各自换成最简形式再约分。",
+          "关键一步：$x\\to 0$ 时 sin 5x~5x、tan 3x~3x，于是原式变成 5x/(3x)，x 可以约掉。",
+          "完整解答：$x\\to 0$ 时 $5x\\to 0$、$3x\\to 0$，由等价无穷小 sin 5x~5x、tan 3x~3x，商的等价替换合法，所以 sin 5x/tan 3x~5x/(3x)=5/3，故 $\\lim_{x\\to 0} \\sin 5x/\\tan 3x=5/3$。"
+        ],
+        "answer": "$x\\to 0$ 时 $5x\\to 0$、$3x\\to 0$，由等价无穷小 sin 5x~5x、tan 3x~3x，商的等价替换合法，所以 sin 5x/tan 3x~5x/(3x)=5/3，故 $\\lim_{x\\to 0} \\sin 5x/\\tan 3x=5/3$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              8
+            ],
+            "b": [
+              2,
+              7
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin {{a}}x}{\\tan {{b}}x}$。",
+          "hints": [
+            "提示1 方向：$\\dfrac{0}{0}$ 型，分子用 $\\sin u\\sim u$，分母用 $\\tan u\\sim u$（$u\\to 0$），替换后约分。",
+            "提示2 关键一步：$x\\to 0$ 时 ${{a}}x\\to 0$、${{b}}x\\to 0$，故 $\\sin {{a}}x\\sim {{a}}x$、$\\tan {{b}}x\\sim {{b}}x$。",
+            "提示3 完整解答：原式 $\\sim \\dfrac{{{a}}x}{{{b}}x}=\\dfrac{{{a}}}{{{b}}}$，所以 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin {{a}}x}{\\tan {{b}}x}=\\dfrac{{{a}}}{{{b}}}$（替换只发生在乘除位置，可以放心用）。"
+          ],
+          "answerTex": "$\\lim\\limits_{x\\to 0}\\dfrac{\\sin {{a}}x}{\\tan {{b}}x}=\\dfrac{{{a}}}{{{b}}}$",
+          "answerExpr": "a/b"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "确认两个自变量都趋于 0",
+              "math": "x\\to 0\\ \\Rightarrow\\ {{a}}x\\to 0,\\quad {{b}}x\\to 0",
+              "why": "等价无穷小的公式要求括号里的整体趋于 0，这一步是替换能够成立的前提。"
+            },
+            {
+              "do": "分子分母分别用等价无穷小替换",
+              "math": "\\sin {{a}}x\\sim {{a}}x,\\qquad \\tan {{b}}x\\sim {{b}}x",
+              "why": "分子分母都是单独的因子，处在乘除位置，所以可以放心整体替换。"
+            },
+            {
+              "do": "约去 x 得到系数之比",
+              "math": "\\dfrac{{{a}}\\cdot x}{{{b}}\\cdot x}=\\dfrac{{{a}}}{{{b}}}",
+              "why": "x 在分子分母同时出现且趋近过程中不为 0，约掉后剩下常数比。"
+            }
+          ],
+          "read": "0/0 型，分子用 sin u~u、分母用 tan u~u，替换后 x 自然约掉。",
+          "check": "把原式改写为 (a/b)·[sin(ax)/(ax)]·[(bx)/tan(bx)]，两个方括号都趋于 1，结果同样是 a/b。",
+          "answer": "$\\dfrac{{{a}}}{{{b}}}$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "抓大头",
+        "statement": "求 $\\lim_{x\\to \\infty} (2x^3-x+1)/(5x^3+2x^2)$。",
+        "hints": [
+          "方向：$x\\to \\infty$ 的有理式的极限看最高次项（抓大头），分子分母最高次都是 $x^3$，同除以 $x^3$ 一眼看出结果。",
+          "关键一步：分子分母同除以 $x^3$，得 $(2-1/x^2+1/x^3)/(5+2/x)$；此时分子里的 $1/x^2$、$1/x^3$ 与分母里的 2/x 都趋于 0。",
+          "完整解答：分子分母同除以 $x^3$：$(2x^3-x+1)/(5x^3+2x^2)=(2-1/x^2+1/x^3)/(5+2/x)$。$x\\to \\infty$ 时 $1/x^2\\to 0$、$1/x^3\\to 0$、$2/x\\to 0$，所以极限 =2/5。"
+        ],
+        "answer": "分子分母同除以 $x^3$：$(2x^3-x+1)/(5x^3+2x^2)=(2-1/x^2+1/x^3)/(5+2/x)$。$x\\to \\infty$ 时 $1/x^2\\to 0$、$1/x^3\\to 0$、$2/x\\to 0$，所以极限 =2/5。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              7
+            ],
+            "b": [
+              2,
+              7
+            ],
+            "c": [
+              1,
+              5
+            ],
+            "d": [
+              1,
+              5
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{x\\to \\infty}\\dfrac{{{a}}x^{3}+{{c}}x+1}{{{b}}x^{3}+{{d}}x^{2}}$。",
+          "hints": [
+            "提示1 方向：$x\\to\\infty$ 时分子分母都趋于无穷，用抓大头：先比较分子分母的最高次幂，两边最高次都是 $x^{3}$，一次项与二次项都不影响结果。",
+            "提示2 关键一步：分子分母同除以 $x^{3}$，得 $\\dfrac{{{a}}+\\frac{{{c}}}{x^{2}}+\\frac{1}{x^{3}}}{{{b}}+\\frac{{{d}}}{x}}$，所有带 $\\frac{1}{x}$ 的部分都趋于 0。",
+            "提示3 完整解答：只剩最高次项系数之比，所以原式 $=\\dfrac{{{a}}}{{{b}}}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{x\\to \\infty}\\dfrac{{{a}}x^{3}+{{c}}x+1}{{{b}}x^{3}+{{d}}x^{2}}=\\dfrac{{{a}}}{{{b}}}$",
+          "answerExpr": "a/b"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "比较分子分母的最高次幂",
+              "math": "\\deg(\\text{分子})=\\deg(\\text{分母})=3",
+              "why": "两边最高次相同，说明主导项都是三次项，其余低次项在无穷远处可以忽略。"
+            },
+            {
+              "do": "分子分母同除以 x³",
+              "math": "\\dfrac{{{a}}+\\frac{{{c}}}{x^{2}}+\\frac{1}{x^{3}}}{{{b}}+\\frac{{{d}}}{x}}",
+              "why": "同除最高次幂可以造出若干 1/x 的幂，让每一项的极限清楚可算。"
+            },
+            {
+              "do": "让所有含 1/x 的项趋于 0",
+              "math": "\\dfrac{1}{x}\\to 0,\\quad \\dfrac{1}{x^{2}}\\to 0,\\quad \\dfrac{1}{x^{3}}\\to 0",
+              "why": "x 趋于无穷时这些量的绝对值都无限变小，所以极限中只剩常数项。"
+            },
+            {
+              "do": "写出只含系数之比的极限",
+              "math": "\\lim_{x\\to\\infty}\\dfrac{{{a}}\\cdot x^{3}+{{c}}\\cdot x+1}{{{b}}\\cdot x^{3}+{{d}}\\cdot x^{2}}=\\dfrac{{{a}}}{{{b}}}",
+              "why": "留下的分子常数是 a、分母常数是 b，所以整个极限就是两个最高次系数之比。"
+            }
+          ],
+          "read": "x 趋于无穷的有理式看最高次项，分子分母最高次都是 x³，同除 x³ 即可。",
+          "check": "低次项 c/x²、d/x 在无穷远处都消失，说明一次项与二次项确实不影响结果。",
+          "answer": "$\\dfrac{{{a}}}{{{b}}}$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "0/0 洛必达",
+        "statement": "求 $\\lim_{x\\to 0} (e^x-1-x)/x^2$。",
+        "hints": [
+          "方向：0/0 型，可以用洛必达，也可以用泰勒展开看清分子到底是 x 的几阶无穷小——后者更快。",
+          "关键一步：$e^x$ 展开到二阶：$e^x=1+x+x^2/2+o(x^2)$，所以分子 $e^x-1-x=x^2/2+o(x^2)$。",
+          "完整解答：由泰勒展开 $e^x=1+x+x^2/2+o(x^2)$ 得 $e^x-1-x=x^2/2+o(x^2)$。两边除以 $x^2$：$(x^2/2+o(x^2))/x^2=1/2+o(1)\\to 1/2$，所以极限为 1/2。（用洛必达法则连做两次，也能得到同样的结果。）"
+        ],
+        "answer": "由泰勒展开 $e^x=1+x+x^2/2+o(x^2)$ 得 $e^x-1-x=x^2/2+o(x^2)$。两边除以 $x^2$：$(x^2/2+o(x^2))/x^2=1/2+o(1)\\to 1/2$，所以极限为 1/2。（用洛必达法则连做两次，也能得到同样的结果。）",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{x\\to 0}\\dfrac{e^{{{a}}x}-1-{{a}}x}{x^{2}}$。",
+          "hints": [
+            "提示1 方向：$\\dfrac{0}{0}$ 型，用泰勒展开把 $e^{{{a}}x}$ 展到 $x^{2}$ 项，常数项与一次项会正好相消。",
+            "提示2 关键一步：$e^{u}=1+u+\\dfrac{u^{2}}{2}+o(u^{2})$，取 $u={{a}}x$ 得 $e^{{{a}}x}=1+{{a}}x+\\dfrac{{{a}}^{2}x^{2}}{2}+o(x^{2})$。",
+            "提示3 完整解答：$e^{{{a}}x}-1-{{a}}x=\\dfrac{{{a}}^{2}x^{2}}{2}+o(x^{2})$，两边除以 $x^{2}$ 得极限 $\\dfrac{{{a}}^{2}}{2}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{x\\to 0}\\dfrac{e^{{{a}}x}-1-{{a}}x}{x^{2}}=\\dfrac{{{a}}^{2}}{2}$",
+          "answerExpr": "a*a/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出指数函数带皮亚诺余项的二阶展开",
+              "math": "e^{u}=1+u+\\dfrac{u^{2}}{2}+o(u^{2})",
+              "why": "必须保留到二次项，因为分子前面的常数项与一次项迟早会被消掉。"
+            },
+            {
+              "do": "把 u=ax 代入展开式",
+              "math": "e^{{{a}}\\cdot x}=1+{{a}}\\cdot x+\\dfrac{{{a}}^{2}\\cdot x^{2}}{2}+o(x^{2})",
+              "why": "换元后每一项都是 x 的幂，便于与后面的 1 和 ax 逐项相减。"
+            },
+            {
+              "do": "相减得到分子的主部",
+              "math": "e^{{{a}}\\cdot x}-1-{{a}}\\cdot x=\\dfrac{{{a}}^{2}\\cdot x^{2}}{2}+o(x^{2})",
+              "why": "1 与 1 相消、ax 与 ax 相消，只剩二次项，说明分子是二阶无穷小。"
+            },
+            {
+              "do": "除以 x² 得极限",
+              "math": "\\lim_{x\\to 0}\\dfrac{\\dfrac{{{a}}^{2}\\cdot x^{2}}{2}+o(x^{2})}{x^{2}}=\\dfrac{{{a}}^{2}}{2}",
+              "why": "除以 x² 后主部变成常数 a²/2，余项部分 o(x²)/x² 趋于 0。"
+            }
+          ],
+          "read": "0/0 型，把 e 的 ax 次幂展开到 x² 项，常数项与一次项会正好相消，剩下的二次项决定极限。",
+          "check": "用两次洛必达：第一次得 $a(e^{ax}-1)/(2x)$，第二次得 $a^{2}e^{ax}/2$，在 $0$ 处等于 $a^{2}/2$，结果一致。",
+          "answer": "$\\dfrac{{{a}}^{2}}{2}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "基础",
+        "topic": "0·∞",
+        "statement": "求 $\\lim_{x\\to 0^{+}} x \\ln x$。",
+        "hints": [
+          "方向：$0\\cdot \\infty$ 型，先把 x 写成 1/(1/x) 搬到分母上去，化成 $\\infty /\\infty$ 型才能用洛必达法则。",
+          "关键一步：x ln x=ln x/(1/x)，用洛必达法则对分子分母分别求导：$(1/x)/(-1/x^2)=-x$。",
+          "完整解答：$x\\to 0^{+}$ 时 $x\\to 0$、$\\ln x\\to -\\infty$，是 $0\\cdot \\infty$ 型。改写成 x ln x=ln x/(1/x)，这是 $\\infty /\\infty$ 型。由洛必达法则：$(1/x)/(-1/x^2)=-x$。$x\\to 0^{+}$ 时 $-x\\to 0$，所以 $\\lim_{x\\to 0^{+}} x \\ln x=0$。"
+        ],
+        "answer": "$x\\to 0^{+}$ 时 $x\\to 0$、$\\ln x\\to -\\infty$，是 $0\\cdot \\infty$ 型。改写成 x ln x=ln x/(1/x)，这是 $\\infty /\\infty$ 型。由洛必达法则：$(1/x)/(-1/x^2)=-x$。$x\\to 0^{+}$ 时 $-x\\to 0$，所以 $\\lim_{x\\to 0^{+}} x \\ln x=0$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把乘积改写成比式",
+              "math": "x\\ln x=\\dfrac{\\ln x}{1/x}",
+              "why": "把趋于 0 的因子搬到分母上取倒数，就得到分子分母同时发散的比式。"
+            },
+            {
+              "do": "确认化成的是 ∞/∞ 型",
+              "math": "x\\to 0^{+}\\ \\Rightarrow\\ \\ln x\\to-\\infty,\\quad \\dfrac{1}{x}\\to+\\infty",
+              "why": "洛必达法则要求是 0/0 或 ∞/∞ 型，这里两侧都发散，条件满足。"
+            },
+            {
+              "do": "对分子分母分别求导",
+              "math": "\\dfrac{1/x}{-1/x^{2}}=-x",
+              "why": "ln x 求导得 1/x，1/x 求导得 −1/x²，相除后化简成 −x。"
+            },
+            {
+              "do": "取 x→0⁺ 的极限",
+              "math": "\\lim_{x\\to 0^{+}}(-x)=0",
+              "why": "求导后的比式极限存在，由洛必达法则可知原式极限也是这个值。"
+            }
+          ],
+          "read": "0·(−∞) 型，把 x 搬到分母变成 1/x，化成无穷比无穷再用洛必达法则。",
+          "check": "也可令 t=−ln x→∞，原式变成 −t/e^t，指数增长快于一次函数，极限仍为 0。",
+          "answer": "$0$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "∞−∞",
+        "statement": "求 $\\lim_{x\\to +\\infty} (\\sqrt{x^2+x}-x)$。",
+        "hints": [
+          "方向：$\\infty -\\infty$ 型，先分子有理化把“差”化成“商”，再上下同除以 x。",
+          "关键一步：乘上 $(\\sqrt{x^2+x}+x)/(\\sqrt{x^2+x}+x)$，分子用平方差得 $(x^2+x)-x^2=x$，分母是 $\\sqrt{x^2+x}+x$。",
+          "完整解答：分子有理化得 $(\\sqrt{x^2+x}-x)=x/(\\sqrt{x^2+x}+x)$。分子分母同除以 x（x>0）：$=1/(\\sqrt{1+1/x}+1)$。$x\\to +\\infty$ 时 $1/x\\to 0$，故极限 =1/(1+1)=1/2。"
+        ],
+        "answer": "分子有理化得 $(\\sqrt{x^2+x}-x)=x/(\\sqrt{x^2+x}+x)$。分子分母同除以 x（x>0）：$=1/(\\sqrt{1+1/x}+1)$。$x\\to +\\infty$ 时 $1/x\\to 0$，故极限 =1/(1+1)=1/2。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{x\\to +\\infty}\\left(\\sqrt{x^{2}+{{a}}x}-x\\right)$。",
+          "hints": [
+            "提示1 方向：$\\infty-\\infty$ 型，先分子有理化把差化成商，再让分子分母同除以 $x$。",
+            "提示2 关键一步：$\\sqrt{x^{2}+{{a}}x}-x=\\dfrac{(x^{2}+{{a}}x)-x^{2}}{\\sqrt{x^{2}+{{a}}x}+x}=\\dfrac{{{a}}x}{\\sqrt{x^{2}+{{a}}x}+x}$。",
+            "提示3 完整解答：分子分母同除以 $x$（$x>0$）得 $\\dfrac{{{a}}}{\\sqrt{1+\\frac{{{a}}}{x}}+1}$，$x\\to+\\infty$ 时 $\\frac{{{a}}}{x}\\to 0$，故极限为 $\\dfrac{{{a}}}{2}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{x\\to +\\infty}\\left(\\sqrt{x^{2}+{{a}}x}-x\\right)=\\dfrac{{{a}}}{2}$",
+          "answerExpr": "a/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "乘上共轭式构造平方差",
+              "math": "\\sqrt{x^{2}+{{a}}\\cdot x}-x=\\dfrac{(x^{2}+{{a}}\\cdot x)-x^{2}}{\\sqrt{x^{2}+{{a}}\\cdot x}+x}",
+              "why": "分子分母同乘根式和，分子就化成平方差，把无理的差转成有理的商。"
+            },
+            {
+              "do": "化简分子",
+              "math": "=\\dfrac{{{a}}\\cdot x}{\\sqrt{x^{2}+{{a}}\\cdot x}+x}",
+              "why": "平方差里 x² 与 x² 相消，只剩 ax，分子变成一次式。"
+            },
+            {
+              "do": "分子分母同除以 x，注意 x>0",
+              "math": "=\\dfrac{{{a}}}{\\sqrt{1+\\frac{{{a}}}{x}}+1}",
+              "why": "x 为正数，除进根号时写成 1+a/x 的形式，符号不会出错。"
+            },
+            {
+              "do": "让 a/x 趋于 0 取极限",
+              "math": "x\\to+\\infty\\ \\Rightarrow\\ \\dfrac{{{a}}}{x}\\to 0\\ \\Rightarrow\\ \\lim=\\dfrac{{{a}}}{2}",
+              "why": "根式部分趋于 1，分母整体趋于 2，所以极限是 a/2。"
+            }
+          ],
+          "read": "∞−∞ 型，先分子有理化把差变成商，再上下同除以 x。",
+          "check": "当根号里的 ax 相对 x² 很小时，原式约等于 ax/(2x)=a/2，与精确计算的结果一致。",
+          "answer": "$\\dfrac{{{a}}}{2}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "1^∞",
+        "statement": "求 $\\lim_{x\\to 0} (1+2x)^{1/x}$。",
+        "hints": [
+          "方向：这是 $1^\\infty$ 型，套公式 $e^{\\lim v(u-1)}$，其中底 u=1+2x、指数 v=1/x，先把指数上的关键极限算出来。",
+          "关键一步：$v(u-1)=(1/x)\\cdot (2x)=2$，极限过程中的 x 正好约掉。",
+          "完整解答：$1^\\infty$ 型，取 u=1+2x、v=1/x，则 $v(u-1)=(1/x)(2x)=2$。由 $1^\\infty$ 型公式得 $\\lim_{x\\to 0}(1+2x)^{1/x}=e^{\\lim v(u-1)}=e^2$。"
+        ],
+        "answer": "$1^\\infty$ 型，取 u=1+2x、v=1/x，则 $v(u-1)=(1/x)(2x)=2$。由 $1^\\infty$ 型公式得 $\\lim_{x\\to 0}(1+2x)^{1/x}=e^{\\lim v(u-1)}=e^2$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              4
+            ],
+            "b": [
+              1,
+              2
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{x\\to 0}\\left(1+{{a}}x\\right)^{\\frac{{{b}}}{x}}$。",
+          "hints": [
+            "提示1 方向：这是 $1^{\\infty}$ 型，记 $u=1+{{a}}x$、$v=\\dfrac{{{b}}}{x}$，用结论 $\\lim u^{v}=e^{\\lim v(u-1)}$。",
+            "提示2 关键一步：$v(u-1)=\\dfrac{{{b}}}{x}\\cdot {{a}}x={{a}}\\cdot {{b}}$，指数趋于常数。",
+            "提示3 完整解答：原式 $=e^{{{a}}\\cdot {{b}}}$。也可以先取对数：${{b}}\\ln(1+{{a}}x)/x\\sim {{b}}\\cdot {{a}}x/x={{a}}\\cdot {{b}}$，再取指数。"
+          ],
+          "answerTex": "$\\lim\\limits_{x\\to 0}\\left(1+{{a}}x\\right)^{\\frac{{{b}}}{x}}=e^{{{a}}\\cdot {{b}}}$",
+          "answerExpr": "Math.exp(a*b)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "辨认类型并设 u、v",
+              "math": "u=1+{{a}}x\\to 1,\\qquad v=\\dfrac{{{b}}}{x}\\to\\infty",
+              "why": "底数趋于 1、指数趋于无穷，正是 1 的无穷次幂型，可以套用现成的结论。"
+            },
+            {
+              "do": "计算 v(u−1) 这个关键量",
+              "math": "v(u-1)=\\dfrac{{{b}}}{x}\\cdot{{a}}\\cdot x={{a}}\\cdot{{b}}",
+              "why": "u−1 正好是 ax，与分母的 x 相消，乘积趋于常数而不是无穷。"
+            },
+            {
+              "do": "按公式取指数写出结果",
+              "math": "\\lim_{x\\to 0}\\left(1+{{a}}\\cdot x\\right)^{\\frac{{{b}}}{x}}=e^{{{a}}\\cdot{{b}}}",
+              "why": "1 的无穷次幂型的极限等于 e 的“指数关键量极限”次方，这里关键量就是常数 ab。"
+            }
+          ],
+          "read": "这是 1 的无穷次幂型，可以套用“取 e 的关键量极限”的结论，核心是把指数上的那个乘积算成常数。",
+          "check": "取对数验证：指数上的 $b\\ln(1+ax)/x$ 与 $b\\cdot ax/x=ab$ 等价，再取指数同样得到 $e^{ab}$。",
+          "answer": "$e^{{{a}}\\cdot{{b}}}$。"
+        }
+      },
+      {
+        "id": "E7",
+        "level": "进阶",
+        "topic": "泰勒定参数",
+        "statement": "若 $x\\to 0$ 时 $\\ln (1+x)-(ax+bx^2)$ 是比 $x^2$ 高阶的无穷小，求 a、b。",
+        "hints": [
+          "方向：把 ln(1+x) 展开到 $x^2$ 项，再与 $ax+bx^2$ 逐项比较系数——“比 $x^2$ 高阶”意味着 x 项和 $x^2$ 项的系数都必须为 0。",
+          "关键一步：$\\ln (1+x)=x-x^2/2+o(x^2)$，相减得 $(1-a)x+(-1/2-b)x^2+o(x^2)$，令两个系数都等于 0。",
+          "完整解答：$\\ln (1+x)-(ax+bx^2)=[x-x^2/2+o(x^2)]-(ax+bx^2)=(1-a)x+(-1/2-b)x^2+o(x^2)$。要让它比 $x^2$ 高阶，就必须 $1-a=0$ 且 $-1/2-b=0$，解得 a=1，$b=-1/2$。"
+        ],
+        "answer": "$\\ln (1+x)-(ax+bx^2)=[x-x^2/2+o(x^2)]-(ax+bx^2)=(1-a)x+(-1/2-b)x^2+o(x^2)$。要让它比 $x^2$ 高阶，就必须 $1-a=0$ 且 $-1/2-b=0$，解得 a=1，$b=-1/2$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "写出 ln(1+x) 的二阶展开",
+              "math": "\\ln(1+x)=x-\\dfrac{x^{2}}{2}+o(x^{2})",
+              "why": "要比较到二次项，所以展开必须保留 x 与 x² 两项，余项写成 o(x²)。"
+            },
+            {
+              "do": "与 ax+bx² 逐项相减",
+              "math": "\\ln(1+x)-(ax+bx^{2})=(1-a)x+\\left(-\\dfrac{1}{2}-b\\right)x^{2}+o(x^{2})",
+              "why": "同类项合并后得到两个系数，它们就是决定阶数的关键。"
+            },
+            {
+              "do": "令低次项系数为零",
+              "math": "1-a=0,\\qquad -\\dfrac{1}{2}-b=0",
+              "why": "若 x 项或 x² 项系数不为 0，整个式子就与 x 或 x² 同阶，不可能比 x² 更高阶。"
+            },
+            {
+              "do": "解出 a 与 b",
+              "math": "a=1,\\qquad b=-\\dfrac{1}{2}",
+              "why": "两个一元一次方程分别给出一个参数，结果唯一。"
+            }
+          ],
+          "read": "把 ln(1+x) 展开到 x² 项后逐项比较系数，“比 x² 高阶”意味着 x 项与 x² 项系数都为 0。",
+          "check": "代回：ln(1+x)−x+x²/2 等于 o(x²)，确实比 x² 高阶，说明参数取对了。",
+          "answer": "$a=1$，$b=-\\dfrac{1}{2}$。"
+        }
+      },
+      {
+        "id": "E8",
+        "level": "进阶",
+        "topic": "夹逼",
+        "statement": "求 $\\lim_{n\\to \\infty} (1/\\sqrt{n^2+1}+1/\\sqrt{n^2+2}+$…$+1/\\sqrt{n^2+n})$。",
+        "hints": [
+          "方向：n 项相加、分母各不相同，用夹逼准则：把每一项的分母统一放大或缩小，凑出能算出极限的两端。",
+          "关键一步：分母 $\\sqrt{n^2+k}$ 介于 $\\sqrt{n^2+1}$ 与 $\\sqrt{n^2+n}$ 之间，所以每项介于 $1/\\sqrt{n^2+n}$ 与 $1/\\sqrt{n^2+1}$ 之间，n 项加起来要在两端各乘 n。",
+          "完整解答：对 k=1,2,…,n，分母满足 $\\sqrt{n^2+1}\\le \\sqrt{n^2+k}\\le \\sqrt{n^2+n}$，故 $1/\\sqrt{n^2+n}\\le 1/\\sqrt{n^2+k}\\le 1/\\sqrt{n^2+1}$。n 项求和得 $n/\\sqrt{n^2+n}\\le$原式$\\le n/\\sqrt{n^2+1}$。而 $n/\\sqrt{n^2+n}=1/\\sqrt{1+1/n}\\to 1$，$n/\\sqrt{n^2+1}=1/\\sqrt{1+1/n^2}\\to 1$，由夹逼准则原式极限为 1。"
+        ],
+        "answer": "对 k=1,2,…,n，分母满足 $\\sqrt{n^2+1}\\le \\sqrt{n^2+k}\\le \\sqrt{n^2+n}$，故 $1/\\sqrt{n^2+n}\\le 1/\\sqrt{n^2+k}\\le 1/\\sqrt{n^2+1}$。n 项求和得 $n/\\sqrt{n^2+n}\\le$原式$\\le n/\\sqrt{n^2+1}$。而 $n/\\sqrt{n^2+n}=1/\\sqrt{1+1/n}\\to 1$，$n/\\sqrt{n^2+1}=1/\\sqrt{1+1/n^2}\\to 1$，由夹逼准则原式极限为 1。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              9
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to \\infty}\\left(\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}+\\dfrac{1}{\\sqrt{{{a}}n^{2}+2}}+\\cdots+\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\right)$。",
+          "hints": [
+            "提示1 方向：这是 $n$ 项和，项数随 $n$ 变，先把每一项的分母都换成同一个（最大或最小）分母，把和夹在 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}$ 与 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}$ 之间，再用夹逼准则。",
+            "提示2 关键一步：$1\\le k\\le n$ 时 ${{a}}n^{2}+1\\le {{a}}n^{2}+k\\le {{a}}n^{2}+n$，故 $\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\le \\dfrac{1}{\\sqrt{{{a}}n^{2}+k}}\\le \\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}$；$n$ 项相加得 $\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}\\le$ 原式 $\\le \\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}$。",
+            "提示3 完整解答：$\\dfrac{n}{\\sqrt{{{a}}n^{2}+n}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n}}}\\to \\dfrac{1}{\\sqrt{{{a}}}}$，$\\dfrac{n}{\\sqrt{{{a}}n^{2}+1}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n^{2}}}}\\to \\dfrac{1}{\\sqrt{{{a}}}}$，由夹逼准则原式极限为 $\\dfrac{1}{\\sqrt{{{a}}}}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to \\infty}\\left(\\dfrac{1}{\\sqrt{{{a}}n^{2}+1}}+\\cdots+\\dfrac{1}{\\sqrt{{{a}}n^{2}+n}}\\right)=\\dfrac{1}{\\sqrt{{{a}}}}$",
+          "answerExpr": "1/Math.sqrt(a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "比较各项分母的大小",
+              "math": "1\\le k\\le n\\ \\Rightarrow\\ {{a}}\\cdot n^{2}+1\\le {{a}}\\cdot n^{2}+k\\le {{a}}\\cdot n^{2}+n",
+              "why": "k 在 1 到 n 之间，所以分母夹在两端之间，取倒数后方向就反过来夹住。"
+            },
+            {
+              "do": "给每一项做上下界估计",
+              "math": "\\dfrac{1}{\\sqrt{{{a}}\\cdot n^{2}+n}}\\le \\dfrac{1}{\\sqrt{{{a}}\\cdot n^{2}+k}}\\le \\dfrac{1}{\\sqrt{{{a}}\\cdot n^{2}+1}}",
+              "why": "分母越大倒数越小，所以最大的分母对应最小的项，方向不要写反。"
+            },
+            {
+              "do": "把 n 项相加得到整体的夹逼式",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}\\cdot n^{2}+n}}\\le S_{n}\\le \\dfrac{n}{\\sqrt{{{a}}\\cdot n^{2}+1}}",
+              "why": "共有 n 项，每一端都要乘上项数 n，这样才能夹住整个和。"
+            },
+            {
+              "do": "化简并求两端的极限",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}\\cdot n^{2}+n}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n}}}\\to\\dfrac{1}{\\sqrt{{{a}}}}",
+              "why": "把 n 除进根号得到 a+1/n，n 趋于无穷时 1/n 消失。"
+            },
+            {
+              "do": "说明另一端极限相同，由夹逼准则得结论",
+              "math": "\\dfrac{n}{\\sqrt{{{a}}\\cdot n^{2}+1}}=\\dfrac{1}{\\sqrt{{{a}}+\\frac{1}{n^{2}}}}\\to\\dfrac{1}{\\sqrt{{{a}}}}",
+              "why": "两端趋于同一个值，夹在中间的和也只能趋于这个值。"
+            }
+          ],
+          "read": "n 项相加且分母各不相同，用夹逼准则把每一项统一放大或缩小，凑出能算出极限的两端。",
+          "check": "两端极限相同且都等于 1/√a，夹逼准则的条件完全满足，所以中间的和也趋于这个值。",
+          "answer": "$\\dfrac{1}{\\sqrt{{{a}}}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌错误 → ✅正确 → 为什么",
+    "list": [
+      {
+        "wrong": "不是 0/0 或 $\\infty /\\infty$ 也用洛必达",
+        "right": "先判断类型，只有 0/0、$\\infty /\\infty$ 才能用",
+        "why": "洛必达的成立条件是两者都趋于 0 或都趋于∞；其他类型硬用会得出错误结果"
+      },
+      {
+        "wrong": "$\\lim f'/F'$ 不存在，就断定原极限不存在",
+        "right": "不能反推；原极限可能仍存在（如 $x^2sin(1/x)/x$）",
+        "why": "洛必达只是充分条件：右存在则左存在；右不存在时左可能仍存在"
+      },
+      {
+        "wrong": "泰勒展开阶数不够：$x-\\sin x$ 只展开到 x",
+        "right": "$x-\\sin x$ 要展开到 $x^3$ 才能看出是 $x^3/6$",
+        "why": "展开不足时首项抵消后全为 0，会误判为“等价于 0”"
+      },
+      {
+        "wrong": "$0\\cdot \\infty$ 型把复杂函数放到分母",
+        "right": "简单的（x、$e^x$、sin x）放分母；复杂的（ln x、arctan x）留分子",
+        "why": "复杂函数放分母后求导更复杂；原书“设置分母有原则”"
+      },
+      {
+        "wrong": "$1^\\infty$ 直接写 1",
+        "right": "$1^\\infty$ 是未定式，要用 $e^{\\lim v(u-1)}$ 计算",
+        "why": "底数只是“趋于 1”，指数趋于∞，两者拉扯的结果不一定是 1（如 $(1+1/x)^x\\to e$）"
+      },
+      {
+        "wrong": "夹逼时只说“两边差趋于 0”",
+        "right": "必须两边各自极限存在且相等",
+        "why": "原书反例：h=x+1/(x+1)、g=x+3/(x+1) 差$\\to 0$，但 f 的极限不存在"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "流程：先化简（提非零因子、等价替换、通分、同除最高次、换元）→ 判七种类型 → 选工具（洛必达/泰勒/夹逼/两个重要极限）",
+      "八个泰勒公式必须背熟；展开原则：分式“上下同阶”，减法“幂次最低”",
+      "七种未定式对策：0/0、$\\infty /\\infty \\to$洛必达或泰勒；$0\\cdot \\infty \\to$简单因子下放；$\\infty -\\infty \\to$通分或倒代换；幂指型$\\to e^{v \\ln u}$，$1^\\infty$ 用 $e^{\\lim v(u-1)}$"
+    ],
+    "mostForgotten": "洛必达只能用于 0/0、$\\infty /\\infty$，且 $\\lim f'/F'$ 不存在不能反推原极限不存在；泰勒展开阶数不够会算错",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "未定式",
+        "plain": "形式上看不出结果的极限式，要变形才能算"
+      },
+      {
+        "term": "洛必达法则",
+        "plain": "0/0 或 $\\infty /\\infty$ 型，上下分别求导再取极限"
+      },
+      {
+        "term": "泰勒公式",
+        "plain": "把函数写成多项式加一个很小的误差项"
+      },
+      {
+        "term": "麦克劳林展开",
+        "plain": "在 x=0 处的泰勒展开"
+      },
+      {
+        "term": "阶",
+        "plain": "无穷小趋于 0 的速度等级，如 $x^2$ 是 2 阶"
+      },
+      {
+        "term": "抓大头",
+        "plain": "只看最高次项（$x\\to \\infty$）或最低次项（$x\\to 0$）"
+      },
+      {
+        "term": "倒代换",
+        "plain": "令 t=1/x，把无穷远变成 0"
+      },
+      {
+        "term": "幂指函数",
+        "plain": "底数和指数都含 x 的函数，如 x^x"
+      },
+      {
+        "term": "夹逼准则",
+        "plain": "两边夹住，两边极限相同则中间相同"
+      },
+      {
+        "term": "迫敛定理",
+        "plain": "夹逼准则的另一个名字"
+      },
+      {
+        "term": "等价替换",
+        "plain": "乘除因子里用等价无穷小替换简化计算"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l01-s06",
+        "why": "连续与间断的判定要算极限"
+      },
+      {
+        "target": "gs-l04 微分学计算",
+        "why": "求导的每一步都隐含极限运算"
+      },
+      {
+        "target": "gs-l09 积分学计算",
+        "why": "反常积分、极限审敛都要用本节方法"
+      },
+      {
+        "target": "gs-l16 无穷级数",
+        "why": "级数敛散性判别本质是极限计算"
+      }
+    ],
+    "crossBook": [
+      {
+        "target": "gailv（概率论）",
+        "why": "大数定律、中心极限定理的证明与近似计算都要用极限工具"
+      },
+      {
+        "target": "xiandai（线性代数）",
+        "why": "矩阵幂的极限、迭代收敛性用到同类技巧"
+      }
+    ],
+    "dependsOn": [
+      "gs-l01-s04"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；方法、公式、例题来自原书，公式已逐条核对；例题拆解为原书解法的逐步展开。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

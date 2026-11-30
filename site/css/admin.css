@@ -1,0 +1,659 @@
+/* admin.css —— 管理后台（#/admin）
+   使用主题变量，适配浅色 / 羊皮纸 / 夜间三套主题。 */
+
+.adm-page,
+.adm-login-page {
+  --adm-card: var(--bg-surface, var(--card, #fff));
+  --adm-soft: var(--bg-surface-hover, var(--card-soft, #f3f5fb));
+  --adm-line: var(--border-subtle, var(--line, #e3e7f2));
+  --adm-ink: var(--text-primary, var(--ink, #1e2433));
+  --adm-sub: var(--text-secondary, var(--sub, #5a647e));
+  --adm-brand: var(--brand-primary, var(--brand, #637ff1));
+}
+
+/* ---------- 登录 ---------- */
+.adm-login-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(18px, 7vh, 72px) 12px 40px;
+}
+.adm-login-card {
+  width: min(460px, 100%);
+  margin: 0;
+  padding: 30px 28px 24px;
+  text-align: center;
+  border-radius: var(--radius-lg, 22px);
+  background:
+    radial-gradient(360px 160px at 50% -20%, var(--brand-tint-strong, rgba(99, 127, 241, .18)), transparent 70%),
+    var(--adm-card);
+}
+.adm-login-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  color: #fff;
+  background: var(--brand-gradient, var(--brand-grad));
+  box-shadow: var(--brand-shadow, 0 8px 22px rgba(99, 127, 241, .3));
+}
+.adm-login-mark .icon { width: 30px; height: 30px; stroke-width: 1.9; }
+.adm-login-card h1 { margin: 0; }
+.adm-login-card > .mini { max-width: 34em; margin: 8px auto 18px; text-align: left; }
+.adm-field { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.adm-field > span { font-size: 12.5px; font-weight: 700; color: var(--adm-sub); }
+.adm-field input,
+.adm-field textarea { width: 100%; }
+.adm-field input[type=password] { height: 44px; }
+.adm-login-msg {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--sem-err-bg, rgba(239, 68, 68, .1));
+  color: var(--sem-err, #ef4444);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.adm-login-msg.show { display: block; }
+.adm-login-btn { width: 100%; margin-top: 14px; }
+.adm-login-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--adm-line);
+  font-size: 12px;
+  color: var(--adm-sub);
+  text-align: left;
+}
+.adm-login-foot code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--adm-soft);
+  font-size: 11.5px;
+}
+.adm-login-foot a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.adm-login-foot .icon { width: 14px; height: 14px; }
+
+/* ---------- 页头 / 分区 ---------- */
+.adm-head { align-items: center; }
+.adm-session {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sem-ok-bg, rgba(16, 185, 129, .1));
+  color: var(--sem-ok, #10b981);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.adm-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  margin: 0 0 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+}
+.adm-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--adm-sub);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s var(--ease), color .16s var(--ease);
+}
+.adm-tabs button:hover { background: var(--adm-soft); color: var(--adm-brand); }
+.adm-tabs button.on { background: var(--brand-tint, rgba(99, 127, 241, .11)); color: var(--adm-brand); }
+.adm-tabs .icon { width: 16px; height: 16px; }
+.adm-badge {
+  display: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--sem-err, #ef4444);
+  color: #fff;
+  font-size: 10.5px;
+  font-style: normal;
+  line-height: 18px;
+  text-align: center;
+}
+.adm-badge.show { display: inline-block; }
+
+/* ---------- 概览 ---------- */
+.adm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.adm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 15px;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  background: var(--adm-card);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.adm-stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--adm-brand);
+  box-shadow: var(--shadow-float, var(--sh-2));
+}
+.adm-stat b { font-size: 22px; line-height: 1.2; color: var(--adm-ink); }
+.adm-stat span { font-size: 13px; font-weight: 700; color: var(--adm-sub); }
+.adm-stat em { font-size: 11px; font-style: normal; color: var(--text-muted, #949eb8); }
+.adm-tone-gold b { color: var(--sem-gold, #d99b26); }
+.adm-tone-ok b { color: var(--sem-ok, #10b981); }
+.adm-tone-warn b { color: var(--sem-err, #ef4444); }
+.adm-tone-blue b { color: var(--sem-math, #3b82f6); }
+.adm-tone-pink b { color: var(--pink, #ec4899); }
+.adm-tone-purple b { color: var(--sem-note, #7a4fd8); }
+.adm-overview-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.adm-card { margin: 0; }
+.adm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.adm-card-head h3 { margin: 0; }
+.adm-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--adm-line);
+  font-size: 13.5px;
+  color: var(--adm-sub);
+}
+.adm-rule-row:last-of-type { border-bottom: 0; }
+.adm-rule-row b { color: var(--adm-ink); font-weight: 700; }
+.adm-ok { color: var(--sem-ok, #10b981) !important; }
+.adm-bad { color: var(--sem-err, #ef4444) !important; }
+.adm-rule-notice {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--adm-soft);
+}
+
+.adm-events { display: flex; flex-direction: column; }
+.adm-event {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--adm-line);
+}
+.adm-event:last-child { border-bottom: 0; }
+.adm-event-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--adm-brand);
+}
+.adm-event b { display: block; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.adm-event .mini { display: block; margin-top: 1px; }
+
+/* ---------- 筛选 / 列表 ---------- */
+.adm-toolbar { padding: 13px 16px; }
+.adm-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.adm-filter-row select { height: 36px; flex: none; }
+.adm-search {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+}
+.adm-search .icon {
+  position: absolute;
+  left: 11px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted, #949eb8);
+  pointer-events: none;
+}
+.adm-search input {
+  width: 100%;
+  height: 36px;
+  padding-left: 33px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, var(--adm-line));
+  background: var(--adm-card);
+  color: var(--adm-ink);
+  font-size: 13.5px;
+}
+.adm-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.adm-item,
+.adm-report {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 16px;
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  background: var(--adm-card);
+  transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.adm-item:hover,
+.adm-report:hover { border-color: color-mix(in srgb, var(--adm-brand) 45%, var(--adm-line)); }
+.adm-item-main,
+.adm-report-main { flex: 1; min-width: 0; }
+.adm-item-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.adm-item-title h3 {
+  flex: 1 1 100%;
+  margin: 4px 0 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.adm-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  font-size: 11.5px;
+  color: var(--adm-sub);
+  line-height: 1.6;
+}
+.adm-item-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--adm-sub);
+  overflow-wrap: anywhere;
+}
+.adm-item-desc p { margin: 0 0 3px; }
+.adm-reason {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--sem-err-bg, rgba(239, 68, 68, .1));
+  color: var(--sem-err, #ef4444);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.adm-item-actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 124px;
+}
+.adm-item-actions .hs-btn { width: 100%; justify-content: center; }
+.adm-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.adm-pager .mini { margin-right: auto; }
+
+/* 举报 */
+.adm-report-detail {
+  margin: 7px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--adm-soft);
+  font-size: 13px;
+  color: var(--adm-sub);
+  overflow-wrap: anywhere;
+}
+.adm-report .adm-item-actions { width: 150px; }
+
+/* ---------- 加载 / 错误 ---------- */
+.adm-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 16px;
+  color: var(--adm-sub);
+  font-size: 13.5px;
+}
+.adm-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--adm-line);
+  border-top-color: var(--adm-brand);
+  animation: admSpin .8s linear infinite;
+}
+@keyframes admSpin { to { transform: rotate(360deg); } }
+.adm-error { margin: 0; text-align: center; }
+.adm-error .hs-btn { margin-top: 10px; }
+
+/* ---------- 设置 ---------- */
+.adm-settings { max-width: 720px; }
+.adm-settings > h3 { margin-bottom: 4px; }
+.adm-settings > .mini { margin-top: 0; }
+.adm-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 13px 14px;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  background: var(--adm-soft);
+  cursor: pointer;
+}
+.adm-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.adm-switch-track {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 25px;
+  border-radius: 999px;
+  background: var(--border-strong, #cbd3e6);
+  transition: background .18s var(--ease);
+}
+.adm-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .22);
+  transition: transform .18s var(--ease);
+}
+.adm-switch input:checked + .adm-switch-track { background: var(--sem-ok, #10b981); }
+.adm-switch input:checked + .adm-switch-track::after { transform: translateX(19px); }
+.adm-switch input:focus-visible + .adm-switch-track { box-shadow: 0 0 0 3px var(--brand-tint, rgba(99, 127, 241, .18)); }
+.adm-switch-label b { display: block; font-size: 14px; }
+.adm-switch-label em { display: block; font-style: normal; font-size: 12px; color: var(--adm-sub); }
+.adm-settings-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.adm-settings-foot .mini { flex: 1 1 220px; }
+.adm-hr { margin: 22px 0 8px; border: 0; border-top: 1px dashed var(--adm-line); }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 720px) {
+  .adm-head { align-items: flex-start; }
+  .adm-head .row { width: 100%; }
+  .adm-head .row .hs-btn { flex: 1 1 auto; }
+  .adm-session { flex: 1 1 100%; text-align: center; }
+  .adm-tabs { padding: 5px; }
+  .adm-tabs button { padding: 0 10px; font-size: 12.5px; }
+  .adm-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-stat { padding: 12px; }
+  .adm-stat b { font-size: 19px; }
+  .adm-overview-cols { grid-template-columns: 1fr; }
+  .adm-filter-row select,
+  .adm-search { flex: 1 1 100%; }
+  .adm-item,
+  .adm-report { flex-direction: column; }
+  .adm-item-actions,
+  .adm-report .adm-item-actions {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .adm-item-actions .hs-btn { flex: 1 1 40%; width: auto; }
+  .adm-pager { justify-content: space-between; }
+  .adm-pager .mini { flex: 1 1 100%; margin: 0 0 4px; }
+  .adm-login-card { padding: 24px 20px 20px; }
+  .adm-settings { max-width: none; }
+}
+
+/* ==========================================================================
+   v9 收尾：管理后台统一卡片 / 按钮 / ⋯ 收纳 / 响应式
+   用 body[data-page="admin"] 提升优先级，避免被后加载的 base.css .card 覆盖。
+   ========================================================================== */
+
+body[data-page="admin"] .adm-page { min-width: 0; }
+body[data-page="admin"] .adm-head { align-items: center; }
+body[data-page="admin"] .adm-head > .row { flex-wrap: wrap; }
+body[data-page="admin"] .adm-session { display: inline-flex; align-items: center; height: 30px; }
+
+/* ---------- 页签：贴纸式分段导航 ---------- */
+body[data-page="admin"] .adm-tabs.card {
+  padding: 6px;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  gap: 4px;
+}
+body[data-page="admin"] .adm-tabs button {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+body[data-page="admin"] .adm-tabs button.on { background: var(--brand-tint); color: var(--brand-primary); }
+
+/* ---------- 概览 ---------- */
+body[data-page="admin"] .adm-stat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+body[data-page="admin"] .adm-stat {
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="admin"] .adm-stat b { font-size: 24px; }
+body[data-page="admin"] .adm-stat span { font-size: 13px; }
+body[data-page="admin"] .adm-stat em { margin-top: 1px; line-height: 1.5; }
+body[data-page="admin"] .adm-overview-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+body[data-page="admin"] .adm-card { padding: 18px 20px; }
+body[data-page="admin"] .adm-card-head h3 { font-size: 17px; }
+
+/* ---------- 列表 ---------- */
+body[data-page="admin"] .adm-toolbar.card { padding: 14px 16px; }
+body[data-page="admin"] .adm-filter-row { min-width: 0; }
+body[data-page="admin"] .adm-search { flex: 1 1 240px; }
+body[data-page="admin"] .adm-list { gap: 12px; margin-top: 14px; }
+body[data-page="admin"] .adm-item,
+body[data-page="admin"] .adm-report {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="admin"] .adm-item-main,
+body[data-page="admin"] .adm-report-main { flex: 1 1 auto; min-width: 0; }
+body[data-page="admin"] .adm-item-title h3 { font-size: 16px; }
+body[data-page="admin"] .adm-item-meta {
+  gap: 3px 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+body[data-page="admin"] .adm-item-side {
+  flex: none;
+  width: 168px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+body[data-page="admin"] .adm-tags {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+body[data-page="admin"] .adm-item-actions {
+  width: auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+body[data-page="admin"] .adm-item-actions .hs-btn { width: auto; min-height: 34px; }
+
+/* ⋯ 收纳：危险操作默认收进菜单 */
+body[data-page="admin"] .adm-more { position: relative; flex: none; }
+body[data-page="admin"] .adm-more > summary {
+  list-style: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  user-select: none;
+}
+body[data-page="admin"] .adm-more > summary::-webkit-details-marker { display: none; }
+body[data-page="admin"] .adm-more > summary:hover { color: var(--brand-primary); border-color: var(--brand-primary); }
+body[data-page="admin"] .adm-more[open] > summary { color: var(--brand-primary); border-color: var(--brand-primary); background: var(--brand-tint); }
+body[data-page="admin"] .adm-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 25;
+  min-width: 172px;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-float);
+}
+body[data-page="admin"] .adm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+body[data-page="admin"] .adm-menu-item .icon { width: 16px; height: 16px; color: var(--text-secondary); flex: none; }
+body[data-page="admin"] .adm-menu-item:hover { background: var(--bg-surface-hover); }
+body[data-page="admin"] .adm-menu-item.is-danger { color: var(--sem-err); }
+body[data-page="admin"] .adm-menu-item.is-danger .icon { color: var(--sem-err); }
+body[data-page="admin"] .adm-menu-item.is-danger:hover { background: var(--sem-err-bg); }
+
+/* 举报卡：右侧操作区同样收纳为 2 个以内 */
+body[data-page="admin"] .adm-report .adm-item-actions { width: 168px; }
+body[data-page="admin"] .adm-report-detail { font-size: 13px; }
+body[data-page="admin"] .adm-pager { margin-top: 14px; }
+
+/* ---------- 登录卡 ---------- */
+body[data-page="admin"] .adm-login-page { padding: 28px 14px 40px; }
+body[data-page="admin"] .adm-login-card {
+  padding: 28px 26px 22px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+body[data-page="admin"] .adm-login-card h1 { font-size: 24px; }
+body[data-page="admin"] .adm-login-btn { height: 46px; }
+
+/* ---------- 平板 ---------- */
+@media (max-width: 1024px) {
+  body[data-page="admin"] .adm-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  body[data-page="admin"] .adm-stat { padding: 12px 14px; }
+  body[data-page="admin"] .adm-stat b { font-size: 21px; }
+  body[data-page="admin"] .adm-item-side { width: 152px; }
+  body[data-page="admin"] .adm-report .adm-item-actions { width: 152px; }
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width: 720px) {
+  body[data-page="admin"] .adm-head { align-items: flex-start; }
+  body[data-page="admin"] .adm-head > .row { width: 100%; gap: 8px; }
+  body[data-page="admin"] .adm-head > .row .hs-btn { flex: 1 1 auto; }
+  body[data-page="admin"] .adm-session { flex: 1 1 100%; justify-content: center; }
+  body[data-page="admin"] .adm-tabs.card { padding: 5px; margin-bottom: 12px; }
+  body[data-page="admin"] .adm-tabs button { height: 36px; padding: 0 10px; font-size: 13px; }
+  body[data-page="admin"] .adm-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  body[data-page="admin"] .adm-stat { padding: 12px; }
+  body[data-page="admin"] .adm-stat b { font-size: 20px; }
+  body[data-page="admin"] .adm-overview-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  body[data-page="admin"] .adm-card { padding: 16px; }
+  body[data-page="admin"] .adm-filter-row select,
+  body[data-page="admin"] .adm-search { flex: 1 1 100%; }
+  body[data-page="admin"] .adm-item,
+  body[data-page="admin"] .adm-report {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+  body[data-page="admin"] .adm-item-side,
+  body[data-page="admin"] .adm-report .adm-item-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+  body[data-page="admin"] .adm-tags { justify-content: flex-start; }
+  body[data-page="admin"] .adm-item-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  body[data-page="admin"] .adm-item-actions .hs-btn { flex: 1 1 auto; }
+  body[data-page="admin"] .adm-report .adm-item-actions { width: 100%; }
+  body[data-page="admin"] .adm-pager { justify-content: space-between; gap: 8px; }
+  body[data-page="admin"] .adm-pager .mini { flex: 1 1 100%; margin: 0 0 2px; }
+}

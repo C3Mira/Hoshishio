@@ -1,0 +1,148 @@
+/* ==========================================================================
+   星汐学园 · 丝滑物理动效系统 (v5)
+   铁律：只动 transform / opacity，杜绝 width/height/margin 动画与胶囊形变。
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 1. 页面路由切换：空间轻滑渐显（210ms，替代胶囊缩放） */
+#view.page-in {
+  /* backwards：动画结束后不保留 transform；不设 will-change，避免成为 fixed 子元素的包含块 */
+  animation: hsPageEnter 0.21s var(--ease-out-expo) backwards;
+}
+
+@keyframes hsPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 学习页/书架内有 position:fixed 的工具条与批量栏：只淡入、不位移，
+   避免入场 210ms 内 #view 的 transform 把它们带到文档底部。 */
+body[data-page="kp"] #view.page-in,
+body[data-page="shelf"] #view.page-in {
+  animation: hsPageFade 0.18s var(--ease-smooth) backwards;
+}
+@keyframes hsPageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 首屏 Bento 交错浮现（最多前 4 块） */
+.bento-stagger > *:nth-child(1) { animation: hsCardRise 0.24s var(--ease-out-expo) 0.02s both; }
+.bento-stagger > *:nth-child(2) { animation: hsCardRise 0.24s var(--ease-out-expo) 0.05s both; }
+.bento-stagger > *:nth-child(3) { animation: hsCardRise 0.24s var(--ease-out-expo) 0.08s both; }
+.bento-stagger > *:nth-child(4) { animation: hsCardRise 0.24s var(--ease-out-expo) 0.11s both; }
+
+@keyframes hsCardRise {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 2. 卡片物理反馈 */
+.hs-card,
+.course-card,
+.stat-tile,
+.bento-card {
+  transition:
+    transform 0.18s var(--ease-out-expo),
+    box-shadow 0.18s var(--ease-out-expo),
+    border-color 0.18s var(--ease-smooth);
+}
+
+/* 3. Logo 星芒悬停弹簧 */
+.brand-mark {
+  transform-origin: center;
+  transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-out-expo);
+}
+.brand:hover .brand-mark { transform: rotate(4deg) scale(1.06); }
+
+/* 4. 侧边答疑抽屉 / 底部抽屉 / 弹窗 */
+.as-drawer { transition: transform 0.26s var(--ease-out-expo); will-change: transform; }
+.as-mask { transition: opacity 0.2s var(--ease-smooth); }
+#modal { animation: hsModalPop 0.22s var(--ease-out-expo) both; will-change: transform, opacity; }
+@keyframes hsModalPop {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.theme-pop { animation: hsModalPop 0.19s var(--ease-out-expo) both; }
+.drawer { animation: hsSlideInRight 0.25s var(--ease-out-expo) both; will-change: transform; }
+@keyframes hsSlideInRight {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@media (max-width: 860px) {
+  .drawer { animation: hsSlideInBottom 0.26s var(--ease-out-expo) both; }
+  .as-drawer { transition: transform 0.3s var(--ease-out-expo); }
+}
+@keyframes hsSlideInBottom {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* 5. 3D 单词 / 定理抽认卡 */
+.flashcard-scene { perspective: 1100px; }
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.38s var(--ease-out-expo);
+  will-change: transform;
+}
+.flashcard-inner.is-flipped { transform: rotateY(180deg); }
+.flashcard-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flashcard-back { transform: rotateY(180deg); }
+
+/* 6. 星芒波浪思考加载（替代灰色菊花） */
+.star-loader { display: inline-flex; align-items: center; gap: 6px; }
+.star-loader span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: hsStarBounce 0.9s var(--ease-smooth) infinite;
+}
+.star-loader span:nth-child(2) { background: var(--accent-gold); animation-delay: 0.15s; }
+.star-loader span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hsStarBounce {
+  0%, 80%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.5; }
+  40% { transform: translate3d(0, -5px, 0) scale(1.15); opacity: 1; }
+}
+
+/* 兼容旧的 dot-pulse 用法 */
+.dot-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: hsPulse 1s infinite;
+}
+@keyframes hsPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* 7. 进度条宽度过渡（唯一允许的 width 动画，仅 6px 细条） */
+.progress-fill { transition: width 0.35s var(--ease-out-expo); }
+
+/* 8. 无障碍减弱动画 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

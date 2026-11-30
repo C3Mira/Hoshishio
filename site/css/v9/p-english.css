@@ -1,0 +1,787 @@
+/* ==========================================================================
+   v9 · 英语空间（#/english、#/english/:courseId）
+   本层最后加载，统一收敛 css/english.css 与 p-data.css 里的旧英语样式。
+   断点与 base.css 一致：手机 ≤860 · 平板 861–1024 · 桌面 ≥1025。
+   颜色、间距、圆角、阴影只使用 base.css / theme.css 的令牌。
+   ========================================================================== */
+
+/* ---------- 0. 作用域、字体与数字 ---------- */
+body[data-page="english"] .en-page,
+body[data-page="english"] .en-drawer-root {
+  --en-read-fs: 17px;
+  --en-subj: var(--sem-math);
+  --en-pred: var(--sem-err);
+  --en-obj: var(--sem-ok);
+  --en-attr: var(--sem-note);
+  --en-adv: var(--sem-eng);
+  --en-clause: var(--sem-gold);
+  --en-other: var(--text-muted);
+}
+body[data-page="english"] .en-page {
+  min-width: 0;
+  font-family: var(--font-cn), system-ui, sans-serif;
+}
+body[data-page="english"] .en-drawer-root { font-family: var(--font-cn), system-ui, sans-serif; }
+
+/* UI 标题、按钮、标签与统计数字：无衬线 + 等宽数字，避免 Times 衬线混入 */
+body[data-page="english"] .en-head h1,
+body[data-page="english"] .en-stat b,
+body[data-page="english"] .en-flash-progress b,
+body[data-page="english"] .en-summary-grid b,
+body[data-page="english"] .en-cet4-progress-line b,
+body[data-page="english"] .en-vocab-word,
+body[data-page="english"] .en-cet4-word,
+body[data-page="english"] .en-daily-card-title,
+body[data-page="english"] .en-daily-read-title h2,
+body[data-page="english"] .en-drawer-title,
+body[data-page="english"] .en-word-word {
+  font-family: var(--font-cn), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 英语阅读正文、单词、例句保留西文衬线；中文回退到 --font-cn */
+body[data-page="english"] .en-text,
+body[data-page="english"] .en-zh,
+body[data-page="english"] .en-flash-word,
+body[data-page="english"] .en-flash-back-word,
+body[data-page="english"] .en-flash-example,
+body[data-page="english"] .en-term-en,
+body[data-page="english"] .en-daily-excerpt,
+body[data-page="english"] .en-daily-chip,
+body[data-page="english"] .en-word-example,
+body[data-page="english"] .en-sent-quote,
+body[data-page="english"] .en-sent-hl {
+  font-family: "Times New Roman", Times, "Nimbus Roman", var(--font-latin), var(--font-cn), serif;
+}
+
+body[data-page="english"] .en-page [hidden],
+body[data-page="english"] .en-page .hidden { display: none !important; }
+body[data-page="english"] .en-panel { min-width: 0; }
+
+/* ---------- 1. 页头：标题、说明与按钮各占各的道，互不撞车 ---------- */
+body[data-page="english"] .en-head {
+  align-items: flex-start;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+body[data-page="english"] .en-head-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+body[data-page="english"] .en-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+body[data-page="english"] .en-head h1 .tag { flex: none; }
+body[data-page="english"] .en-head .sub {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+body[data-page="english"] .en-head-actions {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+/* ---------- 2. 统计卡：桌面 3 列；平板/手机 2 列，第三张整行 ---------- */
+body[data-page="english"] .en-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+body[data-page="english"] .en-stat {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background:
+    linear-gradient(160deg, var(--brand-tint), transparent 58%),
+    var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color .16s var(--ease-smooth), box-shadow .16s var(--ease-smooth);
+}
+@media (hover: hover) {
+  body[data-page="english"] .en-stat:hover { border-color: color-mix(in srgb, var(--brand-primary) 30%, var(--border-subtle)); }
+}
+body[data-page="english"] .en-stat b {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+body[data-page="english"] .en-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ---------- 3. 五个页签：桌面等宽；手机单行横向滑动，绝不折行 ---------- */
+body[data-page="english"] .en-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+body[data-page="english"] .en-tab-btn {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .16s var(--ease-smooth), background-color .16s var(--ease-smooth), border-color .16s var(--ease-smooth);
+}
+body[data-page="english"] .en-tab-btn .icon { width: 18px; height: 18px; flex: none; }
+body[data-page="english"] .en-tab-btn.on {
+  color: #fff;
+  border-color: transparent;
+  background: var(--brand-gradient);
+  box-shadow: var(--brand-shadow);
+}
+@media (hover: hover) {
+  body[data-page="english"] .en-tab-btn:hover:not(.on) { color: var(--brand-primary); background: var(--brand-tint); }
+}
+
+/* ---------- 4. 精读：阅读栏 760px 居中，正文 17px / 1.9 ---------- */
+body[data-page="english"] .en-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="english"] .en-toolbar .seg { flex: none; }
+body[data-page="english"] .en-toolbar-title {
+  flex: 1 1 100px;
+  min-width: 0;
+  max-width: 210px;
+}
+body[data-page="english"] .en-toolbar-title b { font-size: 15px; }
+body[data-page="english"] .en-toolbar-title span { font-size: 13px; }
+body[data-page="english"] .en-font { flex: none; }
+body[data-page="english"] .en-font button { width: 36px; height: 34px; }
+body[data-page="english"] .en-tts-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+body[data-page="english"] .en-tts-row .hs-btn { flex: none; }
+body[data-page="english"] .en-toolbar #en-trans-meta {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+}
+body[data-page="english"] .en-toolbar .spacer { flex: 1 1 0; min-width: 0; }
+body[data-page="english"] .en-toolbar #en-translate { flex: none; }
+body[data-page="english"] #en-translate .icon { width: 15px; height: 15px; }
+
+body[data-page="english"] .en-read {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 30px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+body[data-page="english"] .en-para {
+  padding: 22px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  scroll-margin-top: calc(var(--v9-topbar-h) + 14px);
+}
+body[data-page="english"] .en-para:first-child { padding-top: 4px; }
+body[data-page="english"] .en-para:last-child { padding-bottom: 4px; border-bottom: none; }
+body[data-page="english"] .en-para-head {
+  max-width: 100%;
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+}
+body[data-page="english"] .en-text {
+  max-width: 100%;
+  margin: 0;
+  font-size: var(--en-read-fs, 17px);
+  line-height: 1.9;
+  letter-spacing: .005em;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+body[data-page="english"] .en-para .en-text + .en-zh { margin-top: 14px; }
+body[data-page="english"] .en-zh {
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 12px 16px 12px 40px;
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 0 12px 12px 0;
+  background: var(--bg-surface-hover);
+  font-size: var(--en-read-fs, 17px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+body[data-page="english"] .en-zh-tag {
+  top: 13px;
+  left: 11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+}
+body[data-page="english"] .en-more-wrap,
+body[data-page="english"] .en-read-foot,
+body[data-page="english"] .en-read-end {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+body[data-page="english"] .en-more-wrap { margin-top: 18px; margin-bottom: 4px; }
+body[data-page="english"] .en-read-foot { margin-top: 12px; font-size: 13px; line-height: 1.7; }
+
+body[data-page="english"] .en-callout {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+body[data-page="english"] .en-callout > .icon { width: 20px; height: 20px; margin-top: 2px; }
+
+/* ---------- 5. 术语库：搜索、分组、行与操作 ---------- */
+body[data-page="english"] .en-term-tools {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+body[data-page="english"] .en-search {
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+body[data-page="english"] .en-term-group {
+  margin: 14px 0;
+  border-radius: 16px;
+}
+body[data-page="english"] .en-term-group summary {
+  min-height: 48px;
+  padding: 13px 18px;
+  font-size: 16px;
+}
+body[data-page="english"] .en-term-rows { padding: 0 18px 10px; }
+body[data-page="english"] .en-term-row { padding: 12px 0; }
+body[data-page="english"] .en-term-en { font-size: 17px; }
+body[data-page="english"] .en-term-act .en-mini-btn.hs-btn-icon { width: 36px; height: 36px; }
+body[data-page="english"] .en-term-add {
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+
+/* ---------- 6. 单词卡：双面 3D 翻转保留，手机卡高约 340 ---------- */
+body[data-page="english"] .en-flash { min-width: 0; }
+body[data-page="english"] .en-flash-progress {
+  max-width: 520px;
+  margin: 0 auto 8px;
+  padding: 0 2px;
+}
+body[data-page="english"] .en-flash .progress-track {
+  max-width: 520px;
+  margin: 0 auto 16px;
+}
+body[data-page="english"] .en-flash-card {
+  width: min(420px, 100%);
+  max-width: 100%;
+  min-height: 360px;
+  margin: 0 auto;
+}
+body[data-page="english"] .en-flash-inner { min-height: 360px; }
+body[data-page="english"] .en-flash-side {
+  padding: 28px 26px;
+  border-color: color-mix(in srgb, var(--brand-primary) 20%, var(--border-subtle));
+  border-radius: 20px;
+}
+body[data-page="english"] .en-flash-word { font-size: clamp(2.2em, 6vw, 3.1em); }
+body[data-page="english"] .en-flash-reveal-hint { margin-top: 22px; }
+body[data-page="english"] .en-flash-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 520px;
+  margin: 16px auto 0;
+}
+body[data-page="english"] .en-grade {
+  min-height: 52px;
+  padding: 8px;
+  border-radius: 13px;
+  touch-action: manipulation;
+}
+body[data-page="english"] .en-flash-hint {
+  max-width: 520px;
+  margin: 12px auto 0;
+  line-height: 1.7;
+}
+body[data-page="english"] .en-cards-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+body[data-page="english"] .en-cards-toolbar .seg { flex: none; }
+
+/* ---------- 7. 生词本：统计、列表与操作 ---------- */
+body[data-page="english"] .en-vocab-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+body[data-page="english"] .en-vocab-actions { margin-bottom: 16px; }
+body[data-page="english"] .en-vocab-list {
+  padding: 0 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+body[data-page="english"] .en-vocab-row {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+}
+body[data-page="english"] .en-vocab-word { font-size: 21px; }
+body[data-page="english"] .en-vocab-meaning {
+  margin: 6px 0 2px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+body[data-page="english"] .en-vocab-example { font-size: 15px; line-height: 1.8; }
+body[data-page="english"] .en-vocab-row-actions { gap: 8px; }
+body[data-page="english"] .en-vocab-row-actions .hs-btn-icon { width: 40px; height: 40px; }
+
+/* ---------- 8. 四级词汇：工具、开关、进度、分组列表 ---------- */
+body[data-page="english"] .en-cet4-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+body[data-page="english"] .en-cet4-tools .en-search { flex: 1 1 260px; }
+body[data-page="english"] .en-cet4-switches {
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+}
+body[data-page="english"] .en-switch {
+  min-height: 40px;
+  padding: 4px 2px;
+  touch-action: manipulation;
+}
+body[data-page="english"] .en-switch-track {
+  width: 44px;
+  height: 24px;
+}
+body[data-page="english"] .en-switch-track::after {
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+}
+body[data-page="english"] .en-switch input:checked + .en-switch-track::after { transform: translateX(19px); }
+body[data-page="english"] .en-cet4-count { margin-left: auto; }
+
+body[data-page="english"] .en-cet4-progress {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+body[data-page="english"] .en-cet4-progress-line b { font-size: 20px; }
+body[data-page="english"] .en-cet4-progress .progress-track { height: 8px; border-radius: 4px; }
+body[data-page="english"] .en-cet4-progress .progress-fill { border-radius: 4px; }
+
+body[data-page="english"] .en-cet4-group {
+  margin: 14px 0;
+  border-radius: 16px;
+}
+body[data-page="english"] .en-cet4-group summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 18px;
+  font-size: 16px;
+}
+body[data-page="english"] .en-cet4-group summary .tag { flex: none; }
+body[data-page="english"] .en-cet4-group-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-page="english"] .en-cet4-group-progress {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+body[data-page="english"] .en-cet4-group-body { padding: 0 18px 12px; }
+body[data-page="english"] .en-cet4-group-bar { padding: 12px 0; }
+body[data-page="english"] .en-cet4-row {
+  gap: 16px;
+  padding: 14px 0;
+}
+body[data-page="english"] .en-cet4-word { font-size: 18px; }
+body[data-page="english"] .en-cet4-meaning { font-size: 15px; line-height: 1.75; }
+body[data-page="english"] .en-cet4-hint { font-size: 13px; line-height: 1.7; }
+body[data-page="english"] .en-cet4-act { gap: 8px; }
+body[data-page="english"] .en-cet4-act .en-mini-btn.hs-btn-icon { width: 36px; height: 36px; }
+body[data-page="english"] .en-cet4-act .en-term-add { min-height: 36px; }
+
+/* ---------- 9. 每日短文：卡片、生成表单、阅读器统一 v9 卡片 ---------- */
+body[data-page="english"] .en-daily-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 4px 0 18px;
+}
+body[data-page="english"] .en-daily-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  transition: transform .16s var(--ease-tactile), border-color .16s var(--ease-smooth), box-shadow .16s var(--ease-smooth);
+}
+@media (hover: hover) {
+  body[data-page="english"] .en-daily-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--brand-primary) 26%, var(--border-subtle));
+    box-shadow: var(--shadow-float);
+  }
+}
+body[data-page="english"] .en-daily-card-title { margin: 4px 0 6px; font-size: 18px; line-height: 1.4; }
+body[data-page="english"] .en-daily-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.8;
+}
+body[data-page="english"] .en-daily-card-actions .hs-btn { width: 100%; justify-content: center; }
+
+body[data-page="english"] .en-daily-prompt-box {
+  max-width: 760px;
+  margin: 0 auto 20px;
+  padding: 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(155deg, var(--sem-note-bg), transparent 70%),
+    var(--bg-surface);
+}
+body[data-page="english"] .en-daily-prompt-box textarea { min-height: 96px; }
+body[data-page="english"] .en-daily-prompt-actions { gap: 10px; margin-top: 12px; }
+body[data-page="english"] .en-daily-prompt-actions .hs-btn { flex: none; }
+
+body[data-page="english"] .en-daily-read-head {
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+body[data-page="english"] .en-daily-read-title h2 { font-size: 22px; line-height: 1.35; }
+body[data-page="english"] .en-daily-read-title .mini { font-size: 14px; line-height: 1.7; }
+body[data-page="english"] .en-daily-read { max-width: 760px; margin: 0 auto; padding: 28px 30px; }
+body[data-page="english"] .en-daily-reader .en-toolbar { max-width: 760px; }
+body[data-page="english"] .en-daily-keys {
+  max-width: 760px;
+  margin: 18px auto 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+body[data-page="english"] .en-daily-chips { gap: 8px; }
+body[data-page="english"] .en-daily-chip {
+  min-height: 36px;
+  padding: 5px 12px;
+  touch-action: manipulation;
+}
+body[data-page="english"] .en-daily-para-say { width: 32px; height: 32px; }
+body[data-page="english"] .en-daily-para-say .icon { width: 16px; height: 16px; }
+
+/* ---------- 10. 抽屉：单词卡 / 长难句沿用 v9 卡片 ---------- */
+body[data-page="english"] .en-drawer { background: var(--bg-surface); }
+body[data-page="english"] .en-drawer-head {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--brand-tint), var(--sem-eng-bg));
+}
+body[data-page="english"] .en-drawer-title { font-size: 18px; }
+body[data-page="english"] .en-drawer-body { padding: 20px 22px calc(28px + env(safe-area-inset-bottom, 0px)); }
+body[data-page="english"] .en-word-word {
+  font-family: "Times New Roman", Times, var(--font-latin), serif;
+  font-variant-numeric: normal;
+}
+body[data-page="english"] .en-word-meaning { font-size: 17px; line-height: 1.85; }
+body[data-page="english"] .en-word-actions { gap: 10px; }
+body[data-page="english"] .en-word-actions .hs-btn { min-height: 42px; }
+body[data-page="english"] .en-sent-quote { font-size: 17px; line-height: 1.9; }
+body[data-page="english"] .en-word-say-inline { width: 32px; height: 32px; }
+
+/* ---------- 11. 平板 861–1024：统计/词汇组/短文卡 2 列，不让 3 列挤细条 ---------- */
+@media (max-width: 1024px) {
+  body[data-page="english"] .en-tabs { overflow: hidden; }
+  body[data-page="english"] .en-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-page="english"] .en-stat-row > .en-stat:last-of-type {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 20px;
+  }
+  body[data-page="english"] .en-stat-row > .en-stat:last-of-type b { font-size: 24px; }
+  body[data-page="english"] .en-stat-row > .en-stat:last-of-type span { margin-top: 0; }
+
+  body[data-page="english"] .en-vocab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  body[data-page="english"] .en-cet4-tools .en-search { flex: 1 1 100%; }
+  body[data-page="english"] .en-cet4-switches { flex: 1 1 auto; }
+  body[data-page="english"] .en-cet4-count { margin-left: 0; }
+
+  body[data-page="english"] .en-daily-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="english"] .en-daily-prompt-box { max-width: 100%; }
+}
+
+/* ---------- 12. 手机 ≤860：页签单行横滑、工具条换行不竖排、底部留白 ---------- */
+@media (max-width: 860px) {
+  /* 底栏 60 + 安全区 + 32：保证 390 宽最底部内容完全露出 */
+  body[data-page="english"] #view {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 32px);
+  }
+
+  body[data-page="english"] .en-head { margin-bottom: 14px; }
+  body[data-page="english"] .en-head h1 { font-size: 20px; }
+  body[data-page="english"] .en-head .sub { font-size: 13px; line-height: 1.65; }
+  body[data-page="english"] .en-head-actions { width: 100%; }
+  body[data-page="english"] .en-head-actions .hs-btn { flex: 1 1 0; justify-content: center; min-height: 40px; }
+
+  body[data-page="english"] .en-stat-row { margin-bottom: 14px; }
+  body[data-page="english"] .en-stat { padding: 13px 15px; }
+  body[data-page="english"] .en-stat b { font-size: 24px; }
+  body[data-page="english"] .en-stat span { font-size: 12px; }
+  body[data-page="english"] .en-stat-row > .en-stat:last-of-type b { font-size: 22px; }
+
+  /* 页签：一行，横向滑动；按钮保持横排，禁止折成多行 */
+  body[data-page="english"] .en-tabs {
+    margin-bottom: 14px;
+    padding: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 6px;
+    overscroll-behavior-x: contain;
+  }
+  body[data-page="english"] .en-tabs::-webkit-scrollbar { display: none; }
+  body[data-page="english"] .en-tab-btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  body[data-page="english"] .en-tab-btn .icon { width: 17px; height: 17px; }
+
+  body[data-page="english"] .en-toolbar {
+    max-width: 100%;
+    padding: 12px;
+    gap: 8px;
+  }
+  body[data-page="english"] .en-toolbar-title {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  body[data-page="english"] .en-toolbar .spacer { display: none; }
+  body[data-page="english"] .en-toolbar .seg { flex: none; }
+  body[data-page="english"] .en-tts-row { flex-wrap: nowrap; }
+  body[data-page="english"] .en-tts-row .hs-btn-sm { min-height: 32px; }
+  body[data-page="english"] .en-toolbar #en-translate { flex: none; }
+  body[data-page="english"] .en-toolbar #en-trans-meta { flex: 0 0 auto; }
+
+  body[data-page="english"] .en-read {
+    max-width: 100%;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  body[data-page="english"] .en-para { padding: 18px 0; }
+  body[data-page="english"] .en-para:first-child { padding-top: 2px; }
+  body[data-page="english"] .en-para:last-child { padding-bottom: 2px; }
+  body[data-page="english"] .en-para-head { margin-bottom: 8px; font-size: 12px; }
+  body[data-page="english"] .en-text { line-height: 1.9; }
+  body[data-page="english"] .en-zh { margin-top: 12px; padding: 11px 13px 11px 38px; line-height: 1.9; }
+  body[data-page="english"] .en-callout { padding: 14px; font-size: 14px; }
+
+  body[data-page="english"] .en-term-tools .en-search { flex: 1 1 100%; }
+  body[data-page="english"] .en-term-tools .mini { font-size: 13px; }
+  body[data-page="english"] .en-term-row { gap: 10px; }
+  body[data-page="english"] .en-term-act .en-mini-btn.hs-btn-icon { width: 40px; height: 40px; }
+  body[data-page="english"] .en-term-add { min-height: 40px; }
+
+  body[data-page="english"] .en-flash-progress,
+  body[data-page="english"] .en-flash .progress-track,
+  body[data-page="english"] .en-flash-actions,
+  body[data-page="english"] .en-flash-hint { max-width: 100%; }
+  body[data-page="english"] .en-flash-card {
+    width: 100%;
+    min-height: 340px;
+  }
+  body[data-page="english"] .en-flash-inner { min-height: 340px; }
+  body[data-page="english"] .en-flash-side { padding: 22px 18px; }
+  body[data-page="english"] .en-flash-word { font-size: clamp(2em, 9vw, 2.7em); }
+  body[data-page="english"] .en-flash-reveal-hint { margin-top: 18px; }
+  body[data-page="english"] .en-flash-actions { gap: 8px; margin-top: 14px; }
+  body[data-page="english"] .en-grade { min-height: 48px; }
+  body[data-page="english"] .en-grade b { font-size: 15px; }
+  body[data-page="english"] .en-grade span { font-size: 12px; }
+  body[data-page="english"] .en-cards-toolbar { gap: 8px; }
+  body[data-page="english"] .en-cards-toolbar .seg { width: 100%; }
+  body[data-page="english"] .en-cards-toolbar .seg button { flex: 1 1 0; }
+  body[data-page="english"] .en-cards-toolbar .row { width: 100%; }
+  body[data-page="english"] .en-cards-toolbar .row .hs-btn { flex: 1 1 auto; justify-content: center; }
+
+  body[data-page="english"] .en-vocab-list { padding: 0 14px; }
+  body[data-page="english"] .en-vocab-row { padding: 14px 0; }
+  body[data-page="english"] .en-vocab-row-actions .hs-btn-icon { width: 40px; height: 40px; }
+
+  body[data-page="english"] .en-cet4-switches { width: 100%; gap: 4px 14px; }
+  body[data-page="english"] .en-switch { min-height: 44px; }
+  body[data-page="english"] .en-cet4-count { font-size: 12px; }
+  body[data-page="english"] .en-cet4-group summary { padding: 12px 14px; }
+  body[data-page="english"] .en-cet4-group-body { padding: 0 14px 10px; }
+  body[data-page="english"] .en-cet4-row { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+  body[data-page="english"] .en-cet4-act { width: 100%; justify-content: flex-end; }
+  body[data-page="english"] .en-cet4-act .en-mini-btn.hs-btn-icon { width: 40px; height: 40px; }
+  body[data-page="english"] .en-cet4-act .en-term-add { min-height: 40px; }
+
+  body[data-page="english"] .en-daily-prompt-box { padding: 16px; margin-bottom: 16px; }
+  body[data-page="english"] .en-daily-prompt-actions .hs-btn { flex: 1 1 auto; justify-content: center; }
+  body[data-page="english"] .en-daily-prompt-actions .mini { flex: 1 1 100%; }
+  body[data-page="english"] .en-daily-card { padding: 16px 18px; }
+  body[data-page="english"] .en-daily-read { max-width: 100%; padding: 18px 16px; border-radius: 16px; }
+  body[data-page="english"] .en-daily-read-head { max-width: 100%; }
+  body[data-page="english"] .en-daily-read-title h2 { font-size: 20px; }
+  body[data-page="english"] .en-daily-reader .en-toolbar { max-width: 100%; }
+  body[data-page="english"] .en-daily-keys { max-width: 100%; }
+  body[data-page="english"] .en-daily-para-say { width: 36px; height: 36px; }
+
+  body[data-page="english"] .en-drawer-head { padding: 16px 18px; }
+  body[data-page="english"] .en-drawer-body { padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  body[data-page="english"] .en-word-actions .hs-btn { flex: 1 1 0; justify-content: center; }
+
+  body[data-page="english"] .en-summary { max-width: 100%; }
+  body[data-page="english"] .en-summary-grid { gap: 8px; }
+}
+
+/* ---------- 13. 窄屏 ≤430：统计第三张压成一行，短文单列 ---------- */
+@media (max-width: 430px) {
+  body[data-page="english"] .en-tab-btn { padding: 8px 12px; font-size: 13.5px; }
+  body[data-page="english"] .en-stat-row > .en-stat:last-of-type { padding: 12px 15px; }
+  body[data-page="english"] .en-daily-list { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="english"] .en-daily-read-head { flex-direction: column; align-items: stretch; }
+  body[data-page="english"] .en-daily-read-head > .hs-btn { align-self: flex-start; }
+  body[data-page="english"] .en-cet4-group-progress { font-size: 11.5px; }
+  body[data-page="english"] .en-flash-side { padding: 20px 16px; }
+  body[data-page="english"] .en-flash-actions { gap: 7px; }
+  body[data-page="english"] .en-grade { padding: 7px 5px; }
+  body[data-page="english"] .en-vocab-row { flex-direction: column; }
+  body[data-page="english"] .en-vocab-row-actions { align-self: flex-end; justify-content: flex-end; }
+}
+
+/* ---------- 14. 手机端操作控件：统一 40px 触控高度 ---------- */
+@media (max-width: 860px) {
+  /* 正文字号 A− / A+ 与工具条内的分段按钮 */
+  body[data-page="english"] .en-font button { width: 40px; height: 40px; border-radius: 9px; }
+  body[data-page="english"] .en-toolbar .seg button { height: 40px; padding: 0 12px; }
+
+  /* TTS 行允许换行，40px 按钮不会把工具栏撑出屏幕 */
+  body[data-page="english"] .en-tts-row { flex-wrap: wrap; row-gap: 6px; }
+  body[data-page="english"] .en-tts-row .hs-btn-sm {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  /* 每日短文的词卡与段落朗读 */
+  body[data-page="english"] .en-daily-chip {
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 13.5px;
+  }
+  body[data-page="english"] .en-daily-para-say {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  body[data-page="english"] .en-word-say-inline {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  /* 工具条里的翻译 / 提取等次级按钮与 40px 齐平 */
+  body[data-page="english"] .en-toolbar .hs-btn-sm {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+}

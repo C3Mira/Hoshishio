@@ -1,0 +1,1162 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l03-s04",
+  "bookId": "gaoshu",
+  "lectureNo": 3,
+  "sectionNo": "四",
+  "title": "微分的概念",
+  "nav": {
+    "prev": "gs-l03-s03",
+    "next": null
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      112,
+      118
+    ],
+    "pdfPages": [
+      118,
+      124
+    ],
+    "verification": "书页112-118 逐页视觉精读；例3.10-3.11 已核对。原书习题未收录（版权），已替换为 AI 重写的同类题"
+  },
+  "oneLiner": "微分就是“用切线段代替曲线段”——增量里最好算的那一小块。",
+  "whyLearn": {
+    "hook": "给边长 1 米的方桌镶一圈 1 厘米宽的边，桌面面积增加多少？不用精确算，新面积几乎是“两长两短四个细长条”，增加量约等于 $2\\times 1\\times 0.01=0.02$ 平方米——这就是微分：抓住主要部分，忽略高阶小量。",
+    "body": "微分回答的问题是：函数的增量 $\\Delta y$ 里，哪些是“主要部分”？答案：能写成 $A\\Delta x+o(\\Delta x)$ 时，$A\\Delta x$ 就是线性主部，记作 dy。核心结论：**一元函数可微 ⇔ 可导**，且 $dy=f'(x_0)dx$。微分是积分（第 8 讲）、近似计算、误差估计的语言基础。",
+    "lifeExamples": [
+      {
+        "concept": "线性主部",
+        "example": "镶边桌面的例子：细长条是主体，角上的小方块是误差"
+      },
+      {
+        "concept": "可微⇔可导",
+        "example": "同一件事的两种说法：能近似（可微）= 有斜率（可导）"
+      },
+      {
+        "concept": "以直代曲",
+        "example": "地球是圆的，但我们脚下感觉是平的——局部用平面代替曲面"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "本节需要导数定义与高阶无穷小。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "高阶无穷小",
+        "quiz": "$(\\Delta x)^2$ 是 $\\Delta x$ 的什么？",
+        "options": [
+          "等价无穷小",
+          "高阶无穷小",
+          "同阶无穷小",
+          "低阶无穷小"
+        ],
+        "answer": 1,
+        "explain": "$\\lim (\\Delta x)^2/\\Delta x=0$，是高阶无穷小，记 $o(\\Delta x)$。",
+        "ifWrong": "回看第1讲第四节【无穷小比阶】"
+      },
+      {
+        "id": "P2",
+        "skill": "导数定义",
+        "quiz": "$f'(x_0)$ 的定义式是？",
+        "options": [
+          "$\\lim [f(x_0+\\Delta x)-f(x_0)]/\\Delta x$",
+          "$f(x_0)\\times x_0$",
+          "lim f(x)",
+          "$f(x_0+\\Delta x)-f(x_0)$"
+        ],
+        "answer": 0,
+        "explain": "增量比的极限。可微判别法就是围绕它展开的。",
+        "ifWrong": "回看第一节【导数定义】"
+      },
+      {
+        "id": "P3",
+        "skill": "链式求导",
+        "quiz": "$[f(x^2)]' =$ ？",
+        "options": [
+          "$f'(x^2)$",
+          "$2x\\cdot f'(x^2)$",
+          "$2x\\cdot f(x^2)$",
+          "$f'(2x)$"
+        ],
+        "answer": 1,
+        "explain": "复合函数求导：外层导 $f'(x^2)$ 乘内层导 2x。例3.11 要用。",
+        "ifWrong": "回看第1讲第一节【复合函数】"
+      },
+      {
+        "id": "P4",
+        "skill": "泰勒公式",
+        "quiz": "$\\ln (1-2x)$ 展开到 $x^2$ 是？",
+        "options": [
+          "$-2x-2x^2+o(x^2)$",
+          "$-2x+x^2+o(x^2)$",
+          "$2x-2x^2+o(x^2)$",
+          "$-2x+o(x)$"
+        ],
+        "answer": 0,
+        "explain": "$\\ln (1+t)=t-t^2/2+o(t^2)$，$t=-2x$：$-2x-(4x^2)/2=-2x-2x^2$。习题3.9 用它。",
+        "ifWrong": "回看第1讲第五节【泰勒公式】"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "概念课，三个关键词：线性主部、$o(\\Delta x)$、可微⇔可导。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "微分：抓住主要部分",
+          "text": "函数的增量 $\\Delta y$ 通常很复杂，但它总可以拆成“一大块 + 一小块”：主要部分 $A\\Delta x$（与 $\\Delta x$ 成正比，好算），误差 $o(\\Delta x)$（比 $\\Delta x$ 小得多，可忽略）。这个 $A\\Delta x$ 就叫微分 dy。"
+        },
+        {
+          "topic": "可微与可导是同一件事",
+          "text": "一元函数里，能用切线近似（可微）和有斜率（可导）完全等价。所以 $dy=f'(x)dx$——微分和导数只差一个 dx。"
+        },
+        {
+          "topic": "dx 是什么",
+          "text": "把 y=x 这条直线拿出来看：它的微分 dy=dx（斜率 1），所以约定 $dx=\\Delta x$。这不是新东西，只是给自变量增量起了个名字。"
+        },
+        {
+          "topic": "几何意义：以直代曲",
+          "text": "放大图像看：真实增量 $\\Delta y$ 是“沿曲线走的距离在 y 方向的投影”，微分 dy 是“沿切线走的距离”。两者只差一个小角上的误差 $o(\\Delta x)$。曲线越平缓，切线越贴。"
+        },
+        {
+          "topic": "近似计算",
+          "text": "$\\Delta y\\approx dy=f'(x_0)\\Delta x$。比如算 $\\sqrt{4}.02$：取 $f=\\sqrt{x}$、$x_0=4$、$\\Delta x=0.02$，$f'=1/(2\\sqrt{x})$，dy=0.02/4=0.005，所以 $\\sqrt{4}.02\\approx 2.005$——心算就出来了。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "可微的定义",
+          "latex": "\\Delta y=f(x_0+\\Delta x)-f(x_0)=A\\Delta x+o(\\Delta x)\\ (A\\ \\text{与}\\ \\Delta x\\ \\text{无关})\\ \\Rightarrow\\ f\\ \\text{在}\\ x_0\\ \\text{可微}",
+          "symbolExplain": [
+            {
+              "sym": "Δy",
+              "mean": "函数的真实增量"
+            },
+            {
+              "sym": "AΔx",
+              "read": "A 德尔塔 x",
+              "mean": "线性主部（主要部分）"
+            },
+            {
+              "sym": "o(Δx)",
+              "mean": "比 Δx 更高阶的无穷小（误差）"
+            },
+            {
+              "sym": "微分记号",
+              "mean": "dy|x=x₀=AΔx，且 A=f′(x₀)，故 dy=f′(x₀)dx"
+            }
+          ]
+        },
+        {
+          "name": "可微 ⇔ 可导",
+          "latex": "dy=f'(x)dx;\\quad dx=\\Delta x",
+          "symbolExplain": [
+            {
+              "sym": "可导 ⇒ 可微",
+              "mean": "Δy/Δx→f′ ⇒ Δy=f′Δx+αΔx，αΔx=o(Δx)"
+            },
+            {
+              "sym": "可微 ⇒ 可导",
+              "mean": "Δy/Δx=A+o(Δx)/Δx→A"
+            },
+            {
+              "sym": "dx=Δx",
+              "mean": "对 y=x 用微分定义得到（斜率 1）"
+            }
+          ]
+        },
+        {
+          "name": "可微的三步判别法",
+          "latex": "\\text{①写}\\ \\Delta y;\\ \\text{②写}\\ A\\Delta x=f'(x_0)\\Delta x;\\ \\text{③算}\\ \\lim_{\\Delta x\\to0}\\frac{\\Delta y-A\\Delta x}{\\Delta x}\\stackrel{?}{=}0",
+          "symbolExplain": [
+            {
+              "sym": "第③步",
+              "mean": "极限为 0 ⇒ 可微；不为 0 ⇒ 不可微"
+            },
+            {
+              "sym": "第②步",
+              "mean": "A 需要猜：通常是 f′(x₀)（题目会给 f′ 的信息）"
+            },
+            {
+              "sym": "本质",
+              "mean": "用简单的线性增量代替复杂的真实增量，误差可忽略"
+            }
+          ]
+        },
+        {
+          "name": "微分的几何意义",
+          "latex": "\\Delta y=\\underbrace{dy}_{\\text{切线纵坐标差}}+\\underbrace{o(\\Delta x)}_{\\text{误差}}",
+          "symbolExplain": [
+            {
+              "sym": "Δy",
+              "mean": "沿曲线的真实增量"
+            },
+            {
+              "sym": "dy",
+              "mean": "沿切线的增量（以直代曲）"
+            },
+            {
+              "sym": "o(Δx)",
+              "mean": "两者之差，Δx 越小越可忽略"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "定义与判别法与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "正方形引例的严格拆解",
+          "text": "$\\Delta S=(1+\\Delta x)^2-1=2\\Delta x+(\\Delta x)^2$。其中 $2\\Delta x$ 是 $\\Delta x$ 的一次项（线性主部），$(\\Delta x)^2$ 满足 $\\lim [(\\Delta x)^2/\\Delta x]=0$，即 $(\\Delta x)^2=o(\\Delta x)$。故 $\\Delta S=2\\Delta x+o(\\Delta x)$，面积可微，微分 dy=2dx。"
+        },
+        {
+          "topic": "可微⇔可导的双向证明",
+          "text": "（⇒）$\\Delta y=A\\Delta x+o(\\Delta x)$，则 $\\Delta y/\\Delta x=A+o(\\Delta x)/\\Delta x\\to A$，故 $f'(x_0)=A$ 存在。（⇐）$f'(x_0)=\\lim \\Delta y/\\Delta x$ 存在，记 $\\Delta y/\\Delta x-f'(x_0)=\\alpha \\to 0$，则 $\\Delta y=f'(x_0)\\Delta x+\\alpha \\Delta x$，而 $\\alpha \\Delta x=o(\\Delta x)$（因 $\\lim \\alpha \\Delta x/\\Delta x=\\lim \\alpha =0$），故可微且 $A=f'(x_0)$。"
+        },
+        {
+          "topic": "多元函数的预告",
+          "text": "一元函数“可微⇔可导”，但多元函数（第 13 讲）中“可微”强于“各偏导存在”——这是为什么要在概念阶段就区分这两个词的原因。"
+        },
+        {
+          "topic": "一题一练（书p114）",
+          "text": "$\\lim_{\\Delta x\\to 0}[\\Delta f(1)-df(1)]/\\Delta x=0$。因为 $\\Delta f(1)-df(1)=o(\\Delta x)$（微分的定义），除以 $\\Delta x$ 后趋于 0。答案 (D) 0。"
+        }
+      ],
+      "sourceNote": "与原书一致，补充证明细节"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "dy",
+        "read": "d y / y 的微分",
+        "mean": "函数增量的线性主部",
+        "example": "$y=x^2$ 时 dy=2x dx"
+      },
+      {
+        "sym": "dx",
+        "read": "d x",
+        "mean": "自变量的增量 Δx 的记号",
+        "example": "dx=0.01 表示 x 增加了 0.01"
+      },
+      {
+        "sym": "A",
+        "mean": "线性主部的系数，即导数",
+        "example": "$\\Delta y=A\\Delta x+o(\\Delta x)$ 中 $A=f'(x_0)$"
+      },
+      {
+        "sym": "o(Δx)",
+        "read": "小 o 德尔塔 x",
+        "mean": "比 Δx 更高阶的无穷小",
+        "example": "$(\\Delta x)^2=o(\\Delta x)$"
+      },
+      {
+        "sym": "≈",
+        "read": "约等于",
+        "mean": "近似计算",
+        "example": "$\\Delta y\\approx dy=f'(x_0)\\Delta x$"
+      },
+      {
+        "sym": "⇔",
+        "read": "等价于",
+        "mean": "充要条件",
+        "example": "可微 ⇔ 可导（一元函数）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "微分的核心只有一句：一元函数可微等价于可导，且 $dy=f'(x)dx$；考试里考三件事——写微分、用微分做近似计算、从“线性主部”反推导数。",
+    "types": [
+      {
+        "name": "题型 1：写出微分 dy=f′(x)dx",
+        "pattern": "题目说“求函数 $y=\\cdots$ 的微分 $\\mathrm{d}y$”，或给 $y=f(g(x))$ 的复合结构要求微分。看到“求微分”就求导再乘 $\\mathrm{d}x$。",
+        "steps": [
+          "第 1 步：先求 $y'$；复合函数按链式法则求导（$y=f(u)$、$u=g(x)$ 时 $y'=f'(u)g'(x)$）。",
+          "第 2 步：由 $\\mathrm{d}y=y'\\mathrm{d}x$ 写出微分表达式。",
+          "第 3 步：检查是否漏乘内层导数——把 $\\mathrm{d}x$ 看成自变量的微分，$\\mathrm{d}y=f'(g(x))g'(x)\\mathrm{d}x$。"
+        ],
+        "traps": "复合函数的微分漏乘内层导数：$y=f(x^{2})$ 的微分是 $f'(x^{2})\\cdot2x\\,\\mathrm{d}x$，只写 $f'(x^{2})\\mathrm{d}x$ 就错了；以及把 $\\mathrm{d}y$ 与 $\\Delta y$ 当成相等（$\\Delta y=\\mathrm{d}y+o(\\Delta x)$，两者只差高阶无穷小）。",
+        "example": "练习 E1、例3.11"
+      },
+      {
+        "name": "题型 2：用微分做近似计算",
+        "pattern": "题目说“用微分近似计算 $\\sqrt{25.1}$、$\\sin30^{\\circ}1'$、$e^{0.02}$”。看到“近似计算”且给出一个“整点附近的数”就是本题型。",
+        "steps": [
+          "第 1 步：选函数 $f(x)$ 与基点 $x_0$：$x_0$ 要取好算的值（如 $\\sqrt{25.1}$ 取 $f(x)=\\sqrt x$、$x_0=25$），$\\Delta x$ 要小。",
+          "第 2 步：算 $f(x_0)$ 与 $f'(x_0)$。",
+          "第 3 步：套 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$，化简成具体数值。"
+        ],
+        "traps": "把 $\\Delta x$ 的正负号弄错：算 $\\sqrt{24.9}$ 时 $\\Delta x=-0.1$ 而不是 $+0.1$；以及把公式记成 $f(x_0)+f'(x_0)x_0$，漏掉 $\\Delta x$ 这个因子。",
+        "example": "练习 E2、E5"
+      },
+      {
+        "name": "题型 3：判断可微（可微何时等价于可导）",
+        "pattern": "题目问“$f(x)=|x|$ 在 $x=0$ 处是否可微”“下列函数在 $x=0$ 处可微的是”。看到“可微”就把它翻译成“可导”。",
+        "steps": [
+          "第 1 步：一元函数用等价关系：可微 $\\Leftrightarrow$ 可导，于是只需判可导。",
+          "第 2 步：用定义算左右导数：相等则可导可微；不相等则不可导也不可微。",
+          "第 3 步：若要直接用定义验证可微，就检查 $\\Delta y-f'(x_0)\\Delta x$ 是否是 $o(\\Delta x)$。"
+        ],
+        "traps": "只看函数连续就判可微（$|x|$ 在 $0$ 处连续却不可导，从而不可微）；以及把多元函数的结论搬到一元（一元可微等价于可导，多元可微比“偏导存在”更强）。",
+        "example": "练习 E3"
+      },
+      {
+        "name": "题型 4：由“线性主部”反求导数",
+        "pattern": "题目说“$\\Delta y$ 的线性主部为 $0.1$”“$\\Delta y=\\frac{y\\Delta x}{x+\\sqrt{x^{2}+y^{2}}}+o(\\Delta x)$，求 $\\mathrm{d}y$”。看到“线性主部”四个字，就把它认成 $f'(x_0)\\Delta x$。",
+        "steps": [
+          "第 1 步：认准线性主部就是微分 $\\mathrm{d}y=A\\Delta x=f'(x_0)\\Delta x$（$A$ 是不依赖 $\\Delta x$ 的常数）。",
+          "第 2 步：从题目给的定义式里读出 $A$（$\\Delta x$ 的系数），或把给的数值代入 $f'(x_0)\\Delta x$ 列方程。",
+          "第 3 步：复合函数先用链式法则写出 $\\mathrm{d}y=f'(g(x))g'(x)\\mathrm{d}x$，再代具体的点与 $\\Delta x$。"
+        ],
+        "traps": "把线性主部当成 $\\Delta y$ 本身（$\\Delta y=\\mathrm{d}y+o(\\Delta x)$，两者相差一个高阶无穷小）；以及复合函数里把 $f'(\\text{内层})$ 当成 $f'(x)$，忘记乘内层导数。",
+        "example": "例3.10、例3.11、练习 E4、E6"
+      }
+    ],
+    "closing": "一句话记住：一元函数可微 ⇔ 可导，且 $\\mathrm{d}y=f'(x)\\mathrm{d}x$；微分是“用切线段代替曲线段”，所以它能做近似计算 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$，也能从“线性主部”反读导数。这套“线性主部”的说法在第 4 讲求隐函数与参数方程的导数时会再出现。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "两道例题 + 一道一题一练，全部围绕“线性主部”。",
+    "list": [
+      {
+        "no": "例3.10",
+        "bookPage": 113,
+        "statement": "设函数 y=f(x) 在任意点 x 处的增量 $\\Delta y=y\\Delta x/(x+\\sqrt{x^2+y^2})+o(\\Delta x)$，且 f(0)=1，则 y=f(x) 在点 x=0 处的微分 dy=（ ）。(A) 0　(B) dx　(C) 2dx　(D) 3dx",
+        "answer": "(B) dx",
+        "topic": "从增量读出导数",
+        "breakdown": {
+          "read": "题目已经把增量写成了“主要部分 $+ o(\\Delta x)$”的形状！对照定义 $\\Delta y=A\\Delta x+o(\\Delta x)$，主要部分的系数 A 就含着导数信息。",
+          "idea": "$A=y'=y/(x+\\sqrt{x^2+y^2})$（除以 $\\Delta x$ 后的系数，按 y=f(x) 把分子里的 y 理解为函数值）。代 x=0、f(0)=1 求 $y'(0)$，再乘 dx。",
+          "steps": [
+            {
+              "do": "读出导数表达式",
+              "latex": "\\frac{\\Delta y}{\\Delta x}=\\frac{y}{x+\\sqrt{x^2+y^2}}+\\frac{o(\\Delta x)}{\\Delta x}\\ \\Rightarrow\\ y'=\\frac{y}{x+\\sqrt{x^2+y^2}}",
+              "why": "对照可微定义：线性主部系数即导数"
+            },
+            {
+              "do": "代 x=0",
+              "latex": "y'(0)=\\frac{y(0)}{0+\\sqrt{0+y(0)^2}}=\\frac{1}{\\sqrt{1}}=1",
+              "why": "f(0)=1；y 取正值（或取 f(0)=1 直接代入）"
+            },
+            {
+              "do": "写微分",
+              "latex": "dy\\big|_{x=0}=y'(0)dx=dx",
+              "why": "$dy=f'(x_0)dx$，选 (B)"
+            }
+          ],
+          "check": "验证量纲：dy 与 dx 同阶 ✓；若 $y'(0)$ 算出 2 则选 2dx——本题关键是认出“分母里 $\\sqrt{x^2+y^2}$ 在 x=0 处 = |y|=1”",
+          "method": "原书“分析”：概念题，转化成导数 dy/dx 代入数值即可。",
+          "formulaUsed": [
+            "dy=f′(x₀)dx",
+            "可微定义"
+          ]
+        }
+      },
+      {
+        "no": "例3.11",
+        "bookPage": 114,
+        "statement": "设函数 f(u) 可导，且 $y=f(x^2)$。当自变量 x 在 $x=-1$ 处取得增量 $\\Delta x=-0.1$ 时，相应的函数增量 $\\Delta y$ 的线性主部为 0.1，则 $f'(1)=$（ ）。$(A) -1$　(B) 0.1　(C) 0.5　(D) 1",
+        "answer": "(C) 0.5",
+        "topic": "复合函数的微分：链式法则",
+        "breakdown": {
+          "read": "“线性主部”就是微分 dy。$y=f(x^2)$ 是复合函数，dy 要用链式法则写。",
+          "idea": "$dy=f'(x^2)\\cdot d(x^2)=f'(x^2)\\cdot 2x\\cdot dx$。线性主部 $= f'(x^2)\\cdot 2x\\cdot \\Delta x$。代 $x=-1$、$\\Delta x=-0.1$、主部 0.1，解出 $f'(1)$。",
+          "steps": [
+            {
+              "do": "写复合函数的微分",
+              "latex": "dy=f'(x^2)\\cdot d(x^2)=f'(x^2)\\cdot 2x\\,dx=2xf'(x^2)\\Delta x",
+              "why": "链式法则；$dx=\\Delta x$"
+            },
+            {
+              "do": "代入条件",
+              "latex": "0.1=2\\cdot(-1)\\cdot f'(1)\\cdot(-0.1)",
+              "why": "$x=-1$，$\\Delta x=-0.1$，线性主部 0.1"
+            },
+            {
+              "do": "解出",
+              "latex": "f'(1)=\\frac{0.1}{0.2}=0.5",
+              "why": "选 (C)"
+            }
+          ],
+          "check": "易错点：容易漏掉内层导数 2x。若错写成 $f'(x^2)\\Delta x$，会得 $f'(1)=-1$（选项 A 的陷阱）",
+          "method": "原书“分析”：概念题，对复合函数 y=f[g(x)] 求导，$y'=f'[g(x)]\\cdot g'(x)$。必背公式来源：$\\Delta y=A\\Delta x+o(\\Delta x)$，其中 $dy=A\\Delta x=y'dx$ 为线性主部。",
+          "formulaUsed": [
+            "dy=y′dx",
+            "链式法则"
+          ]
+        }
+      }
+    ]
+  },
+  "extraPractice": {
+    "note": "以下为 AI 依据同一知识点重写的同类练习，不是原书习题原文（原书习题受版权保护，未收录）。",
+    "list": [
+      {
+        "id": "Ex1",
+        "type": "选择题",
+        "statement": "设 $f(x) = (1-\\cos 3x)/\\sqrt{x}$（x>0）、$f(x) = x^2g(x)$（$x\\le 0$），其中 g(x) 是有界函数，则 f(x) 在 x=0 处（ ）。(A) 极限不存在　(B) 极限存在但不连续　(C) 连续但不可导　(D) 可导",
+        "answer": "(D) 可导",
+        "key": "右导数 $= \\lim_{x\\to 0^{+}}[(1-\\cos 3x)/\\sqrt{x} - 0]/x = \\lim_{x\\to 0^{+}}(1-\\cos 3x)/x^{3/2} = \\lim [(9/2)x^2]/x^{3/2} = (9/2)\\lim x^{1/2} = 0$；左导数 $= \\lim_{x\\to 0^{-}}x^2g(x)/x = \\lim_{x\\to 0^{-}}x g(x) = 0$（有界量乘无穷小）。左右导数相等且有限，故 f 在 x=0 处可导，$f'(0) = 0$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "先确认函数在 $0$ 处的值",
+              "math": "f(0)=0^{2}g(0)=0",
+              "why": "左半段的表达式在 $x=0$ 也适用，代入得 $0$ 乘有界量，结果为 $0$。"
+            },
+            {
+              "do": "算右导数",
+              "math": "\\lim_{x\\to0^{+}}\\dfrac{\\frac{1-\\cos3x}{\\sqrt x}-0}{x}=\\lim_{x\\to0^{+}}\\dfrac{1-\\cos3x}{x^{3/2}}",
+              "why": "右半段是 $\\dfrac{1-\\cos3x}{\\sqrt x}$，减去 $f(0)=0$ 再除以 $x$，分母合成 $x^{3/2}$。"
+            },
+            {
+              "do": "用余弦的等价无穷小",
+              "math": "1-\\cos3x\\sim\\dfrac{(3x)^{2}}{2}=\\dfrac92x^{2}",
+              "why": "$1-\\cos u\\sim\\dfrac{u^{2}}{2}$，把 $u=3x$ 代进去得到 $\\dfrac92x^{2}$。"
+            },
+            {
+              "do": "算出右导数",
+              "math": "\\dfrac92\\lim_{x\\to0^{+}}\\dfrac{x^{2}}{x^{3/2}}=\\dfrac92\\lim_{x\\to0^{+}}x^{1/2}=0",
+              "why": "分子分母约掉 $x^{3/2}$ 后剩 $x^{1/2}$，趋于 $0$。"
+            },
+            {
+              "do": "算左导数",
+              "math": "\\lim_{x\\to0^{-}}\\dfrac{x^{2}g(x)-0}{x}=\\lim_{x\\to0^{-}}x\\,g(x)=0",
+              "why": "$g$ 有界，$x\\to0$ 是无穷小，有界量乘无穷小仍是无穷小。"
+            },
+            {
+              "do": "比较左右导数",
+              "math": "f^{\\prime}_{-}(0)=0=f^{\\prime}_{+}(0)\\ \\Rightarrow\\ f^{\\prime}(0)=0",
+              "why": "左右导数都存在且相等，所以可导，对应选项 (D)。"
+            }
+          ],
+          "read": "选择题。分段函数在 $x=0$ 处的可导性，要分别算右导数（用右侧表达式）与左导数（用左侧表达式）。",
+          "check": "右导数能算出 $0$ 的关键是分子是 $x^{2}$ 级、分母是 $x^{3/2}$ 级，分子次数更高，所以比值趋于 $0$。",
+          "answer": "(D) 可导。"
+        }
+      },
+      {
+        "id": "Ex2",
+        "type": "选择题",
+        "statement": "设 $f(x) = |x^2-4|\\varphi (x)$，其中 $\\varphi (x)$ 在 x=2 处连续，则 $\\varphi (2) = 0$ 是 f(x) 在 x=2 处可导的（ ）。(A) 充分必要条件　(B) 充分但非必要条件　(C) 必要但非充分条件　(D) 既非充分又非必要条件",
+        "answer": "(A)",
+        "key": "x=2 附近 x+2>0，故 $|x^2-4| = |x-2|(x+2)$。右导数 $= \\lim_{x\\to 2^{+}}(x^2-4)\\varphi (x)/(x-2) = \\lim (x+2)\\varphi (x) = 4\\varphi (2)$；左导数 $= \\lim_{x\\to 2^{-}}-(x^2-4)\\varphi (x)/(x-2) = -4\\varphi (2)$。可导 $\\Leftrightarrow 4\\varphi (2) = -4\\varphi (2) \\Leftrightarrow \\varphi (2) = 0$，所以是充要条件。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把 $|x^{2}-4|$ 在 $x=2$ 附近分解",
+              "math": "|x^{2}-4|=|x-2|\\,|x+2|",
+              "why": "平方差分解后，$x+2$ 在 $x=2$ 附近为正，可以去掉绝对值。"
+            },
+            {
+              "do": "写出增量比",
+              "math": "\\dfrac{f(x)-f(2)}{x-2}=\\dfrac{|x^{2}-4|\\varphi(x)-0}{x-2}",
+              "why": "在 $x=2$ 处 $|x^{2}-4|=0$，所以 $f(2)=0$，分子只剩函数值本身。"
+            },
+            {
+              "do": "算右导数",
+              "math": "\\lim_{x\\to2^{+}}\\dfrac{(x-2)(x+2)\\varphi(x)}{x-2}=\\lim_{x\\to2^{+}}(x+2)\\varphi(x)=4\\varphi(2)",
+              "why": "右侧 $|x-2|=x-2$，约掉后 $(x+2)\\to4$，$\\varphi$ 连续给出 $\\varphi(2)$。"
+            },
+            {
+              "do": "算左导数",
+              "math": "\\lim_{x\\to2^{-}}\\dfrac{-(x-2)(x+2)\\varphi(x)}{x-2}=-4\\varphi(2)",
+              "why": "左侧 $|x-2|=-(x-2)$，多出一个负号，其余部分与右侧相同。"
+            },
+            {
+              "do": "写出可导的充要条件",
+              "math": "4\\varphi(2)=-4\\varphi(2)\\iff\\varphi(2)=0",
+              "why": "左右导数相等才可导，移项得 $8\\varphi(2)=0$，即 $\\varphi(2)=0$。"
+            }
+          ],
+          "read": "选择题。$f(x)=|x^{2}-4|\\varphi(x)$ 在 $x=2$ 处的可导性，与 $\\varphi(2)$ 是否为零有关，用左右导数判断。",
+          "check": "这个条件既必要又充分，所以答案是充要条件 (A)，而不是单向的充分或必要。",
+          "answer": "(A) 充分必要条件。"
+        }
+      },
+      {
+        "id": "Ex3",
+        "type": "选择题",
+        "statement": "设 f(x) 可导，且曲线 y=f(x) 在 $(x_0,f(x_0))$ 处的切线与直线 y = 3x+1 平行，则 $\\Delta x\\to 0$ 时 dy 是（ ）。(A) 比 $\\Delta x$ 高阶的无穷小　(B) 与 $\\Delta x$ 等价的无穷小　(C) 与 $\\Delta x$ 同阶但不等价的无穷小　(D) 比 $\\Delta x$ 低阶的无穷小",
+        "answer": "(C)",
+        "key": "两直线平行则斜率相等：切线斜率 = 3，即 $f'(x_0) = 3$。于是 $dy = f'(x_0)\\Delta x = 3\\Delta x$，$dy/\\Delta x\\to 3\\ne 1$，所以 dy 与 $\\Delta x$ 同阶但不等价。",
+        "solution": {
+          "steps": [
+            {
+              "do": "由平行得出切线斜率",
+              "math": "k=f^{\\prime}(x_0)=3",
+              "why": "两条直线平行则斜率相同，已知直线的斜率是 $3$。"
+            },
+            {
+              "do": "写出微分表达式",
+              "math": "dy=f^{\\prime}(x_0)\\Delta x=3\\Delta x",
+              "why": "微分等于导数乘自变量的增量，代入斜率得 $3\\Delta x$。"
+            },
+            {
+              "do": "求 $dy$ 与 $\\Delta x$ 的比",
+              "math": "\\dfrac{dy}{\\Delta x}=3\\to3\\ne1",
+              "why": "比值趋于非零常数 $3$，按照定义属于同阶无穷小。"
+            },
+            {
+              "do": "区分同阶与等价",
+              "math": "3\\ne1\\ \\Rightarrow\\ \\text{同阶但不等价}",
+              "why": "等价要求比值趋于 $1$，这里趋于 $3$，所以只是同阶，对应选项 (C)。"
+            }
+          ],
+          "read": "选择题。切线与 $y=3x+1$ 平行，说明斜率相等；再用微分的定义判断 $dy$ 与 $\\Delta x$ 的关系。",
+          "check": "若切线斜率恰为 $1$（平行于 $y=x$），比值趋于 $1$ 才会变成等价无穷小，可见斜率是否为 $1$ 决定结论。",
+          "answer": "(C) 与 $\\Delta x$ 同阶但不等价的无穷小。"
+        }
+      },
+      {
+        "id": "Ex4",
+        "type": "选择题",
+        "statement": "设 y=f(x) 在 $x_0$ 处可导且 $f'(x_0)\\ne 0$。当 $\\Delta x\\to 0$ 时，$\\Delta y-dy$ 是（ ）。(A) 比 $\\Delta x$ 高阶的无穷小　(B) 与 $\\Delta x$ 同阶的无穷小　(C) 比 dy 低阶的无穷小　(D) 与 dy 等价的无穷小",
+        "answer": "(A)",
+        "key": "由可微的定义 $\\Delta y = dy + o(\\Delta x)$，即 $\\Delta y - dy = o(\\Delta x)$，所以它是比 $\\Delta x$ 高阶的无穷小。又 $dy = f'(x_0)\\Delta x$ 与 $\\Delta x$ 同阶（$f'(x_0)\\ne 0$），故 $\\Delta y-dy$ 与 dy 相比也是高阶无穷小。",
+        "solution": {
+          "steps": [
+            {
+              "do": "写出可微的定义式",
+              "math": "\\Delta y=f^{\\prime}(x_0)\\Delta x+o(\\Delta x)",
+              "why": "可微就是说增量可以写成线性主部加上一个比 $\\Delta x$ 高阶的无穷小。"
+            },
+            {
+              "do": "把微分代入",
+              "math": "dy=f^{\\prime}(x_0)\\Delta x",
+              "why": "线性主部就是微分，所以定义式里的第一项正是 $dy$。"
+            },
+            {
+              "do": "相减得到差值",
+              "math": "\\Delta y-dy=o(\\Delta x)",
+              "why": "两个式子相减，线性部分抵消，只剩那个高阶无穷小。"
+            },
+            {
+              "do": "说明与 $dy$ 的比较",
+              "math": "dy\\ \\text{与}\\ \\Delta x\\ \\text{同阶}\\ \\Rightarrow\\ \\Delta y-dy=o(dy)",
+              "why": "因为 $f^{\\prime}(x_0)\\ne0$，微分与 $\\Delta x$ 同阶，比 $\\Delta x$ 高阶也就比 $dy$ 高阶，对应选项 (A)。"
+            }
+          ],
+          "read": "选择题。$\\Delta y-dy$ 是函数增量与微分之差，直接用可微的定义判断它的阶。",
+          "check": "这个结论说明 $\\Delta y$ 与 $dy$ 的差别在 $\\Delta x\\to0$ 时可以忽略，这正是用微分做近似计算的依据。",
+          "answer": "(A) 比 $\\Delta x$ 高阶的无穷小。"
+        }
+      },
+      {
+        "id": "Ex5",
+        "type": "填空题",
+        "statement": "设 $f(x) = (x^2-a^2)\\varphi (x)$，其中 $\\varphi (x)$ 在 x=a 处连续，则 $f'(a) =$ ____。",
+        "answer": "$f'(a) = 2a\\varphi (a)$",
+        "key": "φ 只连续、$\\varphi '$ 未必存在，不能用乘积求导公式，必须用定义：$f'(a) = \\lim_{x\\to a}(x^2-a^2)\\varphi (x)/(x-a) = \\lim_{x\\to a}(x+a)\\varphi (x) = 2a\\varphi (a)$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "先算 $f(a)$",
+              "math": "f(a)=(a^{2}-a^{2})\\varphi(a)=0",
+              "why": "括号里在 $x=a$ 处为零，乘任何数都是 $0$。"
+            },
+            {
+              "do": "写出导数定义式",
+              "math": "f^{\\prime}(a)=\\lim_{x\\to a}\\dfrac{(x^{2}-a^{2})\\varphi(x)-0}{x-a}",
+              "why": "$\\varphi$ 的可导性未知，乘积法则不一定能用，所以回到定义最稳妥。"
+            },
+            {
+              "do": "分解并约分",
+              "math": "\\dfrac{(x-a)(x+a)\\varphi(x)}{x-a}=(x+a)\\varphi(x)",
+              "why": "平方差分解出 $(x-a)$，与分母约掉，剩下 $(x+a)\\varphi(x)$。"
+            },
+            {
+              "do": "用连续性取极限",
+              "math": "\\lim_{x\\to a}(x+a)\\varphi(x)=2a\\,\\varphi(a)",
+              "why": "$(x+a)\\to2a$，$\\varphi$ 在 $a$ 处连续所以 $\\varphi(x)\\to\\varphi(a)$。"
+            }
+          ],
+          "read": "填空题。$f(x)=(x^{2}-a^{2})\\varphi(x)$，$\\varphi$ 在 $a$ 处只连续、$\\varphi^{\\prime}$ 未必存在，只能用定义求 $f^{\\prime}(a)$。",
+          "check": "不能用乘积法则写成 $(2x)\\varphi(x)+(x^{2}-a^{2})\\varphi^{\\prime}(x)$，因为 $\\varphi^{\\prime}(a)$ 未必存在，那样写没有依据。",
+          "answer": "$f^{\\prime}(a)=2a\\varphi(a)$。"
+        }
+      },
+      {
+        "id": "Ex6",
+        "type": "填空题",
+        "statement": "设 f(x) 满足 f(0) = 0 且 $f'(0)$ 存在，则 $\\lim_{x\\to 0} f(1-\\cos 2x)/\\ln (1+x \\sin x) =$ ____。",
+        "answer": "$2f'(0)$",
+        "key": "拆成两部分：原式 $= [f(1-\\cos 2x)/(1-\\cos 2x)]\\cdot [(1-\\cos 2x)/\\ln (1+x \\sin x)]$。第一部分中 $1-\\cos 2x\\to 0$，由导数定义趋于 $f'(0)$；第二部分用 $1-\\cos 2x\\sim (2x)^2/2 = 2x^2$，$\\ln (1+x \\sin x)\\sim x \\sin x\\sim x^2$，比值$\\to 2$。故原式 $= 2f'(0)$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把分子拆出导数定义的形状",
+              "math": "\\dfrac{f(1-\\cos2x)}{\\ln(1+x\\sin x)}=\\dfrac{f(1-\\cos2x)}{1-\\cos2x}\\cdot\\dfrac{1-\\cos2x}{\\ln(1+x\\sin x)}",
+              "why": "分子分母各插入一个中间量，前后两部分的极限都变得可算。"
+            },
+            {
+              "do": "求第一部分的极限",
+              "math": "\\lim_{x\\to0}\\dfrac{f(1-\\cos2x)}{1-\\cos2x}=f^{\\prime}(0)",
+              "why": "令 $u=1-\\cos2x\\to0$，这就是 $\\dfrac{f(u)-f(0)}{u}$ 的极限，即 $f^{\\prime}(0)$。"
+            },
+            {
+              "do": "对第二部分用等价无穷小",
+              "math": "1-\\cos2x\\sim\\dfrac{(2x)^{2}}{2}=2x^{2}",
+              "why": "$1-\\cos u\\sim\\dfrac{u^{2}}{2}$，取 $u=2x$ 得 $2x^{2}$。"
+            },
+            {
+              "do": "处理分母的等价无穷小",
+              "math": "\\ln(1+x\\sin x)\\sim x\\sin x\\sim x^{2}",
+              "why": "先由 $\\ln(1+u)\\sim u$ 得 $x\\sin x$，再由 $\\sin x\\sim x$ 得 $x^{2}$。"
+            },
+            {
+              "do": "合成结果",
+              "math": "\\text{原式}=f^{\\prime}(0)\\cdot\\dfrac{2x^{2}}{x^{2}}=2f^{\\prime}(0)",
+              "why": "第一部分的极限是 $f^{\\prime}(0)$，第二部分的比值趋于 $2$，相乘即得。"
+            }
+          ],
+          "read": "填空题。已知 $f(0)=0$ 且 $f^{\\prime}(0)$ 存在，求 $\\lim\\dfrac{f(1-\\cos2x)}{\\ln(1+x\\sin x)}$，拆成导数定义与等价无穷小两块。",
+          "check": "若 $f^{\\prime}(0)=0$，则整个极限为 $0$，与分母是二阶小量、分子可能更快趋于 $0$ 的情形相符。",
+          "answer": "$2f^{\\prime}(0)$。"
+        }
+      },
+      {
+        "id": "Ex7",
+        "type": "证明题",
+        "statement": "证明：若 F(x) 在 $[x_0,x_0+\\delta )$ 上连续，在 $(x_0,x_0+\\delta )$ 内可导，且 $\\lim_{x\\to x_0^{+}}F'(x) = A$，则右导数 $F'_{+}(x_0) = A$。并说明反过来不一定成立。",
+        "answer": "证明见要点；反例 $F(x) = x^2sin(1/x)$",
+        "key": "F(x) 在 $x_0$ 处右连续，故 $[F(x)-F(x_0)]/(x-x_0)$ 是 $x\\to x_0^{+}$ 时的 0/0 型。对它用洛必达法则：$F'_{+}(x_0) = \\lim_{x\\to x_0^{+}}[F(x)-F(x_0)]/(x-x_0) = \\lim_{x\\to x_0^{+}}F'(x)/1 = A$。反过来不成立：取 $F(x) = x^2sin(1/x)$（$x\\ne 0$）、F(0) = 0，则 $F'_{+}(0) = \\lim x \\sin (1/x) = 0$ 存在，但 $F'(x) = 2x \\sin (1/x) - \\cos (1/x)$ 在 $x\\to 0^{+}$ 时没有极限。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把右导数写成增量比的极限",
+              "math": "F^{\\prime}_{+}(x_0)=\\lim_{x\\to x_0^{+}}\\dfrac{F(x)-F(x_0)}{x-x_0}",
+              "why": "右导数的定义就是这样一个单侧极限，分子分母在 $x\\to x_0^{+}$ 时同时趋于 $0$。"
+            },
+            {
+              "do": "确认这是 $0/0$ 型",
+              "math": "F(x)\\to F(x_0)\\ (x\\to x_0^{+}),\\qquad x-x_0\\to0",
+              "why": "$F$ 在 $x_0$ 右连续，所以分子趋于 $0$，分母也趋于 $0$，满足洛必达的条件。"
+            },
+            {
+              "do": "用洛必达法则",
+              "math": "F^{\\prime}_{+}(x_0)=\\lim_{x\\to x_0^{+}}\\dfrac{F^{\\prime}(x)}{1}=A",
+              "why": "分子分母分别求导后分母为 $1$，由题设 $F^{\\prime}(x)\\to A$ 即得结论。"
+            },
+            {
+              "do": "构造反例说明逆命题不成立",
+              "math": "F(x)=x^{2}\\sin\\dfrac1x,\\quad F(0)=0",
+              "why": "这个函数在 $0$ 处右导数存在，但导函数在 $0$ 附近剧烈振荡。"
+            },
+            {
+              "do": "验证右导数存在而导函数无极限",
+              "math": "F^{\\prime}_{+}(0)=\\lim_{x\\to0^{+}}x\\sin\\dfrac1x=0,\\qquad F^{\\prime}(x)=2x\\sin\\dfrac1x-\\cos\\dfrac1x\\ \\text{无极限}",
+              "why": "第一式由有界量乘无穷小得 $0$；第二式里 $\\cos\\dfrac1x$ 来回振荡，所以 $F^{\\prime}(x)$ 不趋于任何值。"
+            }
+          ],
+          "read": "证明题。已知 $F$ 在 $x_0$ 右连续、右邻域内可导且 $F^{\\prime}(x)\\to A$，要证右导数等于 $A$；再说明反过来不成立。",
+          "check": "这说明“导函数有极限”是右导数存在的充分条件而非必要条件，方向不能倒过来用。",
+          "answer": "由洛必达法则得 $F^{\\prime}_{+}(x_0)=A$；反例 $F(x)=x^{2}\\sin\\dfrac1x$ 满足 $F^{\\prime}_{+}(0)=0$，但 $F^{\\prime}(x)$ 在 $x\\to0^{+}$ 时无极限。"
+        }
+      },
+      {
+        "id": "Ex8",
+        "type": "计算题",
+        "statement": "设 $f(x) = x^2cos(2/x)$（x<0）、f(x) = A（x=0）、$f(x) = bx^2+c$（x>0），求常数 A、b、c，使 f(x) 在 x=0 处可导，并求 $f'(0)$。",
+        "answer": "A = 0，c = 0，b 为任意常数，$f'(0) = 0$",
+        "key": "可导必连续。左极限 $\\lim_{x\\to 0^{-}}x^2cos(2/x) = 0$（有界量乘无穷小），故 A = 0；右极限 $\\lim_{x\\to 0^{+}}(bx^2+c) = c$，连续要求 c = A = 0。再算导数：左导数 $= \\lim_{x\\to 0^{-}}x^2cos(2/x)/x = \\lim_{x\\to 0^{-}}x \\cos (2/x) = 0$；右导数 $= \\lim_{x\\to 0^{+}}bx^2/x = \\lim_{x\\to 0^{+}}bx = 0$。左右相等，故 $f'(0) = 0$，b 取任意值都行。",
+        "solution": {
+          "steps": [
+            {
+              "do": "用左极限与函数值定 $A$",
+              "math": "\\lim_{x\\to0^{-}}x^{2}\\cos\\dfrac2x=0\\ \\Rightarrow\\ A=0",
+              "why": "$x^{2}\\to0$、余弦有界，所以左极限为 $0$；连续要求函数值等于极限。"
+            },
+            {
+              "do": "用右极限定 $c$",
+              "math": "\\lim_{x\\to0^{+}}(bx^{2}+c)=c\\ \\Rightarrow\\ c=A=0",
+              "why": "右半段在 $0$ 处趋于 $c$，与左极限相等才能连续，所以 $c=0$。"
+            },
+            {
+              "do": "算左导数",
+              "math": "\\lim_{x\\to0^{-}}\\dfrac{x^{2}\\cos\\frac2x-0}{x}=\\lim_{x\\to0^{-}}x\\cos\\dfrac2x=0",
+              "why": "约掉一个 $x$ 后剩 $x\\cos\\dfrac2x$，仍是有界量乘无穷小。"
+            },
+            {
+              "do": "算右导数",
+              "math": "\\lim_{x\\to0^{+}}\\dfrac{bx^{2}+0}{x}=\\lim_{x\\to0^{+}}bx=0",
+              "why": "代入 $c=0$ 后约掉 $x$，无论 $b$ 取什么值极限都是 $0$。"
+            },
+            {
+              "do": "比较左右导数得结论",
+              "math": "f^{\\prime}_{-}(0)=0=f^{\\prime}_{+}(0)\\ \\Rightarrow\\ f^{\\prime}(0)=0",
+              "why": "左右导数相等说明可导，而且 $b$ 在极限里被 $x$ 消掉，所以 $b$ 任意。"
+            }
+          ],
+          "read": "计算题。分段函数在 $x=0$ 处可导，先由连续性定 $A$ 与 $c$，再由左右导数定 $f^{\\prime}(0)$ 并说明 $b$ 的取值。",
+          "check": "正因为右导数里 $b$ 与 $x$ 相乘后被 $x\\to0$ 压成 $0$，$b$ 才不受约束；若右半段是一次式，$b$ 就会被限制住。",
+          "answer": "$A=0$，$c=0$，$b$ 为任意常数，且 $f^{\\prime}(0)=0$。"
+        }
+      },
+      {
+        "id": "Ex9",
+        "type": "证明题",
+        "statement": "设 f(x) 在 x=0 的某邻域内有定义，f(0) = 1，且 $\\lim_{x\\to 0}[\\ln (1-2x) + 2xf(x)]/x^2 = c$（c 为常数）。证明 f(x) 在 x=0 处可导，并求 $f'(0)$。",
+        "answer": "$f'(0) = (c+2)/2$",
+        "key": "把 $\\ln (1-2x)$ 展开：$\\ln (1-2x) = -2x - 2x^2 + o(x^2)$。代入分子得 $[2x(f(x)-1) - 2x^2 + o(x^2)]$，除以 $x^2$ 后取极限：$2\\cdot \\lim_{x\\to 0}[f(x)-1]/x - 2 = c$，即 $\\lim_{x\\to 0}[f(x)-1]/x = (c+2)/2$。又 f(0) = 1，所以 $\\lim_{x\\to 0}[f(x)-f(0)]/(x-0) = (c+2)/2$ 存在，即 f 在 x=0 处可导，$f'(0) = (c+2)/2$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "展开对数项",
+              "math": "\\ln(1-2x)=-2x-2x^{2}+o(x^{2})",
+              "why": "这是 $\\ln(1+u)=u-\\dfrac{u^{2}}{2}+o(u^{2})$ 在 $u=-2x$ 时的展开，第二项是 $-2x^{2}$。"
+            },
+            {
+              "do": "代入分子并整理",
+              "math": "-2x-2x^{2}+2xf(x)+o(x^{2})=2x(f(x)-1)-2x^{2}+o(x^{2})",
+              "why": "把 $-2x$ 与 $2xf(x)$ 合成 $2x(f(x)-1)$，剩下 $-2x^{2}$ 单独列出。"
+            },
+            {
+              "do": "两边除以 $x^{2}$ 并取极限",
+              "math": "\\lim_{x\\to0}\\left[2\\cdot\\dfrac{f(x)-1}{x}-2+o(1)\\right]=c",
+              "why": "除以 $x^{2}$ 后第一项变成 $\\dfrac{f(x)-1}{x}$ 的两倍，$o(x^{2})$ 除以 $x^{2}$ 仍趋于 $0$。"
+            },
+            {
+              "do": "解出增量比的极限",
+              "math": "2\\lim_{x\\to0}\\dfrac{f(x)-1}{x}-2=c\\ \\Rightarrow\\ \\lim_{x\\to0}\\dfrac{f(x)-1}{x}=\\dfrac{c+2}{2}",
+              "why": "把 $-2$ 移到右边再除以 $2$，就得到增量比的极限值。"
+            },
+            {
+              "do": "对照导数定义下结论",
+              "math": "f^{\\prime}(0)=\\lim_{x\\to0}\\dfrac{f(x)-f(0)}{x-0}=\\dfrac{c+2}{2}",
+              "why": "因为 $f(0)=1$，这个极限正是 $f^{\\prime}(0)$；它存在就说明 $f$ 在 $0$ 处可导。"
+            }
+          ],
+          "read": "证明题。已知 $f(0)=1$ 且 $\\lim\\dfrac{\\ln(1-2x)+2xf(x)}{x^{2}}=c$，要证 $f$ 在 $0$ 处可导并求 $f^{\\prime}(0)$，用对数展开。",
+          "check": "若 $c=-2$，则 $f^{\\prime}(0)=0$，说明这个框架允许导数为零的情形，没有额外限制。",
+          "answer": "$f$ 在 $x=0$ 处可导，$f^{\\prime}(0)=\\dfrac{c+2}{2}$。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "写微分",
+        "statement": "求 $y=x^3$ 的微分 dy。",
+        "hints": [
+          "方向：微分的公式是 $dy=f'(x)dx$，先把导数求出来，再乘上 dx。",
+          "关键一步：$y'=(x^3)'=3x^2$。",
+          "完整解答：因为 $y'=3x^2$，由 $dy=y'dx$ 得 $dy=3x^2dx$。"
+        ],
+        "answer": "因为 $y'=3x^2$，由 $dy=y'dx$ 得 $dy=3x^2dx$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "先求导数",
+              "math": "y^{\\prime}=3x^{2}",
+              "why": "微分的核心是导数乘上自变量的微分，所以先把导数算出来。"
+            },
+            {
+              "do": "套微分公式",
+              "math": "dy=y^{\\prime}dx=3x^{2}dx",
+              "why": "把导数代入 $dy=y^{\\prime}dx$ 即可，$dx$ 就是自变量的微分。"
+            },
+            {
+              "do": "确认写法",
+              "math": "dy=3x^{2}\\,dx",
+              "why": "结果里必须保留 $dx$，只写 $3x^{2}$ 就成了导数而不是微分。"
+            }
+          ],
+          "read": "求 $y=x^{3}$ 的微分 $dy$，用公式 $dy=y^{\\prime}dx$。",
+          "check": "取 $x=1$、$dx=0.01$：$dy=3\\times0.01=0.03$，与用增量近似算出的值很接近。",
+          "answer": "$dy=3x^{2}dx$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "近似计算",
+        "statement": "用微分近似计算 $\\sqrt{2}5.1$。",
+        "hints": [
+          "方向：把 $\\sqrt{2}5.1$ 看成 $f(x_0+\\Delta x)$，取一个就近好算的点 $x_0=25$ 与增量 $\\Delta x=0.1$，套近似式 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$。",
+          "关键一步：$f(x)=\\sqrt{x}$ 的导数是 $f'(x)=1/(2\\sqrt{x})$，所以 $f'(25)=1/(2\\times 5)=1/10$。",
+          "完整解答：取 $f(x)=\\sqrt{x}$、$x_0=25$、$\\Delta x=0.1$。f(25)=5，$f'(25)=1/(2\\sqrt{2}5)=1/10$，所以 $\\sqrt{2}5.1\\approx 5+(1/10)\\times 0.1=5+0.01=5.01$（真实值约 5.00999，误差很小）。"
+        ],
+        "answer": "取 $f(x)=\\sqrt{x}$、$x_0=25$、$\\Delta x=0.1$。f(25)=5，$f'(25)=1/(2\\sqrt{2}5)=1/10$，所以 $\\sqrt{2}5.1\\approx 5+(1/10)\\times 0.1=5+0.01=5.01$（真实值约 5.00999，误差很小）。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              9
+            ],
+            "d": [
+              1,
+              9
+            ]
+          },
+          "stem": "用微分近似计算 $\\sqrt{{{a}}^{2}+0.{{d}}}$（取 $x_{0}={{a}}^{2}$，$\\Delta x=0.{{d}}$）。",
+          "hints": [
+            "提示1 方向：微分近似公式是 $f(x_{0}+\\Delta x)\\approx f(x_{0})+f^{\\prime}(x_{0})\\Delta x$，把 $\\sqrt{\\ }$ 看成 $f(x)=\\sqrt{x}$，在 $x_{0}={{a}}^{2}$ 处做近似。",
+            "提示2 关键一步：$f(x_{0})=\\sqrt{{{a}}^{2}}={{a}}$（${{a}}>0$），$f^{\\prime}(x)=\\dfrac{1}{2\\sqrt{x}}$，所以 $f^{\\prime}(x_{0})=\\dfrac{1}{2\\cdot {{a}}}$。",
+            "提示3 完整解答：$\\sqrt{{{a}}^{2}+0.{{d}}}\\approx {{a}}+\\dfrac{0.{{d}}}{2\\cdot {{a}}}$。真值略大于近似值，因为 $\\sqrt{x}$ 是凹函数，切线落在曲线上方。"
+          ],
+          "answerTex": "$\\sqrt{{{a}}^{2}+0.{{d}}}\\approx {{a}}+\\dfrac{0.{{d}}}{2\\cdot {{a}}}$",
+          "answerExpr": "a + d/(20*a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "选好近似点与增量",
+              "math": "f(x)=\\sqrt x,\\quad x_0={{a}}^{2},\\quad \\Delta x=0.{{d}}",
+              "why": "$ {{a}}^{2}$ 是完全平方，开方得整数 $ {{a}}$，取它当基点算起来最干净。"
+            },
+            {
+              "do": "算出基点的函数值",
+              "math": "f(x_0)=\\sqrt{{{a}}^{2}}={{a}}",
+              "why": "$ {{a}}$ 为正，所以平方再开方就是它本身。"
+            },
+            {
+              "do": "算出基点处的导数",
+              "math": "f^{\\prime}(x)=\\dfrac{1}{2\\sqrt x}\\ \\Rightarrow\\ f^{\\prime}({{a}}^{2})=\\dfrac{1}{2\\cdot{{a}}}",
+              "why": "把 $x={{a}}^{2}$ 代入，$\\sqrt{{{a}}^{2}}={{a}}$，分母就是 $2{{a}}$。"
+            },
+            {
+              "do": "套线性近似公式",
+              "math": "\\sqrt{{{a}}^{2}+0.{{d}}}\\approx{{a}}+\\dfrac{0.{{d}}}{2\\cdot{{a}}}",
+              "why": "近似公式是 $f(x_0+\\Delta x)\\approx f(x_0)+f^{\\prime}(x_0)\\Delta x$，两部分相加即可。"
+            }
+          ],
+          "read": "用微分近似计算 $\\sqrt{{{a}}^{2}+0.{{d}}}$，取 $f(x)=\\sqrt x$、$x_0={{a}}^{2}$ 做线性近似。",
+          "check": "真值略大于近似值，因为 $\\sqrt x$ 是凹函数，曲线在切线上方，线性近似总是偏小一点点。",
+          "answer": "$\\sqrt{{{a}}^{2}+0.{{d}}}\\approx{{a}}+\\dfrac{0.{{d}}}{2\\cdot{{a}}}$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "判可微",
+        "statement": "判断 f(x)=|x| 在 x=0 处是否可微。",
+        "hints": [
+          "方向：一元函数“可微”与“可导”是等价的，把问题转成可导性判断。",
+          "关键一步：|x| 在 x=0 处的左导数是 $-1$、右导数是 1，左右不相等。",
+          "完整解答：一元函数可微 ⇔ 可导。f(x)=|x| 在 x=0 处，左导数 $\\lim_{\\Delta x\\to 0^{-}}(-\\Delta x)/\\Delta x=-1$，右导数 $\\lim_{\\Delta x\\to 0^{+}}\\Delta x/\\Delta x=1$，左右导数不相等，所以不可导，从而也不可微。"
+        ],
+        "answer": "一元函数可微 ⇔ 可导。f(x)=|x| 在 x=0 处，左导数 $\\lim_{\\Delta x\\to 0^{-}}(-\\Delta x)/\\Delta x=-1$，右导数 $\\lim_{\\Delta x\\to 0^{+}}\\Delta x/\\Delta x=1$，左右导数不相等，所以不可导，从而也不可微。",
+        "solution": {
+          "steps": [
+            {
+              "do": "回忆一元函数的等价关系",
+              "math": "\\text{可微}\\iff\\text{可导}",
+              "why": "一元函数里微分存在与导数存在是同一件事，所以只需判断可导性。"
+            },
+            {
+              "do": "算右导数",
+              "math": "\\lim_{\\Delta x\\to0^{+}}\\dfrac{\\Delta x}{\\Delta x}=1",
+              "why": "$\\Delta x>0$ 时 $|x|=x$，增量比恒为 $1$。"
+            },
+            {
+              "do": "算左导数",
+              "math": "\\lim_{\\Delta x\\to0^{-}}\\dfrac{-\\Delta x}{\\Delta x}=-1",
+              "why": "$\\Delta x<0$ 时 $|x|=-x$，增量比恒为 $-1$。"
+            },
+            {
+              "do": "比较后下结论",
+              "math": "-1\\ne1\\ \\Rightarrow\\ \\text{不可导}\\ \\Rightarrow\\ \\text{不可微}",
+              "why": "左右导数不相等，函数在该点不可导，由等价关系也不可微。"
+            }
+          ],
+          "read": "判断 $f(x)=|x|$ 在 $x=0$ 处是否可微，一元函数可微与可导等价，转成判断可导性。",
+          "check": "图像上 $y=|x|$ 在原点是一个尖角，没有唯一的切线，这与不可微的几何含义吻合。",
+          "answer": "不可微（也不可导）。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "线性主部反求导数",
+        "statement": "y=f(e^x) 在 x=0 处 $\\Delta x=0.01$ 时线性主部为 0.02，$f'(1)=2$，求 f(1) 与复合关系检验。",
+        "hints": [
+          "方向：线性主部就是微分 dy，先用链式法则把 y=f(e^x) 的微分写成 $f'(e^x)e^x dx$，再把 x=0、$\\Delta x=0.01$ 代进去。",
+          "关键一步：x=0 时 e^0=1，于是 $dy=f'(1)\\cdot 1\\cdot 0.01=2\\times 0.01=0.02$。",
+          "完整解答：由复合函数求导，$dy=y'dx=f'(e^x)e^x dx$。取 x=0、$dx=\\Delta x=0.01$，得 $dy=f'(1)\\cdot e^0\\cdot 0.01=2\\times 1\\times 0.01=0.02$，与题设线性主部 0.02 一致，说明复合关系用对了。要注意 $f'(1)=2$ 只给出 x=0 这一点的微分信息，f(1) 的具体数值无法由它确定。"
+        ],
+        "answer": "由复合函数求导，$dy=y'dx=f'(e^x)e^x dx$。取 x=0、$dx=\\Delta x=0.01$，得 $dy=f'(1)\\cdot e^0\\cdot 0.01=2\\times 1\\times 0.01=0.02$，与题设线性主部 0.02 一致，说明复合关系用对了。要注意 $f'(1)=2$ 只给出 x=0 这一点的微分信息，f(1) 的具体数值无法由它确定。",
+        "solution": {
+          "steps": [
+            {
+              "do": "用链式法则求微分",
+              "math": "dy=y^{\\prime}dx=f^{\\prime}(e^{x})\\,e^{x}\\,dx",
+              "why": "外层导数 $f^{\\prime}(e^{x})$ 要乘上内层 $e^{x}$ 的导数，这是复合函数求导的规则。"
+            },
+            {
+              "do": "在 $x=0$ 处取值",
+              "math": "dy\\big|_{x=0}=f^{\\prime}(1)\\cdot e^{0}\\cdot dx",
+              "why": "代入 $x=0$：内层 $e^{0}=1$，外层在 $1$ 处取值正是题给的 $f^{\\prime}(1)$。"
+            },
+            {
+              "do": "代入 $f^{\\prime}(1)=2$ 与 $\\Delta x=0.01$",
+              "math": "dy=2\\times1\\times0.01=0.02",
+              "why": "把数值代入后正好等于题设的线性主部，说明复合关系用对了。"
+            },
+            {
+              "do": "区分能确定与不能确定的信息",
+              "math": "f^{\\prime}(1)=2\\ \\text{只给出一点的导数信息}",
+              "why": "导数只描述局部变化率，不能反推出函数在某点的函数值，所以 $f(1)$ 的数值无法由它确定。"
+            }
+          ],
+          "read": "已知 $y=f(e^{x})$ 在 $x=0$、$\\Delta x=0.01$ 时线性主部为 $0.02$，$f^{\\prime}(1)=2$，检验复合关系并说明能确定什么。",
+          "check": "线性主部就是微分 $dy$，它与 $\\Delta y$ 相差一个比 $\\Delta x$ 高阶的无穷小，所以在小增量下是主要部分。",
+          "answer": "$dy=0.02$，与题设一致；但 $f(1)$ 的具体数值无法由 $f^{\\prime}(1)=2$ 确定。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "用微分近似计算（立方根）",
+        "statement": "用微分近似计算 $\\sqrt[3]{27.1}$（取 $x_0=27$、$\\Delta x=0.1$）。",
+        "hints": [
+          "方向：取 $f(x)=\\sqrt[3]{x}$、$x_0=27$（好算：$f(27)=3$），$\\Delta x=0.1$，用 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$。",
+          "关键一步：$f'(x)=\\dfrac{1}{3}x^{-2/3}$，所以 $f'(27)=\\dfrac{1}{3\\sqrt[3]{27^{2}}}=\\dfrac{1}{3\\times9}=\\dfrac{1}{27}$。",
+          "完整解答：$\\sqrt[3]{27.1}\\approx f(27)+f'(27)\\times0.1=3+\\dfrac{1}{27}\\times0.1=3+\\dfrac{1}{270}\\approx 3.0037$。"
+        ],
+        "answer": "$\\sqrt[3]{27.1}\\approx f(27)+f'(27)\\times0.1=3+\\dfrac{1}{27}\\times0.1=3+\\dfrac{1}{270}\\approx 3.0037$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              5
+            ],
+            "h": [
+              1,
+              9
+            ]
+          },
+          "stem": "用微分近似计算 $\\sqrt[3]{{{a}}^{3}+\\dfrac{{{h}}}{10}}$（取 $x_0={{a}}^{3}$、$\\Delta x=\\dfrac{{{h}}}{10}$）。",
+          "hints": [
+            "提示1 方向：取 $f(x)=\\sqrt[3]{x}$、$x_0={{a}}^{3}$（此时 $f(x_0)={{a}}$ 好算），$\\Delta x=\\dfrac{{{h}}}{10}$，用 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$。",
+            "提示2 关键一步：$f'(x)=\\dfrac{1}{3}x^{-2/3}$，所以 $f'\\left({{a}}^{3}\\right)=\\dfrac{1}{3\\times {{a}}^{2}}$。",
+            "提示3 完整解答：$f\\left({{a}}^{3}+\\dfrac{{{h}}}{10}\\right)\\approx{{a}}+\\dfrac{1}{3\\times {{a}}^{2}}\\cdot\\dfrac{{{h}}}{10}={{a}}+\\dfrac{{{h}}}{30\\times {{a}}^{2}}$。"
+          ],
+          "answerTex": "$\\sqrt[3]{{{a}}^{3}+\\dfrac{{{h}}}{10}}\\approx{{a}}+\\dfrac{{{h}}}{30\\times {{a}}^{2}}$",
+          "answerExpr": "a + h/(30*a*a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "选好近似点与增量",
+              "math": "f(x)=\\sqrt[3]{x},\\quad x_0={{a}}^{3},\\quad \\Delta x=\\dfrac{{{h}}}{10}",
+              "why": "$ {{a}}^{3}$ 开立方恰好得整数 $ {{a}}$，基点选它最省计算。"
+            },
+            {
+              "do": "算基点的函数值",
+              "math": "f({{a}}^{3})=\\sqrt[3]{{{a}}^{3}}={{a}}",
+              "why": "立方与开立方互为逆运算，所以结果是 $ {{a}}$。"
+            },
+            {
+              "do": "求导并代入基点",
+              "math": "f^{\\prime}(x)=\\dfrac13 x^{-2/3}\\ \\Rightarrow\\ f^{\\prime}({{a}}^{3})=\\dfrac{1}{3\\cdot{{a}}^{2}}",
+              "why": "把 $x={{a}}^{3}$ 代入，$({{a}}^{3})^{-2/3}={{a}}^{-2}$，整理成分母上的 $ {{a}}^{2}$。"
+            },
+            {
+              "do": "套线性近似公式",
+              "math": "\\sqrt[3]{{{a}}^{3}+\\dfrac{{{h}}}{10}}\\approx{{a}}+\\dfrac{1}{3\\cdot{{a}}^{2}}\\cdot\\dfrac{{{h}}}{10}={{a}}+\\dfrac{{{h}}}{30\\cdot{{a}}^{2}}",
+              "why": "两部分相加后，分母 $3\\cdot{{a}}^{2}$ 与 $10$ 相乘得 $30{{a}}^{2}$。"
+            }
+          ],
+          "read": "用微分近似计算 $\\sqrt[3]{{{a}}^{3}+\\dfrac{{{h}}}{10}}$，取 $f(x)=\\sqrt[3]{x}$、$x_0={{a}}^{3}$。",
+          "check": "当 $ {{a}}=3$、$ {{h}}=1$ 时近似值为 $3+\\dfrac{1}{270}\\approx3.0037$，与 $\\sqrt[3]{27.1}$ 的真值很接近。",
+          "answer": "$\\sqrt[3]{{{a}}^{3}+\\dfrac{{{h}}}{10}}\\approx{{a}}+\\dfrac{{{h}}}{30\\cdot{{a}}^{2}}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "由线性主部求导数值（复合函数）",
+        "statement": "设 $y=f(x^{2})$，其中 $f$ 可导且 $f'(1)=3$。当自变量 $x$ 在 $x=1$ 处取得增量 $\\Delta x$ 时，函数增量 $\\Delta y$ 的线性主部是（ ）。(A) $3\\Delta x$　(B) $6\\Delta x$　(C) $\\Delta x$　(D) $9\\Delta x$",
+        "hints": [
+          "方向：线性主部就是微分 $\\mathrm{d}y=y'\\Delta x$，而 $y=f(x^{2})$ 是复合函数，求导必须乘内层导数（链式法则）。",
+          "关键一步：$y'=f'(x^{2})\\cdot2x$，在 $x=1$ 处 $y'(1)=f'(1)\\times2\\times1=3\\times2=6$。",
+          "完整解答：线性主部 $=\\mathrm{d}y=y'(1)\\Delta x=6\\Delta x$，所以选 (B)。注意 $f'(1)=3$ 是外层函数在“内层值 $x^{2}=1$”处的导数，乘上内层导数 $2x=2$ 才是 $y'$。"
+        ],
+        "answer": "线性主部 $=\\mathrm{d}y=y'(1)\\Delta x=6\\Delta x$，所以选 (B)。注意 $f'(1)=3$ 是外层函数在“内层值 $x^{2}=1$”处的导数，乘上内层导数 $2x=2$ 才是 $y'$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "stem": "设 $y=f(x^{2})$，其中 $f$ 可导且 $f'(1)={{a}}$。当自变量 $x$ 在 $x=1$ 处取得增量 $\\Delta x$ 时，函数增量 $\\Delta y$ 的线性主部中 $\\Delta x$ 的系数是多少？",
+          "hints": [
+            "提示1 方向：线性主部是 $\\mathrm{d}y=y'\\Delta x$，问“$\\Delta x$ 的系数”就是问 $y'(1)$。",
+            "提示2 关键一步：$y'=f'(x^{2})\\cdot2x$（链式法则，别漏乘内层导数 $2x$），在 $x=1$ 处 $y'(1)=f'(1)\\times2\\times1=2\\times {{a}}$。",
+            "提示3 完整解答：线性主部为 $2\\times {{a}}\\,\\Delta x$，$\\Delta x$ 的系数是 $2\\times {{a}}$。"
+          ],
+          "answerTex": "$\\mathrm{d}y=2\\times {{a}}\\,\\Delta x$（$\\Delta x$ 的系数为 $2\\times {{a}}$）",
+          "answerExpr": "2*a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "用链式法则求导",
+              "math": "y^{\\prime}=f^{\\prime}(x^{2})\\cdot2x",
+              "why": "复合函数求导必须乘内层 $x^{2}$ 的导数 $2x$，漏掉它就错了。"
+            },
+            {
+              "do": "代入 $x=1$",
+              "math": "y^{\\prime}(1)=f^{\\prime}(1)\\cdot2\\cdot1=2\\cdot{{a}}",
+              "why": "内层在 $x=1$ 处取值 $1$，正好用上题给的外层导数 $f^{\\prime}(1)={{a}}$。"
+            },
+            {
+              "do": "写出线性主部",
+              "math": "dy=y^{\\prime}(1)\\,\\Delta x=2\\cdot{{a}}\\,\\Delta x",
+              "why": "线性主部就是微分，$y^{\\prime}(1)$ 就是 $\\Delta x$ 前面的系数。"
+            },
+            {
+              "do": "读出差数并对应选项",
+              "math": "\\Delta x\\ \\text{的系数}=2\\cdot{{a}}",
+              "why": "题目问的是系数，所以答案取 $2\\cdot{{a}}$，不需要再乘 $\\Delta x$。"
+            }
+          ],
+          "read": "设 $y=f(x^{2})$、$f^{\\prime}(1)={{a}}$，求 $x=1$ 处线性主部中 $\\Delta x$ 的系数，即求 $y^{\\prime}(1)$。",
+          "check": "当 $ {{a}}=3$ 时系数为 $6$，对应原题选项 (B) 中的 $6\\Delta x$，与原始结论一致。",
+          "answer": "线性主部为 $2\\cdot{{a}}\\,\\Delta x$，$\\Delta x$ 的系数是 $2\\cdot{{a}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "认为 dy 与 $\\Delta y$ 相等",
+        "right": "$\\Delta y=dy+o(\\Delta x)$，两者只差高阶无穷小",
+        "why": "dy 是近似值（切线增量），$\\Delta y$ 是真实值（曲线增量）"
+      },
+      {
+        "wrong": "复合函数的微分漏乘内层导数",
+        "right": "$dy=f'(g(x))g'(x)dx$",
+        "why": "例3.11 的陷阱：必须 $d(x^2)=2x dx$"
+      },
+      {
+        "wrong": "题目只给 φ 连续就用公式求 $f'(a)$",
+        "right": "条件不足时用定义",
+        "why": "复合函数求导的常见陷阱：$\\varphi “$ 可能不存在，$(uv)”=u'v+uv'$ 用不上"
+      },
+      {
+        "wrong": "把 $o(\\Delta x)$ 当成可以随便丢的常数",
+        "right": "$o(\\Delta x)$ 是“比 $\\Delta x$ 高阶的无穷小”，是变化的量",
+        "why": "它保证误差在 $\\Delta x\\to 0$ 时可以忽略，但具体数值未知"
+      },
+      {
+        "wrong": "多元函数里也认为“可微=偏导存在”",
+        "right": "一元可微⇔可导；多元可微强于偏导存在",
+        "why": "记号 $dy=f'dx$ 是一元专属的直觉，第 13 讲要重新审视"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "可微定义：$\\Delta y=A\\Delta x+o(\\Delta x)$；$A\\Delta x$ 是线性主部，即微分 dy",
+      "一元函数：可微 ⇔ 可导，且 $dy=f'(x)dx$（$dx=\\Delta x$）",
+      "几何意义：以切线段代替曲线段；近似公式 $f(x_0+\\Delta x)\\approx f(x_0)+f'(x_0)\\Delta x$"
+    ],
+    "mostForgotten": "复合函数求微分必须乘内层导数；以及“可微”与“可导”在一元里等价但叙述角度不同",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "微分",
+        "plain": "函数增量的线性主部 $dy=f'dx$"
+      },
+      {
+        "term": "线性主部",
+        "plain": "增量中与 $\\Delta x$ 成正比的那一大块"
+      },
+      {
+        "term": "高阶无穷小",
+        "plain": "比 $\\Delta x$ 小得多的误差，记 $o(\\Delta x)$"
+      },
+      {
+        "term": "可微",
+        "plain": "增量能写成“线性主部+可忽略误差”"
+      },
+      {
+        "term": "以直代曲",
+        "plain": "在一点附近用切线代替曲线"
+      },
+      {
+        "term": "近似计算",
+        "plain": "用 $f(x_0)+f'(x_0)\\Delta x$ 估函数值"
+      },
+      {
+        "term": "链式法则",
+        "plain": "复合函数求导：外层导×内层导"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l04 微分学的计算",
+        "why": "下一讲把所有求导公式和法则补齐"
+      },
+      {
+        "target": "gs-l08 积分学的概念",
+        "why": "积分记号 $\\int f(x)dx$ 中的 dx 就是微分"
+      },
+      {
+        "target": "gs-l15 微分方程",
+        "why": "微分方程用 dy/dx 记号书写"
+      }
+    ],
+    "crossBook": [
+      {
+        "target": "gailv（概率论）",
+        "why": "概率密度满足 $\\int f(x)dx=1$，期望 $E(X)=\\int x f(x)dx$ 都用微分记号"
+      },
+      {
+        "target": "xiandai（线性代数）",
+        "why": "矩阵微分在优化（梯度法）中出现"
+      }
+    ],
+    "dependsOn": [
+      "gs-l03-s03"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；定义与例题来自原书（书页 112-118 逐页视觉精读，例3.10-3.11 已核对）。原书习题因版权原因未收录，本节的【额外练习】为 AI 依据同一知识点重写的同类题。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

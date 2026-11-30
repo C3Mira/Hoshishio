@@ -1,0 +1,306 @@
+/* v9 · 最终修正层
+   只放跨页面、必须晚于所有页面层生效的修复：主题浮层、液态玻璃、弹窗按钮、专注模式。
+   业务页面样式仍留在各自的 p-*.css，避免这里变成第二个“万能覆盖”。 */
+
+/* 兜底画布：深色模式的浏览器默认画布是纯黑，body 裁切/滚动条留缝时
+   右侧会露出一条黑边。实际颜色由 app.js 的 applyTheme 同步到 html
+   （主题变量挂在 body 上，CSS 在这里直接取 var 会拿到默认亮色）。 */
+html { transition: background-color .2s ease; }
+
+/* ============================================================
+   1. 主题切换浮层
+   themePop 由 app.js 动态创建。它不能带 .card（v9 的 .card 是
+   position: relative，会把 fixed 顶回文档流，浮层直接跑到屏幕外）。
+   这里再把定位锁死一次，防止以后又被别的层覆盖。
+   ============================================================ */
+.theme-pop {
+  position: fixed !important;
+  z-index: 96;
+  width: min(344px, calc(100vw - 24px));
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-float);
+  animation: tpPopIn .16s var(--ease-out-expo, cubic-bezier(.16, 1, .3, 1));
+}
+@keyframes tpPopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.theme-pop .tp-title {
+  margin: 4px 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.theme-pop .tp-title:not(:first-child) { margin-top: 16px; }
+.theme-pop .tp-palettes { display: grid; gap: 7px; }
+.theme-pop .tp-pal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  transition: border-color .16s var(--ease-smooth), background-color .16s var(--ease-smooth);
+}
+.theme-pop .tp-pal:hover { border-color: var(--brand-primary); background: var(--bg-surface-hover); }
+.theme-pop .tp-pal.on { border-color: var(--brand-primary); background: var(--brand-tint); }
+.theme-pop .tp-pal > span:nth-child(2) { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.theme-pop .tp-pal b { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.theme-pop .tp-pal small { font-size: 11.5px; line-height: 1.4; color: var(--text-muted); }
+.theme-pop .tp-pal .icon { width: 16px; height: 16px; flex: none; color: var(--brand-primary); }
+.theme-pop .tp-swatch {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.theme-pop .sw-light { background: linear-gradient(135deg, #637FF1, #A9B8FB 56%, #F7F8FC); }
+.theme-pop .sw-sepia { background: linear-gradient(135deg, #B07D3F, #E4CFA8 56%, #F5F1E8); }
+.theme-pop .sw-dark { background: linear-gradient(135deg, #16171A, #3B3F4A 58%, #7B95F7); }
+.theme-pop .tp-textures { display: flex; flex-wrap: wrap; gap: 6px; }
+.theme-pop .tp-tex { height: 30px; padding: 0 11px; font-size: 12.5px; }
+.theme-pop .tp-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 12px;
+  text-align: right;
+}
+.theme-pop .tp-foot a { color: var(--brand-primary); font-weight: 600; }
+@media (max-width: 767px) {
+  /* 手机顶栏右侧按钮离边很近，按按钮右对齐会把浮层推出左边界；直接左右贴 12px */
+  .theme-pop {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    top: 60px !important;
+  }
+}
+
+/* ============================================================
+   2. 液态玻璃：必须晚于 v9/base 的 #topbar / #tabbar 基础态，
+      否则 ID 选择器优先级会把它完全盖掉（“开了没区别”的根因）。
+
+      视觉原则（按用户反馈收敛）：
+      · 不用彩色辉光、不用斜向高光渐变；
+      · 所有玻璃面统一使用 --bg-glass 的同一透明度；
+      · 内容卡片保持不透明纸张感，只有“外壳/浮层”玻璃化，
+        避免整页半透明叠在一起显脏；
+      · 关闭时顶栏是通栏实底，开启时是悬浮圆角玻璃条，形状差异明确。
+   ============================================================ */
+body.liquid-glass {
+  /* 只让一级外壳玻璃化；84% 底 + 模糊，滚动时能透出内容，但不会亮得发白 */
+  --glass-surface: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  --glass-edge: var(--border-subtle);
+}
+body.liquid-glass #topbar {
+  top: 8px;
+  width: min(var(--v9-canvas-max, 1320px), calc(100% - 20px));
+  margin: 8px auto 0;
+  height: var(--v9-topbar-h, 64px);
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 20px;
+  background: var(--glass-surface) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+  overflow: visible;
+  transition: border-radius .2s var(--ease-smooth), box-shadow .2s var(--ease-smooth);
+}
+body.liquid-glass #topbar > * { position: relative; z-index: 1; }
+/* 旧玻璃层的斜向高光/辉光已经不需要，统一关掉 */
+body.liquid-glass #topbar::after,
+body.liquid-glass #tabbar::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/* 关闭玻璃时底栏回到实底，开启时再变成同透明度的毛玻璃 */
+body:not(.liquid-glass) #tabbar {
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.liquid-glass #tabbar {
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-surface) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .10);
+  overflow: hidden;
+}
+body.liquid-glass #tabbar > * { position: relative; z-index: 1; }
+
+/* 二级界面（弹窗 / 主题浮层 / 抽屉 / 电台）保持实底。
+   玻璃只给一级外壳，避免“点开二级面板也变透明”的脏感。 */
+body.liquid-glass #modal,
+body.liquid-glass .theme-pop,
+body.liquid-glass .assistant-drawer,
+body.liquid-glass .as-drawer,
+body.liquid-glass .drawer,
+body.liquid-glass .music-panel {
+  background: var(--bg-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-float);
+}
+/* 内容卡片、按钮保持不透明，避免文字后面透出纹理显得脏 */
+@media (max-width: 767px) {
+  body.liquid-glass #topbar {
+    top: 6px;
+    width: calc(100% - 12px);
+    margin-top: 6px;
+    height: var(--v9-topbar-h, 52px);
+    border-radius: 15px;
+  }
+}
+
+/* ============================================================
+   2.5 旧 .btn / .btn.sm 统一到 v9 视觉
+   页面里仍有 40+ 处旧按钮，只补交互和尺寸，不改页面结构。
+   ============================================================ */
+.btn {
+  transition: background-color .16s var(--ease-smooth), border-color .16s var(--ease-smooth),
+              color .16s var(--ease-smooth), box-shadow .16s var(--ease-smooth), transform .12s var(--ease-tactile);
+}
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.btn:disabled, .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+.btn.sm {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  gap: 5px;
+}
+.btn.sm .icon { width: 14px; height: 14px; }
+.btn.primary { border-color: transparent; background: var(--brand-gradient); color: #fff; box-shadow: var(--brand-shadow); }
+.btn.primary:hover:not(:disabled) { color: #fff; border-color: transparent; filter: brightness(1.05); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--text-secondary); }
+.btn.ghost:hover:not(:disabled) { color: var(--brand-primary); background: var(--brand-tint); }
+@media (max-width: 767px) {
+  .btn.sm { height: 36px; padding: 0 13px; }
+}
+
+/* ============================================================
+   3. 弹窗操作按钮
+   MLS.ui.dialogOpen 生成的是裸 <button>，只有 primary 类。
+   在弹窗作用域内统一映射到 hs-btn，避免默认灰按钮。
+   ============================================================ */
+#modal .dlg-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color .16s var(--ease-smooth), border-color .16s var(--ease-smooth),
+              color .16s var(--ease-smooth), transform .12s var(--ease-tactile), filter .16s;
+}
+#modal .dlg-actions button:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+#modal .dlg-actions button:active { transform: scale(.97); }
+#modal .dlg-actions button:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+#modal .dlg-actions button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+#modal .dlg-actions button.primary {
+  border-color: transparent;
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: var(--brand-shadow);
+}
+#modal .dlg-actions button.primary:hover { color: #fff; filter: brightness(1.05); }
+#modal .dlg-actions button.danger { background: var(--sem-err-bg); border-color: transparent; color: var(--sem-err); }
+#modal .dlg-actions button.danger:hover { color: var(--sem-err); filter: brightness(.97); }
+@media (max-width: 640px) {
+  #modal .dlg-actions button { height: 46px; font-size: 15px; }
+}
+
+/* ============================================================
+   4. 专注模式
+   brand.css 只隐藏了 .tabbar，而 v9 外壳用的是 #tabbar，
+   所以平板/手机的底部 Dock 会留在沉浸阅读页上。
+   ============================================================ */
+body.focus-mode #topbar,
+body.focus-mode #tabbar,
+body.focus-mode .tabbar,
+body.focus-mode .kp-aside,
+body.focus-mode .kp-toc,
+body.focus-mode .kp-mobile-bar,
+body.focus-mode .assistant-fab,
+body.focus-mode .back,
+body.focus-mode #focus-toggle,
+body.focus-mode .kp-cta-row,
+body.focus-mode .kp-nav-row { display: none !important; }
+
+body.focus-mode #view {
+  max-width: 880px;
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+/* 目录隐藏后必须同步撤掉网格左列；否则正文会被挤进 260px 的左栏 */
+body.focus-mode .kp-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0;
+}
+body.focus-mode .kp-body {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+body.focus-mode .kp-toc-btn { display: none !important; }
+body.focus-mode .focus-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: 18px;
+  z-index: 50;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--shadow-float);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .16s, border-color .16s, background-color .16s;
+}
+body.focus-mode .focus-exit .icon { width: 16px; height: 16px; }
+body.focus-mode .focus-exit:hover { color: var(--brand-primary); border-color: var(--brand-primary); background: var(--brand-tint); }
+@media (max-width: 767px) {
+  body.focus-mode #view { padding: 18px 14px 48px; }
+  body.focus-mode .focus-exit { top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); right: 50%; transform: translateX(50%); }
+}

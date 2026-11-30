@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "mock-rules",
+  "note": "模拟卷的组卷规则。改这个文件就能改卷面结构（题型、题量、分值、时长、抽题范围），网站代码不用动；改完在项目根目录运行 node build.js 重新打包。",
+  "partHints": {
+    "choice": "四个选项里只有一个是正确的，选一个。",
+    "fill": "把答案算出来填进去。只填数值就行，分数写成 1/2，圆周率写成 2pi 也认。",
+    "open": "写出完整过程。交卷后会给参考答案和评分点，由你自己打分（诚实打分才有用）。"
+  },
+  "papers": [
+    {
+      "id": "all-150",
+      "title": "综合模拟卷（高数 + 线代 + 概率）",
+      "desc": "按考研数学一的卷面结构：选择 10 道、填空 6 道、解答 6 道，共 150 分，180 分钟。第一次做不完很正常，先看哪里薄弱。",
+      "books": ["gaoshu", "xiandai", "gailv"],
+      "weights": { "gaoshu": 0.6, "xiandai": 0.2, "gailv": 0.2 },
+      "duration": 180,
+      "parts": [
+        { "type": "choice", "count": 10, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "fill", "count": 6, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "open", "count": 6, "scores": [12, 12, 12, 12, 11, 11], "levels": ["基础", "进阶"] }
+      ]
+    },
+    {
+      "id": "gaoshu-100",
+      "title": "高等数学单科卷",
+      "desc": "选择 6 道、填空 5 道、解答 5 道，共 100 分，100 分钟。只想练高数时用这一张。",
+      "books": ["gaoshu"],
+      "duration": 100,
+      "parts": [
+        { "type": "choice", "count": 6, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "fill", "count": 5, "score": 4, "levels": ["入门", "基础"] },
+        { "type": "open", "count": 5, "score": 10, "levels": ["基础", "进阶"] }
+      ]
+    },
+    {
+      "id": "xiandai-50",
+      "title": "线性代数单科卷",
+      "desc": "选择 4 道、填空 2 道、解答 2 道，共 50 分，45 分钟。线代题少而集中，适合整块时间专门攻。",
+      "books": ["xiandai"],
+      "duration": 45,
+      "parts": [
+        { "type": "choice", "count": 4, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "fill", "count": 2, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "open", "count": 2, "score": 10, "levels": ["基础", "进阶"] }
+      ]
+    },
+    {
+      "id": "gailv-50",
+      "title": "概率论与数理统计单科卷",
+      "desc": "选择 4 道、填空 2 道、解答 2 道，共 50 分，45 分钟。",
+      "books": ["gailv"],
+      "duration": 45,
+      "parts": [
+        { "type": "choice", "count": 4, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "fill", "count": 2, "score": 5, "levels": ["入门", "基础"] },
+        { "type": "open", "count": 2, "score": 10, "levels": ["基础", "进阶"] }
+      ]
+    },
+    {
+      "id": "quick-30",
+      "title": "15 分钟小卷（热身用）",
+      "desc": "选择 3 道、填空 3 道、解答 1 道，共 30 分，15 分钟。零基础先从这个开始，做完整张卷子的流程走一遍就不怕了。",
+      "books": ["gaoshu", "xiandai", "gailv"],
+      "weights": { "gaoshu": 0.6, "xiandai": 0.2, "gailv": 0.2 },
+      "duration": 15,
+      "parts": [
+        { "type": "choice", "count": 3, "score": 4, "levels": ["入门"] },
+        { "type": "fill", "count": 3, "score": 4, "levels": ["入门"] },
+        { "type": "open", "count": 1, "score": 6, "levels": ["入门", "基础"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   星汐学园 · 本地字体与字体偏好
+   内置：MiSans（已有子集） / 楷体 GB2312 / 仿宋 GB2312
+   西文：默认 Times New Roman（系统字体），另可选无衬线 / 等宽
+   ========================================================================== */
+
+@font-face {
+  font-family: "HoshishioKaiTi";
+  src: url("../fonts/custom/KaiTi_GB2312.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HoshishioFangSong";
+  src: url("../fonts/custom/FangSong_GB2312.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 中文字体偏好（JS 写入 body[data-font]） */
+body[data-font="kai"] { --font-cn: "HoshishioKaiTi", "KaiTi", "STKaiti", MiSans, "PingFang SC", serif; }
+body[data-font="fangsong"] { --font-cn: "HoshishioFangSong", "FangSong", "STFangsong", MiSans, "PingFang SC", serif; }
+body[data-font="system"] { --font-cn: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+body[data-font="misans"], body:not([data-font]) { --font-cn: MiSans, "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; }
+
+/* 西文 / 公式字母偏好（只影响拉丁字母、数字与公式外围文字）
+   注意：西文栈末尾不能提前放通用 serif/sans-serif/monospace。
+   否则中文字符会在通用回退处被系统字体截走，后面真正的 --font-cn 永远轮不到。 */
+body[data-latin="times"] { --font-latin: "Times New Roman", "KaTeX_Main", Georgia, "Nimbus Roman"; }
+body[data-latin="sans"] { --font-latin: "Inter", "Segoe UI", Helvetica, Arial; }
+body[data-latin="mono"] { --font-latin: ui-monospace, SFMono-Regular, Menlo, Consolas; }
+
+body {
+  font-family: var(--font-latin), var(--font-cn);
+}
+
+/* 公式外围与英文例文跟随西文偏好；KaTeX 本体仍用自带字体保证符号精度 */
+.katex,
+.katex * {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+}
+.kx-note,
+.deep-body p,
+.para,
+.kp-body p,
+.def-line,
+.en-sent,
+.en-line,
+.en-reader,
+.page-text {
+  font-family: var(--font-latin), var(--font-cn);
+}
+
+/* 代码 / 公式源码始终等宽 */
+code, pre, .tex-src {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

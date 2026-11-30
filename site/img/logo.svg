@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="星汐学园">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset=".62" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="page" x1="16" y1="30" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bg)"/>
+  <circle cx="50" cy="12" r="12" fill="#fff" opacity=".10"/>
+  <circle cx="13" cy="53" r="14" fill="#fff" opacity=".07"/>
+
+  <!-- 翻开的笔记本 -->
+  <path d="M13 34.5c6-3.4 11.5-3.2 17.5.5v16c-6-3.7-11.5-3.9-17.5-.5z" fill="url(#page)"/>
+  <path d="M51 34.5c-6-3.4-11.5-3.2-17.5.5v16c6-3.7 11.5-3.9 17.5-.5z" fill="url(#page)"/>
+  <path d="M30.5 35.2c1.1-.9 2.1-.9 3.2 0v15.4c-1.1-.9-2.1-.9-3.2 0z" fill="#DDE3FF"/>
+
+  <!-- 左页：极简坐标网格 -->
+  <g stroke="#93C5FD" stroke-width=".8" opacity=".55">
+    <path d="M17 38h10M17 41.5h10M17 45h10M17 48.5h10"/>
+    <path d="M19.5 36.5v14M23.5 36.5v14M27.5 36.5v14"/>
+  </g>
+  <!-- 右页：横线 -->
+  <g stroke="#C7D2FE" stroke-width="1" stroke-linecap="round" opacity=".8">
+    <path d="M37 40h9M37 43.5h9M37 47h6"/>
+  </g>
+
+  <!-- 钢笔尖 + 星芒 -->
+  <path d="M40 18.5l4.6 8.3-4.6 3-4.6-3z" fill="#FDE68A" opacity=".95"/>
+  <path d="M40 22.5v6" stroke="#B45309" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="40" cy="26.3" r="1" fill="#B45309"/>
+  <path d="M40 8.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z" fill="#FBBF24" filter="url(#glow)"/>
+  <path d="M51 21.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#FFF7D6"/>
+
+  <!-- 星月挂坠 -->
+  <path d="M50 24.5a5.4 5.4 0 1 0 4 8.1 6.1 6.1 0 0 1-4-8.1z" fill="#FDE68A" opacity=".95"/>
+  <path d="M52.5 22.6l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="#FFF7D6" opacity=".9"/>
+</svg>

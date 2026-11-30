@@ -1,0 +1,1040 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l02-s02",
+  "bookId": "gaoshu",
+  "lectureNo": 2,
+  "sectionNo": "二",
+  "title": "数列极限的定义、子列与海涅定理",
+  "nav": {
+    "prev": "gs-l02-s01",
+    "next": "gs-l02-s03"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      79,
+      85
+    ],
+    "pdfPages": [
+      85,
+      91
+    ],
+    "verification": "书页79-85 逐页视觉精读；例2.2-2.4、2.7-2.8 逐步核对"
+  },
+  "oneLiner": "数列极限就是“n 足够大以后，所有项都挤在 a 附近”；它是函数极限的桥梁。",
+  "whyLearn": {
+    "hook": "测体温：一次 37.2、一次 37.1、一次 37.15……次数越多、读数越集中在 37.1 附近，你就可以说“体温大约是 37.1”。数列极限说的就是：n 越大，项越往一个数贴身靠。",
+    "body": "这一节给“数列收敛”下精确定义（$\\varepsilon -N$ 语言），再引入一个极其好用的桥梁——海涅定理：数列极限和函数极限可以互相转化。这就意味着：函数极限里的洛必达、泰勒、等价无穷小，全都能拿来算数列极限（先把 n 换成 x）。考试里“证明数列极限存在”和“用海涅定理算数列极限”都是高频考点。",
+    "lifeExamples": [
+      {
+        "concept": "ε-N 定义",
+        "example": "安检：不管要求多严（ε 多小），只要队伍排得够长（n>N），后面每个人都能达标"
+      },
+      {
+        "concept": "子列",
+        "example": "从一队人里每隔一个挑一个，如果挑出来的队伍不稳定，原队伍一定不稳定"
+      },
+      {
+        "concept": "海涅定理",
+        "example": "把“按顺序一个个来”换成“连续地来”——结论一样，但连续的情况工具更多"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "本节需要上一节的数列概念和第一讲的极限直觉。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "数列项的计算",
+        "quiz": "$a_n=1/n$，则 $a_{100}=$？",
+        "options": [
+          "100",
+          "0.01",
+          "0",
+          "1"
+        ],
+        "answer": 1,
+        "explain": "$a_{100}=1/100=0.01$。n 越大，项越接近 0。",
+        "ifWrong": "回看第一节【数列与通项】"
+      },
+      {
+        "id": "P2",
+        "skill": "绝对值不等式",
+        "quiz": "$|a_n-a|<0.01$ 表示什么？",
+        "options": [
+          "$a_n$ 比 a 大 0.01",
+          "$a_n$ 与 a 的距离小于 0.01",
+          "$a_n=a$",
+          "$a_n$ 比 a 小 0.01"
+        ],
+        "answer": 1,
+        "explain": "$|a_n-a|$ 就是 $a_n$ 与 a 的距离，小于 0.01 表示挤在 a 附近。",
+        "ifWrong": "回看第1讲第三节【绝对值】"
+      },
+      {
+        "id": "P3",
+        "skill": "子列",
+        "quiz": "$a_n=(-1)^n$，子列 ${a_{2k}}$ 的前 3 项是？",
+        "options": [
+          "1, 1, 1",
+          "$-1, -1, -1$",
+          "$1, -1, 1$",
+          "$-1, 1, -1$"
+        ],
+        "answer": 0,
+        "explain": "$a_{2k}=(-1)^{2k}=1$，恒为 1。",
+        "ifWrong": "回看第一节【子列】"
+      },
+      {
+        "id": "P4",
+        "skill": "函数极限的等价无穷小",
+        "quiz": "$x\\to 0$ 时 ln(1+x)~？",
+        "options": [
+          "x",
+          "$x^2$",
+          "1",
+          "1/x"
+        ],
+        "answer": 0,
+        "explain": "ln(1+x)~x，例2.8 的解法会用到（把 n 换成 x）。",
+        "ifWrong": "回看第1讲第四节【常用等价无穷小】"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "重点：① 定义怎么理解；② 海涅定理怎么用（这是本节最实用的东西）。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "ε-N 定义：挑战-应战",
+          "text": "别人说“我要 $|a_n-a|$ 小于 0.001”，你说“没问题，只要 n 大于 1000 就行”。他再说“小于 0.000001”，你说“没问题，n 大于 1000000 就行”。不管他把标准定多苛刻，你总能说出一个“n 从第几项之后”的界限 N——这就叫“数列收敛于 a”。"
+        },
+        {
+          "topic": "“n>N 以后”才能保证",
+          "text": "注意：定义只保证“最后那些项”在 a 附近，前面的有限项可以乱飞。所以有限项怎么改都不影响极限。"
+        },
+        {
+          "topic": "子列：换个挑法看",
+          "text": "如果整个数列都稳定在 a 附近，那么不管你隔几个挑一次，都会稳定在 a 附近。反过来也一样：只要你找到一种挑法（某个子列）不稳定，原数列就一定不稳定。这就是判断“极限不存在”的利器。"
+        },
+        {
+          "topic": "海涅定理：数列与函数搭桥",
+          "text": "把 n 换成 x，把“整数点”换成“连续的点”。如果函数极限存在，那么无论沿哪条路径走过来（任何数列 $x_n\\to x_0$），结果都一样。反过来，如果两条路径走到不同结果，函数极限就不存在。这就是用数列证明函数极限不存在的方法。"
+        },
+        {
+          "topic": "为什么海涅定理这么重要",
+          "text": "因为数列本身不能求导、不能展开！但把 n 换成 x 之后，洛必达、泰勒、等价无穷小全部可用。所以算数列极限的标准套路是：先把 n 换成 x 算函数极限，再换回来。"
+        },
+        {
+          "topic": "越界就发散",
+          "text": "例2.4 很有意思：奇数项趋于无穷，偶数项趋于 0。整体既不是无穷大（因为偶数项很小），也不是无穷小（因为奇数项很大），而是“无界但非无穷大”。这说明“无界”和“无穷大”不是一回事。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "数列极限的定义（ε-N 语言）",
+          "latex": "\\lim_{n\\to\\infty}x_n=a\\iff \\forall\\varepsilon>0,\\ \\exists N\\in\\mathbb{N}_+,\\ \\text{当}\\ n>N\\ \\text{时},\\ |x_n-a|<\\varepsilon",
+          "symbolExplain": [
+            {
+              "sym": "a",
+              "mean": "数列的极限（收敛目标）"
+            },
+            {
+              "sym": "ε",
+              "read": "艾普西龙",
+              "mean": "任意给定的误差上限"
+            },
+            {
+              "sym": "N",
+              "read": "艾恩",
+              "mean": "与 ε 有关的界限（正整数）"
+            },
+            {
+              "sym": "n>N",
+              "mean": "“从第 N+1 项起”，前面的有限项不影响"
+            },
+            {
+              "sym": "收敛 / 发散",
+              "mean": "存在这样的 a 叫收敛；否则叫发散"
+            }
+          ]
+        },
+        {
+          "name": "与函数极限的对照",
+          "latex": "\\text{数列：}\\forall\\varepsilon>0,\\exists N,\\ n>N\\Rightarrow|x_n-a|<\\varepsilon;\\quad \\text{函数：}\\forall\\varepsilon>0,\\exists X,\\ x>X\\Rightarrow|f(x)-a|<\\varepsilon",
+          "symbolExplain": [
+            {
+              "sym": "相同点",
+              "mean": "唯一性完全一样"
+            },
+            {
+              "sym": "不同点1",
+              "mean": "有界性：数列是全局有界（|aₙ|≤M 对所有 n）；函数是局部有界"
+            },
+            {
+              "sym": "不同点2",
+              "mean": "保号性：数列要求 n>N 后 aₙ>0；函数是局部保号"
+            }
+          ]
+        },
+        {
+          "name": "无穷小量与无穷大量",
+          "latex": "\\lim x_n=0\\ \\text{称}\\ x_n\\ \\text{为无穷小量};\\quad \\lim x_n=\\infty\\iff \\forall x>0,\\exists N,\\ n>N\\Rightarrow|x_n|>x",
+          "symbolExplain": [
+            {
+              "sym": "无穷小量",
+              "mean": "极限为 0 的数列"
+            },
+            {
+              "sym": "无穷大量",
+              "mean": "绝对值无限增大的数列"
+            },
+            {
+              "sym": "注意",
+              "mean": "定义中的 N “未必只取整数”，n>10000 与 n>10000.1 表达同样的意思"
+            }
+          ]
+        },
+        {
+          "name": "定理1：收敛数列的子列也收敛",
+          "latex": "\\{a_n\\}\\ \\text{收敛}\\Rightarrow\\{a_{n_k}\\}\\ \\text{也收敛，且}\\ \\lim_{k\\to\\infty}a_{n_k}=\\lim_{n\\to\\infty}a_n",
+          "symbolExplain": [
+            {
+              "sym": "逆否命题",
+              "mean": "若存在一个发散的（或极限不同的）子列，则原数列发散"
+            },
+            {
+              "sym": "判别发散",
+              "mean": "找到两个收敛到不同值的子列 ⇒ 原数列发散"
+            },
+            {
+              "sym": "经典例",
+              "mean": "{(−1)ⁿ}：偶数子列→1，奇数子列→−1，故发散"
+            },
+            {
+              "sym": "注意",
+              "mean": "某个子列收敛不能推出原数列收敛（如 1, 1/3, 1/5,… 收敛，但原数列含 2,4,6,… 发散）"
+            }
+          ]
+        },
+        {
+          "name": "海涅定理（归并原则）",
+          "latex": "\\lim_{x\\to x_0}f(x)=A\\iff \\text{对任一}\\ x_n\\to x_0\\ (x_n\\ne x_0),\\ \\text{都有}\\ \\lim_{n\\to\\infty}f(x_n)=A",
+          "symbolExplain": [
+            {
+              "sym": "用途",
+              "mean": "数列极限 ↔ 函数极限互相转化"
+            },
+            {
+              "sym": "常用替换①",
+              "mean": "x→0 时取 xₙ=1/n ⇒ lim f(1/n)=A"
+            },
+            {
+              "sym": "常用替换②",
+              "mean": "x→+∞ 时取 xₙ=n ⇒ lim f(n)=A"
+            },
+            {
+              "sym": "常用替换③",
+              "mean": "xₙ→a 且 xₙ≠a ⇒ lim f(xₙ)=A"
+            },
+            {
+              "sym": "逆用",
+              "mean": "找两条路径极限不同 ⇒ 函数极限不存在"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "定义、定理与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "ε-N 与 ε-X 的差别",
+          "text": "数列的 N 只需保证“n>N 后”成立，与 ε 有关；函数极限用 X 代替 N。本质上同构，只是定义域从整数换成了区间。"
+        },
+        {
+          "topic": "定理1 的逆否用法",
+          "text": "原书给出三个推论：$\\lim a_{2k}=a$ 且 $\\lim a_{2k-1}=a \\Leftrightarrow \\lim a_n=a$（奇偶两个子列都收敛到同一个值，则原数列收敛）；而 $\\lim a_{2k}=\\lim a_{2k-1}=a$ 只是 $\\lim a_n=a$ 的必要条件中“两个子列”的特例；反过来，仅知 $a_{2k}$ 收敛推不出 $a_n$ 收敛（因为 $a_{2k+1}$ 可能发散）。原书批注用集合语言表示：$A\\subseteq B\\cap C$，即“收敛”蕴含“所有子列收敛”。"
+        },
+        {
+          "topic": "例2.2：|aₙ| 的极限",
+          "text": "若 $\\lim a_n=A$，则 $\\lim |a_n|=|A|$。证明用三角不等式 $||a_n|-|A||\\le |a_n-A|$。但反过来不成立（$a_n=(-1)^n$：$|a_n|\\equiv 1$ 收敛，$a_n$ 发散）。特例 A=0 时 $\\lim a_n=0 \\Leftrightarrow \\lim |a_n|=0$，这是常用结论。"
+        },
+        {
+          "topic": "例2.3：用子列证发散",
+          "text": "数列 ${(n)^{(-1)^n}}$：偶数项 $2k\\to \\infty$（无界），奇数项 $1/(2k-1)\\to 0$。取子列 {2k} 发散（无界），由定理1 的逆否命题，原数列极限不存在。注意：该数列有收敛的子列 ${1/(2k-1)}$，但这不能保证原数列收敛。"
+        },
+        {
+          "topic": "例2.7：海涅定理证明极限不存在",
+          "text": "f(x)=(1/x)sin(1/x)（$x\\to 0$）：取 $x_n=1/(n\\pi )$，$f(x_n)=n\\pi \\cdot \\sin (n\\pi )=0\\to 0$；取 $x_n'=1/((2n+1/2)\\pi )$，$f=(2n+1/2)\\pi \\cdot 1\\to \\infty$。两条路径结果不同，故 $lim_{x\\to 0}(1/x)\\sin (1/x)$ 不存在，且它是无界量但不是无穷大量。"
+        },
+        {
+          "topic": "迪利克雷函数的连续性（例2.7 注）",
+          "text": "$f(x)=x^2$（有理数）、0（无理数），即 $f=x^2D(x)$。在 x=0 处连续：$|D(x)|\\le 1$ 有界，$\\lim x^2D(x)=0=f(0)$；也可用夹逼 $0\\le |f(x)|\\le x^2$。在 $x_0\\ne 0$ 处不连续：取有理数列（$f\\to x_0^2$）与无理数列（$f\\to 0$），极限不同。"
+        }
+      ],
+      "sourceNote": "定理、例题证明与原书一致"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "lim xₙ=a",
+        "read": "n 趋于无穷时 $x_n$ 的极限是 a",
+        "mean": "数列收敛于 a",
+        "example": "lim(1/n)=0"
+      },
+      {
+        "sym": "ε",
+        "read": "艾普西龙",
+        "mean": "任意小的误差标准",
+        "example": "要求 $|x_n-a|<0.001$"
+      },
+      {
+        "sym": "N",
+        "mean": "从第 N+1 项起开始满足误差要求",
+        "example": "n>100 时 |1/n|<0.01"
+      },
+      {
+        "sym": "∀",
+        "read": "任意",
+        "mean": "全称量词",
+        "example": "$\\forall \\varepsilon >0$"
+      },
+      {
+        "sym": "∃",
+        "read": "存在",
+        "mean": "存在量词",
+        "example": "$\\exists N\\in$ℕ₊"
+      },
+      {
+        "sym": "|xₙ−a|",
+        "mean": "第 n 项与极限值的距离",
+        "example": "$|0.001-0|=0.001$"
+      },
+      {
+        "sym": "{aₙₖ}",
+        "read": "子列",
+        "mean": "从原数列挑出的无穷多项",
+        "example": "${a_{2k}}=a_2,a_4,a_6,$…"
+      },
+      {
+        "sym": "∞",
+        "read": "无穷大",
+        "mean": "绝对值无限增大",
+        "example": "$\\lim n=\\infty$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节把函数极限的语言搬到数列上：$\\varepsilon -N$ 定义、子列、海涅定理；考试里常见“用定义说明极限”“用子列判发散”“把数列极限换成函数极限来算”这几类小题。",
+    "types": [
+      {
+        "name": "题型 1：用 ε-N 语言证明极限（或给定 ε 求 N）",
+        "pattern": "题目出现“用 $\\varepsilon -N$ 定义证明 $\\lim\\limits_{n\\to\\infty}x_n=a$”“若 $\\varepsilon=0.01$，$N$ 取多少”。看到 $\\varepsilon$ 与 $N$ 两个字母就是这个题型。",
+        "steps": [
+          "第 1 步：从目标不等式 $|x_n-a|<\\varepsilon$ 出发，把它解成 $n>N(\\varepsilon)$ 的范围（如 $\\frac1n<\\varepsilon\\Leftrightarrow n>\\frac1\\varepsilon$）。",
+          "第 2 步：取一个满足要求的 $N$：$N=\\left[\\frac1\\varepsilon\\right]+1$ 这种写法最稳妥；取更大的 $N$ 也合法。",
+          "第 3 步：按格式写出：对任给 $\\varepsilon>0$，取 $N=\\cdots$，当 $n>N$ 时 $|x_n-a|=\\cdots<\\varepsilon$，故极限成立；给了具体 $\\varepsilon$ 就把数值代进 $N$ 的表达式。"
+        ],
+        "traps": "把 $N$ 当成必须取整数（定义只要求存在，取实数也可以，取 $\\frac1\\varepsilon$ 与某个整数中较大的那个就行）；以及把 $\\varepsilon$ 当成一个固定的小数，而不是任意给定的正数。",
+        "example": "练习 E1"
+      },
+      {
+        "name": "题型 2：用子列（奇偶项）判断数列发散",
+        "pattern": "数列里出现 $(-1)^{n}$、$\\cos n\\pi$，或奇数项、偶数项的表达式不一样，问“该数列是否收敛”。看到“按奇偶分成两段”就用子列。",
+        "steps": [
+          "第 1 步：写出偶数项子列 $a_{2k}$ 与奇数项子列 $a_{2k-1}$，把 $(-1)^{2k}=1$、$(-1)^{2k-1}=-1$ 代进去化简。",
+          "第 2 步：分别求两个子列的极限（也可以看某个子列是否无界）。",
+          "第 3 步：两个极限不同 ⇒ 原数列发散；理由是收敛数列的一切子列必须收敛于同一个极限（逆否命题）。"
+        ],
+        "traps": "由“某个子列收敛”推出原数列收敛（$\\{(-1)^{n}\\}$ 的偶数项子列恒为 1，原数列却发散）；以及把子列的极限当作原数列的极限写进答案。",
+        "example": "练习 E2、例2.3、例2.4"
+      },
+      {
+        "name": "题型 3：用海涅定理把数列极限换成函数极限来算",
+        "pattern": "式子里出现 $n\\sin\\frac1n$、$\\left(1-\\frac1n\\right)^{n^{2}}$、$\\sqrt[n]{\\cdots}$ 这类“含 $n$ 但与函数形式一样”的式子，要求算极限。看到数列里套着函数（$\\sin$、$\\ln$、幂指型），就把 $n$ 换成 $x$。",
+        "steps": [
+          "第 1 步：把 $n$ 换成连续变量 $x$（或令 $t=\\frac1n$，把 $n\\to\\infty$ 换成 $t\\to0^{+}$）。",
+          "第 2 步：用函数极限的工具算：等价无穷小、洛必达、泰勒、$1^{\\infty}$ 型公式 $e^{\\lim v(u-1)}$。",
+          "第 3 步：由海涅定理（数列极限与函数极限互相转化）说明原来的数列极限等于这个值。"
+        ],
+        "traps": "直接对数列求导用洛必达（数列是整标函数，只有换成函数后才能求导）；以及换元后忘记同步改趋向（写了 $t=\\frac1n$ 却仍按 $x\\to\\infty$ 算）。",
+        "example": "练习 E3、E5、例2.8"
+      },
+      {
+        "name": "题型 4：用两条路径证明函数极限不存在",
+        "pattern": "题目给出 $\\sin\\frac1x$、$\\frac1x\\sin\\frac1x$，问“当 $x\\to0$ 时是什么量”“极限是否存在”。看到“证明不存在”就造两条趋近路径。",
+        "steps": [
+          "第 1 步：造两条都趋于 $x_0$ 的数列：$x_n=\\frac{1}{n\\pi}$ 与 $x_n=\\frac{1}{2n\\pi+\\frac\\pi2}$。",
+          "第 2 步：分别算 $f(x_n)$ 的极限：$\\sin n\\pi=0$，$\\sin\\left(2n\\pi+\\frac\\pi2\\right)=1$。",
+          "第 3 步：两个结果不同 ⇒ 由海涅定理的逆否形式，函数极限不存在。"
+        ],
+        "traps": "只算一条路径就说极限存在（一条路径只能否证、不能证明；要证明存在必须对任何路径都成立）；以及把“无界”与“无穷大量”当成同一件事。",
+        "example": "练习 E4、例2.7"
+      },
+      {
+        "name": "题型 5：无穷小、无穷大与无界量的辨析",
+        "pattern": "选项里出现“无穷大量 / 无穷小量 / 有界变量但不是无穷小量 / 无界变量但不是无穷大量”这四种说法，题干是 $n^{(-1)^{n}}$ 或 $\\frac1x\\sin\\frac1x$ 这类奇偶（或路径）行为不同的式子。",
+        "steps": [
+          "第 1 步：判断是否趋于 0——趋于 0 就是无穷小量。",
+          "第 2 步：判断是否“尾部一致地大”：无穷大量要求在某一时刻之后 $|x_n|$ 要多大有多大，只是在某些项上大、另一些项上小就只是无界量。",
+          "第 3 步：用 $|x_n|$ 的上下界把结论归到四类之一，写成“无界但不是无穷大”这类完整说法。"
+        ],
+        "traps": "把“无界”当成“无穷大”：$n^{(-1)^{n}}$ 在偶数项上等于 $n^{2}$（无界），在奇数项上等于 $\\frac{1}{n}$（趋于 0），所以它是无界变量但不是无穷大量；以及把 $\\frac1x\\sin\\frac1x$ 说成无穷大量。",
+        "example": "例2.4、例2.7"
+      }
+    ],
+    "closing": "一句话记住：数列极限的定义与函数极限同构，但有界性、保号性都是“尾部”版本；子列只能用来判发散（两个子列极限不同即发散），海涅定理则是算数列极限的桥——把 $n$ 换成 $x$，就能用第 1 讲第 5 节的洛必达与泰勒。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "五道例题，重点是例2.3（子列证发散）、例2.7（海涅定理）、例2.8（换元算极限）。",
+    "list": [
+      {
+        "no": "例2.2",
+        "bookPage": 80,
+        "statement": "证明：若 $\\lim_{n\\to \\infty}a_n=A$，则 $\\lim_{n\\to \\infty}|a_n|=|A|$。",
+        "statementLatex": "\\lim a_n=A\\Rightarrow\\lim|a_n|=|A|",
+        "answer": "证明见步骤",
+        "topic": "绝对值与极限：三角不等式",
+        "breakdown": {
+          "read": "要证 $|a_n|$ 收敛到 |A|，就是让 $||a_n|-|A||$ 变小。但已知的是 $|a_n-A|$ 变小。所以关键是：把 $||a_n|-|A||$ 和 $|a_n-A|$ 联系起来。",
+          "idea": "三角不等式的变体 $||a|-|b||\\le |a-b|$，正好干这件事（原书“分析”栏）。",
+          "steps": [
+            {
+              "do": "由定义写出已知",
+              "latex": "\\forall\\varepsilon>0,\\ \\exists N,\\ n>N\\Rightarrow|a_n-A|<\\varepsilon",
+              "why": "这是 $\\lim a_n=A$ 的 $\\varepsilon -N$ 展开"
+            },
+            {
+              "do": "用三角不等式",
+              "latex": "\\big||a_n|-|A|\\big|\\le|a_n-A|",
+              "why": "两个数的“长度差”不超过它们之间的距离"
+            },
+            {
+              "do": "合并",
+              "latex": "n>N\\Rightarrow\\big||a_n|-|A|\\big|\\le|a_n-A|<\\varepsilon",
+              "why": "同一个 N 就能保证新的不等式，符合极限定义"
+            },
+            {
+              "do": "结论",
+              "latex": "\\lim|a_n|=|A|",
+              "why": "证毕"
+            }
+          ],
+          "check": "取 $a_n=1-1/n\\to 1$：$|a_n|=1-1/n\\to 1=|A|$ ✓。但反例说明反向不成立：$a_n=(-1)^n$，$|a_n|\\equiv 1\\to 1$，而 $a_n$ 发散",
+          "method": "原书“分析”：证明 $\\lim |a_n|=|A|$，关键是要找到 $||a_n|-|A||$ 与 $|a_n-A|$ 的关系，这时就要联想到三角不等式。原书注：A=0 时 $\\lim a_n=0 \\Leftrightarrow \\lim |a_n|=0$（常用）。",
+          "formulaUsed": [
+            "||a|−|b||≤|a−b|"
+          ]
+        }
+      },
+      {
+        "no": "例2.3",
+        "bookPage": 81,
+        "statement": "证明数列 ${n^{(-1)^n}}$ 极限不存在。",
+        "statementLatex": "\\left\\{n^{(-1)^n}\\right\\}:\\ \\frac11,2,\\frac13,4,\\frac15,6,\\cdots,\\frac1{2n-1},2n,\\cdots",
+        "answer": "极限不存在（无界）",
+        "topic": "用子列证明发散",
+        "breakdown": {
+          "read": "这个数列很怪：奇数项是 $1/(2n-1)\\to 0$，偶数项是 $2n\\to \\infty$。同一个数列，一半往 0 跑，一半往无穷跑。",
+          "idea": "抓一个“坏”子列：偶数项子列 {2n}=2,4,6,… 无界，故发散。由“收敛数列的任何子列都收敛”的逆否命题，原数列发散（原书解法）。",
+          "steps": [
+            {
+              "do": "写出通项规律",
+              "latex": "n^{(-1)^n}=\\begin{cases}2k,&n=2k\\ (\\text{偶})\\\\ \\frac1{2k-1},&n=2k-1\\ (\\text{奇})\\end{cases}",
+              "why": "$(-1)^n$ 在偶数为 +1、奇数为 $-1$"
+            },
+            {
+              "do": "取偶数项子列",
+              "latex": "\\{a_{2k}\\}=\\{2k\\}=2,4,6,\\cdots",
+              "why": "这个子列无界（要多大有多大）"
+            },
+            {
+              "do": "无界 ⇒ 发散",
+              "latex": "\\{2k\\}\\ \\text{发散}",
+              "why": "收敛数列必有界（下一节定理3）"
+            },
+            {
+              "do": "用逆否命题",
+              "latex": "\\text{若原数列收敛，则其一切子列都收敛}\\Rightarrow\\text{原数列收敛}\\Rightarrow\\text{子列收敛，矛盾}",
+              "why": "所以原数列极限不存在"
+            }
+          ],
+          "check": "注意原书注：该数列有收敛的子列 ${1/(2k-1)}\\to 0$，但这不能保证原数列收敛——这正说明“子列收敛 ⇏ 原数列收敛”",
+          "method": "原书：选取子列 {2n}，该数列不是有界数列，由定理3 的逆否命题知该子列发散，因此由“收敛数列的任何子列也收敛”的逆否命题，原数列极限不存在。",
+          "formulaUsed": [
+            "收敛 ⇒ 有界",
+            "收敛 ⇒ 所有子列收敛"
+          ]
+        }
+      },
+      {
+        "no": "例2.4",
+        "bookPage": 81,
+        "statement": "设 $x_n=(n^2+\\sqrt{n})/n$（n 为奇数）、1/n（n 为偶数），则当 $n\\to \\infty$ 时，变量 $x_n$ 为（ ）。(A) 无穷大量　(B) 无穷小量　(C) 有界变量但不是无穷小量　(D) 无界变量但不是无穷大量",
+        "statementLatex": "x_n=\\begin{cases}\\dfrac{n^2+\\sqrt n}{n},&n\\ \\text{奇}\\\\ \\dfrac1n,&n\\ \\text{偶}\\end{cases}",
+        "answer": "(D) 无界变量但不是无穷大量",
+        "topic": "奇数子列与偶数子列行为不同",
+        "breakdown": {
+          "read": "又是奇偶分裂。奇数项：$(n^2+\\sqrt{n})/n=n+1/\\sqrt{n}\\to \\infty$；偶数项：$1/n\\to 0$。",
+          "idea": "分别求两个子列的极限，都不等于彼此，所以整体极限不存在。再看它是不是无穷大：无界？是（奇数项$\\to \\infty$）。无穷大？不是（偶数项$\\to 0$）。",
+          "steps": [
+            {
+              "do": "偶数项子列",
+              "latex": "\\lim_{n\\to\\infty}x_{2n}=\\lim\\frac{1}{2n}=0",
+              "why": "$1/(2n)\\to 0$"
+            },
+            {
+              "do": "奇数项子列",
+              "latex": "\\lim_{n\\to\\infty}x_{2n-1}=\\lim\\left(n+\\frac{1}{\\sqrt n}\\right)=+\\infty",
+              "why": "$(n^2+\\sqrt{n})/n=n+1/\\sqrt{n}$"
+            },
+            {
+              "do": "两个子列极限不同 ⇒ 整体极限不存在",
+              "why": "若整体收敛，所有子列必收敛到同一值"
+            },
+            {
+              "do": "区分“无界”与“无穷大”",
+              "latex": "\\text{奇数项→∞（无界），但偶数项→0（不满足“所有项都无限增大”）}",
+              "why": "无穷大要求 $|x_n|$ 最终都很大；这里偶数项一直很小，所以不是无穷大，选 (D)"
+            }
+          ],
+          "check": "取 n=100 与 n=101：$x_{100}=0.01$，$x_{101}\\approx 101.0001$ —— 一高一低，永远不可能“整体趋于无穷”",
+          "method": "原书解法：由 $\\lim x_{2n}\\ne \\lim x_{2n-1}$，因此 $\\lim x_n$ 不存在；且当 $n\\to \\infty$ 时 ${x_n}$ 既不是无穷大量，也不是无穷小量，它是无界变量。",
+          "formulaUsed": [
+            "子列极限不同 ⇒ 原数列发散"
+          ]
+        }
+      },
+      {
+        "no": "例2.7",
+        "bookPage": 84,
+        "statement": "当 $x\\to 0$ 时，(1/x)sin(1/x) 是（ ）。(A) 无穷大量　(B) 无界量，但不是无穷大量　(C) 有界量，但不是无穷小量　(D) 无穷小量",
+        "statementLatex": "\\lim_{x\\to0}\\frac1x\\sin\\frac1x",
+        "answer": "(B) 无界量，但不是无穷大量",
+        "topic": "海涅定理：两条路径两种结果",
+        "breakdown": {
+          "read": "这是 $\\infty \\cdot \\sin \\infty$ 型。sin(1/x) 在 $-1$ 到 1 之间乱跳，1/x 又趋于无穷。要用海涅定理找两条走路方式。",
+          "idea": "取两条不同的路径：一条让 sin(1/x)=0（函数值恒为 0），一条让 sin(1/x)=1（函数值趋于无穷）。结果不同 ⇒ 极限不存在；再看无界性。",
+          "steps": [
+            {
+              "do": "路径一：$x_n=1/(n\\pi )$",
+              "latex": "x_n\\to0,\\ f(x_n)=n\\pi\\sin(n\\pi)=0\\Rightarrow\\lim f(x_n)=0",
+              "why": "$\\sin (n\\pi )=0$，无论 n 多大都是 0"
+            },
+            {
+              "do": "路径二：$x_n'=1/((2n+1/2)\\pi )$",
+              "latex": "f(x_n')=\\left(2n+\\tfrac12\\right)\\pi\\cdot1\\to+\\infty",
+              "why": "$\\sin ((2n+1/2)\\pi )=\\sin (\\pi /2)=1$，系数随 n 增大 → 无穷"
+            },
+            {
+              "do": "两路径结果不同",
+              "latex": "0\\ne+\\infty\\Rightarrow\\lim_{x\\to0}\\frac1x\\sin\\frac1x\\ \\text{不存在}",
+              "why": "海涅定理：极限存在要求所有路径结果一致"
+            },
+            {
+              "do": "定位到选项",
+              "why": "路径二说明它能任意大（无界）；但不是所有路径都趋于无穷（路径一是 0），所以不是无穷大量，选 (B)"
+            }
+          ],
+          "check": "取 $x=1/\\pi \\approx 0.318$：$f=\\pi \\cdot \\sin (\\pi )=0$；取 x=0.1：$f=10\\cdot sin10\\approx 10\\times (-0.544)=-5.44$ —— 数值也在剧烈摆动 ✓",
+          "method": "原书“分析”：$\\infty \\cdot \\sin \\infty$ 型，使用归并原则（海涅定理）。",
+          "formulaUsed": [
+            "海涅定理",
+            "sin(nπ)=0",
+            "sin(π/2)=1"
+          ]
+        }
+      },
+      {
+        "no": "例2.8",
+        "bookPage": 85,
+        "statement": "求 $\\lim_{n\\to \\infty} ^n√[ (\\cos (1/\\sqrt{n}))^{n^2} ]$。（注意：是 n 次根号下整体）",
+        "statementLatex": "\\lim_{n\\to\\infty}\\sqrt[n]{\\left(\\cos\\frac1{\\sqrt n}\\right)^{n^2}}",
+        "answer": "$e^{-1/2}$",
+        "answerLatex": "e^{-\\frac12}",
+        "topic": "数列极限：换元成函数极限 + 1^∞ 型",
+        "breakdown": {
+          "read": "先看清式子：n 次根号，根号里是 $(\\cos (1/\\sqrt{n}))^{n^2}$。开 n 次根就是取 1/n 次幂，所以整体等于 $[\\cos (1/\\sqrt{n})]^{n^2\\cdot (1/n)}=[\\cos (1/\\sqrt{n})]^{n}$——是 $1^\\infty$ 型。这是本题最容易看错的地方，原书此处就是先说“$1^\\infty$ 型极限”。",
+          "idea": "两步：① 化简成 $[\\cos (1/\\sqrt{n})]^n$；② 换成 $x\\to +\\infty$ 的函数极限（海涅定理），用 ln(1+u)~u 与 $1-\\cos t\\sim t^2/2$。",
+          "steps": [
+            {
+              "do": "开 n 次根 = 指数乘 1/n",
+              "latex": "\\sqrt[n]{\\left(\\cos\\frac1{\\sqrt n}\\right)^{n^2}}=\\left(\\cos\\frac1{\\sqrt n}\\right)^{\\frac{n^2}{n}}=\\left(\\cos\\frac1{\\sqrt n}\\right)^{n}",
+              "why": "$\\sqrt[n]{A^{n^2}}=(A^{n^2})^{1/n}=A^{n^2/n}=A^n$"
+            },
+            {
+              "do": "写成指数形式",
+              "latex": "=\\exp\\left\\{n\\ln\\left(\\cos\\frac1{\\sqrt n}\\right)\\right\\}",
+              "why": "u^v=e^{v ln u}"
+            },
+            {
+              "do": "换成 x，凑 ln(1+u)",
+              "latex": "\\lim_{x\\to+\\infty}x\\ln\\left(\\cos\\frac1{\\sqrt x}\\right)=\\lim x\\ln\\left(1+\\left(\\cos\\frac1{\\sqrt x}-1\\right)\\right)",
+              "why": "海涅定理允许把 n 换成连续变量 x"
+            },
+            {
+              "do": "用 ln(1+u)~u",
+              "latex": "\\sim x\\left(\\cos\\frac1{\\sqrt x}-1\\right)",
+              "why": "$u=\\cos (1/\\sqrt{x})-1\\to 0$，ln(1+u)~u"
+            },
+            {
+              "do": "再用 $\\cos t-1\\sim -t^2/2$",
+              "latex": "\\sim x\\cdot\\left(-\\frac12\\cdot\\frac1x\\right)=-\\frac12",
+              "why": "$t=1/\\sqrt{x}$，$t^2=1/x$"
+            },
+            {
+              "do": "回到指数",
+              "latex": "\\text{原式}=e^{-\\frac12}",
+              "why": "指数上的极限是 $-1/2$"
+            }
+          ],
+          "check": "数值验算：n=100 时，cos(1/10)=0.9950042，开 100 次根号后 $= 0.9950042^{10000/100}=0.9950042^{100}=e^{100\\cdot (-0.0050084)}=e^{-0.50084}\\approx 0.6061$；而 $e^{-1/2}=0.60653$ ✓ 吻合",
+          "method": "原书“分析”：“$1^\\infty$”型极限，使用等价代换 $u^v\\sim e^{v(u-1)}$。",
+          "formulaUsed": [
+            "ⁿ√(A^{n²})=A^n",
+            "u^v=e^{v ln u}",
+            "ln(1+u)~u",
+            "cos t−1~−t²/2"
+          ]
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "ε-N 找 N",
+        "statement": "证明 lim(1/n)=0；若 $\\varepsilon =0.01$，N 取多少？",
+        "hints": [
+          "方向：$\\varepsilon -N$ 语言就是“任给 $\\varepsilon >0$，找一个 N，使 n>N 后 $|a_n-0|<\\varepsilon$”。先把要解的不等式写出来。",
+          "关键一步：$|1/n-0|=1/n<\\varepsilon$ 等价于 $n>1/\\varepsilon$，所以 N 取比 $1/\\varepsilon$ 大的整数就够了。",
+          "完整解答：任给 $\\varepsilon >0$，取 $N=[1/\\varepsilon ]+1$（不超过 $1/\\varepsilon$ 的最大整数再加 1）。当 n>N 时 $n>1/\\varepsilon$，于是 $|1/n-0|=1/n<\\varepsilon$，故 lim(1/n)=0。当 $\\varepsilon =0.01$ 时 $1/\\varepsilon =100$，取 N=100（或更大）即可。"
+        ],
+        "answer": "任给 $\\varepsilon >0$，取 $N=[1/\\varepsilon ]+1$（不超过 $1/\\varepsilon$ 的最大整数再加 1）。当 n>N 时 $n>1/\\varepsilon$，于是 $|1/n-0|=1/n<\\varepsilon$，故 lim(1/n)=0。当 $\\varepsilon =0.01$ 时 $1/\\varepsilon =100$，取 N=100（或更大）即可。",
+        "solution": {
+          "steps": [
+            {
+              "do": "写出需要控制的误差",
+              "math": "\\left|\\dfrac1n-0\\right|=\\dfrac1n",
+              "why": "数列的极限是 $0$，所以误差就是 $\\dfrac1n$ 本身，$n$ 为正时绝对值可以直接去掉。"
+            },
+            {
+              "do": "把误差不等式解成对 $n$ 的要求",
+              "math": "\\dfrac1n<\\varepsilon\\iff n>\\dfrac1{\\varepsilon}",
+              "why": "两边同乘 $n$ 再同除 $\\varepsilon$，得到“只要 $n$ 超过 $\\frac1\\varepsilon$ 就够”。"
+            },
+            {
+              "do": "取一个整数 $N$ 保证条件成立",
+              "math": "N=\\left[\\dfrac1{\\varepsilon}\\right]+1",
+              "why": "取不超过 $\\frac1\\varepsilon$ 的最大整数再加 $1$，这样 $N$ 严格大于 $\\frac1\\varepsilon$，$n>N$ 时必然有 $n>\\frac1\\varepsilon$。"
+            },
+            {
+              "do": "按定义写出证明",
+              "math": "n>N\\Rightarrow\\left|\\dfrac1n-0\\right|<\\varepsilon\\Rightarrow\\lim_{n\\to\\infty}\\dfrac1n=0",
+              "why": "对任意给定的正数 $\\varepsilon$ 都能找到这样的 $N$，正好符合极限的定义。"
+            },
+            {
+              "do": "代入 $\\varepsilon=0.01$ 求具体值",
+              "math": "\\dfrac1{0.01}=100,\\qquad N=100",
+              "why": "此时阈值是 $100$，所以取 $N=100$（或更大的整数）就能保证 $n>N$ 时误差小于 $0.01$。"
+            }
+          ],
+          "read": "先用 $\\varepsilon-N$ 语言证明 $\\lim\\dfrac1n=0$，再把 $\\varepsilon=0.01$ 代进去，找出具体的 $N$。",
+          "check": "取 $N=100$：当 $n=101$ 时 $\\dfrac1{101}\\approx0.0099<0.01$，条件确实满足。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\dfrac1n=0$；当 $\\varepsilon=0.01$ 时取 $N=100$（或更大）即可。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "子列判发散",
+        "statement": "用子列判断 $a_n=(-1)^n\\cdot n/(n+1)$ 是否收敛。",
+        "hints": [
+          "方向：把一个数列拆成偶数项、奇数项两个子列，分别求极限再比较——两个子列极限不同就能断定发散。",
+          "关键一步：偶数项 $a_{2k}=2k/(2k+1)=1/(1+1/(2k))\\to 1$；奇数项 $a_{2k-1}=-(2k-1)/(2k)\\to -1$。",
+          "完整解答：偶数项 $a_{2k}=(-1)^{2k}\\cdot 2k/(2k+1)=2k/(2k+1)\\to 1$；奇数项 $a_{2k-1}=(-1)^{2k-1}\\cdot (2k-1)/(2k)=-(2k-1)/(2k)\\to -1$。两个子列都收敛但极限不同（$1\\ne -1$），而收敛数列的任何子列必须收敛于同一极限，所以 $a_n$ 发散。"
+        ],
+        "answer": "偶数项 $a_{2k}=(-1)^{2k}\\cdot 2k/(2k+1)=2k/(2k+1)\\to 1$；奇数项 $a_{2k-1}=(-1)^{2k-1}\\cdot (2k-1)/(2k)=-(2k-1)/(2k)\\to -1$。两个子列都收敛但极限不同（$1\\ne -1$），而收敛数列的任何子列必须收敛于同一极限，所以 $a_n$ 发散。",
+        "solution": {
+          "steps": [
+            {
+              "do": "写出偶数项子列的表达式",
+              "math": "a_{2k}=(-1)^{2k}\\dfrac{2k}{2k+1}=\\dfrac{2k}{2k+1}",
+              "why": "偶数次幂时 $(-1)^{2k}=1$，符号消失，只剩正的那一支。"
+            },
+            {
+              "do": "求偶数项子列的极限",
+              "math": "\\dfrac{2k}{2k+1}=\\dfrac{1}{1+\\frac{1}{2k}}\\to1",
+              "why": "分子分母同除以 $2k$，分母里的 $\\frac1{2k}$ 随 $k$ 增大趋于 $0$，整体趋于 $1$。"
+            },
+            {
+              "do": "写出奇数项子列的表达式",
+              "math": "a_{2k-1}=(-1)^{2k-1}\\dfrac{2k-1}{2k}=-\\dfrac{2k-1}{2k}",
+              "why": "奇数次幂给出因子 $-1$，所以奇数项都是负数，大小与 $\\frac{2k-1}{2k}$ 相同。"
+            },
+            {
+              "do": "求奇数项子列的极限",
+              "math": "-\\dfrac{2k-1}{2k}=-\\left(1-\\dfrac1{2k}\\right)\\to-1",
+              "why": "括号里趋于 $1$，前面带负号，所以极限是 $-1$。"
+            },
+            {
+              "do": "用两个子列极限不同断定发散",
+              "math": "1\\ne-1\\Rightarrow\\{a_n\\}\\ \\text{发散}",
+              "why": "收敛数列的所有子列必须收敛到同一极限，现在两个子列极限不同，原数列一定发散。"
+            }
+          ],
+          "read": "判断 $a_n=(-1)^n\\dfrac{n}{n+1}$ 是否收敛，把它拆成偶数项与奇数项两个子列分别求极限。",
+          "check": "前几项为 $-\\frac12,\\frac23,-\\frac34,\\frac45$，正负交替且绝对值趋近 $1$，与结论一致。",
+          "answer": "偶数项子列极限为 $1$，奇数项子列极限为 $-1$，两者不相等，所以 $a_n$ 发散。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "海涅定理算极限",
+        "statement": "求 $\\lim_{n\\to \\infty} n\\cdot \\sin (1/n)$。",
+        "hints": [
+          "方向：数列极限不好直接算，用海涅定理换成函数极限：$\\lim_{x\\to \\infty}x\\cdot \\sin (1/x)$，再换元成熟悉的 sin t/t。",
+          "关键一步：令 t=1/x，则 $x\\to \\infty$ 时 $t\\to 0^{+}$，$x\\cdot \\sin (1/x)=\\sin t/t$，而 $\\sin t/t\\to 1$。",
+          "完整解答：令 t=1/x，则 $x\\to \\infty$ 时 $t\\to 0^{+}$。$x\\cdot \\sin (1/x)=\\sin t/t$，而 $\\lim_{t\\to 0}\\sin t/t=1$。由海涅定理（函数极限与数列极限可以互相转化），$\\lim_{n\\to \\infty}n\\cdot \\sin (1/n)=1$。"
+        ],
+        "answer": "令 t=1/x，则 $x\\to \\infty$ 时 $t\\to 0^{+}$。$x\\cdot \\sin (1/x)=\\sin t/t$，而 $\\lim_{t\\to 0}\\sin t/t=1$。由海涅定理（函数极限与数列极限可以互相转化），$\\lim_{n\\to \\infty}n\\cdot \\sin (1/n)=1$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              6
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to \\infty}n\\cdot \\sin\\left(\\dfrac{{{a}}}{n}\\right)$。",
+          "hints": [
+            "提示1 方向：把 $\\dfrac{{{a}}}{n}$ 看成一个整体 $u$，把式子凑成 $\\dfrac{\\sin u}{u}$ 的形状，再用重要极限 $\\lim\\limits_{u\\to 0}\\dfrac{\\sin u}{u}=1$。",
+            "提示2 关键一步：$n\\cdot \\sin\\left(\\dfrac{{{a}}}{n}\\right)=\\dfrac{\\sin u}{u}\\cdot {{a}}$，其中 $u=\\dfrac{{{a}}}{n}$，$n\\to\\infty$ 时 $u\\to 0$。",
+            "提示3 完整解答：原式 $={{a}}\\cdot 1={{a}}$。这里既可以直接用重要极限，也可以按海涅定理把函数极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}=1$ 搬到数列上。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to \\infty}n\\cdot \\sin\\left(\\dfrac{{{a}}}{n}\\right)={{a}}$",
+          "answerExpr": "a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "设一个整体变量 $u$",
+              "math": "u=\\dfrac{{{a}}}{n}\\to0\\quad(n\\to\\infty)",
+              "why": "分子固定、分母趋于无穷，所以这个整体趋于 $0$，换元后就能套用熟悉的函数极限。"
+            },
+            {
+              "do": "把原式凑成 $\\dfrac{\\sin u}{u}$ 的形状",
+              "math": "n\\sin\\dfrac{{{a}}}{n}=\\dfrac{\\sin u}{u}\\cdot{{a}}",
+              "why": "因为 $n=\\dfrac{{{a}}}{u}$，代入后正好多出一个因子 $ {{a}}$，这个因子与 $n$ 无关，可以留在外面。"
+            },
+            {
+              "do": "用重要极限求值",
+              "math": "\\lim_{u\\to0}\\dfrac{\\sin u}{u}=1\\Rightarrow\\text{原式}={{a}}\\cdot1={{a}}",
+              "why": "重要极限说明 $\\dfrac{\\sin u}{u}$ 趋于 $1$，乘上常数 $ {{a}}$ 后极限就是 $ {{a}}$。"
+            },
+            {
+              "do": "说明可以搬到数列上",
+              "math": "u_n=\\dfrac{{{a}}}{n}\\to0\\Rightarrow\\lim_{n\\to\\infty}n\\sin\\dfrac{{{a}}}{n}={{a}}",
+              "why": "由海涅定理，函数极限在任意趋于 $0$ 的点列上都成立，所以数列极限与函数极限一致。"
+            }
+          ],
+          "read": "要求 $\\lim n\\sin\\dfrac{{{a}}}{n}$，把 $\\dfrac{{{a}}}{n}$ 看成一个趋于 $0$ 的整体，凑成重要极限 $\\dfrac{\\sin u}{u}\\to1$。",
+          "check": "取 $ {{a}}=1$ 时结论是 $\\lim n\\sin\\dfrac1n=1$，这正是最常见的标准结果。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}n\\sin\\dfrac{{{a}}}{n}={{a}}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "基础",
+        "topic": "海涅定理证不存在",
+        "statement": "用两条路径说明 $\\lim_{x\\to 0} \\sin (1/x)$ 不存在。",
+        "hints": [
+          "方向：海涅定理的用法——找两条都趋于 0 的路径，让函数值趋于两个不同的数，就能证明极限不存在。",
+          "关键一步：路径一取 $x_n=1/(n\\pi )$，此时 $\\sin (1/x_n)=\\sin (n\\pi )=0$，函数值恒为 0。",
+          "完整解答：路径一：$x_n=1/(n\\pi )\\to 0$，则 $f(x_n)=\\sin (n\\pi )=0$，函数值极限为 0；路径二：$x_n=1/(2n\\pi +\\pi /2)\\to 0$，则 $f(x_n)=\\sin (2n\\pi +\\pi /2)=1$，函数值极限为 1。两条路径都趋于 0 但函数值趋于不同的数（$0\\ne 1$），由海涅定理知 $\\lim_{x\\to 0}\\sin (1/x)$ 不存在。"
+        ],
+        "answer": "路径一：$x_n=1/(n\\pi )\\to 0$，则 $f(x_n)=\\sin (n\\pi )=0$，函数值极限为 0；路径二：$x_n=1/(2n\\pi +\\pi /2)\\to 0$，则 $f(x_n)=\\sin (2n\\pi +\\pi /2)=1$，函数值极限为 1。两条路径都趋于 0 但函数值趋于不同的数（$0\\ne 1$），由海涅定理知 $\\lim_{x\\to 0}\\sin (1/x)$ 不存在。",
+        "solution": {
+          "steps": [
+            {
+              "do": "选第一条路径让正弦值为 0",
+              "math": "x_n=\\dfrac{1}{n\\pi}\\to0,\\qquad \\sin\\dfrac{1}{x_n}=\\sin(n\\pi)=0",
+              "why": "当自变量取 $\\dfrac1{n\\pi}$ 时，内层正好是 $n\\pi$，正弦在整数倍 $\\pi$ 处等于 $0$。"
+            },
+            {
+              "do": "记下第一条路径的函数值极限",
+              "math": "f(x_n)=0\\ \\Rightarrow\\ \\lim_{n\\to\\infty}f(x_n)=0",
+              "why": "这条路径上函数值恒为 $0$，常数列的极限就是 $0$。"
+            },
+            {
+              "do": "选第二条路径让正弦值为 1",
+              "math": "x_n=\\dfrac{1}{2n\\pi+\\frac{\\pi}{2}}\\to0,\\qquad \\sin\\left(2n\\pi+\\dfrac{\\pi}{2}\\right)=1",
+              "why": "内层取 $2n\\pi+\\frac\\pi2$ 时正弦值为 $1$，同时分母趋于无穷，点列仍趋于 $0$。"
+            },
+            {
+              "do": "记下第二条路径的函数值极限",
+              "math": "f(x_n)=1\\ \\Rightarrow\\ \\lim_{n\\to\\infty}f(x_n)=1",
+              "why": "这条路径上函数值恒为 $1$，极限是 $1$。"
+            },
+            {
+              "do": "用两条路径极限不同下结论",
+              "math": "0\\ne1\\ \\Rightarrow\\ \\lim_{x\\to0}\\sin\\dfrac1x\\ \\text{不存在}",
+              "why": "函数极限若存在，任何趋于该点的点列都应给出同一个值；出现两个不同值就说明极限不存在。"
+            }
+          ],
+          "read": "要说明 $\\lim\\limits_{x\\to0}\\sin\\dfrac1x$ 不存在，用海涅定理：找两条都趋于 $0$ 的路径，使函数值趋于不同的数。",
+          "check": "两条路径都满足 $x_n\\to0$ 且 $x_n\\ne0$，符合海涅定理对点列的要求，所以这个反证成立。",
+          "answer": "取 $x_n=\\dfrac1{n\\pi}$ 得函数值趋于 $0$，取 $x_n=\\dfrac1{2n\\pi+\\frac\\pi2}$ 得函数值趋于 $1$，故 $\\lim\\limits_{x\\to0}\\sin\\dfrac1x$ 不存在。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "进阶",
+        "topic": "1^∞ + 换元",
+        "statement": "求 $\\lim_{n\\to \\infty}(1-1/n)^{n^2}$。",
+        "hints": [
+          "方向：这是 $1^\\infty$ 型且指数含 $n^2$，先取对数把“幂”变成“乘积”，再用对数等价无穷小化到最简单。",
+          "关键一步：写成 $e^{n^2ln(1-1/n)}$，其中 $\\ln (1-1/n)\\sim -1/n$，所以指数部分 $\\sim n^2\\cdot (-1/n)=-n$。",
+          "完整解答：$(1-1/n)^{n^2}=e^{n^2ln(1-1/n)}$。由 ln(1+x)~x（$x\\to 0$），取 $x=-1/n$ 得 $\\ln (1-1/n)\\sim -1/n$，于是 $n^2ln(1-1/n)\\sim -n\\to -\\infty$。因此原式 $=e^{\\to -\\infty }\\to 0$。"
+        ],
+        "answer": "$(1-1/n)^{n^2}=e^{n^2ln(1-1/n)}$。由 ln(1+x)~x（$x\\to 0$），取 $x=-1/n$ 得 $\\ln (1-1/n)\\sim -1/n$，于是 $n^2ln(1-1/n)\\sim -n\\to -\\infty$。因此原式 $=e^{\\to -\\infty }\\to 0$。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把幂写成指数形式",
+              "math": "\\left(1-\\dfrac1n\\right)^{n^{2}}=e^{\\,n^{2}\\ln\\left(1-\\frac1n\\right)}",
+              "why": "利用 $A^{B}=e^{B\\ln A}$，把难以处理的幂改成指数上的乘积，指数部分单独算极限。"
+            },
+            {
+              "do": "对对数用等价无穷小",
+              "math": "\\ln\\left(1-\\dfrac1n\\right)\\sim-\\dfrac1n\\quad(n\\to\\infty)",
+              "why": "这是 $\\ln(1+x)\\sim x$ 在 $x=-\\frac1n\\to0$ 时的用法，负号要保留。"
+            },
+            {
+              "do": "乘上 $n^{2}$ 估计指数",
+              "math": "n^{2}\\ln\\left(1-\\dfrac1n\\right)\\sim n^{2}\\cdot\\left(-\\dfrac1n\\right)=-n",
+              "why": "等价量相乘后 $n^{2}$ 与 $\\frac1n$ 约掉一个 $n$，剩下 $-n$。"
+            },
+            {
+              "do": "判断指数部分的极限",
+              "math": "-n\\to-\\infty",
+              "why": "$n$ 越来越大，$-n$ 越来越小，于是指数部分趋向负无穷。"
+            },
+            {
+              "do": "回到指数函数得极限",
+              "math": "e^{-n}\\to0\\ \\Rightarrow\\ \\left(1-\\dfrac1n\\right)^{n^{2}}\\to0",
+              "why": "$e$ 的负无穷次幂趋于 $0$，所以原数列的极限是 $0$。"
+            }
+          ],
+          "read": "这是 $1^{\\infty}$ 型的幂，指数里还带 $n^{2}$，先取对数把幂化成乘积，再用对数等价无穷小。",
+          "check": "取 $n=10$：$(0.9)^{100}\\approx2.66\\times10^{-5}$，已经非常接近 $0$，与结论相符。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\left(1-\\dfrac1n\\right)^{n^{2}}=0$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "海涅定理 + 重要极限（1^∞ 型）",
+        "statement": "求 $\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{2}{n}\\right)^{n}$。",
+        "hints": [
+          "方向：底数趋于 1、指数趋于无穷，是 $1^{\\infty}$ 型；用重要极限 $\\left(1+\\dfrac1\\square\\right)^{\\square}\\to e$，先把指数配成与分母相同的形式。",
+          "关键一步：把指数 $n$ 写成 $\\dfrac n2\\cdot2$，于是 $\\left(1+\\dfrac2n\\right)^{n}=\\left[\\left(1+\\dfrac{2}{n}\\right)^{n/2}\\right]^{2}=\\left[\\left(1+\\dfrac{1}{\\frac n2}\\right)^{n/2}\\right]^{2}$，方框 $\\dfrac n2\\to\\infty$。",
+          "完整解答：令 $t=\\dfrac n2$，则 $t\\to\\infty$，原式 $=\\left[\\left(1+\\dfrac1t\\right)^{t}\\right]^{2}\\to e^{2}$。所以 $\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{2}{n}\\right)^{n}=e^{2}$。也可以取对数：$n\\ln\\left(1+\\dfrac2n\\right)\\sim n\\cdot\\dfrac2n=2$，同样得 $e^{2}$。"
+        ],
+        "answer": "令 $t=\\dfrac n2$，则 $t\\to\\infty$，原式 $=\\left[\\left(1+\\dfrac1t\\right)^{t}\\right]^{2}\\to e^{2}$。所以 $\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{2}{n}\\right)^{n}=e^{2}$。也可以取对数：$n\\ln\\left(1+\\dfrac2n\\right)\\sim n\\cdot\\dfrac2n=2$，同样得 $e^{2}$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "stem": "求 $\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{{{a}}}{n}\\right)^{n}$。",
+          "hints": [
+            "提示1 方向：$1^{\\infty}$ 型，把指数配成 $\\dfrac n{{{a}}}\\cdot{{a}}$，凑出重要极限 $\\left(1+\\dfrac1\\square\\right)^{\\square}\\to e$。",
+            "提示2 关键一步：$\\left(1+\\dfrac{{{a}}}{n}\\right)^{n}=\\left[\\left(1+\\dfrac{1}{n/{{{a}}}}\\right)^{n/{{{a}}}}\\right]^{{{a}}}$，方框 $\\dfrac{n}{{{a}}}\\to\\infty$。",
+            "提示3 完整解答：方括号里趋于 $e$，所以原极限 $=e^{{{a}}}$。用海涅定理也可以：令 $x=n\\to\\infty$，则 $\\left(1+\\dfrac{{{a}}}{x}\\right)^{x}=e^{x\\ln(1+\\frac{{{a}}}{x})}$，而 $x\\ln\\left(1+\\dfrac{{{a}}}{x}\\right)\\sim x\\cdot\\dfrac{{{a}}}{x}={{a}}$，故极限为 $e^{{{a}}}$。"
+          ],
+          "answerTex": "$\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{{{a}}}{n}\\right)^{n}=e^{{{a}}}$",
+          "answerExpr": "Math.exp(a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把指数配成与内部分母相同的形式",
+              "math": "\\left(1+\\dfrac{{{a}}}{n}\\right)^{n}=\\left[\\left(1+\\dfrac{1}{n/{{{a}}}}\\right)^{n/{{{a}}}}\\right]^{{{a}}}",
+              "why": "底数写成 $1+\\dfrac{1}{n/{{a}}}$，为了不影响原值，指数要相应配成 $\\dfrac n{{{a}}}$，外面再补一个 $ {{a}}$ 次幂。"
+            },
+            {
+              "do": "换元看清方框里的结构",
+              "math": "t=\\dfrac{n}{{{a}}}\\to\\infty,\\qquad \\left(1+\\dfrac1t\\right)^{t}\\to e",
+              "why": "方框 $\\dfrac n{{{a}}}$ 趋于无穷，方括号里正好是重要极限的标准形状。"
+            },
+            {
+              "do": "把外面的指数放回去",
+              "math": "\\left[\\left(1+\\dfrac1t\\right)^{t}\\right]^{{{a}}}\\to e^{{{a}}}",
+              "why": "方括号里的极限是 $e$，整体再取 $ {{a}}$ 次幂，由幂函数的连续性得 $e^{{{a}}}$。"
+            },
+            {
+              "do": "另给一种取对数的验证",
+              "math": "n\\ln\\left(1+\\dfrac{{{a}}}{n}\\right)\\sim n\\cdot\\dfrac{{{a}}}{n}={{a}}",
+              "why": "取对数后用 $\\ln(1+x)\\sim x$，指数部分趋于 $ {{a}}$，所以原极限是 $e^{{{a}}}$，两条路结果一致。"
+            }
+          ],
+          "read": "底数趋于 $1$、指数趋于无穷，是 $1^{\\infty}$ 型，用重要极限 $\\left(1+\\dfrac1n\\right)^{n}\\to e$。",
+          "check": "当 $ {{a}}=1$ 时得 $e$，正是标准极限 $\\left(1+\\frac1n\\right)^{n}\\to e$，公式没有退化。",
+          "answer": "$\\lim\\limits_{n\\to\\infty}\\left(1+\\dfrac{{{a}}}{n}\\right)^{n}=e^{{{a}}}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "把“某个子列收敛”当成“数列收敛”",
+        "right": "必须所有子列都收敛到同一个值",
+        "why": "${(-1)^n}$ 的偶数子列收敛，但原数列发散（原书例2.3 注）"
+      },
+      {
+        "wrong": "认为“无界”就是“无穷大”",
+        "right": "无界只要求能取到任意大；无穷大要求最终都很大",
+        "why": "例2.4、例2.7 都是无界但不是无穷大"
+      },
+      {
+        "wrong": "直接对数列求导用洛必达",
+        "right": "先换成函数（海涅定理），求导后再换回",
+        "why": "数列是整标函数，只在整数点有定义，不能求导"
+      },
+      {
+        "wrong": "证明 $\\lim |a_n|=|A|$ 后推出 $\\lim a_n=A$",
+        "right": "反向不成立（$a_n=(-1)^n$）",
+        "why": "只有 A=0 时 $\\lim a_n=0 \\Leftrightarrow \\lim |a_n|=0$ 才双向成立"
+      },
+      {
+        "wrong": "$\\varepsilon -N$ 定义中认为 N 必须取整数",
+        "right": "N 只需存在，取实数也可以",
+        "why": "原书注明：n>10000 与 n>10000.1 表达的意思一样"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "数列极限：$\\forall \\varepsilon >0 \\exists N$，n>N 时 $|x_n-a|<\\varepsilon$；与函数极限同构，但有界性/保号性都是“全局/尾部”版本",
+      "定理1：收敛数列的所有子列都收敛且极限相同 —— 逆否用来判发散（找两个极限不同的子列）",
+      "海涅定理：数列极限 ⇔ 任何路径的函数极限；算数列极限就把 n 换成 x，用洛必达/泰勒/等价无穷小"
+    ],
+    "mostForgotten": "子列收敛不能推出原数列收敛（只有“所有子列收敛且同值”才行）；无界 ≠ 无穷大",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "数列极限",
+        "plain": "n 足够大以后，数列的项都挤在某个值附近"
+      },
+      {
+        "term": "ε-N 语言",
+        "plain": "用“误差标准”和“从第几项起”精确定义极限"
+      },
+      {
+        "term": "收敛",
+        "plain": "极限存在"
+      },
+      {
+        "term": "发散",
+        "plain": "极限不存在"
+      },
+      {
+        "term": "子列",
+        "plain": "从原数列挑出的无穷多项，顺序不变"
+      },
+      {
+        "term": "海涅定理",
+        "plain": "数列极限和函数极限可以互相转化"
+      },
+      {
+        "term": "归并原则",
+        "plain": "海涅定理的另一个名字"
+      },
+      {
+        "term": "无穷小量",
+        "plain": "极限为 0 的数列"
+      },
+      {
+        "term": "无穷大量",
+        "plain": "绝对值无限增大的数列"
+      },
+      {
+        "term": "无界变量",
+        "plain": "能取到任意大，但不要求“一直很大”"
+      },
+      {
+        "term": "三角不等式",
+        "plain": "$|a+b|\\le |a|+|b|$；$||a|-|b||\\le |a-b|$"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l02-s03",
+        "why": "收敛数列的性质直接建立在本节定义上"
+      },
+      {
+        "target": "gs-l02-s04",
+        "why": "夹逼准则的证明要用到极限定义"
+      },
+      {
+        "target": "gs-l01 相关",
+        "why": "海涅定理把第1讲的函数极限工具引入数列"
+      }
+    ],
+    "crossBook": [
+      {
+        "target": "gailv（概率论）",
+        "why": "依概率收敛、几乎处处收敛都是用类似 $\\varepsilon -N$ 语言定义的"
+      }
+    ],
+    "dependsOn": [
+      "gs-l02-s01"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；定义、定理、例题来自原书，公式已核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

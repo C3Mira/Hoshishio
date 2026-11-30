@@ -1,0 +1,839 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l04-s01",
+  "bookId": "gaoshu",
+  "lectureNo": 4,
+  "sectionNo": "一",
+  "title": "基本公式、四则运算与复合求导",
+  "nav": {
+    "prev": "gs-l03-s04",
+    "next": "gs-l04-s02"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      120,
+      123
+    ],
+    "pdfPages": [
+      126,
+      129
+    ],
+    "verification": "书页120-123 视觉精读，公式表逐条核对"
+  },
+  "oneLiner": "把求导公式表背熟，再学会“剥洋葱”（链式法则），求导就再也不难。",
+  "whyLearn": {
+    "hook": "如果说第3讲的导数定义是“原理”，这一讲就是“驾校实操”：把所有常用函数的导数变成查表即得，复杂函数拆成简单函数一层层剥。",
+    "body": "后面每一讲都要大量求导：判断单调性、找极值、证明中值定理、算积分……本讲的目标是让求导变成“肌肉记忆”。三个基本功：①公式表背熟；②四则运算会用；③链式法则会剥。",
+    "lifeExamples": [
+      {
+        "concept": "公式表",
+        "example": "像乘法口诀：用到时直接报答案，不再现场推导"
+      },
+      {
+        "concept": "链式法则",
+        "example": "剥洋葱：一层一层剥，每层乘上该层的导数"
+      },
+      {
+        "concept": "乘积法则",
+        "example": "前导后不动 + 前不动后导（像接力：一人跑时另一人扶）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "确认第3讲的概念已经消化。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "导数定义",
+        "quiz": "$f'(x_0)=\\lim_{\\Delta x\\to 0} ?$ ",
+        "options": [
+          "$f(x_0+\\Delta x)-f(x_0)$",
+          "$[f(x_0+\\Delta x)-f(x_0)]/\\Delta x$",
+          "$f(x_0)\\Delta x$",
+          "$[f(x_0)-f(x_0+\\Delta x)]/\\Delta x$"
+        ],
+        "answer": 1,
+        "explain": "增量比的极限。",
+        "ifWrong": "回看第3讲第一节"
+      },
+      {
+        "id": "P2",
+        "skill": "微分",
+        "quiz": "dy 与 $f'(x)$ 的关系是？",
+        "options": [
+          "$dy=f'(x)dx$",
+          "dy=dx",
+          "$dy=f'(x)$",
+          "$dy=dx/f'(x)$"
+        ],
+        "answer": 0,
+        "explain": "$dy=f'(x)dx$。微分形式不变性将大量使用。",
+        "ifWrong": "回看第3讲第四节"
+      },
+      {
+        "id": "P3",
+        "skill": "复合函数",
+        "quiz": "$y=\\ln (x^2+1)$ 由哪两层复合？",
+        "options": [
+          "$y=\\ln u, u=x^2+1$",
+          "$y=u^2, u=\\ln x+1$",
+          "只有一层",
+          "$y=u\\cdot v$"
+        ],
+        "answer": 0,
+        "explain": "外层 ln，内层 $u=x^2+1$。",
+        "ifWrong": "回看第1讲第一节【复合函数】"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "本节是“公式+法则”，直觉版重点讲链式法则的心法。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "公式表：乘法口诀",
+          "text": "16 个基本公式必须张口就来。记不住时用“推导方式”救场：比如 $(a^x)'=a^xln a$，每次都可以从 e^{x ln a} 现场推。"
+        },
+        {
+          "topic": "乘积法则：前导后不乱",
+          "text": "$(uv)'=u'v+uv'$，口诀“前导后不乱 + 前不乱后导”。三个因式时每个轮流求导另外两个不动。"
+        },
+        {
+          "topic": "链式法则：剥洋葱",
+          "text": "复合函数像洋葱：y=sin(ln x) 有两层——外层 sin、内层 ln。求导 = 外层导 × 内层导。三层就乘三个导数。“由表及里，逐层剥开”。"
+        },
+        {
+          "topic": "微分形式不变性",
+          "text": "$dy=f'(u)du$ 对任何“u”都成立——不管 u 是自变量还是中间变量。这就是为什么 dy 可以“随手拆”：d(e^u)=e^u du、d(sin v)=cos v dv，一层层往外传。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "基本求导公式表",
+          "latex": "(x^\\alpha)'=\\alpha x^{\\alpha-1};\\ (a^x)'=a^x\\ln a;\\ (e^x)'=e^x;\\ (\\log_a x)'=\\frac{1}{x\\ln a};\\ (\\ln|x|)'=\\frac1x;\\ (\\sin x)'=\\cos x;\\ (\\cos x)'=-\\sin x;\\ (\\tan x)'=\\sec^2x;\\ (\\cot x)'=-\\csc^2x;\\ (\\sec x)'=\\sec x\\tan x;\\ (\\csc x)'=-\\csc x\\cot x;\\ (\\arcsin x)'=\\frac1{\\sqrt{1-x^2}};\\ (\\arccos x)'=-\\frac1{\\sqrt{1-x^2}};\\ (\\arctan x)'=\\frac1{1+x^2};\\ (\\operatorname{arccot}x)'=-\\frac1{1+x^2};\\ \\left[\\ln(x+\\sqrt{x^2+1})\\right]'=\\frac1{\\sqrt{x^2+1}}",
+          "symbolExplain": [
+            {
+              "sym": "α",
+              "mean": "任意常数（x 的 α 次方，α 求下来）"
+            },
+            {
+              "sym": "(ln|x|)′=1/x",
+              "mean": "带绝对值照常求导（x≠0）"
+            },
+            {
+              "sym": "ln(x+√(x²+1))",
+              "mean": "反双曲正弦，第1讲例1.3 的老朋友"
+            }
+          ]
+        },
+        {
+          "name": "四则运算",
+          "latex": "(u\\pm v)'=u'\\pm v';\\quad (uv)'=u'v+uv';\\quad \\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}\\ (v\\ne0)",
+          "symbolExplain": [
+            {
+              "sym": "(uv)′",
+              "mean": "前导后不乱 + 前不乱后导"
+            },
+            {
+              "sym": "三因式",
+              "mean": "(uvw)′=u′vw+uv′w+uvw′"
+            },
+            {
+              "sym": "提醒",
+              "mean": "因式超过三个，一般不直接乘积求导，另寻他法（例4.1）"
+            }
+          ]
+        },
+        {
+          "name": "链式法则与微分形式不变性",
+          "latex": "\\{f[g(x)]\\}'=f'[g(x)]\\cdot g'(x);\\quad d\\{f[g(x)]\\}=f'[g(x)]\\,d[g(x)];\\quad \\text{三层：}f'\\cdot u'\\cdot v'",
+          "symbolExplain": [
+            {
+              "sym": "f′[g(x)]",
+              "mean": "外层导（代回内层）"
+            },
+            {
+              "sym": "由表及里",
+              "mean": "f→u→v→x，一层一层乘"
+            },
+            {
+              "sym": "形式不变性",
+              "mean": "dy=f′(u)du 无论 u 是什么——微分可以“随手拆”"
+            }
+          ]
+        }
+      ],
+      "sourceNote": "公式表与法则与原书一致"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "乘积求导公式的证明（2015 考研考过）",
+          "text": "f=u(x)v(x)。$f'(x)=lim_{\\Delta x\\to 0}[u(x+\\Delta x)v(x+\\Delta x)-u(x)v(x)]/\\Delta x$，加减 $u(x)v(x+\\Delta x)$：$=\\lim {[u(x+\\Delta x)-u(x)]/\\Delta x\\cdot v(x+\\Delta x)+u(x)\\cdot [v(x+\\Delta x)-v(x)]/\\Delta x}=u'v+uv'$。用到 v 的连续性。"
+        },
+        {
+          "topic": "链式法则的严格形式",
+          "text": "u=g(x) 在 x 可导，y=f(u) 在 u=g(x) 可导 $\\Rightarrow {f[g(x)]}'=f'[g(x)]\\cdot g'(x)$。证明用增量：$\\Delta y=f'(u)\\Delta u+\\alpha \\Delta u$（$\\alpha \\to 0 as \\Delta u\\to 0$），除以 $\\Delta x$ 取极限。"
+        }
+      ],
+      "sourceNote": "与原书一致"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "sec x",
+        "read": "sec x / 正割",
+        "mean": "1/cos x",
+        "example": "$(\\sec x)'=\\sec x \\tan x$"
+      },
+      {
+        "sym": "csc x",
+        "read": "csc x / 余割",
+        "mean": "1/sin x",
+        "example": "$(\\csc x)'=-\\csc x \\cot x$"
+      },
+      {
+        "sym": "f′[g(x)]",
+        "read": "f 撇 括号 g(x)",
+        "mean": "外层导数代回内层",
+        "example": "$y=\\ln (x^2+1)$：外层导 1/u 代回得 $1/(x^2+1)$"
+      },
+      {
+        "sym": "d[u(x)]",
+        "read": "d u",
+        "mean": "u 的微分",
+        "example": "d(ln x)=dx/x"
+      },
+      {
+        "sym": "(uv)′=u′v+uv′",
+        "read": "前导后不乱加前不乱后导",
+        "mean": "乘积求导法则",
+        "example": "$(x\\cdot e^x)'=e^x+xe^x$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节是求导的基本功：16 个基本公式要秒答，四则运算要分清结构，复合函数要“由表及里”逐层剥；考试里求导本身多是基础题，但它是后面所有应用题的第一步。",
+    "types": [
+      {
+        "name": "题型 1：基本公式表 + 四则运算求导",
+        "pattern": "题目给的是初等函数的加减、乘除组合（$x^{2}e^{x}$、$\\frac{\\sin x}{x}$、$\\arctan x+x^{3}$），要求 $y'$。看到“求导数”而式子里没有嵌套结构，就是套公式题。",
+        "steps": [
+          "第 1 步：分清结构：和差逐项求导；乘积用 $(uv)'=u'v+uv'$；商用 $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}$。",
+          "第 2 步：逐项套基本公式表（$\\frac{1}{x}$、$\\arctan x$、$\\sec x$ 这些要熟）。",
+          "第 3 步：整理：能提公因式的提出来（如 $(x^{2}+2x)e^{x}=x(x+2)e^{x}$），能合并同类项的合并。"
+        ],
+        "traps": "把 $(uv)'$ 写成 $u'v'$（乘积法则必须两项相加）；以及三个因子相乘时只做一次乘积法则，漏掉“轮流求导”的第三项（$(uvw)'=u'vw+uv'w+uvw'$）。",
+        "example": "练习 E1、E2、E5"
+      },
+      {
+        "name": "题型 2：复合函数求导（链式法则逐层剥）",
+        "pattern": "函数是套娃结构：$\\sin^{2}(3x)$、$\\ln(x+\\sqrt{x^{2}+a^{2}})$、$e^{\\sin(\\ln x)}$。看到“函数里还套着函数”，就由表及里逐层剥。",
+        "steps": [
+          "第 1 步：从最外层开始写导数（如对 $\\square^{2}$ 写 $2\\square$），保留内层不动。",
+          "第 2 步：每往里一层再乘上该层的导数，直到最里面是 $x$ 为止。",
+          "第 3 步：把外层导数里的符号替换成内层表达式（“代回内层”），再化简（三角可用二倍角、降幂）。"
+        ],
+        "traps": "漏乘最里层的导数：$[\\sin(3x)]^{2}$ 的导数写成 $2\\sin(3x)\\cos(3x)$，漏掉 $3$，正确是 $6\\sin(3x)\\cos(3x)=3\\sin(6x)$；以及外层导数忘记代回内层，把 $[g(x)]^{2}$ 的导数写成 $2x$ 而不是 $2g(x)g'(x)$。",
+        "example": "练习 E3、例4.2"
+      },
+      {
+        "name": "题型 3：多因式连乘在特奇点处的导数（抓零因子）",
+        "pattern": "题目给 $f(x)=\\prod\\limits_{k=1}^{100}\\tan\\left(\\frac{\\pi x^{n}}{4}-k\\right)$ 这种几十上百项相乘，问 $f'(1)$ 或 $f'(\\text{某个点})$。看到“连乘 + 求一点的导数”，就在该点找哪个因子为 0。",
+        "steps": [
+          "第 1 步：把连乘按“在 $x_0$ 处为 0 的因子”与“不为 0 的因子”分成两块：$f=\\varphi(x)\\cdot\\psi(x)$，其中 $\\varphi(x_0)=0$。",
+          "第 2 步：用乘积法则 $f'(x_0)=\\varphi'(x_0)\\psi(x_0)+\\varphi(x_0)\\psi'(x_0)$，因为 $\\varphi(x_0)=0$，第二项消失。",
+          "第 3 步：只算 $\\varphi'(x_0)$（那一项因子的导数）与 $\\psi(x_0)$（其余因子在 $x_0$ 处的乘积）。"
+        ],
+        "traps": "老老实实把整个连乘展开（几十项根本展不开，也没必要）；以及只算 $\\psi(x_0)$ 而忘记乘上 $\\varphi'(x_0)$，把答案写成“其余因子的乘积”。",
+        "example": "例4.1、练习 E6"
+      },
+      {
+        "name": "题型 4：用微分形式不变性写 dy",
+        "pattern": "题目要求“用 $\\mathrm{d}$ 的形式求 $\\mathrm{d}y$”，或给 $y=e^{-x^{2}}$、$y=e^{\\sin(\\ln x)}$ 这种复合结构。看到“求 $\\mathrm{d}y$”就用 $\\mathrm{d}f(u)=f'(u)\\,\\mathrm{d}u$ 逐层往里拆。",
+        "steps": [
+          "第 1 步：认出外层与内层：$y=f(u)$、$u=g(x)$，写出 $\\mathrm{d}y=f'(u)\\,\\mathrm{d}u$。",
+          "第 2 步：继续把 $\\mathrm{d}u$ 拆开（$\\mathrm{d}u=g'(x)\\,\\mathrm{d}x$），直到出现 $\\mathrm{d}x$。",
+          "第 3 步：整理成 $y'\\mathrm{d}x$ 的形式，顺带读出 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$。"
+        ],
+        "traps": "拆 $\\mathrm{d}$ 时漏掉某一层的导数：$y=e^{-x^{2}}$ 的微分写成 $\\mathrm{d}y=e^{-x^{2}}\\mathrm{d}x$，漏掉 $\\mathrm{d}(-x^{2})=-2x\\,\\mathrm{d}x$；以及把 $\\mathrm{d}y$ 与 $\\Delta y$ 当成相等。",
+        "example": "练习 E4、例4.4"
+      },
+      {
+        "name": "题型 5：分段函数（含复合）在分界点的导数",
+        "pattern": "题目给分段函数，问分界点处的导数，或给 $y=f[f(x)]$ 求某个点的导数。看到分段点或“复合后求某点导数”，就要先判断落在哪一段。",
+        "steps": [
+          "第 1 步：先判断要求导的点落在哪一段，必要时把内层函数的取值算出来再选外层分支。",
+          "第 2 步：分段内部用公式求导；分界点处必须用定义算左右导数（相等才可导）。",
+          "第 3 步：复合函数用链式法则 $y'=f'[f(x)]\\cdot f'(x)$，两条分支各自代值。"
+        ],
+        "traps": "在分界点直接用公式求导（公式在该点未必成立，必须用定义）；以及复合时没判断内层落在哪一段，例如 $y=f[f(x)]$ 在 $x=e$ 处要先算出 $f(e)$ 再决定用哪一段。",
+        "example": "例4.3"
+      }
+    ],
+    "closing": "一句话记住：和差逐项、乘积“前导后不乱”、商“分母平方、上导下减上下导”；复合函数由表及里逐层剥，每层都要乘该层导数并把自变量代回内层。这套链式法则在第 5 讲讨论单调性与极值时是每一步都要用的工具。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "四道例题。",
+    "list": [
+      {
+        "no": "例4.1",
+        "bookPage": 121,
+        "statement": "设 $f(x)=\\prod (k=1\\to 100) \\tan (\\pi x^n/4 - n)$，则 $f'(1)=$____。",
+        "answer": "$-\\pi \\cdot 99!/2$",
+        "topic": "100 项相乘：抓“特立独行”的因子",
+        "breakdown": {
+          "read": "100 项相乘，直接乘积求导是灾难。关键是找“在 x=1 处取值为 0 的那个因子”。",
+          "idea": "x=1 时只有第一项 $\\tan (\\pi /4-1)\\ne 0$？——原书指出：只有第一项 $\\tan (\\pi /4)\\cdot x^{n-1}-1$ 型在 x=1 处为 0（$\\tan (\\pi x/4)-1$ 在 x=1 处为 0），其余 99 项均非零。把 f 拆成“零因子×其余99项之积 g(x)”，用乘积法则。",
+          "steps": [
+            {
+              "do": "拆分",
+              "latex": "f(x)=\\left(\\tan\\frac{\\pi x}{4}-1\\right)\\cdot g(x),\\quad g(x)=\\prod_{n=2}^{100}\\left(\\tan\\frac{\\pi x^n}{4}-n\\right)",
+              "why": "把唯一在 x=1 处为零的因子单独拎出来"
+            },
+            {
+              "do": "乘积法则",
+              "latex": "f'(1)=\\sec^2\\frac{\\pi}{4}\\cdot\\frac{\\pi}{4}\\cdot g(1)+0\\cdot g'(1)=\\frac{\\pi}{2}g(1)",
+              "why": "第二项因 $(\\tan (\\pi x/4)-1)|_1=0$ 而消失"
+            },
+            {
+              "do": "算 g(1)",
+              "latex": "g(1)=\\prod_{n=2}^{100}\\left(\\tan\\frac{\\pi}{4}-n\\right)=\\prod_{n=2}^{100}\\left(1-n\\right)=(-1)(-2)\\cdots(-99)=(-1)^{99}\\cdot99!",
+              "why": "$\\tan (\\pi /4)=1$"
+            },
+            {
+              "do": "合并",
+              "latex": "f'(1)=\\frac{\\pi}{2}\\cdot(-1)^{99}\\cdot99!=-\\frac{\\pi\\cdot99!}{2}",
+              "why": "99 个负因子，符号为负"
+            }
+          ],
+          "check": "若没有零因子，$f'(1)$ 要乘 100 项的和——拆分是唯一可行路径",
+          "method": "原书“方法总结”：多因式相乘的题目不要直接用乘法求导公式计算，而是巧妙地变化为“经典形式”再去算。"
+        }
+      },
+      {
+        "no": "例4.2",
+        "bookPage": 122,
+        "statement": "设 $y=\\ln (x+\\sqrt{x^2+a^2})$（$a\\ne 0$），求 $y'|x=0$。",
+        "answer": "1/|a|",
+        "topic": "链式法则两层剥",
+        "breakdown": {
+          "read": "外层 ln u，内层 $u=x+\\sqrt{x^2+a^2}$（又是复合）。",
+          "idea": "外层导 $1/(x+\\sqrt{x^2+a^2})$，内层导 $1+x/\\sqrt{x^2+a^2}$，相乘后化简。",
+          "steps": [
+            {
+              "do": "外层导×内层导",
+              "latex": "y'=\\frac{1}{x+\\sqrt{x^2+a^2}}\\left(1+\\frac{x}{\\sqrt{x^2+a^2}}\\right)",
+              "why": "链式法则；内层 $\\sqrt{x^2+a^2}$ 的导数是 $x/\\sqrt{x^2+a^2}$"
+            },
+            {
+              "do": "通分化简",
+              "latex": "=\\frac{\\sqrt{x^2+a^2}+x}{\\sqrt{x^2+a^2}\\left(x+\\sqrt{x^2+a^2}\\right)}=\\frac{1}{\\sqrt{x^2+a^2}}",
+              "why": "分子恰好等于分母的另一个因子"
+            },
+            {
+              "do": "代 x=0",
+              "latex": "y'(0)=\\frac{1}{|a|}",
+              "why": "$\\sqrt{a^2}=|a|$（$a\\ne 0$）"
+            }
+          ],
+          "check": "这正是第1讲注③的结论 $[\\ln (x+\\sqrt{x^2+a^2})]'=1/\\sqrt{x^2+a^2}$ ——当时“混脸熟”的公式现在会推了",
+          "method": "原书“方法总结”：对于复合函数的求导，直接使用链式求导法则。"
+        }
+      },
+      {
+        "no": "例4.3",
+        "bookPage": 123,
+        "statement": "设 $f(x)=\\ln \\sqrt{x}$（$x\\ge 1$）、$2x-1$（x<1），且 y=f[f(x)]，则 dy/dx|x=e=____。",
+        "answer": "1/e",
+        "topic": "分段复合函数在某点的导数",
+        "breakdown": {
+          "read": "x=e>1，所以内层 $f(e)=\\ln \\sqrt{e}=1/2$，而 1/2<1，外层要用第二段 $2x-1$。不要先求 f[f(x)] 的完整表达式！",
+          "idea": "直接套 ${f[f(x)]}'=f'[f(x)]\\cdot f'(x)$，在 x=e 处逐个求值。",
+          "steps": [
+            {
+              "do": "先算内层的函数值 f(e)，判断它落哪一段",
+              "latex": "f(e)=\\ln\\sqrt e=\\tfrac12\\ln e=\\tfrac12",
+              "why": "复合函数求导要先把内层的值算出来，因为外层该用哪一段表达式完全由这个值决定。e>1 走第一段，算得 f(e)=1/2，而 1/2<1"
+            },
+            {
+              "do": "算内层在 x=e 处的导数 $f'(e)$",
+              "latex": "f'(x)=(\\ln\\sqrt x)'=\\frac{1}{\\sqrt x}\\cdot\\frac{1}{2\\sqrt x}=\\frac{1}{2x},\\qquad f'(e)=\\frac{1}{2e}",
+              "why": "这是复合函数：外层 ln 对 $\\sqrt{x}$ 求导得 $1/\\sqrt{x}$，再乘内层 $\\sqrt{x}$ 的导数 $1/(2\\sqrt{x})$，正好化简成 1/(2x)。先把导数化成简单形式再代 e，比带着根号硬算不容易出错"
+            },
+            {
+              "do": "算外层在 f(e)=1/2 处的导数",
+              "latex": "f'(x)=(2x-1)'=2\\ (x<1),\\qquad f'\\left(\\tfrac12\\right)=2",
+              "why": "这里最容易错：外层的自变量是内层的值 1/2，不是题面的 e。1/2<1 落在第二段 $2x-1$ 上，它的导数是常数 2"
+            },
+            {
+              "do": "链式相乘，得到答案",
+              "latex": "\\frac{dy}{dx}\\Big|_{x=e}=f'\\left(\\tfrac12\\right)\\cdot f'(e)=2\\cdot\\frac{1}{2e}=\\frac1e",
+              "why": "外层导 × 内层导。因为只求一点的导数值，把两个数算出来直接相乘即可，不必写出 f[f(x)] 的完整表达式"
+            }
+          ],
+          "check": "x=e 在第一段、f(e)=1/2 在第二段——跨段的复合求导，关键是“代回时要换段”。另一种验算：在 x=e 附近 f(x)=½ln x 约为 0.5，仍然小于 1，所以 $f[f(x)]=2\\cdot ($½$\\ln x)-1=\\ln x-1$，直接求导得 1/x，在 x=e 处就是 1/e，与链式法则的结果一致。",
+          "method": "原书“方法总结”：本题求的是某一点的导数值，不是求导函数，所以无须先求 f[f(x)] 的表达式。"
+        }
+      },
+      {
+        "no": "例4.4",
+        "bookPage": 123,
+        "statement": "设 y=e^{sin(ln x)}，求 dy 及 dy/dx。",
+        "answer": "$dy=e^{\\sin (\\ln x)}\\cos (\\ln x)\\cdot (1/x)dx$",
+        "topic": "微分形式不变性",
+        "breakdown": {
+          "read": "三层复合：$e^\\square$ ← $\\sin \\square$ ← ln x。用微分形式不变性一层层往外传。",
+          "idea": "$d(e^u)=e^u du \\to u=\\sin (\\ln x)$：$du=\\cos (\\ln x)d(\\ln x) \\to d(\\ln x)=dx/x$。",
+          "steps": [
+            {
+              "do": "第一层",
+              "latex": "d\\left[e^{\\sin(\\ln x)}\\right]=e^{\\sin(\\ln x)}\\,d[\\sin(\\ln x)]",
+              "why": "d(e^u)=e^u du，形式不变"
+            },
+            {
+              "do": "第二层",
+              "latex": "=e^{\\sin(\\ln x)}\\cos(\\ln x)\\,d(\\ln x)",
+              "why": "d(sin v)=cos v dv"
+            },
+            {
+              "do": "第三层",
+              "latex": "=e^{\\sin(\\ln x)}\\cos(\\ln x)\\cdot\\frac{dx}{x}",
+              "why": "d(ln x)=dx/x"
+            }
+          ],
+          "check": "与链式法则结果一致：$y'=e^{\\sin (lnx)}\\cos (lnx)/x$ ✓",
+          "method": "原书“方法总结”：求微分可以用链式求导法则，也可以用一阶微分形式不变性处理。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "公式表",
+        "statement": "求 $(\\arctan x)'$ 与 $(\\sec x)'$。",
+        "hints": [
+          "方向：这两条都是基本导数公式表里的条目，分别回想“反三角函数”与“正割”两组公式。",
+          "关键一步：$(\\arctan x)'=1/(1+x^2)$，分母是 1 加平方、没有根号（和 arcsin 的公式不同）。",
+          "完整解答：$(\\arctan x)'=1/(1+x^2)$，$(\\sec x)'=\\sec x\\cdot \\tan x$。对照记忆：$(\\arcsin x)'=1/\\sqrt{1-x^2}$ 带根号，而 arctan 不带；正割求导要多乘一个 tan x。"
+        ],
+        "answer": "$(\\arctan x)'=1/(1+x^2)$，$(\\sec x)'=\\sec x\\cdot \\tan x$。对照记忆：$(\\arcsin x)'=1/\\sqrt{1-x^2}$ 带根号，而 arctan 不带；正割求导要多乘一个 tan x。",
+        "solution": {
+          "steps": [
+            {
+              "do": "先写出反正切的导数公式",
+              "math": "(\\arctan x)^{\\prime}=\\frac{1}{1+x^{2}}",
+              "why": "反三角函数公式表里，arctan 的分母是 1 加平方、不带根号，这一点是它最容易被记错的地方。"
+            },
+            {
+              "do": "把反正弦的公式摆在一起对照",
+              "math": "(\\arcsin x)^{\\prime}=\\frac{1}{\\sqrt{1-x^{2}}}",
+              "why": "两条公式外形相似，区别只在分母有没有根号；并排写一遍能防止考场上互相串味。"
+            },
+            {
+              "do": "用商法则推出正割的导数",
+              "math": "(\\sec x)^{\\prime}=\\left(\\frac{1}{\\cos x}\\right)^{\\prime}=\\frac{\\sin x}{\\cos^{2}x}",
+              "why": "把 sec x 改写成 1 除以 cos x，套商的求导法则：分子为 0 乘 cos 减去 1 乘负 sin，化简后分子就是 sin x。"
+            },
+            {
+              "do": "把结果整理成公式表里的写法",
+              "math": "\\frac{\\sin x}{\\cos^{2}x}=\\frac{1}{\\cos x}\\cdot\\frac{\\sin x}{\\cos x}=\\sec x\\tan x",
+              "why": "拆成两个分式后正好是 sec x 乘 tan x，比留着一堆 sin、cos 更符合记忆习惯，也便于后面直接用。"
+            }
+          ],
+          "read": "题要两条基本导数公式：一条反三角函数、一条正割，都属于公式表里必须背下的条目。",
+          "check": "在 $x=0$ 处试值：$(\\arctan x)^{\\prime}$ 给出 $1$，$(\\sec x)^{\\prime}$ 给出 $\\sec0\\tan0=0$，与直接求导的结果一致。",
+          "answer": "$(\\arctan x)^{\\prime}=\\dfrac{1}{1+x^{2}}$，$(\\sec x)^{\\prime}=\\sec x\\tan x$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "入门",
+        "topic": "乘积法则",
+        "statement": "求 $y=x^2\\cdot e^x$ 的导数。",
+        "hints": [
+          "方向：两项相乘，用乘积法则 $(uv)'=u'v+uv'$，每一项都要照顾到，不能只求一边的导数。",
+          "关键一步：取 $u=x^2$、$v=e^x$，则 $u'=2x$、$v'=e^x$，代入得 $2x\\cdot e^x+x^2\\cdot e^x$。",
+          "完整解答：$y'=(x^2)'e^x+x^2(e^x)'=2xe^x+x^2e^x=(x^2+2x)e^x$。"
+        ],
+        "answer": "$y'=(x^2)'e^x+x^2(e^x)'=2xe^x+x^2e^x=(x^2+2x)e^x$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              5
+            ]
+          },
+          "stem": "求 $y=x^{{{a}}}e^{x}$ 的导数 $y^{\\prime}$，并求 $x=1$ 处的导数值。",
+          "hints": [
+            "提示1 方向：这是幂函数与指数函数的乘积，用乘积法则 $(uv)^{\\prime}=u^{\\prime}v+uv^{\\prime}$，取 $u=x^{{{a}}}$、$v=e^{x}$。",
+            "提示2 关键一步：$u^{\\prime}={{a}}x^{{{a}}-1}$、$v^{\\prime}=e^{x}$，所以 $y^{\\prime}={{a}}x^{{{a}}-1}e^{x}+x^{{{a}}}e^{x}=e^{x}\\left(x^{{{a}}}+{{a}}x^{{{a}}-1}\\right)$。",
+            "提示3 完整解答：把 $x=1$ 代入括号，$e^{1}=e$，括号里是 $1+{{a}}$，所以 $y^{\\prime}(1)=\\left(1+{{a}}\\right)e$。"
+          ],
+          "answerTex": "$y^{\\prime}=e^{x}\\left(x^{{{a}}}+{{a}}x^{{{a}}-1}\\right)$，$y^{\\prime}(1)=\\left(1+{{a}}\\right)e$",
+          "answerExpr": "(1+a)*Math.E"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "认出两因子之积，套乘积法则",
+              "math": "y^{\\prime}=(x^{{a}})^{\\prime}e^{x}+x^{{a}}(e^{x})^{\\prime}",
+              "why": "乘积法则是前导后不导加上前不导后导，两个因子都要各自求一次导数，只算一个必然出错。"
+            },
+            {
+              "do": "分别算出这两个简单导数",
+              "math": "(x^{{a}})^{\\prime}={{a}}x^{{{a}}-1},\\qquad (e^{x})^{\\prime}=e^{x}",
+              "why": "幂函数求导把次数提到前面、次数减一；指数函数求导还是它自己，这是它区别于幂函数的关键。"
+            },
+            {
+              "do": "把两项代回并提取公因子 $e^{x}$",
+              "math": "y^{\\prime}={{a}}x^{{{a}}-1}e^{x}+x^{{a}}e^{x}=e^{x}\\left(x^{{a}}+{{a}}x^{{{a}}-1}\\right)",
+              "why": "两项都含 $e^{x}$，提出来后括号里剩 $x^{{a}}$ 与 $ {{a}}x^{{{a}}-1}$，答案更紧凑也更便于代入。"
+            },
+            {
+              "do": "把 $x=1$ 代入括号算出导数值",
+              "math": "y^{\\prime}(1)=e\\left(1^{{a}}+{{a}}\\cdot1^{{{a}}-1}\\right)=(1+{{a}})e",
+              "why": "在 $x=1$ 处 $1$ 的任何次幂都等于 $1$，括号里就是 $1+{{a}}$，外面再乘 $e^{1}=e$。"
+            }
+          ],
+          "read": "被求导的是幂函数 $x^{{a}}$ 与指数函数 $e^{x}$ 的乘积，要用乘积法则，最后还要把 $x=1$ 代进去。",
+          "check": "换一条路核对：先算两项各自的贡献，$ {{a}}\\cdot1^{{{a}}-1}e=e{{a}}$ 与 $1^{{a}}e=e$，相加正好是 $({{a}}+1)e$。",
+          "answer": "$y^{\\prime}=e^{x}\\left(x^{{a}}+{{a}}x^{{{a}}-1}\\right)$，$y^{\\prime}(1)=(1+{{a}})e$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "链式法则",
+        "statement": "求 $y=\\sin ^2(3x)$ 的导数。",
+        "hints": [
+          "方向：这是三层复合——先平方、再 sin、最后 3x，用链式法则由外向内层层求导，每层都要乘上内层的导数。",
+          "关键一步：外层（平方）求导得 2sin(3x)，中层（sin）求导得 cos(3x)，内层 $(3x)'$ 得 3，三者相乘得 $2sin(3x)\\cdot \\cos (3x)\\cdot 3$。",
+          "完整解答：$y'=2sin(3x)\\cdot \\cos (3x)\\cdot 3=6sin(3x)\\cos (3x)$。再用二倍角公式 $sin2\\theta =2sin\\theta \\cos \\theta$（取 $\\theta =3x$）化简得 $y'=3sin(6x)$。"
+        ],
+        "answer": "$y'=2sin(3x)\\cdot \\cos (3x)\\cdot 3=6sin(3x)\\cos (3x)$。再用二倍角公式 $sin2\\theta =2sin\\theta \\cos \\theta$（取 $\\theta =3x$）化简得 $y'=3sin(6x)$。",
+        "variants": {
+          "params": {
+            "a": [
+              2,
+              4
+            ]
+          },
+          "stem": "求 $y=\\sin^{2}({{a}}x)$ 的导数 $y^{\\prime}$，并求 $x=\\dfrac{\\pi}{4\\cdot {{a}}}$ 处的导数值。",
+          "hints": [
+            "提示1 方向：这是复合函数，外层是平方、内层是正弦，先用链式法则 $(\\sin^{2}u)^{\\prime}=2\\sin u\\cdot \\cos u\\cdot u^{\\prime}$。",
+            "提示2 关键一步：取 $u={{a}}x$，则 $u^{\\prime}={{a}}$，于是 $y^{\\prime}=2\\sin({{a}}x)\\cos({{a}}x)\\cdot {{a}}={{a}}\\sin(2\\cdot {{a}}x)$，最后一步用了二倍角公式 $2\\sin\\theta\\cos\\theta=\\sin 2\\theta$。",
+            "提示3 完整解答：把 $x=\\dfrac{\\pi}{4\\cdot {{a}}}$ 代入，括号里的角 $2\\cdot {{a}}x$ 变成 $\\dfrac{\\pi}{2}$，所以 $y^{\\prime}={{a}}\\sin\\dfrac{\\pi}{2}={{a}}$。"
+          ],
+          "answerTex": "$y^{\\prime}={{a}}\\sin(2\\cdot {{a}}x)$，$y^{\\prime}\\left(\\dfrac{\\pi}{4\\cdot {{a}}}\\right)={{a}}$",
+          "answerExpr": "a"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "先对最外层的平方求导",
+              "math": "y^{\\prime}=2\\sin({{a}}x)\\cdot\\left(\\sin({{a}}x)\\right)^{\\prime}",
+              "why": "平方的导数是二倍乘原函数，但里层还得再求导，这一步只完成了最外层，不能就此停下。"
+            },
+            {
+              "do": "再对中层的正弦求导",
+              "math": "\\left(\\sin({{a}}x)\\right)^{\\prime}={{a}}\\cos({{a}}x)",
+              "why": "正弦求导得余弦；因为里面不是 $x$ 而是 $ {{a}}x$，还要乘内层导数 $ {{a}}$。"
+            },
+            {
+              "do": "把三层导数相乘并合并成一个正弦",
+              "math": "y^{\\prime}=2{{a}}\\sin({{a}}x)\\cos({{a}}x)={{a}}\\sin(2\\cdot{{a}}x)",
+              "why": "两个正弦余弦之积正是二倍角公式 $2\\sin\\theta\\cos\\theta=\\sin2\\theta$ 的形状，取 $\\theta={{a}}x$ 即可合并。"
+            },
+            {
+              "do": "把给定的横坐标代入求导数值",
+              "math": "2\\cdot{{a}}\\cdot\\frac{\\pi}{4\\cdot{{a}}}=\\frac{\\pi}{2},\\qquad y^{\\prime}={{a}}\\sin\\frac{\\pi}{2}={{a}}",
+              "why": "代入后角恰好是 $\\dfrac{\\pi}{2}$，它的正弦为 $1$，所以导数值就是前面的系数 $ {{a}}$。"
+            }
+          ],
+          "read": "函数由三层套成：外层是平方，中层是正弦，内层是 $ {{a}}x$，要由外向内用链式法则。",
+          "check": "取 $ {{a}}=1$ 时函数是 $\\sin^{2}x$，导数为 $\\sin2x$，在 $x=\\dfrac{\\pi}{4}$ 处等于 $\\sin\\dfrac{\\pi}{2}=1$，与公式给出的 $ {{a}}=1$ 一致。",
+          "answer": "$y^{\\prime}={{a}}\\sin(2\\cdot{{a}}x)$，$y^{\\prime}\\left(\\dfrac{\\pi}{4\\cdot{{a}}}\\right)={{a}}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "微分形式不变性",
+        "statement": "用 d 形式求 $y=e^{-x^2}$ 的微分。",
+        "hints": [
+          "方向：用微分形式不变性 d(e^u)=e^u du，把指数上的 u 当成一个整体，再单独算 du。",
+          "关键一步：取 $u=-x^2$，则 $du=(-x^2)'dx=-2x dx$。",
+          "完整解答：取 $u=-x^2$，$du=-2x dx$。由 d(e^u)=e^u du 得 $dy=e^{-x^2}\\cdot (-2x)dx=-2xe^{-x^2}dx$。"
+        ],
+        "answer": "取 $u=-x^2$，$du=-2x dx$。由 d(e^u)=e^u du 得 $dy=e^{-x^2}\\cdot (-2x)dx=-2xe^{-x^2}dx$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "用 d 形式求 $y=e^{-{{a}}x^{2}}$ 的微分 $dy$，并求 $x=1$ 处的 $\\dfrac{dy}{dx}$。",
+          "hints": [
+            "提示1 方向：用微分形式不变性，取 $u=-{{a}}x^{2}$，一层一层往外写 $d(e^{u})=e^{u}\\,du$。",
+            "提示2 关键一步：$du=-2\\cdot {{a}}x\\,dx$，代入得 $dy=e^{-{{a}}x^{2}}\\cdot (-2\\cdot {{a}}x)\\,dx=-2\\cdot {{a}}x\\,e^{-{{a}}x^{2}}dx$。",
+            "提示3 完整解答：两边同时除以 $dx$ 得 $\\dfrac{dy}{dx}=-2\\cdot {{a}}x\\,e^{-{{a}}x^{2}}$；把 $x=1$ 代入得 $-2\\cdot {{a}}e^{-{{a}}}$。"
+          ],
+          "answerTex": "$dy=-2\\cdot {{a}}x\\,e^{-{{a}}x^{2}}dx$，$\\left.\\dfrac{dy}{dx}\\right|_{x=1}=-2\\cdot {{a}}e^{-{{a}}}$",
+          "answerExpr": "-2*a*Math.exp(-a)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把指数上的整块记作 $u$",
+              "math": "u=-{{a}}x^{2},\\qquad y=e^{u}",
+              "why": "指数位置是一个复合表达式，先打包成一个字母，外层的指数结构才看得清楚。"
+            },
+            {
+              "do": "单独求 $du$",
+              "math": "du=\\left(-{{a}}x^{2}\\right)^{\\prime}dx=-2\\cdot{{a}}x\\,dx",
+              "why": "对 $-{{a}}x^{2}$ 求导得 $-2\\cdot{{a}}x$，再乘 $dx$ 就是它的微分，这步只处理内层。"
+            },
+            {
+              "do": "套用 $d(e^{u})=e^{u}du$ 写出 $dy$",
+              "math": "dy=e^{-{{a}}x^{2}}\\cdot\\left(-2\\cdot{{a}}x\\right)dx=-2\\cdot{{a}}x\\,e^{-{{a}}x^{2}}dx",
+              "why": "把 $e^{u}$ 换回原来的指数表达式，把 $du$ 换成上一步的结果，微分就完整了。"
+            },
+            {
+              "do": "两边除以 $dx$ 并把 $x=1$ 代入",
+              "math": "\\frac{dy}{dx}=-2\\cdot{{a}}x\\,e^{-{{a}}x^{2}},\\qquad \\left.\\frac{dy}{dx}\\right|_{x=1}=-2\\cdot{{a}}e^{-{{a}}}",
+              "why": "微分之商就是导数；代入 $x=1$ 时 $x^{2}=1$，系数里的 $x$ 也变成 $1$。"
+            }
+          ],
+          "read": "题目要用微分形式不变性：先把指数上的整块记成一个字母，写出 $d(e^{u})=e^{u}du$，再单独算 $du$。",
+          "check": "用链式法则独立再求一次：$\\left(e^{-{{a}}x^{2}}\\right)^{\\prime}=e^{-{{a}}x^{2}}\\cdot(-2\\cdot{{a}}x)$，与微分法的结果相同。",
+          "answer": "$dy=-2\\cdot{{a}}x\\,e^{-{{a}}x^{2}}dx$，$\\left.\\dfrac{dy}{dx}\\right|_{x=1}=-2\\cdot{{a}}e^{-{{a}}}$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "基础",
+        "topic": "商的求导法则",
+        "statement": "求 $y=\\dfrac{x^{2}}{x+1}$（$x\\ne-1$）的导数 $y'$，并求 $y'(1)$。",
+        "hints": [
+          "方向：分子分母都是多项式，是商的求导，用 $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$，注意分子是“上导乘下，减去上乘下导”。",
+          "关键一步：$u=x^{2}$、$v=x+1$，$u'=2x$、$v'=1$，所以 $y'=\\dfrac{2x(x+1)-x^{2}\\cdot1}{(x+1)^{2}}=\\dfrac{x^{2}+2x}{(x+1)^{2}}$。",
+          "完整解答：$y'=\\dfrac{x^{2}+2x}{(x+1)^{2}}=\\dfrac{x(x+2)}{(x+1)^{2}}$，代入 $x=1$：$y'(1)=\\dfrac{1+2}{4}=\\dfrac34$。检验：用定义 $\\dfrac{f(1+h)-f(1)}{h}=\\dfrac{\\frac{(1+h)^{2}}{2+h}-\\frac12}{h}$ 化简后趋于 $\\dfrac34$，一致。"
+        ],
+        "answer": "$y'=\\dfrac{x^{2}+2x}{(x+1)^{2}}=\\dfrac{x(x+2)}{(x+1)^{2}}$，代入 $x=1$：$y'(1)=\\dfrac{1+2}{4}=\\dfrac34$。检验：用定义 $\\dfrac{f(1+h)-f(1)}{h}=\\dfrac{\\frac{(1+h)^{2}}{2+h}-\\frac12}{h}$ 化简后趋于 $\\dfrac34$，一致。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              5
+            ]
+          },
+          "stem": "求 $y=\\dfrac{x^{2}}{x+{{a}}}$（$x\\ne-{{a}}$）的导数 $y'$，并求 $y'(1)$。",
+          "hints": [
+            "提示1 方向：商的求导法则 $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$，这里 $u=x^{2}$、$v=x+{{a}}$。",
+            "提示2 关键一步：$y'=\\dfrac{2x(x+{{a}})-x^{2}}{(x+{{a}})^{2}}=\\dfrac{x^{2}+2\\times {{a}}x}{(x+{{a}})^{2}}=\\dfrac{x(x+2\\times {{a}})}{(x+{{a}})^{2}}$。",
+            "提示3 完整解答：代入 $x=1$ 得 $y'(1)=\\dfrac{1+2\\times {{a}}}{(1+{{a}})^{2}}$。"
+          ],
+          "answerTex": "$y'=\\dfrac{x(x+2\\times {{a}})}{(x+{{a}})^{2}}$，$y'(1)=\\dfrac{1+2\\times {{a}}}{(1+{{a}})^{2}}$",
+          "answerExpr": "(1+2*a)/Math.pow(1+a,2)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "认清分子分母，写出商法则的框架",
+              "math": "y^{\\prime}=\\frac{(x^{2})^{\\prime}(x+{{a}})-x^{2}(x+{{a}})^{\\prime}}{(x+{{a}})^{2}}",
+              "why": "商的法则是上导乘下、减去上乘下导，分母平方；两项的顺序颠倒会差一个符号。"
+            },
+            {
+              "do": "算出两个因子的简单导数",
+              "math": "(x^{2})^{\\prime}=2x,\\qquad (x+{{a}})^{\\prime}=1",
+              "why": "分子是幂函数、分母是一次式，它们的导数都很直接，先把简单部分固定下来。"
+            },
+            {
+              "do": "展开分子并合并同类项",
+              "math": "2x(x+{{a}})-x^{2}=2x^{2}+2\\cdot{{a}}x-x^{2}=x^{2}+2\\cdot{{a}}x",
+              "why": "乘开括号后 $x^{2}$ 项有两个，合并后分子只剩两项，结构立刻变简单。"
+            },
+            {
+              "do": "把分子因式分解写成最简形式",
+              "math": "y^{\\prime}=\\frac{x(x+2\\cdot{{a}})}{(x+{{a}})^{2}}",
+              "why": "提出公因子 $x$ 后能直接看出 $x=0$ 处导数为零，也便于下面代入数值。"
+            },
+            {
+              "do": "代入 $x=1$ 得到导数值",
+              "math": "y^{\\prime}(1)=\\frac{1+2\\cdot{{a}}}{(1+{{a}})^{2}}",
+              "why": "把分子里的 $x$ 都换成 $1$，分母是 $(1+{{a}})^{2}$，平方不能漏。"
+            }
+          ],
+          "read": "分子分母都是多项式，属于商的求导；算完通式后还要把 $x=1$ 代进去求具体值。",
+          "check": "看因式分解后的分子：在 $x=0$ 处为零，说明曲线在原点切线水平，与 $x(x+2{{a}})$ 的结构相符。",
+          "answer": "$y^{\\prime}=\\dfrac{x(x+2\\cdot{{a}})}{(x+{{a}})^{2}}$，$y^{\\prime}(1)=\\dfrac{1+2\\cdot{{a}}}{(1+{{a}})^{2}}$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "连乘式在一点的导数（抓零因子）",
+        "statement": "设 $f(x)=x(x-1)(x-2)$，求 $f'(0)$。",
+        "hints": [
+          "方向：三个因子相乘，直接在 $x=0$ 处抓“为零的因子”——把 $f$ 写成 $f=x\\cdot\\psi(x)$，其中 $\\psi(x)=(x-1)(x-2)$，注意 $\\psi(0)\\ne0$。",
+          "关键一步：用乘积法则 $f'(x)=1\\cdot\\psi(x)+x\\psi'(x)$，在 $x=0$ 处第二项含因子 $x$，等于 0，所以 $f'(0)=\\psi(0)$。",
+          "完整解答：$f'(0)=\\psi(0)=(0-1)(0-2)=2$。可以直接验证：展开 $f=x^{3}-3x^{2}+2x$ 得 $f'=3x^{2}-6x+2$，$f'(0)=2$ ✓。"
+        ],
+        "answer": "$f'(0)=\\psi(0)=(0-1)(0-2)=2$。可以直接验证：展开 $f=x^{3}-3x^{2}+2x$ 得 $f'=3x^{2}-6x+2$，$f'(0)=2$ ✓。",
+        "variants": {
+          "params": {
+            "n": [
+              1,
+              6
+            ]
+          },
+          "stem": "设 $f(x)=x(x-1)(x-2)\\cdots(x-{{n}})$（共 ${{n}}+1$ 个因子），求 $f'(0)$。",
+          "hints": [
+            "提示1 方向：在 $x=0$ 处只有因子 $x$ 为 0，其余因子都不为 0，于是把 $f(x)=x\\cdot\\psi(x)$，其中 $\\psi(x)=(x-1)(x-2)\\cdots(x-{{n}})$。",
+            "提示2 关键一步：$f'(x)=\\psi(x)+x\\psi'(x)$，在 $x=0$ 处第二项为 0，所以 $f'(0)=\\psi(0)=(-1)(-2)\\cdots(-{{n}})$。",
+            "提示3 完整解答：$\\psi(0)=(-1)(-2)\\cdots(-{{n}})=(-1)^{{{n}}}\\cdot{{n}}!$，所以 $f'(0)=(-1)^{{{n}}}\\cdot{{n}}!$。"
+          ],
+          "answerTex": "$f'(0)=(-1)^{{{n}}}\\cdot{{n}}!$",
+          "answerExpr": "(()=>{let f=1;for(let k=1;k<=n;k++)f*=k;return Math.pow(-1,n)*f;})()"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把含零因式的那一项单独摘出",
+              "math": "f(x)=x\\cdot\\psi(x),\\qquad \\psi(x)=(x-1)(x-2)\\cdots(x-{{n}})",
+              "why": "把 $x$ 与其余因式分开后，$\\psi(0)=(-1)(-2)\\cdots(-{{n}})$ 不为零，为零与不为零的部分就分清了。"
+            },
+            {
+              "do": "用乘积法则求 $f$ 的导数",
+              "math": "f^{\\prime}(x)=\\psi(x)+x\\psi^{\\prime}(x)",
+              "why": "第一项来自 $x$ 求导、$\\psi$ 不动；第二项来自 $x$ 不动、$\\psi$ 求导，两项都要写出。"
+            },
+            {
+              "do": "在 $x=0$ 处看第二项的去留",
+              "math": "f^{\\prime}(0)=\\psi(0)+0\\cdot\\psi^{\\prime}(0)=\\psi(0)",
+              "why": "第二项带因子 $x$，在 $0$ 处直接变成零，于是根本不需要求 $\\psi^{\\prime}$，这是这道题省力的关键。"
+            },
+            {
+              "do": "算出 $\\psi(0)$ 并整理符号",
+              "math": "\\psi(0)=(-1)(-2)\\cdots(-{{n}})=(-1)^{{{n}}}\\cdot{{n}}!",
+              "why": "一共 $ {{n}}$ 个负因子，每个贡献一个负号，绝对值是从 $1$ 连乘到 $ {{n}}$ 的阶乘。"
+            }
+          ],
+          "read": "这是 $ {{n}}+1$ 个因式连乘，在 $x=0$ 处只有第一个因式 $x$ 为零，所以要把它单独摘出来。",
+          "check": "从展开式看：$f$ 的一次项系数只能由 $x$ 乘其余因式的常数项得到，正是 $\\psi(0)=(-1)^{{n}}{{n}}!$，与求导结果吻合。",
+          "answer": "$f^{\\prime}(0)=(-1)^{{{n}}}\\cdot{{n}}!$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "复合函数求导漏乘内层导数",
+        "right": "每剥一层乘一次该层的导数",
+        "why": "$y=\\sin ^2(3x)$ 有三层，漏一层就错"
+      },
+      {
+        "wrong": "外层导数忘记“代回内层”",
+        "right": "$f'[g(x)]$ 要把 u 换成 g(x)",
+        "why": "y=ln u 的导数是 1/u，必须写 $1/(x^2+1)$ 而不是 1/u"
+      },
+      {
+        "wrong": "$(uv)'$ 写成 $u'v'$",
+        "right": "$(uv)'=u'v+uv'$",
+        "why": "乘积的导数不是导数的乘积"
+      },
+      {
+        "wrong": "$(\\ln |x|)'$ 在 x<0 时写 $-1/x$",
+        "right": "$(\\ln |x|)'=1/x$ 对 $x\\ne 0$ 都成立",
+        "why": "$\\ln |x|=\\ln (-x)$（x<0）求导后负号抵消"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "16 个基本公式必须秒答；$(\\ln |x|)'=1/x$、$(\\arctan x)'=1/(1+x^2)$ 最常用",
+      "链式法则：由表及里逐层剥，每层乘该层导数；微分形式不变性 $dy=f'(u)du$ 让 d 可以随手拆",
+      "乘积/商法则：前导后不乱；三因式轮流求导；多因式相乘先找“零因子”"
+    ],
+    "mostForgotten": "外层导数要“代回内层”；以及 $(\\arccos x)'$、$(arccot x)'$ 的负号",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "链式法则",
+        "plain": "复合函数求导：外层导×内层导，一层层乘"
+      },
+      {
+        "term": "微分形式不变性",
+        "plain": "$dy=f'(u)du$ 对中间变量也成立"
+      },
+      {
+        "term": "乘积法则",
+        "plain": "$(uv)'=u'v+uv'$"
+      },
+      {
+        "term": "经典形式",
+        "plain": "把复杂式子整理成“已知公式能套”的形状"
+      },
+      {
+        "term": "零因子",
+        "plain": "在某点取值为 0 的因式，求导时能“独占”贡献"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l04-s02",
+        "why": "分段/隐函数/参数求导都建立在本节法则上"
+      }
+    ],
+    "crossBook": [],
+    "dependsOn": [
+      "gs-l03-s04"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；公式、例题来自原书。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

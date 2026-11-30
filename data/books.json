@@ -1,0 +1,229 @@
+{
+  "$comment": "教材注册表。新增教材时：复制一个 book 对象填好信息，并在 data/ 下建对应目录即可，网站代码自动读取。",
+  "books": [
+    {
+      "id": "prereq",
+      "title": "高中数学速补（零基础衔接专区）",
+      "author": "AI 编写，非任何教材内容",
+      "publisher": "—",
+      "totalLectures": 3,
+      "totalPages": 0,
+      "structureNote": "本专区全部为 AI 补充内容，用于把初中/高中学过但忘了的东西快速捡回来；无原书对应，不涉及第三方版权",
+      "pdfPageOffset": null,
+      "sourceFile": "",
+      "toc": [],
+      "status": {
+        "processedLectures": [],
+        "note": "AI 编写的衔接专区。若「入学测评」结果偏低，建议先学这里"
+      }
+    },
+    {
+      "id": "gaoshu",
+      "title": "考研数学基础30讲·高等数学分册",
+      "author": "张宇 主编，高昆轮 副主编",
+      "publisher": "北京理工大学出版社，2025.10 第1版第2次印刷",
+      "isbn": "978-7-5763-5862-9",
+      "totalLectures": 18,
+      "totalPages": 584,
+      "structureNote": "每讲由【基础知识结构】【基础内容精讲】【基础习题精练】三部分组成；大节用一、二、三编号",
+      "pdfPageOffset": 6,
+      "sourceFile": "books/考研数学基础30讲 高等数学分册 (张宇) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "toc": [
+        {
+          "no": 1,
+          "title": "函数极限与连续",
+          "bookPage": 1
+        },
+        {
+          "no": 2,
+          "title": "数列极限",
+          "bookPage": 76
+        },
+        {
+          "no": 3,
+          "title": "一元函数微分学的概念",
+          "bookPage": 99
+        },
+        {
+          "no": 4,
+          "title": "一元函数微分学的计算",
+          "bookPage": 119
+        },
+        {
+          "no": 5,
+          "title": "一元函数微分学的应用（一）——几何应用",
+          "bookPage": 139
+        },
+        {
+          "no": 6,
+          "title": "一元函数微分学的应用（二）——中值定理、微分等式与微分不等式",
+          "bookPage": 164
+        },
+        {
+          "no": 7,
+          "title": "一元函数微分学的应用（三）——物理应用与经济应用",
+          "bookPage": 186
+        },
+        {
+          "no": 8,
+          "title": "一元函数积分学的概念与性质",
+          "bookPage": 195
+        },
+        {
+          "no": 9,
+          "title": "一元函数积分学的计算",
+          "bookPage": 230
+        },
+        {
+          "no": 10,
+          "title": "一元函数积分学的应用（一）——几何应用",
+          "bookPage": 263
+        },
+        {
+          "no": 11,
+          "title": "一元函数积分学的应用（二）——积分等式与积分不等式",
+          "bookPage": 282
+        },
+        {
+          "no": 12,
+          "title": "一元函数积分学的应用（三）——物理应用与经济应用",
+          "bookPage": 294
+        },
+        {
+          "no": 13,
+          "title": "多元函数微分学",
+          "bookPage": 304
+        },
+        {
+          "no": 14,
+          "title": "二重积分",
+          "bookPage": 338
+        },
+        {
+          "no": 15,
+          "title": "微分方程",
+          "bookPage": 377
+        },
+        {
+          "no": 16,
+          "title": "无穷级数（仅数学一、数学三）",
+          "bookPage": 409
+        },
+        {
+          "no": 17,
+          "title": "多元函数积分学的预备知识（仅数学一）",
+          "bookPage": 464
+        },
+        {
+          "no": 18,
+          "title": "多元函数积分学（仅数学一）",
+          "bookPage": 488
+        }
+      ],
+      "appendices": [
+        {
+          "no": 1,
+          "title": "图像变换",
+          "bookPage": 546
+        },
+        {
+          "no": 2,
+          "title": "常用平面图形",
+          "bookPage": 549
+        },
+        {
+          "no": 3,
+          "title": "常用空间图形",
+          "bookPage": 552
+        },
+        {
+          "no": 4,
+          "title": "重要公式",
+          "bookPage": 555
+        },
+        {
+          "no": 5,
+          "title": "从指数函数到双曲函数",
+          "bookPage": 558
+        },
+        {
+          "no": 6,
+          "title": "变形技巧",
+          "bookPage": 563
+        }
+      ],
+      "status": {
+        "processedLectures": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "appendices": true,
+        "sampleConfirmedByUser": true,
+        "note": "第1-18讲全部完成并上线；附录1-6 已以「附录（速查手册）」并入网站（data/gaoshu/appendix/，lectureNo 19）。原书 PDF 为扫描件，文本层公式 OCR 失真，标准定义与公式按考研数学通用结论撰写，各讲 checklist 已登记未逐字核对项"
+      }
+    },
+    {
+      "id": "xiandai",
+      "title": "考研数学基础30讲·线性代数分册",
+      "author": "张宇 主编，高昆轮 副主编",
+      "publisher": "北京理工大学出版社",
+      "totalLectures": 7,
+      "totalPages": 212,
+      "structureNote": "含第 0 讲零基础课（线性代数入门）作为衔接；每讲由【基础知识结构】【基础内容精讲】【基础习题精练】三部分组成，大节用一、二、三编号",
+      "pdfPageOffset": 6,
+      "sourceFile": "books/考研数学基础30讲 线代部分 (张宇) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "toc": [
+        { "no": 0, "title": "零基础课——线性代数入门", "bookPage": 1 },
+        { "no": 1, "title": "行列式", "bookPage": 11 },
+        { "no": 2, "title": "矩阵", "bookPage": 45 },
+        { "no": 3, "title": "向量组", "bookPage": 82 },
+        { "no": 4, "title": "线性方程组", "bookPage": 114 },
+        { "no": 5, "title": "特征值与特征向量", "bookPage": 139 },
+        { "no": 6, "title": "二次型", "bookPage": 178 }
+      ],
+      "status": {
+        "processedLectures": [],
+        "note": "PDF 为扫描件、文本层 OCR 失真；书页 = PDF 页 − 6（已用五个讲次起始页交叉验证）。内容按考研数学通用结论撰写"
+      }
+    },
+    {
+      "id": "gailv",
+      "title": "考研数学基础30讲·概率论与数理统计分册",
+      "author": "张宇 主编，高昆轮 副主编",
+      "publisher": "北京理工大学出版社",
+      "totalLectures": 6,
+      "totalPages": 170,
+      "structureNote": "每讲由【基础知识结构】【基础内容精讲】【基础习题精练】三部分组成；大节用一、二、三编号",
+      "pdfPageOffset": 7,
+      "sourceFile": "books/考研数学基础30讲 概率论与数理统计分册分 (张宇) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "toc": [
+        { "no": 1, "title": "随机事件与概率", "bookPage": 1 },
+        { "no": 2, "title": "一维随机变量及其分布", "bookPage": 33 },
+        { "no": 3, "title": "多维随机变量及其分布", "bookPage": 62 },
+        { "no": 4, "title": "随机变量的数字特征", "bookPage": 103 },
+        { "no": 5, "title": "大数定律与中心极限定理", "bookPage": 125 },
+        { "no": 6, "title": "数理统计", "bookPage": 133 }
+      ],
+      "status": {
+        "processedLectures": [],
+        "note": "PDF 为扫描件、文本层 OCR 失真；书页 = PDF 页 − 7（已用五个讲次起始页交叉验证）。内容按考研数学通用结论撰写"
+      }
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l18-s01",
+  "bookId": "gaoshu",
+  "lectureNo": 18,
+  "sectionNo": "一",
+  "title": "三重积分",
+  "nav": {
+    "prev": "gs-l17-s03",
+    "next": "gs-l18-s02"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      488,
+      505
+    ],
+    "pdfPages": [
+      494,
+      511
+    ],
+    "verification": "基于文本层提取 + 考研数学通用结论核对（扫描件公式未逐字核对）"
+  },
+  "oneLiner": "三重积分把空间区域切成小块累加，选对坐标系是关键。",
+  "whyLearn": {
+    "hook": "一块土豆有多重？如果它的密度处处不同，就要把土豆切成很多小方块，每块的密度乘体积再加起来——这就是三重积分。",
+    "body": "三重积分是二重积分的升维：把平面区域换成空间区域，把面积元素 $d\\sigma$ 换成体积元素 $dV$。它是数学一的必考内容，考法很固定：给定区域和被积函数，选坐标系、定限、算出来。三种坐标系里，柱面坐标的体积元素要乘 $r$，球面坐标的体积元素要乘 $r^2\\sin\\varphi$，这两个因子漏掉就直接丢分。",
+    "lifeExamples": [
+      {
+        "concept": "切块累加求质量",
+        "example": "空间物体的质量等于密度乘体积；密度不均匀就切成很多小块，每块用该点的密度乘小块体积再累加"
+      },
+      {
+        "concept": "柱面坐标适合什么形状",
+        "example": "圆柱、圆锥、旋转抛物面围成的区域，压到水平面上是一个圆，用柱面坐标（极坐标加高度）最省力"
+      },
+      {
+        "concept": "球面坐标适合什么形状",
+        "example": "球、半球、球壳，或者被圆锥面切了一刀的球体，用球面坐标定限最简单"
+      },
+      {
+        "concept": "投影与穿针",
+        "example": "把空间区域想象成一束光照下来，在水平面上留下影子（投影），再在影子里竖直穿一根针，针进出的两个面就是积分的上下限"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "开始前，先做 3 道小题热热身。答错可以回去补基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "二重积分的极坐标形式",
+        "quiz": "把 $\\iint_D f\\,d\\sigma$ 化为极坐标，面积元素是？",
+        "options": [
+          "$d\\rho\\,d\\theta$",
+          "$\\rho\\,d\\rho\\,d\\theta$",
+          "$\\rho^2\\,d\\rho\\,d\\theta$",
+          "$\\rho\\,d\\rho$"
+        ],
+        "answer": 1,
+        "explain": "$x=\\rho\\cos\\theta,\\ y=\\rho\\sin\\theta$ 时 $d\\sigma=\\rho\\,d\\rho\\,d\\theta$，多出来的那个 $\\rho$ 是换元的雅可比因子。柱面坐标的体积元素 $r\\,dr\\,d\\theta\\,dz$ 就是它的升维版。",
+        "ifWrong": "回去复习第14讲（二重积分）中的极坐标计算"
+      },
+      {
+        "id": "P2",
+        "skill": "常见空间曲面与区域",
+        "quiz": "圆柱面 $x^2+y^2=R^2$ 与平面 $z=0$、$z=H$ 围成的区域，体积是多少？",
+        "options": [
+          "$\\pi R^2H$",
+          "$2\\pi RH$",
+          "$\\pi R^2$",
+          "$R^2H$"
+        ],
+        "answer": 0,
+        "explain": "这是底面半径为 $R$、高为 $H$ 的圆柱体，体积是底面积乘高，即 $\\pi R^2H$。先能认出形状，才能选对坐标系。",
+        "ifWrong": "回去复习第17讲（多元函数积分学的预备知识）中的常见曲面"
+      },
+      {
+        "id": "P3",
+        "skill": "定积分的计算",
+        "quiz": "$\\int_0^1 z\\,dz$ 等于多少？",
+        "options": [
+          "$1$",
+          "$\\frac12$",
+          "$\\frac13$",
+          "$0$"
+        ],
+        "answer": 1,
+        "explain": "$\\int_0^1 z\\,dz=\\left[\\frac{z^2}{2}\\right]_0^1=\\frac12$。三重积分的最外层就是一个普通的定积分。",
+        "ifWrong": "回去复习第8讲（一元函数积分学的概念与性质）"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "三重积分就是二重积分升一维；换坐标系时体积元素要乘一个因子，这个因子最容易被漏掉。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "三重积分就是切块累加",
+          "text": "把空间区域想成一块土豆。把它切成很多很小的方块，每块里取一点，用那一点的函数值乘上这方的体积，再把所有小块加起来。块切得越小，和越接近真实值，取极限就叫三重积分。和二重积分唯一的差别是：二重积分切的是平面上的小块（面积），三重积分切的是空间中的小块（体积）。"
+        },
+        {
+          "topic": "投影穿线法（先一后二）的思路",
+          "text": "想象一束垂直于水平面的光，把空间区域压到水平面上，得到一个平面区域。在这个平面区域里任取一点，向上打一根竖直的针，针穿过区域时要进出一个门槛：进去时碰到的那个面写下限，出来时碰到的那个面写上限。于是先对竖直方向积一次，再在平面区域上积一次，一共两次。这就是先一后二。"
+        },
+        {
+          "topic": "定限截面法（先二后一）的思路",
+          "text": "反过来，拿一片水平刀片从上往下切，每切一层就得到一块平面薄片。先在这一层薄片上做二重积分，再把各层的结果沿竖直方向积一次。区域像旋转体（例如把一片曲边梯形绕竖直轴转出来的形状）时，每一层的形状都好算，这个方法特别快。"
+        },
+        {
+          "topic": "为什么要换坐标系",
+          "text": "用直角坐标定限，必须把区域的上下曲面都写成函数。圆柱面和球面写成函数都带根号，很难看；化成柱面坐标或球面坐标后，圆柱面、球面本身变成很简单的方程，定限变成常数，积分就好算了。代价是体积元素要乘一个因子，这个因子绝对不能忘。"
+        },
+        {
+          "topic": "柱面坐标、球面坐标各管什么形状",
+          "text": "区域里有圆柱面、圆锥面、旋转抛物面，压到水平面上边界是圆，就上柱面坐标。区域是球、半球、球壳，或者被圆锥面切了一刀，就上球面坐标。一句话的判断：看投影面是不是圆，看边界是不是球面或圆锥面。"
+        },
+        {
+          "topic": "对称性能省一半力气",
+          "text": "如果区域关于某个坐标面对称，而被积函数对相应的那个变量是奇函数，积分直接等于零；是偶函数就可以只算一半再乘二。还有一种叫轮换对称性：把变量的名字互相换一换，区域不变、函数也不变，那么对这几个变量的积分相等，可以先把它们加起来再平均。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "三重积分的定义",
+          "latex": "\\iiint_{\\Omega} f(x,y,z)\\,dV = \\lim_{\\lambda\\to 0}\\sum_{i=1}^{n} f(\\xi_i,\\eta_i,\\zeta_i)\\,\\Delta V_i",
+          "symbolExplain": [
+            {
+              "sym": "∭ 下标 Ω",
+              "read": "在空间区域 Ω 上的三重积分",
+              "mean": "把 Ω 切成小块、取点、乘体积、求和、取极限"
+            },
+            {
+              "sym": "dV",
+              "read": "体积元素",
+              "mean": "直角坐标下 dV=dx dy dz；柱面坐标下是 r dr dθ dz；球面坐标下是 r² sinφ dr dφ dθ"
+            },
+            {
+              "sym": "λ",
+              "read": "lambda",
+              "mean": "所有小方块直径的最大值，λ→0 表示把区域切得无限细"
+            }
+          ],
+          "sourceNote": "当 f(x,y,z) 在区域 Ω 上连续时，三重积分一定存在"
+        },
+        {
+          "name": "直角坐标：先一后二（投影穿线法）",
+          "latex": "\\iiint_{\\Omega} f\\,dV = \\iint_{D_{xy}} d\\sigma \\int_{z_1(x,y)}^{z_2(x,y)} f(x,y,z)\\,dz",
+          "symbolExplain": [
+            {
+              "sym": "D_xy",
+              "read": "D 下标 x y",
+              "mean": "区域 Ω 在 xOy 面上的投影区域"
+            },
+            {
+              "sym": "z₁(x,y)",
+              "read": "竖直方向的下限",
+              "mean": "从投影点向上穿针时先碰到的下曲面"
+            },
+            {
+              "sym": "z₂(x,y)",
+              "read": "竖直方向的上限",
+              "mean": "穿出 Ω 时碰到的上曲面"
+            }
+          ],
+          "sourceNote": "适用范围：Ω 有下曲面、有上曲面，侧面为柱面（竖直方向不出现二次进出）"
+        },
+        {
+          "name": "直角坐标：先二后一（定限截面法）",
+          "latex": "\\iiint_{\\Omega} f\\,dV = \\int_{c}^{d} dz \\iint_{D_z} f(x,y,z)\\,dxdy",
+          "symbolExplain": [
+            {
+              "sym": "D_z",
+              "read": "D 下标 z",
+              "mean": "用平面 z=常数 去截 Ω 得到的截面区域"
+            },
+            {
+              "sym": "[c,d]",
+              "read": "z 的变化区间",
+              "mean": "Ω 在 z 轴上的投影区间"
+            },
+            {
+              "sym": "顺序",
+              "mean": "先在截面上做二重积分，再对 z 做定积分"
+            }
+          ],
+          "sourceNote": "适用范围：Ω 是旋转体，或截面的形状与面积容易求"
+        },
+        {
+          "name": "柱面坐标系",
+          "latex": "\\begin{cases} x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad z=z \\\\[4pt] dV = r\\,dr\\,d\\theta\\,dz \\end{cases}",
+          "symbolExplain": [
+            {
+              "sym": "r",
+              "read": "r",
+              "mean": "点到 z 轴的距离，满足 r ≥ 0"
+            },
+            {
+              "sym": "θ",
+              "read": "theta",
+              "mean": "绕 z 轴转过的角度，0 ≤ θ ≤ 2π"
+            },
+            {
+              "sym": "r dr dθ dz",
+              "mean": "柱面坐标的体积元素，前面的 r 是雅可比因子，绝对不能漏"
+            }
+          ],
+          "sourceNote": "适合圆柱、圆锥、旋转抛物面围成的区域；投影到 xOy 面就是极坐标"
+        },
+        {
+          "name": "球面坐标系",
+          "latex": "\\begin{cases} x=r\\sin\\varphi\\cos\\theta,\\quad y=r\\sin\\varphi\\sin\\theta,\\quad z=r\\cos\\varphi \\\\[4pt] dV = r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta \\end{cases}",
+          "symbolExplain": [
+            {
+              "sym": "r",
+              "read": "r",
+              "mean": "点到原点的距离，r ≥ 0"
+            },
+            {
+              "sym": "φ",
+              "read": "phi",
+              "mean": "与 z 轴正向的夹角，0 ≤ φ ≤ π"
+            },
+            {
+              "sym": "θ",
+              "read": "theta",
+              "mean": "绕 z 轴转过的角度，0 ≤ θ ≤ 2π"
+            },
+            {
+              "sym": "r² sinφ",
+              "mean": "球面坐标的体积元素因子；r² 来自换元的雅可比行列式，sinφ 来自纬圈半径"
+            }
+          ],
+          "sourceNote": "适合球体、球壳、被圆锥面截出的球体部分"
+        },
+        {
+          "name": "对称性（普通对称性与轮换对称性）",
+          "latex": "\\text{普通对称性：若 }\\Omega\\text{ 关于 }xOy\\text{ 面对称，且 } f(x,y,-z)=-f(x,y,z)\\text{，则}\\iiint_{\\Omega}f\\,dV=0;\\qquad \\text{轮换对称性：}\\iiint_{\\Omega}x\\,dV=\\iiint_{\\Omega}y\\,dV=\\iiint_{\\Omega}z\\,dV",
+          "symbolExplain": [
+            {
+              "sym": "普通对称性",
+              "read": "关于坐标面的对称性",
+              "mean": "区域有对称面、被积函数对不在该面内的变量有奇偶性时，可判零或折半"
+            },
+            {
+              "sym": "轮换对称性",
+              "read": "变量轮换的对称性",
+              "mean": "把变量名字互换后区域与被积函数都不变，则对这些变量的积分相等"
+            }
+          ],
+          "sourceNote": "先用对称性化简，再动手积分，能省下大量计算"
+        }
+      ],
+      "sourceNote": "原书第18讲一、三重积分的核心公式（扫描件公式失真，按考研数学通用结论整理）"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "三重积分的存在性",
+          "text": "若 $f(x,y,z)$ 在空间有界闭区域 $\\Omega$ 上连续，则三重积分存在。更一般地，$f$ 有界且间断点只落在有限张光滑曲面上时，积分也存在。考研题给出的被积函数基本都是初等连续函数，不需要单独讨论可积性。"
+        },
+        {
+          "topic": "体积元素的来源",
+          "text": "换元时 $dV=dx\\,dy\\,dz$ 要乘上雅可比行列式的绝对值。柱面坐标换元的雅可比行列式等于 $r$，所以 $dV=r\\,dr\\,d\\theta\\,dz$；球面坐标换元的雅可比行列式等于 $r^2\\sin\\varphi$，所以 $dV=r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta$。漏掉这两个因子是本节最高频的错误。"
+        },
+        {
+          "topic": "轮换对称性的依据与边界",
+          "text": "轮换对称性说的是：如果交换任意两个变量的名字后，积分区域 $\\Omega$ 不变、被积函数也不变，那么对这几个变量的积分值相等。例如单位球 $x^2+y^2+z^2\\le 1$，把 $x$ 与 $y$ 互换后区域不变，所以 $\\iiint_{\\Omega}x\\,dV=\\iiint_{\\Omega}y\\,dV$。前提是区域本身在这种换名下不变；区域并非球或对称形状时，换名会改变积分区域，结论就不成立。"
+        },
+        {
+          "topic": "三类坐标系怎么选",
+          "text": "看两点：一看积分区域的边界曲面（出现球面、圆锥面就考虑球面坐标；出现圆柱面、圆锥面、旋转抛物面且投影是圆就考虑柱面坐标）；二看被积函数的样子（含 $x^2+y^2$ 提示柱面坐标，含 $x^2+y^2+z^2$ 提示球面坐标）。两个条件指向同一个坐标系时选它；冲突时以“区域好不好定限”为准。"
+        },
+        {
+          "topic": "普通对称性的完整写法",
+          "text": "以关于 $xOy$ 面对称为例：若 $\\Omega$ 关于 $xOy$ 面对称，记 $\\Omega_1$ 为 $\\Omega$ 中 $z\\ge 0$ 的部分，则当 $f(x,y,-z)=-f(x,y,z)$ 时 $\\iiint_{\\Omega}f\\,dV=0$；当 $f(x,y,-z)=f(x,y,z)$ 时 $\\iiint_{\\Omega}f\\,dV=2\\iiint_{\\Omega_1}f\\,dV$。关于另外两个坐标面对称的情形完全类似，只需把相应变量换掉。"
+        }
+      ],
+      "sourceNote": "以上为考研数学通用结论；原书为扫描件，公式未逐字核对"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "∭",
+        "read": "三重积分号",
+        "mean": "把空间区域切块累加求极限；被积函数取 1 时结果就是区域的体积",
+        "example": "$\\iiint_{\\Omega}1\\,dV$ 等于 $\\Omega$ 的体积"
+      },
+      {
+        "sym": "dV",
+        "read": "体积元素",
+        "mean": "空间中小块的体积；换坐标系时要乘雅可比因子",
+        "example": "柱面坐标 $dV=r\\,dr\\,d\\theta\\,dz$"
+      },
+      {
+        "sym": "dσ",
+        "read": "面积元素",
+        "mean": "投影区域上的面积元素",
+        "example": "直角坐标 $d\\sigma=dx\\,dy$；极坐标 $d\\sigma=\\rho\\,d\\rho\\,d\\theta$"
+      },
+      {
+        "sym": "D_xy",
+        "read": "D 下标 x y",
+        "mean": "空间区域在 xOy 面上的投影",
+        "example": "半球 $z=\\sqrt{a^2-x^2-y^2}$ 的投影是 $x^2+y^2\\le a^2$"
+      },
+      {
+        "sym": "r（柱面坐标）",
+        "read": "r",
+        "mean": "点到 z 轴的距离",
+        "example": "圆柱面 $x^2+y^2=R^2$ 在柱面坐标下就是 $r=R$"
+      },
+      {
+        "sym": "φ（球面坐标）",
+        "read": "phi",
+        "mean": "与 z 轴正向的夹角",
+        "example": "圆锥面 $z=\\sqrt{x^2+y^2}$ 在球面坐标下就是 $\\varphi=\\frac{\\pi}{4}$"
+      },
+      {
+        "sym": "D_z",
+        "read": "D 下标 z",
+        "mean": "定限截面法中，平面 z=常数 截出的截面区域",
+        "example": "单位球用高度 z 截得圆盘 $x^2+y^2\\le 1-z^2$，面积 $\\pi(1-z^2)$"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路：用哪个坐标系、用哪套定限",
+    "intro": "三重积分的题只在做两个决定：一、用直角坐标、柱面坐标还是球面坐标；二、用先一后二（投影穿线）还是先二后一（定限截面）。坐标系看区域的边界曲面，定限方式看区域好不好穿针或截面好不好算。选择之前还要先看一眼能不能用对称性直接判零。",
+    "types": [
+      {
+        "name": "题型 1：直角坐标——先一后二（投影穿线法）",
+        "pattern": "区域由上下两张曲面围成（竖直方向只用穿两次），压到水平面上得到一块好写的平面区域；被积函数是三个变量的多项式。题面常见“由曲面 A 与曲面 B 围成”。",
+        "steps": [
+          "第 1 步：把区域投影到 xOy 面得到 D，并画出 D 的图形。",
+          "第 2 步：定 z 的上下限——在 D 里任取一点向上打一根竖直的针，先碰到的曲面写下限、后碰到的曲面写上限。",
+          "第 3 步：在 D 上定限，办法与第 14 讲二重积分完全一致（后积的那个变量先定限、限内画条线定另一头）；投影 D 的边界有曲线时别把 0 到 1 这类的常数限写错。",
+          "第 4 步：从内到外依次积分，算内层时把外层变量当常数。"
+        ],
+        "traps": "把上曲面写成下限、下曲面写成上限（竖直穿针时先碰到的是下曲面，写反了积分值整体取负）；以及投影区域的定限漏算，例如把四面体投影里的 $0\\le y\\le 1-x$ 写成 $0\\le y\\le 1$，多算了一大块面积。",
+        "example": "练习 E2，例18.1"
+      },
+      {
+        "name": "题型 2：直角坐标——先二后一（定限截面法）",
+        "pattern": "区域像旋转体（拿垂直于 z 轴的平面去截，截面是圆、椭圆或矩形），截面面积容易算；被积函数只含 z 或者在该截面上几乎是常数。题面常见“柱体”“由 z 等于常数截得”。",
+        "steps": [
+          "第 1 步：确定 z 的取值范围 c 到 d。",
+          "第 2 步：对每个固定的 z 写出截面 D 的图形与面积。",
+          "第 3 步：先在截面上做二重积分。被积函数只含 z 时它可以从二重积分里提出来，这一步立刻退化成“函数值乘截面积”。",
+          "第 4 步：把截面上的结果对 z 在 c 到 d 上积分一次。"
+        ],
+        "traps": "截面 D 的边界写错——用 z 等于常数去截时，边界里出现的 z 应当已经换成这个常数；以及被积函数里含 x、y 且截面上不好算时硬用这一招，结果里还留着一个复杂的二重积分，不如换成先一后二。",
+        "example": "练习 E6，例18.1"
+      },
+      {
+        "name": "题型 3：柱面坐标（区域里有圆柱面、圆锥面或旋转抛物面）",
+        "pattern": "区域的边界出现圆柱面、圆锥面、旋转抛物面，或者压到 xOy 面上的投影是圆、圆环、扇形；被积函数里出现 x 平方加 y 平方。",
+        "steps": [
+          "第 1 步：换 x 等于 $r \\cos \\theta$、y 等于 $r \\sin \\theta$，z 不变。",
+          "第 2 步：体积元素换成 r 乘 dr 乘 $d\\theta$ 乘 dz，这个 r 一定不能漏。",
+          "第 3 步：定限——θ 看投影区域张的角，r 从 0（或内边界）积到外边界，z 的上下限用曲面方程换成含 r、θ 的式子。",
+          "第 4 步：先对 r 积（r 乘 dr 好凑），再对 z 积，最后对 θ 积。"
+        ],
+        "traps": "体积元素写成 $dr d\\theta dz$ 漏掉那个 r（被积函数若含 x 平方加 y 平方，换元后还会带一个 r 平方，一共要出现 r 的立方，写成 r 平方就少了一次）；以及圆心的投影不在原点时没把 r 的上限换成含 θ 的式子，仍按原点圆写成常数。",
+        "example": "练习 E1，例18.2"
+      },
+      {
+        "name": "题型 4：球面坐标（区域是球、半球、球壳或被圆锥面切出来的部分）",
+        "pattern": "区域的边界出现球面或圆锥面，或者被积函数里出现 x 平方加 y 平方加 z 平方。题面常见“单位球”“球体”“半球”。",
+        "steps": [
+          "第 1 步：换 x 等于 $r \\sin \\varphi \\cos \\theta$、y 等于 $r \\sin \\varphi \\sin \\theta$、z 等于 $r \\cos \\varphi$。",
+          "第 2 步：体积元素换成 r 平方乘 $\\sin \\varphi$ 乘 dr 乘 $d\\varphi$ 乘 $d\\theta$，r 平方与 $\\sin \\varphi$ 两个因子都不能漏。",
+          "第 3 步：定限——θ 从 0 到 $2\\pi$，φ 从 0 到 π，r 从 0 到边界曲面的 r 值；三个变量的限互相独立时最好算。",
+          "第 4 步：三个变量彻底分离（被积函数只含 r 加上 $\\sin \\varphi$），三个定积分各算各的再相乘。"
+        ],
+        "traps": "把 φ 的范围写成 0 到 $2\\pi$ 或与 θ 的范围互换（φ 是与 z 轴正向的夹角，范围是 0 到 π；θ 是绕 z 轴的转角，范围是 0 到 $2\\pi$）；以及体积元素漏掉 $\\sin \\varphi$（只写 r 平方，结果差一个 2 倍系数）。",
+        "example": "练习 E3，例18.3"
+      },
+      {
+        "name": "题型 5：用普通对称性与轮换对称性直接判零",
+        "pattern": "区域关于某坐标面对称（如球心在原点的球体），而被积函数对不在该坐标面内的那个变量是奇函数；或者区域对三个变量完全平等（球、立方体），被积函数里出现 x、y、z 的对称项。题面常见“计算”“利用对称性”。",
+        "steps": [
+          "第 1 步：确认区域关于哪个坐标面对称（关于 xOy 面对称就是 z 换成负 z 区域不变）。",
+          "第 2 步：看被积函数对相应变量是奇函数还是偶函数——奇函数得 0，偶函数等于一半区域上的两倍。",
+          "第 3 步：遇到 x、y、z 地位平等的区域，用轮换对称性把几个变量的积分视为相等，先加起来再平均。",
+          "第 4 步：剩下的项按题型 1 到 4 里合适的那套算。"
+        ],
+        "traps": "区域并不关于某坐标面对称也套用奇零偶倍（例如只在第一卦限的区域，z 换成负 z 就跑出区域了，积分不为零）；以及关于 xOy 面对称却去看被积函数对 x 的奇偶（应看对 z 的奇偶）。",
+        "example": "练习 E4、E5，例18.1"
+      }
+    ],
+    "closing": "一句话记住：先看边界是球面还是圆柱面（定坐标系），再看区域好不好穿针、截面好不好算（定先一后二还是先二后一），动笔前先花十秒想对称性能不能判零；换坐标系时柱面的 r 与球面的 r 平方 $\\sin \\varphi$ 是最高频的丢分点。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】覆盖三重积分的三种坐标系：直角坐标（先一后二与先二后一的对照）、柱面坐标（投影为偏心圆）、球面坐标（球体加变量幂次）。",
+    "list": [
+      {
+        "no": "例18.1（典例·直角坐标三重积分）",
+        "bookPage": 499,
+        "statement": "计算 $I=\\iiint_{\\Omega}(x+2y+3z)\\,dV$，其中 $\\Omega$ 是由平面 $x=0$、$y=0$、$z=0$ 与 $x+y+z=1$ 围成的四面体。",
+        "statementLatex": "I=\\iiint_{\\Omega}(x+2y+3z)\\,dV,\\qquad \\Omega:\\ x\\ge 0,\\ y\\ge 0,\\ z\\ge 0,\\ x+y+z\\le 1",
+        "answer": "$\\frac14$",
+        "topic": "直角坐标的两套定限法（先一后二与先二后一）与轮换对称性",
+        "breakdown": {
+          "read": "区域是四个平面围成的四面体。它在 $xOy$ 面上的投影是 $D_{xy}=\\{(x,y)\\mid 0\\le x\\le 1,\\ 0\\le y\\le 1-x\\}$。竖直穿针：从 $z=0$ 进去，从 $x+y+z=1$ 也就是 $z=1-x-y$ 出来。",
+          "idea": "被积函数里的三个变量地位相同——把 $x$ 换成 $y$、$y$ 换成 $z$，区域 $\\Omega$ 完全不变。所以先用轮换对称性把三项并成一项，再去积分，可以少算两次。",
+          "steps": [
+            {
+              "do": "先用轮换对称性把三个变量化成一个",
+              "latex": "\\iiint_{\\Omega}x\\,dV=\\iiint_{\\Omega}y\\,dV=\\iiint_{\\Omega}z\\,dV\\Longrightarrow I=(1+2+3)\\iiint_{\\Omega}z\\,dV=6\\iiint_{\\Omega}z\\,dV",
+              "why": "把变量名字互换（$x\\to y,\\ y\\to z,\\ z\\to x$）后，区域的条件 $x\\ge 0,\\ y\\ge 0,\\ z\\ge 0,\\ x+y+z\\le 1$ 完全不变，所以对三个变量的积分相等。这一步把三项并成一项。"
+            },
+            {
+              "do": "选右边的算法：先二后一（定限截面法）",
+              "latex": "D_z=\\{(x,y)\\mid x\\ge 0,\\ y\\ge 0,\\ x+y\\le 1-z\\},\\qquad 0\\le z\\le 1",
+              "why": "用平面 $z=$ 常数去截，得到的截面是直角边长为 $1-z$ 的直角三角形，面积很好求，所以先二后一比先一后二更省事。"
+            },
+            {
+              "do": "先算截面上的二重积分",
+              "latex": "\\iint_{D_z}dx\\,dy=\\frac12(1-z)^2",
+              "why": "直角三角形面积等于两条直角边乘积的一半。被积函数只含 z，不含 x、y，所以截面上的二重积分就等于截面面积。"
+            },
+            {
+              "do": "再对 z 做定积分",
+              "latex": "\\iiint_{\\Omega}z\\,dV=\\int_0^1 z\\cdot\\frac12(1-z)^2\\,dz=\\frac12\\int_0^1\\left(z-2z^2+z^3\\right)dz=\\frac12\\left(\\frac12-\\frac23+\\frac14\\right)=\\frac1{24}",
+              "why": "把截面面积乘上 z，再对 z 从 0 积到 1。逐项积分为 $\\int_0^1 z\\,dz=\\frac12$、$\\int_0^1 2z^2dz=\\frac23$、$\\int_0^1 z^3dz=\\frac14$。"
+            },
+            {
+              "do": "把系数乘回去得答案",
+              "latex": "I=6\\times\\frac1{24}=\\frac14",
+              "why": "第 1 步已经把原积分化为 6 倍，最后要把这个系数乘回来。"
+            },
+            {
+              "do": "（对照）用先一后二验证",
+              "latex": "I=6\\int_0^1 dx\\int_0^{1-x}dy\\int_0^{1-x-y}z\\,dz=6\\int_0^1 dx\\int_0^{1-x}\\frac{(1-x-y)^2}{2}\\,dy=\\frac14",
+              "why": "两种定限方式的答案必须一致。若不一致，多半是上下限写反、投影区域多算，或者漏了因子。"
+            }
+          ],
+          "check": "答案 $\\frac14$。自查三点：①投影区域是 $0\\le y\\le 1-x$，写成 $0\\le y\\le 1$ 会把区域算大；②截面面积是 $\\frac12(1-z)^2$，漏掉 $\\frac12$ 是常见错误；③使用轮换对称性的前提是“换名后区域不变”，本题三个变量在区域里地位确实相同。",
+          "method": "三重积分看到被积函数对各个变量“对称”，先想轮换对称性把项数并少；区域是旋转体或截面规则时优先用先二后一，区域竖直方向上下曲面好写时优先用先一后二。",
+          "formulaUsed": [
+            "\\iiint_{\\Omega} f\\,dV=\\int_c^d dz\\iint_{D_z}f\\,dxdy",
+            "\\iiint_{\\Omega} f\\,dV=\\iint_{D_{xy}}d\\sigma\\int_{z_1(x,y)}^{z_2(x,y)}f\\,dz"
+          ]
+        }
+      },
+      {
+        "no": "例18.2（典例·柱面坐标）",
+        "bookPage": 500,
+        "statement": "计算 $I=\\iiint_{\\Omega}\\sqrt{x^2+y^2}\\,dV$，其中 $\\Omega$ 是由圆柱面 $x^2+(y-1)^2=1$、旋转抛物面 $8z=x^2+y^2$ 与平面 $z=0$ 围成的区域。",
+        "statementLatex": "I=\\iiint_{\\Omega}\\sqrt{x^2+y^2}\\,dV,\\qquad \\Omega:\\ x^2+(y-1)^2\\le 1,\\ 0\\le z\\le\\frac{x^2+y^2}{8}",
+        "answer": "$\\frac{64}{75}$",
+        "topic": "柱面坐标：投影到 xOy 面后化为极坐标定限",
+        "breakdown": {
+          "read": "区域底面在 $xOy$ 平面上，边界是偏心的圆 $x^2+(y-1)^2=1$（圆心 $(0,1)$，半径 1）；上方被旋转抛物面 $z=\\frac{x^2+y^2}{8}$ 盖住，下方是 $z=0$。被积函数 $\\sqrt{x^2+y^2}$ 正是柱面坐标里的 $r$。",
+          "idea": "被积函数含 $\\sqrt{x^2+y^2}$，区域投影是一个圆，两个条件都指向柱面坐标。令 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，偏心圆的方程会变成一个很简单的 $r$ 的范围。",
+          "steps": [
+            {
+              "do": "把投影区域的边界化成极坐标方程",
+              "latex": "x^2+(y-1)^2\\le 1\\Longrightarrow r^2\\cos^2\\theta+r^2\\sin^2\\theta-2r\\sin\\theta\\le 0\\Longrightarrow r^2\\le 2r\\sin\\theta\\Longrightarrow 0\\le r\\le 2\\sin\\theta",
+              "why": "先展开再合并，用 $\\cos^2\\theta+\\sin^2\\theta=1$。由于 $r\\ge 0$，两边约去一个 $r$ 得 $r\\le 2\\sin\\theta$。因为圆心在 $(0,1)$，圆整体在 $y>0$ 一侧，所以 $0\\le\\theta\\le\\pi$。"
+            },
+            {
+              "do": "写清竖直方向的范围",
+              "latex": "0\\le z\\le\\frac{r^2}{8}",
+              "why": "上曲面 $8z=x^2+y^2=r^2$，解出 $z=\\frac{r^2}{8}$；下曲面是 $z=0$。"
+            },
+            {
+              "do": "列成柱面坐标的三次积分，注意体积元素里的 r",
+              "latex": "I=\\int_0^{\\pi}d\\theta\\int_0^{2\\sin\\theta} r\\cdot r\\,dr\\int_0^{r^2/8}dz",
+              "why": "被积函数 $\\sqrt{x^2+y^2}=r$，体积元素 $dV=r\\,dr\\,d\\theta\\,dz$，两者相乘出现 $r\\cdot r=r^2$。这是本题最容易漏的地方。"
+            },
+            {
+              "do": "先算出 z 这一层",
+              "latex": "\\int_0^{r^2/8}dz=\\frac{r^2}{8}\\Longrightarrow I=\\int_0^{\\pi}d\\theta\\int_0^{2\\sin\\theta}\\frac{r^4}{8}\\,dr",
+              "why": "对 z 积分时被积函数与 z 无关，结果就是上下限之差。"
+            },
+            {
+              "do": "算出 r 的积分",
+              "latex": "\\int_0^{2\\sin\\theta}\\frac{r^4}{8}\\,dr=\\frac{(2\\sin\\theta)^5}{40}=\\frac{32\\sin^5\\theta}{40}=\\frac45\\sin^5\\theta",
+              "why": "$\\int r^4dr=\\frac{r^5}{5}$，再除以 8 得 $\\frac{r^5}{40}$；把 $r=2\\sin\\theta$ 代入得 $\\frac{(2\\sin\\theta)^5}{40}$。"
+            },
+            {
+              "do": "算出 θ 的积分，用点火公式",
+              "latex": "I=\\frac45\\int_0^{\\pi}\\sin^5\\theta\\,d\\theta=\\frac45\\cdot 2\\int_0^{\\pi/2}\\sin^5\\theta\\,d\\theta=\\frac85\\cdot\\frac45\\cdot\\frac23=\\frac{64}{75}",
+              "why": "$\\sin^5\\theta$ 关于 $\\theta=\\frac{\\pi}{2}$ 对称，所以 $\\int_0^{\\pi}=2\\int_0^{\\pi/2}$；再用点火公式 $\\int_0^{\\pi/2}\\sin^5\\theta\\,d\\theta=\\frac45\\cdot\\frac23$。"
+            }
+          ],
+          "check": "答案 $\\frac{64}{75}$。自查：①$\\theta$ 的范围是 $0$ 到 $\\pi$，若误写成 $0$ 到 $2\\pi$（把圆当成以原点为心）会得到零，这时说明区域画错了；②数一数分子里 $r$ 出现了几次：被积函数一次、体积元素一次，共 $r^2$；③最后一步 $\\int_0^{\\pi}\\sin^5\\theta\\,d\\theta$ 用折半加点火公式，不要漏掉那个 2。",
+          "method": "柱面坐标三步：①把投影区域的边界写成极坐标，定出 $r$ 与 $\\theta$ 的范围；②把上下曲面写成 $z$ 的范围；③把被积函数里的 $x,y$ 全部换成 $r\\cos\\theta, r\\sin\\theta$，体积元素乘 $r$。",
+          "formulaUsed": [
+            "dV=r\\,dr\\,d\\theta\\,dz",
+            "\\int_0^{\\pi/2}\\sin^5\\theta\\,d\\theta=\\frac45\\cdot\\frac23"
+          ]
+        }
+      },
+      {
+        "no": "例18.3（典例·球面坐标）",
+        "bookPage": 503,
+        "statement": "计算 $I=\\iiint_{\\Omega}z^2\\,dV$，其中 $\\Omega$ 是单位球 $x^2+y^2+z^2\\le 1$。",
+        "statementLatex": "I=\\iiint_{\\Omega}z^2\\,dV,\\qquad \\Omega:\\ x^2+y^2+z^2\\le 1",
+        "answer": "$\\frac{4\\pi}{15}$",
+        "topic": "球面坐标的定限与体积元素（三个变量彻底分离）",
+        "breakdown": {
+          "read": "区域是单位球，边界是球面；被积函数是 $z^2$，而 $z=r\\cos\\varphi$。在球面坐标下球面 $x^2+y^2+z^2=1$ 就是 $r=1$，三个变量的范围全是常数。",
+          "idea": "看到球面就用球面坐标。被积函数 $z^2=(r\\cos\\varphi)^2$，体积元素里带 $r^2\\sin\\varphi$，合起来是 $r^4\\cos^2\\varphi\\sin\\varphi$——三个变量的因子完全分离，可以拆成三个定积分相乘。",
+          "steps": [
+            {
+              "do": "写出球面坐标的替换与三个变量的范围",
+              "latex": "x=r\\sin\\varphi\\cos\\theta,\\quad y=r\\sin\\varphi\\sin\\theta,\\quad z=r\\cos\\varphi;\\qquad 0\\le r\\le 1,\\ 0\\le\\varphi\\le\\pi,\\ 0\\le\\theta\\le 2\\pi",
+              "why": "单位球在球面坐标下就是 $0\\le r\\le 1$；$\\varphi$ 是从 z 轴正向量到 z 轴负向，所以范围是 0 到 π；$\\theta$ 绕 z 轴转一圈，是 0 到 $2\\pi$。"
+            },
+            {
+              "do": "写出体积元素并代入被积函数",
+              "latex": "dV=r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta,\\qquad z^2=r^2\\cos^2\\varphi",
+              "why": "这一步是失分重灾区：体积元素的 $r^2\\sin\\varphi$ 和 $z^2$ 带来的 $r^2$ 都要写出来。"
+            },
+            {
+              "do": "写成累次积分并分离变量",
+              "latex": "I=\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\cos^2\\varphi\\sin\\varphi\\,d\\varphi\\int_0^1 r^4\\,dr",
+              "why": "被积函数 $r^4\\cos^2\\varphi\\sin\\varphi$ 里三个变量的因子互相独立，可以分别积分再相乘。"
+            },
+            {
+              "do": "分别算出三个定积分",
+              "latex": "\\int_0^{2\\pi}d\\theta=2\\pi,\\qquad \\int_0^{\\pi}\\cos^2\\varphi\\sin\\varphi\\,d\\varphi=\\left[-\\frac{\\cos^3\\varphi}{3}\\right]_0^{\\pi}=\\frac23,\\qquad \\int_0^1 r^4dr=\\frac15",
+              "why": "第二个积分把 $\\sin\\varphi\\,d\\varphi$ 看成 $-d(\\cos\\varphi)$，凑微分即得；第三个是幂函数积分。"
+            },
+            {
+              "do": "三个结果相乘",
+              "latex": "I=2\\pi\\cdot\\frac23\\cdot\\frac15=\\frac{4\\pi}{15}",
+              "why": "因为变量已经分离，总积分就是三个积分的乘积。"
+            },
+            {
+              "do": "（延伸）用轮换对称性交叉验证",
+              "latex": "\\iiint_{\\Omega}x^2dV=\\iiint_{\\Omega}y^2dV=\\iiint_{\\Omega}z^2dV=\\frac{4\\pi}{15}\\Longrightarrow \\iiint_{\\Omega}(x^2+y^2+z^2)dV=\\frac{4\\pi}{5}",
+              "why": "单位球是轮换对称的。而直接算 $\\iiint_{\\Omega}(x^2+y^2+z^2)dV=\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\sin\\varphi\\,d\\varphi\\int_0^1 r^4dr=2\\pi\\cdot 2\\cdot\\frac15=\\frac{4\\pi}{5}$，与 $3\\times\\frac{4\\pi}{15}$ 完全一致，说明前面没有算错。"
+            }
+          ],
+          "check": "答案 $\\frac{4\\pi}{15}$。量纲检查：单位球体积是 $\\frac{4\\pi}{3}$，$z^2$ 在球内的平均值大致是 $\\frac15$，两者相乘正好是 $\\frac{4\\pi}{15}$，数量级合理。另一个自查：$\\varphi$ 的积分上下限是 0 到 $\\pi$，若写成 0 到 $2\\pi$ 就会把整个球重复算两遍。",
+          "method": "球面坐标定限口诀：$r$ 从原点到边界曲面；$\\varphi$ 从 z 轴正向开始量，最大到 $\\pi$；$\\theta$ 绕 z 轴一周。写体积元素时先写 $r^2\\sin\\varphi$，再写三个微分，顺序不要丢。",
+          "formulaUsed": [
+            "dV=r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta",
+            "\\int_0^{\\pi}\\cos^2\\varphi\\sin\\varphi\\,d\\varphi=\\frac23"
+          ]
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习，由易到难，覆盖柱面坐标体积元素、两套定限、球面坐标、两类对称性。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "柱面坐标与体积元素",
+        "statement": "写出柱面坐标下的体积元素，并用它计算区域 $\\Omega:\\ x^2+y^2\\le 1,\\ 0\\le z\\le 2$ 的体积。",
+        "hints": [
+          "提示1 方向：被积函数取 1，体积就会从积分里掉出来，先写下柱面坐标的体积元素，别漏了前面的 r。",
+          "提示2 关键一步：定限顺序是先 $r$（0 到 1）、再 $\\theta$（0 到 $2\\pi$）、最后 $z$（0 到 2），三个范围都是常数。",
+          "提示3 完整解答：$V=\\int_0^{2\\pi}d\\theta\\int_0^1 r\\,dr\\int_0^2 dz=2\\pi\\cdot\\frac12\\cdot 2=2\\pi$。这与圆柱体积公式 $\\pi R^2H=\\pi\\cdot 1^2\\cdot 2$ 完全一致，说明 $r$ 因子没有漏。"
+        ],
+        "answer": "$V=\\int_0^{2\\pi}d\\theta\\int_0^1 r\\,dr\\int_0^2 dz=2\\pi\\cdot\\frac12\\cdot 2=2\\pi$。这与圆柱体积公式 $\\pi R^2H=\\pi\\cdot 1^2\\cdot 2$ 完全一致，说明 $r$ 因子没有漏。",
+        "variants": {
+          "params": {
+            "R": [
+              1,
+              4
+            ],
+            "H": [
+              1,
+              5
+            ]
+          },
+          "stem": "写出柱面坐标下的体积元素，并用它计算区域 $\\Omega:\\ x^{2}+y^{2}\\le {{R}}^{2},\\ 0\\le z\\le {{H}}$ 的体积 $V$。",
+          "hints": [
+            "提示1 方向：被积函数取 1，体积就会从积分里掉出来，先写下柱面坐标的体积元素 $\\mathrm{d}V=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta\\,\\mathrm{d}z$，别漏了前面的 $r$。",
+            "提示2 关键一步：定限顺序是先 $r$（0 到 ${{R}}$）、再 $\\theta$（0 到 $2\\pi$）、最后 $z$（0 到 ${{H}}$），三个范围都是常数。",
+            "提示3 完整解答：$V=\\displaystyle\\int_0^{2\\pi}\\!\\mathrm{d}\\theta\\int_0^{{{R}}}r\\,\\mathrm{d}r\\int_0^{{{H}}}\\!\\mathrm{d}z=2\\pi\\cdot\\dfrac{{{R}}^{2}}{2}\\cdot {{H}}=\\pi {{R}}^{2}{{H}}$（数值见下方），与圆柱体积公式完全一致，说明 $r$ 因子没有漏。"
+          ],
+          "answerTex": "$V=\\pi {{R}}^{2}{{H}}$",
+          "answerExpr": "Math.PI*R*R*H"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出柱面坐标的体积元素",
+              "math": "\\mathrm{d}V=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta\\,\\mathrm{d}z",
+              "why": "从直角坐标换成柱面坐标时，雅可比行列式的值是 $r$，漏掉它算出的结果会整体偏小。"
+            },
+            {
+              "do": "用柱面坐标写出三个变量的范围",
+              "math": "0\\le r\\le {{R}},\\quad 0\\le\\theta\\le 2\\pi,\\quad 0\\le z\\le {{H}}",
+              "why": "底面是半径 $ {{R}}$ 的圆，高度是常数 $ {{H}}$，所以三个范围都不含别的变量。"
+            },
+            {
+              "do": "被积函数取 1，把三重积分拆成三个一元积分",
+              "math": "V=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^{{{R}}}r\\,\\mathrm{d}r\\int_0^{{{H}}}\\mathrm{d}z",
+              "why": "求体积时被积函数就是 1；三个变量的范围都是常数，积分可以分离成三个一元积分相乘。"
+            },
+            {
+              "do": "分别算出三个积分再相乘",
+              "math": "V=2\\pi\\cdot\\dfrac{{{R}}^{2}}{2}\\cdot {{H}}=\\pi {{R}}^{2}{{H}}",
+              "why": "$\\theta$ 积出 $2\\pi$，$r$ 积出 $ {{R}}^{2}/2$，$z$ 积出 $ {{H}}$，三者相乘即得结果。"
+            }
+          ],
+          "read": "用柱面坐标计算圆柱体 $x^{2}+y^{2}\\le {{R}}^{2}$、$0\\le z\\le {{H}}$ 的体积，重点是体积元素里的 $r$。",
+          "check": "结果与圆柱体积公式 $\\pi R^{2}H$ 一致；若漏掉体积元素里的 $r$，会得到 $2\\pi RH$，连量纲都对不上。",
+          "answer": "$V=\\pi {{R}}^{2}{{H}}$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "先一后二的定限",
+        "statement": "设 $\\Omega$ 由抛物面 $z=x^2+y^2$ 与平面 $z=1$ 围成，用先一后二法写出 $\\iiint_{\\Omega}f(x,y,z)\\,dV$ 的累次积分。",
+        "hints": [
+          "提示1 方向：先在 $xOy$ 面上找投影区域，再竖直穿针；投影区域是单位圆盘，用极坐标定限最方便。",
+          "提示2 关键一步：竖直方向从抛物面 $z=x^2+y^2$ 进去（写下限）、从平面 $z=1$ 出来（写上限），下限必须小于上限。",
+          "提示3 完整解答：$\\iiint_{\\Omega}f\\,dV=\\int_0^{2\\pi}d\\theta\\int_0^1 r\\,dr\\int_{r^2}^{1}f(r\\cos\\theta,r\\sin\\theta,z)\\,dz$。注意 $x^2+y^2=r^2$ 写在 $z$ 的下限上，而体积元素里的 $r$ 写在 $r$ 的积分上。"
+        ],
+        "answer": "$\\iiint_{\\Omega}f\\,dV=\\int_0^{2\\pi}d\\theta\\int_0^1 r\\,dr\\int_{r^2}^{1}f(r\\cos\\theta,r\\sin\\theta,z)\\,dz$。注意 $x^2+y^2=r^2$ 写在 $z$ 的下限上，而体积元素里的 $r$ 写在 $r$ 的积分上。",
+        "solution": {
+          "steps": [
+            {
+              "do": "先找区域在 $xOy$ 面上的投影",
+              "math": "D:\\ x^{2}+y^{2}\\le 1",
+              "why": "两曲面的交线满足 $x^{2}+y^{2}=1$ 且 $z=1$，所以投影正好是单位圆盘。"
+            },
+            {
+              "do": "把投影区域换成极坐标",
+              "math": "0\\le\\theta\\le 2\\pi,\\quad 0\\le r\\le 1",
+              "why": "圆盘在极坐标下的两个范围都是常数，定限时不必再分段。"
+            },
+            {
+              "do": "沿竖直方向穿针，写出 $z$ 的上下限",
+              "math": "r^{2}\\le z\\le 1",
+              "why": "竖直的线先从下方抛物面进入区域、再从上方平面穿出，所以下限是 $r^{2}$、上限是 1。"
+            },
+            {
+              "do": "写出先一后二的累次积分",
+              "math": "\\iiint_{\\Omega}f\\,\\mathrm{d}V=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r\\,\\mathrm{d}r\\int_{r^{2}}^{1}f\\left(r\\cos\\theta,\\ r\\sin\\theta,\\ z\\right)\\mathrm{d}z",
+              "why": "先对 $z$ 积一次，再在投影区域上积二重积分；体积元素里的 $r$ 要跟着 $r$ 的积分写。"
+            }
+          ],
+          "read": "区域由抛物面 $z=x^{2}+y^{2}$ 与平面 $z=1$ 围成，要求用先一后二法写出累次积分。",
+          "check": "检查定限顺序：$z$ 的上下限里只能出现 $r$，不能出现 $z$；本题下限 $r^{2}$、上限常数 1，符合要求。",
+          "answer": "$\\iiint_{\\Omega}f\\,\\mathrm{d}V=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r\\,\\mathrm{d}r\\int_{r^{2}}^{1}f\\left(r\\cos\\theta,\\ r\\sin\\theta,\\ z\\right)\\mathrm{d}z$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "球面坐标求体积",
+        "statement": "用球面坐标计算半径为 $a$ 的球体的体积。",
+        "hints": [
+          "提示1 方向：球面坐标下球体的三个范围都是常数，被积函数取 1，体积就是 $\\iiint dV$。",
+          "提示2 关键一步：定限为 $0\\le r\\le a$、$0\\le\\varphi\\le\\pi$、$0\\le\\theta\\le 2\\pi$，体积元素是 $r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta$。",
+          "提示3 完整解答：$V=\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\sin\\varphi\\,d\\varphi\\int_0^a r^2dr=2\\pi\\cdot 2\\cdot\\frac{a^3}{3}=\\frac{4\\pi a^3}{3}$，与球的体积公式一致。"
+        ],
+        "answer": "$V=\\int_0^{2\\pi}d\\theta\\int_0^{\\pi}\\sin\\varphi\\,d\\varphi\\int_0^a r^2dr=2\\pi\\cdot 2\\cdot\\frac{a^3}{3}=\\frac{4\\pi a^3}{3}$，与球的体积公式一致。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "用球面坐标计算半径为 ${{a}}$ 的球体的体积 $V$。",
+          "hints": [
+            "提示1 方向：球面坐标下球体的三个范围都是常数，被积函数取 1，体积就是 $\\iiint \\mathrm{d}V$。",
+            "提示2 关键一步：定限为 $0\\le r\\le {{a}}$、$0\\le\\varphi\\le\\pi$、$0\\le\\theta\\le 2\\pi$，体积元素是 $r^{2}\\sin\\varphi\\,\\mathrm{d}r\\,\\mathrm{d}\\varphi\\,\\mathrm{d}\\theta$。",
+            "提示3 完整解答：$V=\\displaystyle\\int_0^{2\\pi}\\!\\mathrm{d}\\theta\\int_0^{\\pi}\\sin\\varphi\\,\\mathrm{d}\\varphi\\int_0^{{{a}}}r^{2}\\,\\mathrm{d}r=2\\pi\\cdot 2\\cdot\\dfrac{{{a}}^{3}}{3}=\\dfrac{4\\pi {{a}}^{3}}{3}$（数值见下方），与球的体积公式一致。"
+          ],
+          "answerTex": "$V=\\dfrac{4\\pi {{a}}^{3}}{3}$",
+          "answerExpr": "4*Math.PI*Math.pow(a,3)/3"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出球面坐标的体积元素",
+              "math": "\\mathrm{d}V=r^{2}\\sin\\varphi\\,\\mathrm{d}r\\,\\mathrm{d}\\varphi\\,\\mathrm{d}\\theta",
+              "why": "球面坐标的雅可比是 $r^{2}\\sin\\varphi$，少写 $\\sin\\varphi$ 会让结果偏大。"
+            },
+            {
+              "do": "写出球体的三个范围",
+              "math": "0\\le r\\le {{a}},\\quad 0\\le\\varphi\\le\\pi,\\quad 0\\le\\theta\\le 2\\pi",
+              "why": "以原点为心的球，半径、极角、方位角的上限都是常数，不用分段。"
+            },
+            {
+              "do": "被积函数取 1，把积分分离",
+              "math": "V=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^{\\pi}\\sin\\varphi\\,\\mathrm{d}\\varphi\\int_0^{{{a}}}r^{2}\\,\\mathrm{d}r",
+              "why": "三个变量的范围互不牵连，被积函数又是 1，所以可以拆成三个一元积分。"
+            },
+            {
+              "do": "分别积分再相乘",
+              "math": "V=2\\pi\\cdot\\left[-\\cos\\varphi\\right]_0^{\\pi}\\cdot\\dfrac{{{a}}^{3}}{3}=2\\pi\\cdot2\\cdot\\dfrac{{{a}}^{3}}{3}=\\dfrac{4\\pi {{a}}^{3}}{3}",
+              "why": "$\\sin\\varphi$ 在 $0$ 到 $\\pi$ 上积出 2，$r^{2}$ 积出 $ {{a}}^{3}/3$，再乘上 $2\\pi$。"
+            }
+          ],
+          "read": "用球面坐标计算半径为 $ {{a}}$ 的球体的体积，关键是体积元素里的 $r^{2}\\sin\\varphi$。",
+          "check": "与球的体积公式 $\\dfrac43\\pi R^{3}$ 对照，把 $R$ 换成 $ {{a}}$ 完全一致，说明系数没有丢。",
+          "answer": "$V=\\dfrac{4\\pi {{a}}^{3}}{3}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "普通对称性判零",
+        "statement": "设 $\\Omega$ 关于 $xOy$ 面对称（即 $(x,y,z)\\in\\Omega$ 当且仅当 $(x,y,-z)\\in\\Omega$），计算 $\\iiint_{\\Omega}z\\,dV$。",
+        "hints": [
+          "提示1 方向：把 $\\Omega$ 分成上半部分 $\\Omega_1$（$z\\ge 0$）与下半部分 $\\Omega_2$（$z\\le 0$），分别积分再相加。",
+          "提示2 关键一步：对下半部分作换元 $z=-u$（$u\\ge 0$），得到 $\\iiint_{\\Omega_2}z\\,dV=-\\iiint_{\\Omega_1}u\\,dV$，正好是上半部分积分的相反数。",
+          "提示3 完整解答：两部分相加为零，即 $\\iiint_{\\Omega}z\\,dV=0$。一般结论：区域关于 $xOy$ 面对称、被积函数对 $z$ 是奇函数时积分为 0；对 $z$ 是偶函数时等于上半部分的两倍。"
+        ],
+        "answer": "两部分相加为零，即 $\\iiint_{\\Omega}z\\,dV=0$。一般结论：区域关于 $xOy$ 面对称、被积函数对 $z$ 是奇函数时积分为 0；对 $z$ 是偶函数时等于上半部分的两倍。",
+        "solution": {
+          "steps": [
+            {
+              "do": "把区域拆成上下两半",
+              "math": "\\Omega=\\Omega_1\\cup\\Omega_2,\\quad \\Omega_1:\\ z\\ge 0,\\quad \\Omega_2:\\ z\\le 0",
+              "why": "对称性要分别看两半各自的贡献，才能看出它们是否互相抵消。"
+            },
+            {
+              "do": "在下半部分作换元 $z=-u$",
+              "math": "\\iiint_{\\Omega_2}z\\,\\mathrm{d}V=-\\iiint_{\\Omega_1}u\\,\\mathrm{d}V",
+              "why": "令 $z=-u$，下半部分的点与上半部分的点一一对应，而 $z$ 换成 $-u$ 后积分前面多一个负号。"
+            },
+            {
+              "do": "把 $u$ 改写回 $z$",
+              "math": "-\\iiint_{\\Omega_1}u\\,\\mathrm{d}V=-\\iiint_{\\Omega_1}z\\,\\mathrm{d}V",
+              "why": "在上半部分里 $u$ 与 $z$ 是同一个坐标值，改名不影响积分，所以可以写回 $z$。"
+            },
+            {
+              "do": "两半相加",
+              "math": "\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\iiint_{\\Omega_1}z\\,\\mathrm{d}V+\\iiint_{\\Omega_2}z\\,\\mathrm{d}V=0",
+              "why": "两个积分互为相反数，相加正好抵消；这就是奇函数在对称区域上积分为零的道理。"
+            }
+          ],
+          "read": "区域关于 $xOy$ 面对称，被积函数是 $z$，要说明这个三重积分为零。",
+          "check": "取具体例子核对：在 $[-1,1]$ 上对 $z$ 积分得 $\\int_{-1}^{1}z\\,\\mathrm{d}z=0$，与这里用的是同一条对称性。",
+          "answer": "$\\iiint_{\\Omega}z\\,\\mathrm{d}V=0$。区域关于 $xOy$ 面对称、被积函数对 $z$ 是奇函数，上下两半的贡献互相抵消。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "进阶",
+        "topic": "轮换对称性",
+        "statement": "利用轮换对称性计算 $\\iiint_{\\Omega}(x+y+z)\\,dV$，其中 $\\Omega$ 是单位球 $x^2+y^2+z^2\\le 1$。",
+        "hints": [
+          "提示1 方向：单位球在任意交换两个变量名字后都不变，所以 $\\iiint_{\\Omega}x\\,dV=\\iiint_{\\Omega}y\\,dV=\\iiint_{\\Omega}z\\,dV$。",
+          "提示2 关键一步：再看一层普通对称性——单位球关于 $xOy$ 面对称，而 $z$ 对 $z$ 是奇函数，所以 $\\iiint_{\\Omega}z\\,dV=0$；由轮换对称性得另两个也为 0。",
+          "提示3 完整解答：三项都是 0，所以 $\\iiint_{\\Omega}(x+y+z)\\,dV=0$。注意这里是对称性直接给零，不需要真的去积分；如果去积分 ${}\\int_0^{2\\pi}\\cos\\theta\\,d\\theta$ 之类，也会得到同样的零。"
+        ],
+        "answer": "三项都是 0，所以 $\\iiint_{\\Omega}(x+y+z)\\,dV=0$。注意这里是对称性直接给零，不需要真的去积分；如果去积分 ${}\\int_0^{2\\pi}\\cos\\theta\\,d\\theta$ 之类，也会得到同样的零。",
+        "solution": {
+          "steps": [
+            {
+              "do": "用轮换对称性把三个积分等同",
+              "math": "\\iiint_{\\Omega}x\\,\\mathrm{d}V=\\iiint_{\\Omega}y\\,\\mathrm{d}V=\\iiint_{\\Omega}z\\,\\mathrm{d}V",
+              "why": "单位球的方程在任意交换两个变量名字后都不变，所以这三个积分必然相等。"
+            },
+            {
+              "do": "单独判断 $z$ 的积分",
+              "math": "\\iiint_{\\Omega}z\\,\\mathrm{d}V=0",
+              "why": "球关于 $xOy$ 面对称，而 $z$ 对 $z$ 是奇函数，上下两半的贡献互相抵消。"
+            },
+            {
+              "do": "由相等推出另外两个也为零",
+              "math": "\\iiint_{\\Omega}x\\,\\mathrm{d}V=\\iiint_{\\Omega}y\\,\\mathrm{d}V=0",
+              "why": "三个积分彼此相等，既然其中一个等于零，另外两个也只能等于零。"
+            },
+            {
+              "do": "三项相加",
+              "math": "\\iiint_{\\Omega}\\left(x+y+z\\right)\\mathrm{d}V=0+0+0=0",
+              "why": "三重积分对加法可以拆开，三项分别算完再相加就得到结果。"
+            }
+          ],
+          "read": "单位球上计算 $\\iiint(x+y+z)\\mathrm{d}V$，两个思路：轮换对称性加奇偶对称性。",
+          "check": "也可以用球面坐标核对 $z$ 项：$\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^{\\pi}\\sin\\varphi\\cos\\varphi\\,\\mathrm{d}\\varphi\\int_0^1 r^{3}\\mathrm{d}r$，其中 $\\varphi$ 的积分为零，所以整项为零。",
+          "answer": "$\\iiint_{\\Omega}\\left(x+y+z\\right)\\mathrm{d}V=0$，三项分别都为零。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "入门",
+        "topic": "先二后一（定限截面法，含参数）",
+        "statement": "用定限截面法（先二后一）计算 $\\displaystyle\\iiint_{\\Omega}z\\,\\mathrm{d}V$，其中 $\\Omega$ 是柱体 $x^{2}+y^{2}\\le 1$、$0\\le z\\le 2$。",
+        "hints": [
+          "提示1 方向：被积函数只含 z，正适合先二后一。对每个固定的 z，截面是圆盘 $x^{2}+y^{2}\\le 1$，面积是 π。",
+          "提示2 关键一步：把区域写成 $0\\le z\\le 2$ 加上“对每个 z，截面 $D_z$ 是圆盘”。因为被积函数只含 z，它可以提到截面上的二重积分外面：$\\displaystyle\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_{0}^{2}z\\cdot\\Big(\\iint_{D_z}\\mathrm{d}x\\,\\mathrm{d}y\\Big)\\mathrm{d}z$。",
+          "提示3 完整解答：截面面积恒为 π，所以 $\\displaystyle\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_{0}^{2}z\\pi\\,\\mathrm{d}z=\\pi\\left[\\dfrac{z^{2}}{2}\\right]_{0}^{2}=2\\pi$。（用柱面坐标核对：$\\displaystyle\\int_{0}^{2\\pi}\\!\\mathrm{d}\\theta\\int_{0}^{1}r\\,\\mathrm{d}r\\int_{0}^{2}z\\,\\mathrm{d}z=2\\pi\\cdot\\dfrac12\\cdot2=2\\pi$，一致。）"
+        ],
+        "answer": "$2\\pi$。截面法：对每个 z，截面是单位圆盘（面积 π），被积函数只含 z 可提出，故 $\\displaystyle\\int_{0}^{2}z\\pi\\,\\mathrm{d}z=2\\pi$；用柱面坐标复核也是 $2\\pi$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "用定限截面法（先二后一）计算 $\\displaystyle\\iiint_{\\Omega}z\\,\\mathrm{d}V$，其中 $\\Omega$ 是柱体 $x^{2}+y^{2}\\le 1$、$0\\le z\\le {{a}}$。",
+          "hints": [
+            "提示1 方向：被积函数只含 z，对每个 z 截面都是单位圆盘，面积为 π。",
+            "提示2 关键一步：$\\displaystyle\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_{0}^{{{a}}}z\\pi\\,\\mathrm{d}z=\\pi\\cdot\\dfrac{{{a}}^{2}}{2}$。",
+            "提示3 完整解答：结果 $= \\dfrac{\\pi{{a}}^{2}}{2}$。"
+          ],
+          "answerTex": "$\\dfrac{\\pi{{a}}^{2}}{2}$",
+          "answerNote": "积分值",
+          "answerExpr": "Math.PI*a*a/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "固定 $z$，写出截面",
+              "math": "D_z:\\ x^{2}+y^{2}\\le 1,\\quad S\\left(D_z\\right)=\\pi",
+              "why": "高度为 $z$ 的水平截面与柱体相交的部分始终是单位圆盘，面积恒为 $\\pi$。"
+            },
+            {
+              "do": "把截面上的二重积分提到内层",
+              "math": "\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_0^{{{a}}}z\\left(\\iint_{D_z}\\mathrm{d}x\\,\\mathrm{d}y\\right)\\mathrm{d}z",
+              "why": "被积函数不含 $x$、$y$，可以先在截面上积出面积，再对 $z$ 积一次。"
+            },
+            {
+              "do": "代入截面面积算一元积分",
+              "math": "=\\int_0^{{{a}}}z\\pi\\,\\mathrm{d}z=\\pi\\cdot\\dfrac{{{a}}^{2}}{2}",
+              "why": "面积是常数 $\\pi$，可以提到积分号外，剩下 $\\int z\\,\\mathrm{d}z$ 等于 $ {{a}}^{2}/2$。"
+            }
+          ],
+          "read": "被积函数只含 $z$，柱体的横截面又都是同样的圆盘，正适合先二后一。",
+          "check": "用柱面坐标复核：$\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r\\,\\mathrm{d}r\\int_0^{{{a}}}z\\,\\mathrm{d}z=2\\pi\\cdot\\dfrac12\\cdot\\dfrac{{{a}}^{2}}{2}=\\dfrac{\\pi {{a}}^{2}}{2}$，两条路一致。",
+          "answer": "$\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\dfrac{\\pi {{a}}^{2}}{2}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 柱面坐标写成 $dV=dr\\,d\\theta\\,dz$",
+        "right": "✅ $dV=r\\,dr\\,d\\theta\\,dz$",
+        "why": "柱面坐标换元的雅可比行列式等于 $r$，漏掉这个因子结果会整体偏小；量纲上也能看出来（面积元素乘长度才是体积元素）"
+      },
+      {
+        "wrong": "❌ 球面坐标写成 $dV=r\\,dr\\,d\\varphi\\,d\\theta$ 或漏掉 $\\sin\\varphi$",
+        "right": "✅ $dV=r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta$",
+        "why": "$r^2$ 来自球面坐标换元的雅可比行列式，$\\sin\\varphi$ 来自纬圈半径；两个因子缺一不可，漏掉任何一个答案都错"
+      },
+      {
+        "wrong": "❌ 球面坐标里把 $\\varphi$ 的范围写成 $0\\le\\varphi\\le 2\\pi$，或与 $\\theta$ 的范围互换",
+        "right": "✅ $0\\le\\varphi\\le\\pi$，$0\\le\\theta\\le 2\\pi$",
+        "why": "$\\varphi$ 是与 z 轴正向的夹角，从正 z 轴转到负 z 轴最多 $\\pi$；绕 z 轴转一整圈的是 $\\theta$。写错会把区域重复计算"
+      },
+      {
+        "wrong": "❌ 先一后二定限时把上曲面写成下限、下曲面写成上限",
+        "right": "✅ 竖直穿针时，先碰到的是下曲面写下限，后碰到的是上曲面写上限",
+        "why": "定积分要求下限小于上限；写反了结果整体变号，对于体积这类非负量会立刻暴露出负数"
+      },
+      {
+        "wrong": "❌ 投影区域的定限漏算（例如把 $0\\le y\\le 1-x$ 写成 $0\\le y\\le 1$）",
+        "right": "✅ 先画出投影区域的图形，按“先定 y 的上下边界、再定 x 的范围”的方式逐条定限",
+        "why": "投影区域的边界是曲面交线在坐标面上的投影，画图能立刻看出漏算的部分"
+      },
+      {
+        "wrong": "❌ 区域不是对称形状，也套用轮换对称性",
+        "right": "✅ 只有“把变量名字互换后区域与被积函数都不变”时才能用轮换对称性",
+        "why": "轮换对称性的依据是换元后区域不变；区域本身不在此换名下不变时，换名会改变积分区域，积分值不再相等"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "三重积分是空间区域的切块累加求极限；直角坐标下 $dV=dx\\,dy\\,dz$",
+      "柱面坐标 $dV=r\\,dr\\,d\\theta\\,dz$，球面坐标 $dV=r^2\\sin\\varphi\\,dr\\,d\\varphi\\,d\\theta$，两个因子都不能漏",
+      "两套定限方式：竖直方向无遮挡用先一后二（投影穿线），截面形状简单用先二后一（定限截面）"
+    ],
+    "mostForgotten": "球面坐标 $\\varphi$ 的范围是 0 到 $\\pi$；柱面坐标体积元素里的 $r$、球面坐标里的 $r^2\\sin\\varphi$；以及轮换对称性成立的前提（换名后区域不变）",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "三重积分",
+        "plain": "在空间有界闭区域上，把区域切成小体积块，每块乘那一点的函数值再累加求极限"
+      },
+      {
+        "term": "体积元素 dV",
+        "plain": "面积元素 $d\\sigma$ 的升维版，换坐标系时要乘一个雅可比因子"
+      },
+      {
+        "term": "投影穿线法（先一后二）",
+        "plain": "先把空间区域压到 xOy 面得到平面投影区域，再从每一点竖直穿针，先对 z 积分，再在投影区域上积分"
+      },
+      {
+        "term": "定限截面法（先二后一）",
+        "plain": "用平行于 xOy 面的平面去截区域，先在每一个截面上做二重积分，再沿 z 方向做定积分"
+      },
+      {
+        "term": "柱面坐标",
+        "plain": "极坐标再加一个高度：用离 z 轴的距离 r、绕 z 轴的转角 θ 和高度 z 来定位空间一点"
+      },
+      {
+        "term": "球面坐标",
+        "plain": "用离原点的距离 r、与 z 轴正向的夹角 φ、绕 z 轴的转角 θ 来定位空间一点"
+      },
+      {
+        "term": "普通对称性",
+        "plain": "区域关于坐标面对称，且被积函数对相应变量是奇函数时积分为零，是偶函数时可只算一半"
+      },
+      {
+        "term": "轮换对称性",
+        "plain": "把变量的名字互换后区域与被积函数都不变，则对这些变量的积分相等"
+      },
+      {
+        "term": "雅可比因子",
+        "plain": "换元时体积元素前面乘的那个系数，柱面坐标是 r，球面坐标是 $r^2 \\sin \\varphi$"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l18-s02",
+        "why": "下一节把积分从区域推广到曲线与曲面，三重积分的定限经验会反复用到"
+      }
+    ],
+    "crossBook": [
+      {
+        "from": "gs-l14 二重积分",
+        "note": "把面积元素升级为体积元素，把平面极坐标升级为柱面坐标"
+      }
+    ],
+    "dependsOn": [
+      "gs-l17-s03"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；标准定义与公式按考研数学通用结论撰写，原书扫描文本层失真，未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "AI补充（按考研数学通用结论撰写，未与原书逐字核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "AI补充典例（非原书例题编号）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书 PDF 为扫描件、文本层 OCR 公式失真，标准定义与公式按考研数学通用结论撰写"
+  }
+}

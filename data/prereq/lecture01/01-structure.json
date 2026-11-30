@@ -1,0 +1,29 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "prereq-l01",
+  "bookId": "prereq",
+  "lectureNo": 1,
+  "title": "函数与代数基础",
+  "source": { "bookPages": [1, 1], "pdfPages": [1, 1] },
+  "examInfo": {
+    "typicalQuestions": "本专区不考试，只为看懂正课做准备",
+    "questionTypes": ["速补"],
+    "keyDifficulties": ["把初中高中学过但忘了的东西快速捡回来", "函数记号与定义域", "指数与对数的互化", "因式分解与配方"]
+  },
+  "sections": [
+    { "no": "一", "title": "函数的概念与代入求值", "bookPages": [1, 1], "file": "s01.json", "status": "done",
+      "children": ["自变量与因变量", "代入求值", "定义域"],
+      "examples": ["例补1.1（典例·代入求值）", "例补1.2（典例·求定义域）"] },
+    { "no": "二", "title": "指数与对数运算", "bookPages": [1, 1], "file": "s02.json", "status": "done",
+      "children": ["乘方与指数运算律", "对数的含义", "常用对数与自然对数", "对数运算律与换底公式"],
+      "examples": ["例补1.3（典例·对数求值）", "例补1.4（典例·指数运算）"] },
+    { "no": "三", "title": "因式分解与配方法", "bookPages": [1, 1], "file": "s03.json", "status": "done",
+      "children": ["提公因式", "公式法（平方差、完全平方）", "十字相乘", "配方法"],
+      "examples": ["例补1.5（典例·十字相乘）", "例补1.6（典例·配方）"] }
+  ],
+  "exercisePart": { "title": "无原书习题", "bookPages": [1, 1], "status": "pending", "location": "速补专区为 AI 编写，无原书内容" },
+  "crossBookDeps": [ { "from": "prereq-l01", "to": "gs-l01", "note": "正课第1讲假设你已经会代入求值和判断定义域" } ],
+  "checklist": { "description": "待核对清单", "items": [
+    { "id": "PQ-C1", "page": "无对应原书页", "issue": "本专区全部为 AI 补充内容，无原书对应章节", "impact": "无", "action": "无需核对" }
+  ], "resolvedDuringSample": [] }
+}

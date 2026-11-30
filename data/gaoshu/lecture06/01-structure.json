@@ -1,0 +1,96 @@
+{
+  "$schema": "../SCHEMA.md#lecture-structure",
+  "id": "gs-l06",
+  "bookId": "gaoshu",
+  "lectureNo": 6,
+  "title": "一元函数微分学的应用（二）——中值定理、微分等式与微分不等式",
+  "source": {
+    "bookPages": [
+      164,
+      185
+    ],
+    "pdfPages": [
+      170,
+      191
+    ]
+  },
+  "examInfo": {
+    "typicalQuestions": "中值定理、微分等式与微分不等式",
+    "questionTypes": [
+      "解答题"
+    ],
+    "keyDifficulties": [
+      "中值定理相关证明题",
+      "微分等式问题的求解",
+      "微分不等式问题的求解"
+    ]
+  },
+  "sections": [
+    {
+      "no": "一",
+      "title": "微分中值定理",
+      "bookPages": [
+        165,
+        173
+      ],
+      "file": "s01.json",
+      "status": "done"
+    },
+    {
+      "no": "二",
+      "title": "微分等式",
+      "bookPages": [
+        175,
+        178
+      ],
+      "file": "s02.json",
+      "status": "done"
+    },
+    {
+      "no": "三",
+      "title": "微分不等式与习题精练",
+      "bookPages": [
+        179,
+        185
+      ],
+      "file": "s03.json",
+      "status": "done"
+    }
+  ],
+  "exercisePart": {
+    "title": "基础习题精练",
+    "bookPages": [
+      182,
+      185
+    ],
+    "status": "done",
+    "location": "s03.json 的 extraPractice 字段（AI 依据同一知识点重写的同类题 10 题；原书习题原文受版权保护，未收录）"
+  },
+  "crossBookDeps": [
+    {
+      "from": "gs-l06 中值定理",
+      "to": "gs-l08 积分中值定理",
+      "note": "定理10（积分中值定理）是拉格朗日中值定理的推广"
+    }
+  ],
+  "checklist": {
+    "description": "待核对清单",
+    "items": [
+      {
+        "id": "L06-C1",
+        "page": "全书",
+        "issue": "本讲内容基于新版 poppler 文本层提取（非视觉精读），公式中个别上下标可能因 OCR 误差有偏差",
+        "impact": "公式细节",
+        "action": "建议与纸质书核对关键公式"
+      },
+      {
+        "id": "L06-C4",
+        "page": "书p177（例6.16）",
+        "issue": "该例第 2 步的中间式把对象写错（写成“f″(x)=0 至多 0 个根”，应为 f‴），结论 0+3=3 不受影响。补写步骤时已按正确对象表述",
+        "impact": "一处中间过程的笔误（已修正）",
+        "action": "无需核对，仅登记修正记录"
+      }
+    ],
+    "resolvedDuringSample": []
+  }
+}

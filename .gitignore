@@ -1,0 +1,21 @@
+# 私有配置与密钥：绝不提交
+server/.env
+.env
+.env.local
+*.pem
+*.key
+
+# 运行时与日志
+*.log
+npm-debug.log*
+node_modules/
+.DS_Store
+Thumbs.db
+
+# 本地导出/备份
+*.study
+星汐学园备份-*.json
+*.bak
+
+# 社区/管理运行时数据
+server/data/

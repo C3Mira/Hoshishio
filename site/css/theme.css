@@ -1,0 +1,361 @@
+/* ==========================================================================
+   星汐学园 (Hoshishio Studio) · 看板娘同源色彩与纸张纹理系统 (v5)
+   色彩灵感：星河雾蓝紫 / 午夜学院靛 / 星辉香槟金 / 冰川晴空蓝
+   铁律：基底主题与功能语义色彻底隔离，切换主题时语义色相永不变。
+   兼容：旧版变量 --bg / --card / --ink / --brand 等全部映射到新令牌，
+        现有页面样式无需逐条改写。
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. 独立功能语义色层（切换主题只微调明度，色相恒定） ---------- */
+  --sem-math: #3B82F6;
+  --sem-math-bg: rgba(59, 130, 246, 0.10);
+  --sem-eng: #F97316;
+  --sem-eng-bg: rgba(249, 115, 22, 0.10);
+  --sem-err: #EF4444;
+  --sem-err-bg: rgba(239, 68, 68, 0.10);
+  --sem-ok: #10B981;
+  --sem-ok-bg: rgba(16, 185, 129, 0.10);
+  --sem-note: #637FF1;
+  --sem-note-bg: rgba(99, 127, 241, 0.12);
+  --sem-gold: #D99B26;
+  --sem-gold-bg: rgba(229, 169, 60, 0.12);
+
+  /* ---------- 2. 默认主题：☀️ 星河手账白 ---------- */
+  --bg-canvas: #F7F8FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F0F3FA;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-formula: #F3F5FB;
+
+  --border-subtle: #E3E7F2;
+  --border-strong: #CBD3E6;
+
+  --text-primary: #1E2433;
+  --text-secondary: #5A647E;
+  --text-muted: #949EB8;
+
+  --brand-primary: #637FF1;
+  --brand-hover: #4B66D8;
+  --brand-deep: #2E3A59;
+  --brand-tint: rgba(99, 127, 241, 0.11);
+  --brand-tint-strong: rgba(99, 127, 241, 0.18);
+  --brand-gradient: linear-gradient(135deg, #637FF1 0%, #7C93F8 100%);
+  --brand-shadow: 0 4px 14px rgba(99, 127, 241, 0.25);
+
+  --accent-gold: #D99B26;
+  --accent-gold-strong: #E5A93C;
+  --accent-gold-gradient: linear-gradient(135deg, #E5A93C 0%, #F0BC59 100%);
+  --accent-ice: #8BB8F8;
+
+  --pattern-dot: rgba(99, 127, 241, 0.22);
+  --pattern-line: rgba(99, 127, 241, 0.08);
+  --custom-bg: none;
+
+  --shadow-card: 0 2px 10px rgba(30, 36, 51, 0.04);
+  --shadow-float: 0 10px 30px rgba(30, 36, 51, 0.08);
+
+  /* ---------- 3. 旧变量兼容映射（现有页面的 --bg/--card/--ink…） ---------- */
+  --bg: var(--bg-canvas);
+  --glow-1: transparent;
+  --glow-2: transparent;
+  --glow-3: transparent;
+  --card: var(--bg-surface);
+  --card-soft: var(--bg-surface-hover);
+  --ink: var(--text-primary);
+  --sub: var(--text-secondary);
+  --brand: var(--brand-primary);
+  --brand-2: var(--accent-ice);
+  --brand-3: var(--accent-ice);
+  --brand-grad: var(--brand-gradient);
+  --brand-soft: var(--brand-tint);
+  --brand-soft-2: rgba(99, 127, 241, 0.06);
+  --ok: var(--sem-ok);
+  --ok-soft: var(--sem-ok-bg);
+  --warn: var(--sem-err);
+  --warn-soft: var(--sem-err-bg);
+  --gold: var(--sem-gold);
+  --gold-soft: var(--sem-gold-bg);
+  --purple: var(--sem-note);
+  --purple-soft: var(--sem-note-bg);
+  --pink: #EC4899;
+  --pink-soft: rgba(236, 72, 153, 0.10);
+  --blue: var(--sem-math);
+  --blue-soft: var(--sem-math-bg);
+  --orange: var(--sem-eng);
+  --orange-soft: var(--sem-eng-bg);
+  --line: var(--border-subtle);
+  --line-strong: var(--border-strong);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --sh-1: var(--shadow-card);
+  --sh-2: var(--shadow-float);
+  --sh-glow: var(--brand-shadow);
+  --dot-color: var(--pattern-dot);
+  --header-h: 64px;
+  --tabbar-h: 60px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+  --font-cn: MiSans, "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  /* 界面默认西文用无衬线；英文阅读正文在 english.css 中单独指定 Times */
+  --font-latin: "Segoe UI", Inter, Helvetica, Arial;
+}
+
+/* ==========================================================================
+   主题二：📜 羊皮魔法卷轴（护眼暖米色）
+   ========================================================================== */
+body[data-theme="sepia"] {
+  color-scheme: light;
+  --bg-canvas: #F5F1E8;
+  --bg-surface: #FCFBF7;
+  --bg-surface-hover: #EFE9DC;
+  --bg-glass: rgba(252, 251, 247, 0.86);
+  --bg-formula: #F2ECE1;
+
+  --border-subtle: #E4DCCB;
+  --border-strong: #CFC4AE;
+
+  --text-primary: #2B2620;
+  --text-secondary: #6B6257;
+  --text-muted: #A19688;
+
+  --brand-primary: #5570E3;
+  --brand-hover: #415AC7;
+  --brand-deep: #2E3A59;
+  --brand-tint: rgba(85, 112, 227, 0.11);
+  --brand-tint-strong: rgba(85, 112, 227, 0.18);
+  --brand-gradient: linear-gradient(135deg, #5570E3 0%, #7C93F8 100%);
+  --brand-shadow: 0 4px 14px rgba(85, 112, 227, 0.20);
+
+  --accent-gold: #C88A1E;
+  --accent-gold-strong: #D99B26;
+  --accent-gold-gradient: linear-gradient(135deg, #C88A1E 0%, #E5A93C 100%);
+
+  --pattern-dot: rgba(138, 121, 93, 0.25);
+  --pattern-line: rgba(138, 121, 93, 0.09);
+
+  --shadow-card: 0 2px 10px rgba(43, 38, 32, 0.04);
+  --shadow-float: 0 10px 30px rgba(43, 38, 32, 0.09);
+
+  --bg: var(--bg-canvas);
+  --card: var(--bg-surface);
+  --card-soft: var(--bg-surface-hover);
+  --ink: var(--text-primary);
+  --sub: var(--text-secondary);
+  --brand: var(--brand-primary);
+  --brand-grad: var(--brand-gradient);
+  --brand-soft: var(--brand-tint);
+  --line: var(--border-subtle);
+  --line-strong: var(--border-strong);
+  --dot-color: var(--pattern-dot);
+}
+
+/* ==========================================================================
+   主题三：🌑 静谧石墨灰（纯正中性灰，零蓝调偏色）
+   ========================================================================== */
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #16171A;
+  --bg-surface: #1F2024;
+  --bg-surface-hover: #282A30;
+  --bg-glass: rgba(31, 32, 36, 0.86);
+  --bg-formula: #18191D;
+
+  --border-subtle: #2E3036;
+  --border-strong: #3E4149;
+
+  --text-primary: #ECEEF2;
+  --text-secondary: #A0A5B1;
+  --text-muted: #686D7A;
+
+  --brand-primary: #7B95F7;
+  --brand-hover: #92A8FA;
+  --brand-deep: #1A1D26;
+  --brand-tint: rgba(123, 149, 247, 0.16);
+  --brand-tint-strong: rgba(123, 149, 247, 0.24);
+  --brand-gradient: linear-gradient(135deg, #7B95F7 0%, #9DB0FA 100%);
+  --brand-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+
+  --accent-gold: #F2BC57;
+  --accent-gold-strong: #F2BC57;
+  --accent-gold-gradient: linear-gradient(135deg, #E5A93C 0%, #F7CE7A 100%);
+  --accent-ice: #8BB8F8;
+
+  /* 深色下语义色保持色相，仅提高明度防刺眼 */
+  --sem-math: #60A5FA;
+  --sem-math-bg: rgba(96, 165, 250, 0.15);
+  --sem-eng: #FB923C;
+  --sem-eng-bg: rgba(251, 146, 60, 0.15);
+  --sem-err: #F87171;
+  --sem-err-bg: rgba(248, 113, 113, 0.15);
+  --sem-ok: #34D399;
+  --sem-ok-bg: rgba(52, 211, 153, 0.15);
+  --sem-note: #7B95F7;
+  --sem-note-bg: rgba(123, 149, 247, 0.16);
+  --sem-gold: #F2BC57;
+  --sem-gold-bg: rgba(242, 188, 87, 0.16);
+
+  --pattern-dot: rgba(161, 161, 170, 0.16);
+  --pattern-line: rgba(161, 161, 170, 0.06);
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --bg: var(--bg-canvas);
+  --card: var(--bg-surface);
+  --card-soft: var(--bg-surface-hover);
+  --ink: var(--text-primary);
+  --sub: var(--text-secondary);
+  --brand: var(--brand-primary);
+  --brand-2: var(--accent-ice);
+  --brand-3: var(--accent-ice);
+  --brand-grad: var(--brand-gradient);
+  --brand-soft: var(--brand-tint);
+  --brand-soft-2: rgba(123, 149, 247, 0.08);
+  --ok: var(--sem-ok);
+  --ok-soft: var(--sem-ok-bg);
+  --warn: var(--sem-err);
+  --warn-soft: var(--sem-err-bg);
+  --gold: var(--sem-gold);
+  --gold-soft: var(--sem-gold-bg);
+  --purple: var(--sem-note);
+  --purple-soft: var(--sem-note-bg);
+  --blue: var(--sem-math);
+  --blue-soft: var(--sem-math-bg);
+  --orange: var(--sem-eng);
+  --orange-soft: var(--sem-eng-bg);
+  --line: var(--border-subtle);
+  --line-strong: var(--border-strong);
+  --dot-color: var(--pattern-dot);
+  --sh-1: var(--shadow-card);
+  --sh-2: var(--shadow-float);
+  --sh-glow: var(--brand-shadow);
+}
+
+/* 旧版 body.dark / body.paper 兼容（即使 JS 只加 class 也能看） */
+body.dark { color-scheme: dark; }
+body.paper:not(.dark) { color-scheme: light; }
+
+/* ==========================================================================
+   全局画布与纸张纹理
+   ========================================================================== */
+body {
+  background-color: var(--bg-canvas);
+  background-image: none;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+  background-image: radial-gradient(var(--pattern-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  transition: opacity 0.25s ease;
+}
+
+/* 点状手账纸（默认） */
+body[data-paper="dots"]::before,
+body[data-texture="dot"]::before {
+  background-image: radial-gradient(var(--pattern-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* 方格坐标纸 */
+body[data-paper="grid"]::before,
+body[data-texture="grid"]::before {
+  background-image:
+    linear-gradient(to right, var(--pattern-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.75;
+}
+
+/* 星轨手账纸：点状底 + 少量香槟金/蓝紫星芒 */
+body[data-paper="stars"]::before,
+body[data-texture="stars"]::before {
+  background-image:
+    radial-gradient(circle at 18% 28%, var(--pattern-dot) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 72% 62%, color-mix(in srgb, var(--accent-gold) 28%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 82%, var(--pattern-dot) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--brand-primary) 20%, transparent) 0 1.1px, transparent 1.6px);
+  background-size: 72px 72px, 96px 96px, 120px 120px, 144px 144px;
+  background-position: 0 0, 22px 30px, 8px 14px, 60px 70px;
+}
+
+/* 纯净素面纸 */
+body[data-paper="clean"]::before,
+body[data-texture="clean"]::before {
+  background-image: none;
+}
+
+/* 自定义背景：铺在纸张纹理之上、内容之下，自动降低透明度 */
+body.has-custom-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--custom-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.18;
+}
+body[data-theme="dark"].has-custom-bg::after { opacity: 0.24; }
+body[data-theme="sepia"].has-custom-bg::after { opacity: 0.16; }
+
+body.dark::before,
+body[data-theme="dark"]::before { opacity: 0.85; }
+
+/* 语义色快捷类（新命名） */
+.sem-math-ink { color: var(--sem-math) !important; }
+.sem-eng-ink { color: var(--sem-eng) !important; }
+.sem-err-ink { color: var(--sem-err) !important; }
+.sem-ok-ink { color: var(--sem-ok) !important; }
+.sem-note-ink { color: var(--sem-note) !important; }
+.sem-gold-ink { color: var(--sem-gold) !important; }
+
+.tone-math { color: var(--sem-math) !important; background: var(--sem-math-bg) !important; }
+.tone-en { color: var(--sem-eng) !important; background: var(--sem-eng-bg) !important; }
+.tone-wrong { color: var(--sem-err) !important; background: var(--sem-err-bg) !important; }
+.tone-ok { color: var(--sem-ok) !important; background: var(--sem-ok-bg) !important; }
+.tone-ai { color: var(--sem-note) !important; background: var(--sem-note-bg) !important; }
+.tone-exam { color: var(--sem-gold) !important; background: var(--sem-gold-bg) !important; }
+
+/* 知识卡片语义（旧类名 → 新语义色，保证切换主题不串色） */
+.sem-one,
+.intuition-card.sem-intuition { background: var(--sem-math-bg) !important; border-left-color: var(--sem-math) !important; }
+.standard-card.sem-standard { background: var(--bg-surface-hover) !important; border-left-color: var(--text-muted) !important; }
+.tips-box.sem-tips { background: var(--sem-gold-bg) !important; border-left-color: var(--sem-gold) !important; }
+.pitfall.sem-pitfall { background: var(--sem-err-bg) !important; border-left-color: var(--sem-err) !important; }
+details.example.sem-example { background: var(--sem-ok-bg) !important; border-left-color: var(--sem-ok) !important; }
+.sem-ai { background: var(--sem-note-bg) !important; border-color: var(--sem-note) !important; }
+.deep-why { background: var(--sem-note-bg) !important; border-left-color: var(--sem-note) !important; }
+.keypoints.sem-card { background: var(--sem-gold-bg) !important; border-left-color: var(--sem-gold) !important; }
+
+/* 护眼主题旧别名修正：brand.css 的 body.paper:not(.dark) specificity 更高，
+   这里用同等 specificity 的别名把旧蓝橙渐变拉回新品牌蓝紫。 */
+body.paper[data-theme="sepia"] {
+  --brand: var(--brand-primary);
+  --brand-2: #7C93F8;
+  --brand-grad: var(--brand-gradient);
+  --brand-soft: var(--brand-tint);
+  --brand-soft-2: rgba(229, 169, 60, 0.14);
+}
+
+/* 选中文字 & 滚动条 */
+::selection { background: color-mix(in srgb, var(--brand-primary) 28%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }

@@ -1,0 +1,936 @@
+{
+  "$schema": "../SCHEMA.md#section",
+  "id": "gs-l14-s03",
+  "bookId": "gaoshu",
+  "lectureNo": 14,
+  "sectionNo": "三",
+  "title": "轮换对称性与古鲁金第二定理",
+  "nav": {
+    "prev": "gs-l14-s02",
+    "next": "gs-l15-s01"
+  },
+  "source": {
+    "book": "考研数学基础30讲·高等数学分册（张宇主编）",
+    "bookPages": [
+      366,
+      376
+    ],
+    "pdfPages": [
+      372,
+      382
+    ],
+    "verification": "基于文本层结构提取 + 考研数学通用结论核对（原书为扫描件，公式未逐字校对）"
+  },
+  "oneLiner": "区域关于直线 y=x 对称时，x 与 y 可以互换着算（常把 $x^2$ 配成 $(x^2+y^2)/2$）；平面区域绕同平面的一条不相交直线旋转一周，体积等于 $2\\pi$ 乘形心到轴的距离再乘区域面积。",
+  "whyLearn": {
+    "hook": "一个不规则的面团绕着一根棍子转一圈，转出来的体积居然只由两件事决定：面团有多大（面积），以及面团的重心离棍子有多远——这就是古鲁金第二定理 $V=2\\pi\\,\\bar d\\,A$。",
+    "body": "本节是二重积分的两个「技巧性」内容。轮换对称性回答的是「计算前能不能把式子改造成更容易算的样子」，它的价值在于把 $x^{2}$ 这类孤立项配成 $\\frac{1}{2}(x^{2}+y^{2})$，从而和含平方和的被积函数凑成一块。古鲁金第二定理则把二重积分与旋转体体积连起来：只要会求形心，不用做旋转体的截面分析就能直接写出体积，尤其当旋转轴是 $x$ 轴、$y$ 轴之外的斜直线时，这个定理几乎是唯一省力的办法。本书新版把古鲁金第二定理作为重点，因此形心到轴距离 $\\bar d$ 的三种算法必须背熟。",
+    "lifeExamples": [
+      {
+        "concept": "轮换对称性",
+        "example": "一个正方形关于两条对角线都对称，把里面的东西按横坐标统计和按纵坐标统计，只要被统计的量也跟着换了名字，两个结果是同一个数。"
+      },
+      {
+        "concept": "古鲁金第二定理",
+        "example": "同一块面饼，绕近处的轴转出来的体积小，绕远处的轴转出来的体积大，因为「转一圈扫过的路程」与重心到轴的距离成正比。"
+      },
+      {
+        "concept": "形心到斜直线的距离",
+        "example": "量一个点到一条斜着摆放的墙的距离，得先量出点到墙所在直线的垂直距离，而不是水平和竖直距离——所以要用点到直线的距离公式再除以根号下的系数平方和。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "prereq": {
+    "description": "开始前，先做 3 道小题热热身。答错可以回去补基础。",
+    "items": [
+      {
+        "id": "P1",
+        "skill": "区域关于直线 y=x 对称的判定",
+        "quiz": "把区域 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 1,\\ x\\ge0,\\ y\\ge0\\}$ 中的 $x$ 与 $y$ 对调，区域是否改变？",
+        "options": [
+          "改变，变成另一个四分之一圆盘",
+          "不改变，仍表示同一个区域",
+          "改变，变成一个半圆",
+          "无法判断"
+        ],
+        "answer": 1,
+        "explain": "把 $x$ 与 $y$ 对调后，$x^{2}+y^{2}\\le1$ 不变，$x\\ge0$ 与 $y\\ge0$ 互换位置后合起来仍是「$x\\ge0$ 且 $y\\ge0$」，所以区域不变。这说明它关于直线 $y=x$ 对称，可以用轮换对称性。",
+        "ifWrong": "回看本节直觉版：什么是关于 y=x 对称"
+      },
+      {
+        "id": "P2",
+        "skill": "平面区域形心坐标公式",
+        "quiz": "面积为 $A$ 的平面区域 $D$ 的形心横坐标 $\\bar x$ 等于？",
+        "options": [
+          "$\\displaystyle\\frac{1}{A}\\iint_{D} x\\,\\mathrm{d}\\sigma$",
+          "$\\displaystyle\\iint_{D} x\\,\\mathrm{d}\\sigma$",
+          "$\\displaystyle\\frac{1}{A^{2}}\\iint_{D} x\\,\\mathrm{d}\\sigma$",
+          "$\\displaystyle\\frac{1}{A}\\iint_{D} y\\,\\mathrm{d}\\sigma$"
+        ],
+        "answer": 0,
+        "explain": "形心横坐标是把 $x$ 在区域上做加权平均，权重是面积，所以要先算 $\\displaystyle\\iint_D x\\,\\mathrm{d}\\sigma$（对 $y$ 轴的静力矩），再除以总面积 $A$。形心纵坐标 $\\bar y$ 同理，用 $\\displaystyle\\iint_D y\\,\\mathrm{d}\\sigma$ 除以 $A$。",
+        "ifWrong": "回看第13讲：形心（质心）坐标公式"
+      },
+      {
+        "id": "P3",
+        "skill": "点到直线的距离公式",
+        "quiz": "点 $(1,1)$ 到直线 $x+y=2$ 的距离是多少？",
+        "options": [
+          "$0$",
+          "$\\sqrt{2}$",
+          "$2$",
+          "$\\dfrac{1}{\\sqrt{2}}$"
+        ],
+        "answer": 0,
+        "explain": "把直线写成 $x+y-2=0$，代入得 $\\dfrac{|1+1-2|}{\\sqrt{1^{2}+1^{2}}}=0$。这条直线正好经过该点。一般情形下距离公式是 $\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^{2}+B^{2}}}$，分母的根号千万不能丢，否则算出来的是「某种方向上的距离」而不是垂直距离。",
+        "ifWrong": "回看第1讲：点到直线距离公式"
+      }
+    ],
+    "aiMarked": true
+  },
+  "layers": {
+    "note": "本节讲两个技巧：轮换对称性（改造被积函数）与古鲁金第二定理（不求截面直接得体积）。",
+    "intuition": {
+      "label": "直觉版",
+      "blocks": [
+        {
+          "topic": "轮换对称性在说什么",
+          "text": "积分值的大小与「用什么字母代表横坐标、用什么字母代表纵坐标」毫无关系，就像给同一个人起了两个名字，他的身高不会变。所以只要区域在把横纵坐标对调之后还是原来那块区域，那么把被积函数里的两个字母也对调，积分值一定不变。这就是轮换对称性，它在直角坐标系下使用。"
+        },
+        {
+          "topic": "轮换对称性的典型用法：把一半配出来",
+          "text": "实际题目里很少直接出现「对调后完全一样」的现成式子，多数时候是出现一个孤零零的横坐标平方，而区域又关于对调对称。这时就可以利用「横坐标平方的积分」等于「纵坐标平方的积分」，把两者平均一下，写成「两个平方和的一半」。平方和往往正是被积函数或区域边界的形状，一配就通了。"
+        },
+        {
+          "topic": "轮换对称性与普通对称性的分工",
+          "text": "普通对称性考察的是「把字母换成相反数后，函数值是相等还是相反」，也就是判断归零还是翻倍。轮换对称性考察的是「把两个字母互相对调后，函数值的变化」，它不一定归零、也不一定翻倍，作用是把不好算的式子配对成好算的式子。两者都可以用于关于对角线对称的区域，但用途不同，不要混用。"
+        },
+        {
+          "topic": "古鲁金第二定理的直觉",
+          "text": "把一个平面区域想成由无数条又细又短的线段组成。让整块区域绕一条直线旋转一周，每一条细线段都会扫出一个薄薄的圆环带（或薄圆盘），这个圆环带的周长取决于这条线段重心到旋转轴的距离：离轴越远，转一圈走过的路程越长，扫出来的东西体积越大。把所有细线段的贡献加起来，总效果就是「以形心为全权代表的平均值」乘上「绕一圈的周长」再乘上面积，于是得到两倍圆周率乘形心到轴的距离再乘区域面积。"
+        },
+        {
+          "topic": "为什么旋转轴不能穿过区域",
+          "text": "定理的前提是旋转轴与平面区域不相交（可以贴着边界相切，但不能从内部穿过去）。因为一旦轴穿过区域内部，区域的一部分会「翻到另一侧」，同一块面积被重复计算或相互抵消，公式就不再成立。遇到轴穿过区域的情形，要把区域沿轴拆成两半分别用定理再相加。"
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准版",
+      "definitionBlocks": [
+        {
+          "name": "轮换对称性",
+          "latex": "D\\ \\text{关于直线}\\ y=x\\ \\text{对称}\\ \\Longrightarrow\\ \\iint_{D} f(x,y)\\,\\mathrm{d}\\sigma=\\iint_{D} f(y,x)\\,\\mathrm{d}\\sigma",
+          "symbolExplain": [
+            {
+              "sym": "关于 y=x 对称",
+              "read": "把区域中每个点的横纵坐标对调，区域不变",
+              "mean": "区域关于第一、三象限的角平分线对称"
+            },
+            {
+              "sym": "f(y,x)",
+              "read": "把 f 中的 x 与 y 互换",
+              "mean": "积分值与变量的记号无关，所以对调后积分值不变"
+            },
+            {
+              "sym": "使用范围",
+              "read": "一定在直角坐标系下使用",
+              "mean": "极坐标下横纵坐标不是独立的两个变量，不能这样对调"
+            }
+          ],
+          "sourceNote": "原书轮换对称性一节（原书特别注明：一定是直角坐标系下）"
+        },
+        {
+          "name": "轮换对称性的化简用法",
+          "latex": "\\iint_{D} f(x,y)\\,\\mathrm{d}\\sigma=\\frac{1}{2}\\iint_{D}\\big[f(x,y)+f(y,x)\\big]\\,\\mathrm{d}\\sigma\\qquad(D\\ \\text{关于}\\ y=x\\ \\text{对称})",
+          "symbolExplain": [
+            {
+              "sym": "两项相加再取半",
+              "read": "把 f(x,y) 与 f(y,x) 配对平均",
+              "mean": "当两项之和比单项更容易积分时使用"
+            },
+            {
+              "sym": "把 x² 配成 (x²+y²)/2",
+              "read": "常见技巧",
+              "mean": "$\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\frac{1}{2}\\iint_D(x^{2}+y^{2})\\,\\mathrm{d}\\sigma$，与含平方和的被积函数或圆域相配"
+            },
+            {
+              "sym": "例子",
+              "read": "平方和与交叉项",
+              "mean": "如 $f(x,y)=x^{2}+3y^{2}$，配成 $2\\cdot\\frac{1}{2}(x^2+y^2)+\\ldots$ 后可只用平方和的积分"
+            }
+          ],
+          "sourceNote": "原书轮换对称性的应用：当 f(x,y)+f(y,x) 式子简单时使用"
+        },
+        {
+          "name": "古鲁金第二定理（旋转体体积）",
+          "latex": "V=2\\pi\\,\\bar d\\,A",
+          "symbolExplain": [
+            {
+              "sym": "V",
+              "read": "旋转体的体积",
+              "mean": "平面区域绕同平面一条不相交直线旋转一周所得的立体体积"
+            },
+            {
+              "sym": "d̄",
+              "read": "形心到旋转轴的距离",
+              "mean": "注意是「垂直距离」，不是形心的坐标本身"
+            },
+            {
+              "sym": "A",
+              "read": "平面区域的面积",
+              "mean": "旋转的那块区域有多大"
+            },
+            {
+              "sym": "使用条件",
+              "read": "旋转轴与区域不相交",
+              "mean": "最多相切；若轴穿过区域内部，需拆开分别计算"
+            }
+          ],
+          "sourceNote": "原书新版重点：古鲁金第二定理"
+        },
+        {
+          "name": "形心到旋转轴距离 d̄ 的三种算法",
+          "latex": "\\text{绕}\\ x\\ \\text{轴}:\\ \\bar d=|\\bar y|;\\qquad \\text{绕}\\ y\\ \\text{轴}:\\ \\bar d=|\\bar x|;\\qquad \\text{绕}\\ Ax+By+C=0:\\ \\bar d=\\frac{|A\\bar x+B\\bar y+C|}{\\sqrt{A^{2}+B^{2}}}",
+          "symbolExplain": [
+            {
+              "sym": "绕 x 轴",
+              "read": "轴就是 y=0",
+              "mean": "$\\bar d$ 取形心纵坐标的绝对值"
+            },
+            {
+              "sym": "绕 y 轴",
+              "read": "轴就是 x=0",
+              "mean": "$\\bar d$ 取形心横坐标的绝对值"
+            },
+            {
+              "sym": "绕斜直线",
+              "read": "把轴写成 Ax+By+C=0",
+              "mean": "用点到直线距离公式，分母的 $\\sqrt{A^{2}+B^{2}}$ 一定要除"
+            },
+            {
+              "sym": "常见斜轴",
+              "read": "如 y=x 或 $y=-x$",
+              "mean": "y=x 即 x−y=0，$\\bar d=\\frac{|\\bar x-\\bar y|}{\\sqrt2}$；y=−x 即 x+y=0，$\\bar d=\\frac{|\\bar x+\\bar y|}{\\sqrt2}$"
+            }
+          ],
+          "sourceNote": "按考研数学通用结论整理（原书扫描件对应段落公式不可读）"
+        },
+        {
+          "name": "形心坐标公式",
+          "latex": "\\bar x=\\frac{1}{A}\\iint_{D} x\\,\\mathrm{d}\\sigma,\\qquad \\bar y=\\frac{1}{A}\\iint_{D} y\\,\\mathrm{d}\\sigma,\\qquad A=\\iint_{D} 1\\,\\mathrm{d}\\sigma",
+          "symbolExplain": [
+            {
+              "sym": "x̄",
+              "read": "形心横坐标",
+              "mean": "对 y 轴的静力矩除以面积"
+            },
+            {
+              "sym": "ȳ",
+              "read": "形心纵坐标",
+              "mean": "对 x 轴的静力矩除以面积"
+            },
+            {
+              "sym": "利用对称性",
+              "read": "先看能否直接读出形心",
+              "mean": "区域关于某条线对称时，形心必在该线上，可省去一个积分的计算"
+            }
+          ],
+          "sourceNote": "与第13讲形心公式一致"
+        },
+        {
+          "name": "与古鲁金第一定理的对照",
+          "latex": "\\text{第一定理（曲线弧）}:\\ S=2\\pi\\,\\bar d\\,L;\\qquad \\text{第二定理（平面区域）}:\\ V=2\\pi\\,\\bar d\\,A",
+          "symbolExplain": [
+            {
+              "sym": "古鲁金第一定理",
+              "read": "求旋转曲面面积",
+              "mean": "对象是一条平面曲线弧，L 为弧长，d̄ 为曲线形心到旋转轴的距离"
+            },
+            {
+              "sym": "古鲁金第二定理",
+              "read": "求旋转体体积",
+              "mean": "对象是一个平面区域，A 为区域面积，d̄ 为区域形心到旋转轴的距离"
+            },
+            {
+              "sym": "共同点",
+              "read": "公式结构完全一致",
+              "mean": "都是「2π × 形心到轴的距离 × 度量（长度或面积）」"
+            },
+            {
+              "sym": "区别",
+              "read": "一条线 vs 一个面",
+              "mean": "第一定理对不起一条曲线求侧面积，第二定理对一个平面区域求体积"
+            }
+          ],
+          "sourceNote": "第一定理见第12讲；原书第14讲明确把两个定理放在一起对照"
+        }
+      ],
+      "sourceNote": "原书第14讲第三节核心公式（轮换对称性与古鲁金第二定理）"
+    },
+    "rigorous": {
+      "label": "严谨版",
+      "collapsed": true,
+      "blocks": [
+        {
+          "topic": "轮换对称性成立的根本原因",
+          "text": "积分和的极限值与「变量用什么字母表示」无关，这是记号的无差异性。设 D 关于直线 y=x 对称，考虑把每个点 (x,y) 映到 (y,x) 的变换 T。因为 D 在 T 下不变，所以 T 把 D 上的任一种分割映成 D 上的另一种分割，且小块面积不变。在 T 之下，被积函数 f(x,y) 自然变成 f(y,x)，两种积分和的极限因此相等，即 $\\iint _D f(x,y)d\\sigma =\\iint _D f(y,x)d\\sigma$。这正是「换名字不改值」这一直观想法的严格版本。"
+        },
+        {
+          "topic": "古鲁金第二定理的推导思路",
+          "text": "把区域 D 用一组平行于旋转轴的细条（或垂直于轴的细条）切分。取其中一小条，其面积为 dA，这条小片绕轴旋转一周扫出的立体，其体积近似等于「这条小片绕自己形心转一圈的周长」乘「小片面积」，而小片重心到轴的距离在小片很细时近似等于整条到轴的距离。把所有小片相加，用积分的中值思想把距离提出为形心到轴的距离 d̄，得到 $V=2\\pi d$̄ $\\int dA=2\\pi d$̄ A。这一步用到的正是「面积乘平均距离」的加权平均思想，与形心公式的定义完全一致。"
+        },
+        {
+          "topic": "使用古鲁金第二定理的边界条件",
+          "text": "定理要求旋转轴与平面区域不相交，最多相切。若轴从区域内部穿过，区域会被轴分成两部分，两侧的点旋转时扫向相反方向，用 d̄ 统一表示会产生相消，公式失效；正确做法是沿轴把区域拆成两块，各自求形心与面积，再分别用公式并把体积相加。此外，区域必须是平面上的一个「面」（面积为正的集合），对没有面积的曲线不能使用第二定理，那要用第一定理。"
+        }
+      ],
+      "sourceNote": "本节严谨版按考研数学通用结论整理（原书扫描件对应段落 OCR 失真）"
+    }
+  },
+  "symbolDict": {
+    "description": "本节符号点读卡",
+    "entries": [
+      {
+        "sym": "∬_D f(y,x) dσ",
+        "read": "把被积函数中 x 与 y 对调后的二重积分",
+        "mean": "区域关于 y=x 对称时与原积分相等",
+        "example": "$\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\iint_D y^{2}\\,\\mathrm{d}\\sigma$"
+      },
+      {
+        "sym": "½∬_D[f(x,y)+f(y,x)] dσ",
+        "read": "配对平均的化简写法",
+        "mean": "把两项配成好算的式子",
+        "example": "$x^{2}$ 配成 $\\frac{1}{2}(x^{2}+y^{2})$"
+      },
+      {
+        "sym": "V",
+        "read": "旋转体体积",
+        "mean": "平面区域绕不相交直线旋转一周所得立体的体积",
+        "example": "$V=2\\pi\\bar d A$"
+      },
+      {
+        "sym": "d̄",
+        "read": "迪吧（形心到轴的距离）",
+        "mean": "形心到旋转轴的垂直距离",
+        "example": "绕斜轴 $\\bar d=\\frac{|A\\bar x+B\\bar y+C|}{\\sqrt{A^{2}+B^{2}}}$"
+      },
+      {
+        "sym": "A",
+        "read": "区域面积",
+        "mean": "旋转的那块平面区域有多大",
+        "example": "三角形区域顶点 (0,0)、(1,0)、(0,1) 时 $A=\\frac{1}{2}$"
+      },
+      {
+        "sym": "x̄, ȳ",
+        "read": "形心坐标",
+        "mean": "静力矩除以面积",
+        "example": "$\\bar x=\\frac{1}{A}\\iint_D x\\,\\mathrm{d}\\sigma$"
+      },
+      {
+        "sym": "S=2πd̄L",
+        "read": "古鲁金第一定理",
+        "mean": "曲线弧绕轴旋转所得曲面面积，L 为弧长",
+        "example": "与第二定理对照记忆"
+      }
+    ],
+    "aiMarked": true
+  },
+  "typeSummary": {
+    "title": "本节常见考法与对应套路",
+    "intro": "本节只有两个技巧：轮换对称性（把 $x^{2}$ 配成平方和的一半，用来化简）与古鲁金第二定理（不算截面直接得体积，用来提速）。卷面上是填空与大题第一问的常客。",
+    "types": [
+      {
+        "name": "题型 1：轮换对称性化简（把 x 平方配成平方和的一半）",
+        "pattern": "区域关于直线 $y=x$ 对称（正方形、圆盘、四分之一圆盘这类），被积函数里出现单独的 $x^{2}$、$y^{2}$，或者出现 $x^{2}$ 与 $y^{2}$ 的线性组合。看到“把 $x$、$y$ 对调后区域不变”就是这个题型。",
+        "steps": [
+          "第 1 步：确认区域关于 $y=x$ 对称——把区域不等式里的 $x$ 与 $y$ 互换，看是否还是同一个区域。",
+          "第 2 步：由 $\\displaystyle\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\iint_{D}y^{2}\\,\\mathrm{d}\\sigma$，把单独的 $x^{2}$ 改写成 $\\dfrac12\\big(x^{2}+y^{2}\\big)$ 再积分。",
+          "第 3 步：平方和加上圆形区域，正好是极坐标最擅长的形状——换成 $r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta$ 一路算下去。",
+          "第 4 步：若被积函数本身就是 $2x^{2}+3y^{2}$ 这种线性组合，先利用两者积分相等，合并成 $\\dfrac{5}{2}\\big(x^{2}+y^{2}\\big)$ 再积，能省一半计算。"
+        ],
+        "traps": "在极坐标下使用轮换对称性——轮换对称性是直角坐标下的技巧，换成 $x=r\\cos\\theta$、$y=r\\sin\\theta$ 后两个变量的地位已经不同了，不能再用对调的办法；另一个错是区域明明不关于 $y=x$ 对称（例如 $0\\le x\\le1$、$0\\le y\\le2$ 的矩形）也把 $\\displaystyle\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma$ 换成 $\\displaystyle\\iint_{D}y^{2}\\,\\mathrm{d}\\sigma$。",
+        "example": "练习 E1、E2，例14.7"
+      },
+      {
+        "name": "题型 2：轮换对称性与普通对称性的分工辨析",
+        "pattern": "区域同时关于坐标轴和直线 $y=x$ 对称（圆盘、正方形），被积函数里含 $x-y$、$x+y$ 这类对调后会变形的项，题目要么问这个积分等于什么，要么给四个选项让你选。",
+        "steps": [
+          "第 1 步：先问自己“要判零还是要把式子配对”。判零用普通对称性（把字母换成相反数看奇偶）；配对化简用轮换对称性（把两个字母对调）。",
+          "第 2 步：处理 $x-y$ 这类项：对调两个字母后变成 $y-x=-(x-y)$，说明它在轮换下变号，于是 $\\displaystyle\\iint_{D}(x-y)\\,\\mathrm{d}\\sigma=0$。",
+          "第 3 步：处理 $x+y$ 这类项：对调后不变，只能配对、不能归零，要老老实实算。",
+          "第 4 步：剩下的常数项、偶项照常用面积或普通对称性处理。"
+        ],
+        "traps": "看到区域关于 $y=x$ 对称就把所有项都当成能归零或翻倍；以及把 $x-y$ 的归零理由说成“它对 $x$ 是奇函数”——$x-y$ 对 $x$ 不是奇函数、对 $y$ 也不是奇函数，它靠的是轮换对称性，理由写错在解答题里会被扣分。",
+        "example": "练习 E5"
+      },
+      {
+        "name": "题型 3：古鲁金第二定理求旋转体体积（绕坐标轴）",
+        "pattern": "题目说“平面区域 $D$ 绕 $x$ 轴（或 $y$ 轴）旋转一周，求所得旋转体的体积”，$D$ 是一个具体的平面区域（三角形、圆、曲边梯形）。",
+        "steps": [
+          "第 1 步：先确认旋转轴与区域不相交（贴边相切可以，穿过区域内部不行）。",
+          "第 2 步：算区域面积 $A$；三角形区域直接用三个顶点坐标的算术平均得形心，其他区域用 $\\bar x=\\dfrac1A\\displaystyle\\iint_{D}x\\,\\mathrm{d}\\sigma$ 算。",
+          "第 3 步：绕 $x$ 轴取 $\\bar d=|\\bar y|$，绕 $y$ 轴取 $\\bar d=|\\bar x|$。",
+          "第 4 步：套 $V=2\\pi\\bar d A$，把数值算出来。"
+        ],
+        "traps": "绕错轴——绕 $x$ 轴时形心到轴的距离是 $|\\bar y|$（纵坐标的绝对值），却取了 $|\\bar x|$，结果差了整整一个量级；以及三角形求形心时把三个顶点坐标“两两平均再平均”，正确的是三个顶点坐标的算术平均，例如 $(0,0)$、$(1,0)$、$(0,1)$ 的形心是 $\\left(\\dfrac13,\\dfrac13\\right)$。",
+        "example": "练习 E3、E6，例14.8"
+      },
+      {
+        "name": "题型 4：古鲁金第二定理绕斜直线",
+        "pattern": "旋转轴是斜直线 $Ax+By+C=0$（如 $x+y=2$、$y=-x$），题面出现“绕直线 ⋯ 旋转一周”。",
+        "steps": [
+          "第 1 步：先求形心 $(\\bar x,\\bar y)$ 与面积 $A$。",
+          "第 2 步：用点到直线的距离公式算 $\\bar d=\\dfrac{|A\\bar x+B\\bar y+C|}{\\sqrt{A^{2}+B^{2}}}$。分母 $\\sqrt{A^{2}+B^{2}}$ 一定不能漏。",
+          "第 3 步：套 $V=2\\pi\\bar d A$。",
+          "第 4 步：用圆盘法或别的体积公式做一次量级核对，确认结果合理。"
+        ],
+        "traps": "漏掉分母 $\\sqrt{A^{2}+B^{2}}$，把 $\\bar d$ 算成 $|A\\bar x+B\\bar y+C|$——以 $(0,0)$、$(1,0)$、$(0,1)$ 为顶点的三角形绕 $x+y=2$ 旋转时，形心是 $\\left(\\dfrac13,\\dfrac13\\right)$，正确 $\\bar d=\\dfrac{\\left|\\frac13+\\frac13-2\\right|}{\\sqrt2}=\\dfrac{2\\sqrt2}{3}$，漏掉分母会算成 $\\dfrac43$，体积差 $\\sqrt2$ 倍；以及旋转轴穿过区域内部还直接套公式（定理要求轴与区域不相交，穿过时必须先沿轴拆成两块分别算再相加）。",
+        "example": "练习 E4，例14.8"
+      }
+    ],
+    "closing": "一句话记住：轮换对称性是“把 $x^{2}$ 换成平方和的一半”，只在直角坐标下、区域关于 $y=x$ 对称时用；古鲁金第二定理是“$2\\pi$ 乘形心到轴的距离再乘面积”，绕斜直线时别忘了距离公式的分母。",
+    "aiMarked": true
+  },
+  "examples": {
+    "note": "【AI 补充典例】覆盖轮换对称性化简与古鲁金第二定理求旋转体体积（含绕斜直线）。",
+    "list": [
+      {
+        "no": "例14.7（典例·轮换对称性）",
+        "bookPage": 346,
+        "statement": "设 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 1,\\ x\\ge 0,\\ y\\ge 0\\}$，计算 $\\displaystyle\\iint_{D}\\big(2x^{2}+3y^{2}\\big)\\,\\mathrm{d}\\sigma$。",
+        "answer": "$\\dfrac{5\\pi}{16}$",
+        "topic": "轮换对称性化简（把 x² 配成平方和的一半）",
+        "breakdown": {
+          "read": "📖读题：区域是单位圆在第一象限里的那部分（四分之一圆盘）。把 $x$ 与 $y$ 对调，$x^{2}+y^{2}\\le1$ 不变，$x\\ge0$ 与 $y\\ge0$ 互换位置后合起来不变，所以区域关于直线 $y=x$ 对称。",
+          "idea": "💡想思路：被积函数 $2x^{2}+3y^{2}$ 里有两个单独的平方项，直接算要分别积两次三角函数。既然区域关于 $y=x$ 对称，就可以用轮换对称性断定 $\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\iint_D y^{2}\\,\\mathrm{d}\\sigma$，而这两个相等的量各自等于平方和积分的一半。平方和的积分在极坐标下一次性完成。",
+          "steps": [
+            {
+              "do": "用轮换对称性把两个平方项的积分联系起来",
+              "latex": "\\iint_{D} x^{2}\\,\\mathrm{d}\\sigma=\\iint_{D} y^{2}\\,\\mathrm{d}\\sigma",
+              "why": "区域关于 $y=x$ 对称，把被积函数中的 x 与 y 对调不改变积分值"
+            },
+            {
+              "do": "各自配成平方和积分的一半",
+              "latex": "\\iint_{D} x^{2}\\,\\mathrm{d}\\sigma=\\iint_{D} y^{2}\\,\\mathrm{d}\\sigma=\\frac{1}{2}\\iint_{D}\\big(x^{2}+y^{2}\\big)\\,\\mathrm{d}\\sigma",
+              "why": "两个相等的量之和等于平方和积分，各占一半"
+            },
+            {
+              "do": "用极坐标算出平方和积分",
+              "latex": "\\iint_{D}\\big(x^{2}+y^{2}\\big)\\mathrm{d}\\sigma=\\int_{0}^{\\pi/2}\\!\\mathrm{d}\\theta\\int_{0}^{1} r^{2}\\cdot r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\cdot\\frac{1}{4}=\\frac{\\pi}{8}",
+              "why": "区域是原点圆的一部分：$\\theta \\in [0,\\pi /2]$，$r\\in [0,1]$；被积函数 $x^2+y^2=r^{2}$，面积元素带 r"
+            },
+            {
+              "do": "代回原式",
+              "latex": "\\iint_{D}\\big(2x^{2}+3y^{2}\\big)\\mathrm{d}\\sigma=2\\cdot\\frac{\\pi}{16}+3\\cdot\\frac{\\pi}{16}=\\frac{5\\pi}{16}",
+              "why": "$\\iint_D x^{2}=\\iint_D y^{2}=\\frac{1}{2}\\cdot\\frac{\\pi}{8}=\\frac{\\pi}{16}$，再按系数 $2$、$3$ 加权相加"
+            }
+          ],
+          "check": "直接算复核：$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\int_0^{\\pi/2}\\cos^{2}\\theta\\,\\mathrm{d}\\theta\\int_0^1 r^{3}\\,\\mathrm{d}r=\\frac{\\pi}{4}\\cdot\\frac{1}{4}=\\frac{\\pi}{16}$，与轮换对称性给出的结果一致，所以 $\\iint_D(2x^2+3y^2)\\mathrm{d}\\sigma=2\\cdot\\frac{\\pi}{16}+3\\cdot\\frac{\\pi}{16}=\\frac{5\\pi}{16}$。",
+          "method": "轮换对称性化简的固定套路：看到单独出现的 $x^{2}$（或 $y^{2}$）而区域关于 $y=x$ 对称时，立刻把它写成 $\\frac{1}{2}\\iint_D(x^{2}+y^{2})\\,\\mathrm{d}\\sigma$，把两个孤立的平方项合成一个平方和，再换极坐标一次算完。"
+        }
+      },
+      {
+        "no": "例14.8（典例·古鲁金第二定理求旋转体体积）",
+        "bookPage": 358,
+        "statement": "曲线 $y=\\sin x\\ (0\\le x\\le 2\\pi)$ 与 $x$ 轴围成的平面区域 $D$，绕直线 $y=-x$ 旋转一周，求所得旋转体的体积。",
+        "answer": "$4\\sqrt{2}\\,\\pi^{2}$",
+        "topic": "古鲁金第二定理（含绕斜直线时形心到轴距离的计算）",
+        "breakdown": {
+          "read": "📖读题：区域是正弦曲线一拱加它下面的一个「倒拱」围成的图形（$0$ 到 $\\pi$ 在上方，$\\pi$ 到 $2\\pi$ 在下方）。旋转轴是斜直线 $y=-x$，即 $x+y=0$。要求体积，用古鲁金第二定理 $V=2\\pi\\bar d A$，需要先求面积 $A$ 和形心 $(\\bar x,\\bar y)$，再按点到直线距离算出 $\\bar d$。",
+          "idea": "💡想思路：分三步。第一步求面积；第二步求形心，注意区域关于 $x=\\pi$ 对称，可直接断定 $\\bar x=\\pi$，且上下两部分对 $x$ 轴的力矩互相抵消，故 $\\bar y=0$；第三步把轴 $y=-x$ 写成 $x+y=0$，用点到直线距离公式算 $\\bar d$，最后代入公式。",
+          "steps": [
+            {
+              "do": "求区域面积",
+              "latex": "A=\\int_{0}^{2\\pi}|\\sin x|\\,\\mathrm{d}x=2\\int_{0}^{\\pi}\\sin x\\,\\mathrm{d}x=2\\cdot 2=4",
+              "why": "被积函数为 1 的面积积分；正弦曲线一拱上下各一块，面积相同都为 2"
+            },
+            {
+              "do": "利用对称性求形心横坐标",
+              "latex": "\\bar x=\\pi",
+              "why": "区域关于直线 $x=\\pi$ 对称（把 $x$ 换成 $2\\pi-x$ 区域不变），形心必落在对称轴上"
+            },
+            {
+              "do": "利用对称性求形心纵坐标",
+              "latex": "\\bar y=0",
+              "why": "$0\\le x\\le\\pi$ 部分在上、$\\pi\\le x\\le 2\\pi$ 部分在下，两块关于横轴方向的力矩一正一负正好抵消"
+            },
+            {
+              "do": "把斜直线写成一般式并算形心到轴的距离",
+              "latex": "y=-x\\iff x+y=0,\\quad \\bar d=\\frac{|1\\cdot\\bar x+1\\cdot\\bar y+0|}{\\sqrt{1^{2}+1^{2}}}=\\frac{|\\pi+0|}{\\sqrt{2}}=\\frac{\\pi}{\\sqrt{2}}",
+              "why": "绕 $Ax+By+C=0$ 时 $\\bar d=\\frac{|A\\bar x+B\\bar y+C|}{\\sqrt{A^{2}+B^{2}}}$，分母的 $\\sqrt2$ 是斜轴的「长度修正」，漏掉它结果就错了"
+            },
+            {
+              "do": "代入古鲁金第二定理",
+              "latex": "V=2\\pi\\,\\bar d\\,A=2\\pi\\cdot\\frac{\\pi}{\\sqrt{2}}\\cdot 4=\\frac{8\\pi^{2}}{\\sqrt{2}}=4\\sqrt{2}\\,\\pi^{2}",
+              "why": "体积等于「绕一周的周长」乘「形心到轴的距离代表的半径」再乘区域面积"
+            }
+          ],
+          "check": "量纲与数量级核对：$4\\sqrt2\\pi^{2}\\approx 4\\times1.414\\times9.870\\approx55.8$，是一个合理的正数。另外用「面积乘平均周长」理解：$A=4$，平均每小块绕轴一圈走的路程是 $2\\pi\\bar d=2\\pi\\cdot\\frac{\\pi}{\\sqrt2}$，两者相乘与上面的结果一致。",
+          "method": "古鲁金第二定理解题四步：①用定积分（或几何）求区域面积 A；②求形心 $(\\bar x,\\bar y)$，能利用对称性读出就直接读；③按轴的三种情形算 $\\bar d$，绕斜直线必须除以 $\\sqrt{A^{2}+B^{2}}$；④代入 $V=2\\pi\\bar d A$，并检查轴与区域是否相交。"
+        }
+      }
+    ]
+  },
+  "exercises": {
+    "note": "本节练习，由易到难。",
+    "list": [
+      {
+        "id": "E1",
+        "level": "入门",
+        "topic": "轮换对称性的直接应用",
+        "statement": "设 $D=\\{(x,y)\\mid 0\\le x\\le 1,\\ 0\\le y\\le 1\\}$，利用轮换对称性计算 $\\displaystyle\\iint_{D}\\big(x^{2}+y^{2}\\big)\\,\\mathrm{d}\\sigma$。",
+        "hints": [
+          "提示1 方向：正方形区域关于 $y=x$ 对称，故 $\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\iint_D y^{2}\\,\\mathrm{d}\\sigma$，只需算一个。",
+          "提示2 关键一步：$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\int_0^1 x^{2}\\,\\mathrm{d}x\\cdot\\int_0^1\\!\\mathrm{d}y=\\frac{1}{3}$（区域是矩形、被积函数可分离，两次积分相乘）。",
+          "提示3 完整解答：两个平方项积分相等，都等于 $\\frac{1}{3}$，所以 $\\displaystyle\\iint_D(x^{2}+y^{2})\\,\\mathrm{d}\\sigma=\\frac{1}{3}+\\frac{1}{3}=\\frac{2}{3}$。"
+        ],
+        "answer": "两个平方项积分相等，都等于 $\\frac{1}{3}$，所以 $\\displaystyle\\iint_D(x^{2}+y^{2})\\,\\mathrm{d}\\sigma=\\frac{1}{3}+\\frac{1}{3}=\\frac{2}{3}$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ]
+          },
+          "stem": "设 $D=\\{(x,y)\\mid 0\\le x\\le {{a}},\\ 0\\le y\\le {{a}}\\}$，利用轮换对称性计算 $\\displaystyle\\iint_{D}\\big(x^{2}+y^{2}\\big)\\,\\mathrm{d}\\sigma$。",
+          "hints": [
+            "提示1 方向：正方形区域关于 $y=x$ 对称，故 $\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\iint_D y^{2}\\,\\mathrm{d}\\sigma$，只需算一个再乘 2。",
+            "提示2 关键一步：$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\int_0^{{{a}}}x^{2}\\,\\mathrm{d}x\\cdot\\int_0^{{{a}}}\\!\\mathrm{d}y=\\dfrac{{{a}}^{3}}{3}\\cdot {{a}}=\\dfrac{{{a}}^{4}}{3}$（区域是矩形、被积函数可分离，两次积分相乘）。",
+            "提示3 完整解答：两项相等，所以原式 $=\\dfrac{{{a}}^{4}}{3}+\\dfrac{{{a}}^{4}}{3}=\\dfrac{2\\times {{a}}^{4}}{3}$（数值见下方）。"
+          ],
+          "answerTex": "$\\iint_D\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=\\dfrac{2\\times {{a}}^{4}}{3}$",
+          "answerExpr": "2*Math.pow(a,4)/3"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "指出正方形关于 y=x 对称，两个积分相等",
+              "math": "\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\iint_{D}y^{2}\\,\\mathrm{d}\\sigma",
+              "why": "把 x 与 y 互换，正方形 [0,a]×[0,a] 保持不变，而被积函数 x² 正好变成 y²，所以两个积分相等。"
+            },
+            {
+              "do": "只算其中一个，用可分离性拆成两个一元积分",
+              "math": "\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\int_0^{{a}}x^{2}\\,\\mathrm{d}x\\cdot\\int_0^{{a}}\\mathrm{d}y",
+              "why": "区域是矩形、被积函数只含 x，二重积分可以写成两个一元积分的乘积。"
+            },
+            {
+              "do": "分别算这两个一元积分",
+              "math": "\\int_0^{{a}}x^{2}\\,\\mathrm{d}x=\\dfrac{{{a}}^{3}}{3},\\qquad \\int_0^{{a}}\\mathrm{d}y={{a}}",
+              "why": "幂函数积分给 a³/3，常数 1 的积分就是区间长度 a。"
+            },
+            {
+              "do": "相乘，得到一个平方项的积分",
+              "math": "\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\dfrac{{{a}}^{4}}{3}",
+              "why": "a³/3 乘 a 得 a⁴/3。"
+            },
+            {
+              "do": "两个相等的积分相加",
+              "math": "\\iint_{D}\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=2\\times\\dfrac{{{a}}^{4}}{3}=\\dfrac{2\\times {{a}}^{4}}{3}",
+              "why": "两项相等，总和就是单项的两倍。"
+            }
+          ],
+          "read": "区域是正方形，关于直线 y=x 对称；利用轮换对称性把 x² 与 y² 的积分合成一个来算。",
+          "check": "直接分开核对：$\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\iint_{D}y^{2}\\,\\mathrm{d}\\sigma=\\dfrac{{{a}}^{4}}{3}$，相加确实是 $\\dfrac{2\\times {{a}}^{4}}{3}$。",
+          "answer": "$\\displaystyle\\iint_{D}\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=\\dfrac{2\\times {{a}}^{4}}{3}$。"
+        }
+      },
+      {
+        "id": "E2",
+        "level": "基础",
+        "topic": "轮换对称性配合极坐标",
+        "statement": "设 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le 1,\\ x\\ge 0,\\ y\\ge 0\\}$，计算 $\\displaystyle\\iint_{D} x^{2}\\,\\mathrm{d}\\sigma$。",
+        "hints": [
+          "提示1 方向：区域关于 $y=x$ 对称，把孤立的 $x^{2}$ 配成平方和的一半：$\\displaystyle\\iint_D x^{2}=\\frac{1}{2}\\iint_D(x^{2}+y^{2})$。",
+          "提示2 关键一步：$\\displaystyle\\iint_D(x^{2}+y^{2})\\,\\mathrm{d}\\sigma=\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^1 r^{2}\\cdot r\\,\\mathrm{d}r=\\frac{\\pi}{8}$。",
+          "提示3 完整解答：$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\frac{1}{2}\\cdot\\frac{\\pi}{8}=\\frac{\\pi}{16}$。"
+        ],
+        "answer": "$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\frac{1}{2}\\cdot\\frac{\\pi}{8}=\\frac{\\pi}{16}$。",
+        "variants": {
+          "params": {
+            "R": [
+              1,
+              3
+            ]
+          },
+          "stem": "设 $D=\\{(x,y)\\mid x^{2}+y^{2}\\le {{R}}^{2},\\ x\\ge 0,\\ y\\ge 0\\}$，计算 $\\displaystyle\\iint_{D} x^{2}\\,\\mathrm{d}\\sigma$。",
+          "hints": [
+            "提示1 方向：区域关于 $y=x$ 对称，把孤立的 $x^{2}$ 配成平方和的一半：$\\displaystyle\\iint_D x^{2}=\\dfrac12\\iint_D\\left(x^{2}+y^{2}\\right)$。",
+            "提示2 关键一步：$\\displaystyle\\iint_D\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^{{{R}}} r^{3}\\,\\mathrm{d}r=\\dfrac{\\pi}{2}\\cdot\\dfrac{{{R}}^{4}}{4}=\\dfrac{\\pi {{R}}^{4}}{8}$。",
+            "提示3 完整解答：$\\displaystyle\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\dfrac12\\cdot\\dfrac{\\pi {{R}}^{4}}{8}=\\dfrac{\\pi {{R}}^{4}}{16}$（数值见下方）。"
+          ],
+          "answerTex": "$\\iint_D x^{2}\\,\\mathrm{d}\\sigma=\\dfrac{\\pi {{R}}^{4}}{16}$",
+          "answerExpr": "Math.PI*Math.pow(R,4)/16"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "用对称性把 x² 配成平方和的一半",
+              "math": "\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\dfrac12\\iint_{D}\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma",
+              "why": "区域关于 y=x 对称说明 x² 与 y² 的积分相等，两者之和的一半就是其中任意一个。"
+            },
+            {
+              "do": "对平方和用极坐标",
+              "math": "\\iint_{D}\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=\\int_0^{\\pi/2}\\!\\mathrm{d}\\theta\\int_0^{{R}}r^{2}\\cdot r\\,\\mathrm{d}r",
+              "why": "x²+y²=r²，面积元素是 r dr dθ，所以被积函数变成 r³；四分之一圆盘给出 θ∈[0,π/2]、r∈[0,R]。"
+            },
+            {
+              "do": "分别算出 r 的积分与 θ 的积分",
+              "math": "\\int_0^{{R}}r^{3}\\,\\mathrm{d}r=\\dfrac{{{R}}^{4}}{4},\\qquad \\int_0^{\\pi/2}\\mathrm{d}\\theta=\\dfrac{\\pi}{2}",
+              "why": "r³ 积分给 R⁴/4，θ 的积分就是区间长度 π/2。"
+            },
+            {
+              "do": "相乘得到平方和的积分",
+              "math": "\\iint_{D}\\left(x^{2}+y^{2}\\right)\\mathrm{d}\\sigma=\\dfrac{\\pi}{2}\\cdot\\dfrac{{{R}}^{4}}{4}=\\dfrac{\\pi {{R}}^{4}}{8}",
+              "why": "两个因子相乘，分母 2×4 得 8。"
+            },
+            {
+              "do": "再取一半得到所求",
+              "math": "\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\dfrac12\\cdot\\dfrac{\\pi {{R}}^{4}}{8}=\\dfrac{\\pi {{R}}^{4}}{16}",
+              "why": "第一步的系数 1/2 再乘一次，分母变成 16。"
+            }
+          ],
+          "read": "区域是四分之一圆盘，关于 y=x 对称，于是孤立的 x² 可以换成平方和的一半，再用极坐标计算。",
+          "check": "直接用极坐标算 x² 核对：$\\int_0^{\\pi/2}\\cos^{2}\\theta\\,\\mathrm{d}\\theta=\\dfrac{\\pi}{4}$，故 $\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\dfrac{\\pi}{4}\\cdot\\dfrac{{{R}}^{4}}{4}=\\dfrac{\\pi {{R}}^{4}}{16}$，与上面一致。",
+          "answer": "$\\displaystyle\\iint_{D}x^{2}\\,\\mathrm{d}\\sigma=\\dfrac{\\pi {{R}}^{4}}{16}$。"
+        }
+      },
+      {
+        "id": "E3",
+        "level": "基础",
+        "topic": "古鲁金第二定理（绕坐标轴）",
+        "statement": "设 $D$ 是以 $(0,0)$、$(1,0)$、$(0,1)$ 为顶点的三角形区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。",
+        "hints": [
+          "提示1 方向：用古鲁金第二定理 $V=2\\pi\\bar d A$，绕 $x$ 轴时 $\\bar d=|\\bar y|$；先求面积与形心纵坐标。",
+          "提示2 关键一步：$A=\\frac{1}{2}$，形心为 $\\left(\\frac13,\\frac13\\right)$（三角形形心是三个顶点坐标的平均），故 $\\bar d=\\frac{1}{3}$。",
+          "提示3 完整解答：$V=2\\pi\\cdot\\frac{1}{3}\\cdot\\frac{1}{2}=\\frac{\\pi}{3}$。也可用圆锥体积公式复核：底面半径 1、高 1 的圆锥体积正是 $\\frac{\\pi}{3}$。"
+        ],
+        "answer": "$V=2\\pi\\cdot\\frac{1}{3}\\cdot\\frac{1}{2}=\\frac{\\pi}{3}$。也可用圆锥体积公式复核：底面半径 1、高 1 的圆锥体积正是 $\\frac{\\pi}{3}$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              4
+            ],
+            "b": [
+              1,
+              4
+            ]
+          },
+          "stem": "设 $D$ 是以 $(0,0)$、$({{a}},0)$、$(0,{{b}})$ 为顶点的三角形区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积 $V$。",
+          "hints": [
+            "提示1 方向：用古鲁金第二定理 $V=2\\pi \\bar d A$，绕 $x$ 轴时 $\\bar d=|\\bar y|$；先求面积与形心纵坐标。",
+            "提示2 关键一步：$A=\\dfrac12\\cdot {{a}}\\cdot {{b}}=\\dfrac{{{a}}\\times {{b}}}{2}$，三角形形心是三个顶点坐标的平均，故 $\\bar y=\\dfrac{{{b}}}{3}$。",
+            "提示3 完整解答：$V=2\\pi\\cdot\\dfrac{{{b}}}{3}\\cdot\\dfrac{{{a}}\\times {{b}}}{2}=\\dfrac{\\pi {{a}}\\times {{b}}^{2}}{3}$（数值见下方）。也可用圆锥体积公式复核：底面半径 ${{b}}$、高 ${{a}}$ 的圆锥体积正是这个值。"
+          ],
+          "answerTex": "$V=\\dfrac{\\pi {{a}}\\times {{b}}^{2}}{3}$",
+          "answerExpr": "Math.PI*a*b*b/3"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出三角形的面积",
+              "math": "A=\\dfrac12\\cdot {{a}}\\cdot {{b}}=\\dfrac{{{a}}\\times {{b}}}{2}",
+              "why": "直角边分别是 a 与 b 的直角三角形，面积是两条直角边乘积的一半。"
+            },
+            {
+              "do": "求形心的纵坐标",
+              "math": "\\bar y=\\dfrac{0+0+{{b}}}{3}=\\dfrac{{{b}}}{3}",
+              "why": "三角形形心是三个顶点坐标的算术平均，三个顶点的纵坐标是 0、0、b。"
+            },
+            {
+              "do": "写出形心到 x 轴的距离",
+              "math": "\\bar d=\\left|\\bar y\\right|=\\dfrac{{{b}}}{3}",
+              "why": "绕 x 轴旋转时距离取形心纵坐标的绝对值，这里纵坐标为正，直接就是 b/3。"
+            },
+            {
+              "do": "套古鲁金第二定理",
+              "math": "V=2\\pi\\,\\bar d\\,A=2\\pi\\cdot\\dfrac{{{b}}}{3}\\cdot\\dfrac{{{a}}\\times {{b}}}{2}",
+              "why": "定理的含义是体积等于形心走过的路程 2πd̄ 乘上区域面积。"
+            },
+            {
+              "do": "约掉系数 2，整理分母",
+              "math": "V=\\dfrac{\\pi {{a}}\\times {{b}}^{2}}{3}",
+              "why": "2 与 2 约掉，b/3 再乘 b 得 b²/3，剩下 πab²/3。"
+            }
+          ],
+          "read": "三角形绕 x 轴旋转，用古鲁金第二定理：体积等于 2π 乘形心到轴的距离，再乘区域面积。",
+          "check": "用圆锥体积公式核对：旋转体是底面半径 {{b}}、高 {{a}} 的圆锥，体积 $\\dfrac13\\pi {{b}}^{2}\\cdot {{a}}=\\dfrac{\\pi {{a}}\\times {{b}}^{2}}{3}$，与定理结果相同。",
+          "answer": "$V=\\dfrac{\\pi {{a}}\\times {{b}}^{2}}{3}$。"
+        }
+      },
+      {
+        "id": "E4",
+        "level": "进阶",
+        "topic": "古鲁金第二定理（绕斜直线）",
+        "statement": "设 $D$ 是以 $(0,0)$、$(1,0)$、$(0,1)$ 为顶点的三角形区域，求 $D$ 绕直线 $x+y=2$ 旋转一周所得旋转体的体积。",
+        "hints": [
+          "提示1 方向：轴是斜直线，先把 $\\bar d$ 用点到直线距离公式算出来，分母要除 $\\sqrt{A^{2}+B^{2}}$；再确认轴与区域不相交。",
+          "提示2 关键一步：$A=\\frac12$，形心 $\\left(\\frac13,\\frac13\\right)$，直线 $x+y-2=0$，故 $\\bar d=\\dfrac{\\left|\\frac13+\\frac13-2\\right|}{\\sqrt{1^{2}+1^{2}}}=\\dfrac{\\frac{4}{3}}{\\sqrt2}=\\dfrac{2\\sqrt2}{3}$；且区域上 $x+y\\le1<2$，轴与区域确实不相交。",
+          "提示3 完整解答：$V=2\\pi\\,\\bar d\\,A=2\\pi\\cdot\\dfrac{2\\sqrt2}{3}\\cdot\\dfrac{1}{2}=\\dfrac{2\\sqrt2}{3}\\pi$。"
+        ],
+        "answer": "$V=2\\pi\\,\\bar d\\,A=2\\pi\\cdot\\dfrac{2\\sqrt2}{3}\\cdot\\dfrac{1}{2}=\\dfrac{2\\sqrt2}{3}\\pi$。",
+        "variants": {
+          "params": {
+            "s": [
+              2,
+              5
+            ]
+          },
+          "stem": "设 $D$ 是以 $(0,0)$、$(1,0)$、$(0,1)$ 为顶点的三角形区域，求 $D$ 绕直线 $x+y={{s}}$ 旋转一周所得旋转体的体积 $V$。",
+          "hints": [
+            "提示1 方向：轴是斜直线，先把形心到轴的距离 $\\bar d$ 用点到直线距离公式算出来，分母要除 $\\sqrt{A^{2}+B^{2}}$；再确认轴与区域不相交。",
+            "提示2 关键一步：$A=\\dfrac12$，形心是 $\\left(\\dfrac13,\\dfrac13\\right)$，直线写成 $x+y-{{s}}=0$，故 $\\bar d=\\dfrac{\\left|\\dfrac13+\\dfrac13-{{s}}\\right|}{\\sqrt2}=\\dfrac{{{s}}-\\dfrac23}{\\sqrt2}$；区域上 $x+y\\le 1<{{s}}$，轴与区域确实不相交。",
+            "提示3 完整解答：$V=2\\pi \\bar d A=2\\pi\\cdot\\dfrac{{{s}}-\\dfrac23}{\\sqrt2}\\cdot\\dfrac12=\\dfrac{\\pi\\left({{s}}-\\dfrac23\\right)}{\\sqrt2}$（数值见下方）。"
+          ],
+          "answerTex": "$V=\\dfrac{\\pi\\left({{s}}-\\dfrac23\\right)}{\\sqrt2}$",
+          "answerExpr": "Math.PI*(s-2/3)/Math.sqrt(2)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出面积与形心坐标",
+              "math": "A=\\dfrac12,\\qquad \\bar x=\\bar y=\\dfrac13",
+              "why": "单位直角三角形的面积是 1/2，形心是 (0,0)、(1,0)、(0,1) 三个顶点坐标的平均。"
+            },
+            {
+              "do": "把直线写成一般式，套点到直线距离公式",
+              "math": "\\bar d=\\dfrac{\\left|\\dfrac13+\\dfrac13-{{s}}\\right|}{\\sqrt{1^{2}+1^{2}}}=\\dfrac{{{s}}-\\dfrac23}{\\sqrt2}",
+              "why": "点 (x₀,y₀) 到 Ax+By+C=0 的距离是 |Ax₀+By₀+C| 除以 √(A²+B²)，分母的 √2 不能漏。"
+            },
+            {
+              "do": "确认轴与区域不相交",
+              "math": "x+y\\le 1<{{s}}\\quad \\left((x,y)\\in D\\right)",
+              "why": "区域上 x+y 最大取到 1，而参数 s 至少是 2，直线在区域外侧，绝对值可以直接去掉。"
+            },
+            {
+              "do": "套古鲁金第二定理",
+              "math": "V=2\\pi\\,\\bar d\\,A=2\\pi\\cdot\\dfrac{{{s}}-\\dfrac23}{\\sqrt2}\\cdot\\dfrac12",
+              "why": "体积等于 2π 乘形心到轴的距离再乘面积，三者缺一不可。"
+            },
+            {
+              "do": "把 2π 与 1/2 的系数合并",
+              "math": "V=\\dfrac{\\pi\\left({{s}}-\\dfrac23\\right)}{\\sqrt2}",
+              "why": "2π 与 1/2 相乘得 π，分母保留 √2。"
+            }
+          ],
+          "read": "旋转轴是斜直线 x+y=s，仍用古鲁金第二定理，但形心到轴的距离要用点到直线距离公式来算。",
+          "check": "取 $x+y=2$ 这一特例核对：$V=\\dfrac{\\pi\\left(2-\\dfrac23\\right)}{\\sqrt2}=\\dfrac{2\\sqrt2}{3}\\pi$，与轴取成 x+y=2 时的经典结果一致。",
+          "answer": "$V=\\dfrac{\\pi\\left({{s}}-\\dfrac23\\right)}{\\sqrt2}$。"
+        }
+      },
+      {
+        "id": "E5",
+        "level": "入门",
+        "topic": "轮换对称性判零与几何意义",
+        "statement": "计算 $\\displaystyle\\iint_{D}\\big(x-y+2\\big)\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le 1,\\ 0\\le y\\le 1\\}$。",
+        "hints": [
+          "提示1 方向：把被积函数拆成 $x-y$ 与 $2$ 两项。正方形区域关于直线 $y=x$ 对称（把 $x$ 与 $y$ 对调后区域不变）。",
+          "提示2 关键一步：把被积函数里的两个字母对调，$x-y$ 变成 $y-x=-(x-y)$，正好变号，而区域在对调下不变，所以 $\\displaystyle\\iint_{D}(x-y)\\,\\mathrm{d}\\sigma=0$。常数项 $2$ 用几何意义，正方形面积是 $1$。",
+          "提示3 完整解答：$\\displaystyle\\iint_{D}(x-y+2)\\,\\mathrm{d}\\sigma=0+2\\cdot1=2$。可以顺手核对：$\\displaystyle\\iint_{D}x\\,\\mathrm{d}\\sigma=\\int_{0}^{1}\\!\\mathrm{d}x\\int_{0}^{1}x\\,\\mathrm{d}y=\\dfrac12$，同理 $\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\dfrac12$，两者相减确实是 $0$。"
+        ],
+        "answer": "$\\displaystyle\\iint_{D}(x-y+2)\\,\\mathrm{d}\\sigma=2$。$x-y$ 在把两个字母对调后变号，而正方形关于 $y=x$ 对称，故这一项的积分为 $0$（也可直接算出 $\\displaystyle\\iint_{D}x\\,\\mathrm{d}\\sigma=\\iint_{D}y\\,\\mathrm{d}\\sigma=\\dfrac12$ 相减得 $0$ 来核对）；常数项 $2$ 乘面积 $1$ 得 $2$。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "计算 $\\displaystyle\\iint_{D}\\big(x-y+2\\times{{a}}\\big)\\,\\mathrm{d}\\sigma$，其中 $D=\\{(x,y)\\mid 0\\le x\\le {{a}},\\ 0\\le y\\le {{a}}\\}$。",
+          "hints": [
+            "提示1 方向：正方形关于 $y=x$ 对称，$x-y$ 在对调两个字母后变号，故这一项积分为 $0$；常数项 $2\\times{{a}}$ 用面积算。",
+            "提示2 关键一步：正方形面积是 ${{a}}^{2}$，故常数项的贡献是 $2\\times{{a}}\\cdot{{a}}^{2}$。",
+            "提示3 完整解答：原式 $=2\\times{{a}}^{3}$。"
+          ],
+          "answerTex": "$2\\times{{a}}^{3}$",
+          "answerExpr": "2*Math.pow(a,3)"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "把被积函数拆成 x-y 与常数两项",
+              "math": "\\iint_{D}\\left(x-y+2\\times {{a}}\\right)\\mathrm{d}\\sigma=\\iint_{D}(x-y)\\,\\mathrm{d}\\sigma+\\iint_{D}2\\times {{a}}\\,\\mathrm{d}\\sigma",
+              "why": "积分的线性性质允许逐项积分，拆开以后两项各用一种办法处理。"
+            },
+            {
+              "do": "对调 x 与 y，说明 x-y 这一项为零",
+              "math": "x-y\\ \\longrightarrow\\ y-x=-(x-y)",
+              "why": "正方形 [0,a]×[0,a] 在互换两个字母后不变，而被积函数变号，所以整项积分为零。"
+            },
+            {
+              "do": "写出正方形面积",
+              "math": "A_D={{a}}^{2}",
+              "why": "边长为 a 的正方形面积就是 a 的平方。"
+            },
+            {
+              "do": "常数项乘面积",
+              "math": "\\iint_{D}2\\times {{a}}\\,\\mathrm{d}\\sigma=2\\times {{a}}\\cdot {{a}}^{2}=2\\times {{a}}^{3}",
+              "why": "常数因子可以提到积分号外，剩下的积分等于面积，a 乘 a² 得 a³。"
+            },
+            {
+              "do": "把对称项给出的 0 与常数项相加",
+              "math": "\\iint_{D}\\left(x-y+2\\times {{a}}\\right)\\mathrm{d}\\sigma=2\\times {{a}}^{3}",
+              "why": "对称性给出第一项为 0，答案只剩常数项。"
+            }
+          ],
+          "read": "正方形关于 y=x 对称，被积函数里的 x-y 在对调两个字母后变号，这一项可以直接定为零。",
+          "check": "直接算出两个一次项的积分核对：$\\iint_{D}x\\,\\mathrm{d}\\sigma=\\int_0^{{a}}x\\,\\mathrm{d}x\\cdot {{a}}=\\dfrac{{{a}}^{3}}{2}$，$y$ 项同样为 $\\dfrac{{{a}}^{3}}{2}$，相减得 0，与对称性的结论一致。",
+          "answer": "$\\displaystyle\\iint_{D}\\left(x-y+2\\times {{a}}\\right)\\mathrm{d}\\sigma=2\\times {{a}}^{3}$。$x-y$ 项因区域关于 $y=x$ 对称而为 $0$。"
+        }
+      },
+      {
+        "id": "E6",
+        "level": "进阶",
+        "topic": "古鲁金第二定理（曲边区域绕 x 轴）",
+        "statement": "设 $D=\\{(x,y)\\mid 0\\le x\\le \\pi,\\ 0\\le y\\le \\sin x\\}$，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积 $V$。",
+        "hints": [
+          "提示1 方向：用古鲁金第二定理 $V=2\\pi\\bar d A$，绕 $x$ 轴取 $\\bar d=|\\bar y|$。先把面积 $A$ 和形心的纵坐标 $\\bar y$ 求出来。",
+          "提示2 关键一步：$A=\\displaystyle\\int_{0}^{\\pi}\\sin x\\,\\mathrm{d}x=2$；$\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\int_{0}^{\\pi}\\!\\mathrm{d}x\\int_{0}^{\\sin x}y\\,\\mathrm{d}y=\\int_{0}^{\\pi}\\dfrac{\\sin^{2}x}{2}\\,\\mathrm{d}x=\\dfrac{\\pi}{4}$，所以 $\\bar y=\\dfrac{\\pi/4}{2}=\\dfrac{\\pi}{8}$。",
+          "提示3 完整解答：$V=2\\pi\\cdot\\dfrac{\\pi}{8}\\cdot2=\\dfrac{\\pi^{2}}{2}$。用圆盘法核对：$V=\\pi\\displaystyle\\int_{0}^{\\pi}\\sin^{2}x\\,\\mathrm{d}x=\\pi\\cdot\\dfrac{\\pi}{2}=\\dfrac{\\pi^{2}}{2}$，两法一致。"
+        ],
+        "answer": "$V=2\\pi\\bar d A=2\\pi\\cdot\\dfrac{\\pi}{8}\\cdot2=\\dfrac{\\pi^{2}}{2}$。其中 $A=2$，$\\bar y=\\dfrac{1}{A}\\displaystyle\\iint_{D}y\\,\\mathrm{d}\\sigma=\\dfrac{\\pi/4}{2}=\\dfrac{\\pi}{8}$。用圆盘法核对得 $\\pi\\cdot\\dfrac{\\pi}{2}=\\dfrac{\\pi^{2}}{2}$，结果一致。",
+        "variants": {
+          "params": {
+            "a": [
+              1,
+              3
+            ]
+          },
+          "stem": "设 $D=\\{(x,y)\\mid 0\\le x\\le \\pi,\\ 0\\le y\\le {{a}}\\sin x\\}$，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积 $V$。",
+          "hints": [
+            "提示1 方向：直接用圆盘法更快——$V=\\pi\\displaystyle\\int_{0}^{\\pi}({{a}}\\sin x)^{2}\\,\\mathrm{d}x$。",
+            "提示2 关键一步：$\\displaystyle\\int_{0}^{\\pi}\\sin^{2}x\\,\\mathrm{d}x=\\dfrac{\\pi}{2}$，故 $V=\\pi{{a}}^{2}\\cdot\\dfrac{\\pi}{2}$。",
+            "提示3 完整解答：$V=\\dfrac{\\pi^{2}{{a}}^{2}}{2}$。"
+          ],
+          "answerTex": "$V=\\dfrac{\\pi^{2}{{a}}^{2}}{2}$",
+          "answerExpr": "Math.PI*Math.PI*a*a/2"
+        },
+        "solution": {
+          "steps": [
+            {
+              "do": "写出圆盘法的体积公式",
+              "math": "V=\\pi\\int_0^{\\pi}\\left({{a}}\\sin x\\right)^{2}\\mathrm{d}x",
+              "why": "垂直于 x 轴切片，截面是半径 y=a sinx 的圆，面积为 πy²，沿 x 累加就是体积。"
+            },
+            {
+              "do": "把常数提到积分号外",
+              "math": "V=\\pi {{a}}^{2}\\int_0^{\\pi}\\sin^{2}x\\,\\mathrm{d}x",
+              "why": "a sinx 平方后是 a²sin²x，a² 与积分变量无关。"
+            },
+            {
+              "do": "算 sin²x 在 [0,π] 上的积分",
+              "math": "\\int_0^{\\pi}\\sin^{2}x\\,\\mathrm{d}x=\\dfrac{\\pi}{2}",
+              "why": "用降幂公式 sin²x=(1-cos2x)/2，后一项在一个整周期上积分为 0，只剩 π/2。"
+            },
+            {
+              "do": "相乘得到体积",
+              "math": "V=\\pi {{a}}^{2}\\cdot\\dfrac{\\pi}{2}=\\dfrac{\\pi^{2}{{a}}^{2}}{2}",
+              "why": "两个 π 相乘得 π²，分母留下 2。"
+            }
+          ],
+          "read": "曲边区域绕 x 轴旋转，用圆盘法最直接：每一薄片都是半径 a sinx 的圆盘。",
+          "check": "用古鲁金第二定理核对：$A=2\\times {{a}}$，$\\bar y=\\dfrac{{{a}}^{2}\\pi/4}{2\\times {{a}}}=\\dfrac{{{a}}\\pi}{8}$，故 $V=2\\pi\\cdot\\dfrac{{{a}}\\pi}{8}\\cdot 2\\times {{a}}=\\dfrac{\\pi^{2}{{a}}^{2}}{2}$，两法一致。",
+          "answer": "$V=\\dfrac{\\pi^{2}{{a}}^{2}}{2}$。"
+        }
+      }
+    ],
+    "aiMarked": true
+  },
+  "commonMistakes": {
+    "note": "格式：❌ → ✅ → 为什么",
+    "list": [
+      {
+        "wrong": "❌ 在极坐标下使用轮换对称性，或者区域并不关于 $y=x$ 对称时也硬用",
+        "right": "✅ 轮换对称性只在直角坐标系下、且区域关于直线 $y=x$ 对称（对调 $x$ 与 $y$ 后区域不变）时使用",
+        "why": "轮换对称性的依据是「横纵坐标只是两个独立变量的名字，换名字不影响积分值」。极坐标下两个变量是极径与极角，含义完全不同，对调没有意义；区域不对称时，对调后的积分是在另一块区域上做，与原积分无关。"
+      },
+      {
+        "wrong": "❌ 把轮换对称性当成普通对称性，看到区域关于 $y=x$ 对称就直接判积分为零或翻倍",
+        "right": "✅ 普通对称性判断的是「字母换成相反数后函数值相等还是相反」（奇零偶倍）；轮换对称性判断的是「两个字母对调后函数值的变化」，作用是把两项配对成好算的式子",
+        "why": "两者考察的对象不同。$f(x,y)$ 与 $f(y,x)$ 既不相等也不相反时，普通对称性完全用不上，但轮换对称性仍然可以把 $f(x,y)$ 与 $f(y,x)$ 配成平均式；反过来，只有当 $f(x,y)=-f(y,x)$ 时两者才给出同一个结论。"
+      },
+      {
+        "wrong": "❌ 古鲁金第二定理绕斜直线 $Ax+By+C=0$ 时，把 $\\bar d$ 直接取成 $|A\\bar x+B\\bar y+C|$，漏掉分母 $\\sqrt{A^{2}+B^{2}}$",
+        "right": "✅ 绕斜直线时 $\\bar d=\\dfrac{|A\\bar x+B\\bar y+C|}{\\sqrt{A^{2}+B^{2}}}$；绕 $x$ 轴取 $|\\bar y|$，绕 $y$ 轴取 $|\\bar x|$",
+        "why": "$\\bar d$ 是形心到旋转轴的垂直距离，而 $|A\\bar x+B\\bar y+C|$ 是把直线方程左端代入后得到的量，它只在 $\\sqrt{A^{2}+B^{2}}=1$ 时才恰好等于垂直距离。对 $y=-x$ 这类斜率 45 度的轴，漏掉 $\\sqrt2$ 会让体积偏大 $\\sqrt2$ 倍。"
+      },
+      {
+        "wrong": "❌ 旋转轴穿过区域内部时仍直接套用 $V=2\\pi\\bar d A$",
+        "right": "✅ 先沿轴把区域拆成互不重叠的两块，各自用古鲁金第二定理求体积，再把两部分体积相加",
+        "why": "轴穿过区域内部时，两侧的点旋转方向相反，扫出的立体在空间上重叠甚至相互抵消，用一个平均距离无法描述。拆开后每块各自满足「轴与区域不相交」的条件，公式才可用。"
+      }
+    ],
+    "aiMarked": true
+  },
+  "summaryCard": {
+    "threePoints": [
+      "轮换对称性：区域关于 y=x 对称时 $\\iint f(x,y)d\\sigma =\\iint f(y,x)d\\sigma$ 且 $\\iint f d\\sigma =$½$\\iint [f(x,y)+f(y,x)]d\\sigma$，常用技巧是把 $x^2$ 配成 ½$(x^2+y^2)$",
+      "古鲁金第二定理：平面区域绕同平面不相交直线旋转一周，体积 $V=2\\pi \\cdot d$̄$\\cdot A$，d̄ 是形心到轴的垂直距离",
+      "d̄ 三算法：绕 x 轴取 |ȳ|，绕 y 轴取 |x̄|，绕斜直线 Ax+By+C=0 取 |Ax̄+Bȳ$+C|/\\sqrt{A^2+B^2}$"
+    ],
+    "mostForgotten": "绕斜直线时 d̄ 的分母 $\\sqrt{A^2+B^2}$ 不能漏；以及与第12讲古鲁金第一定理的分工——第一定理对应一条曲线弧、算旋转曲面面积 $S=2\\pi d$̄L，第二定理对应一个平面区域、算旋转体体积 $V=2\\pi d$̄A。",
+    "aiMarked": true
+  },
+  "glossary": {
+    "description": "术语通俗化词典",
+    "entries": [
+      {
+        "term": "轮换对称性",
+        "plain": "区域关于对角线 y=x 对称时，把被积函数里的两个字母对调，积分值不变；用来把不好算的式子配成好算的"
+      },
+      {
+        "term": "形心",
+        "plain": "一块平面区域的「重心」，把区域想成一块均匀薄板，平衡点所在的位置；三角形区域就是三个顶点坐标的平均"
+      },
+      {
+        "term": "古鲁金第二定理",
+        "plain": "平面区域绕同平面一条不相交直线旋转一周，体积等于两倍圆周率乘形心到轴的距离乘区域面积"
+      },
+      {
+        "term": "古鲁金第一定理",
+        "plain": "一条平面曲线弧绕不相交直线旋转所得曲面的面积，等于两倍圆周率乘曲线形心到轴的距离乘弧长"
+      },
+      {
+        "term": "形心到轴的距离",
+        "plain": "形心到旋转轴的垂直距离；绕坐标轴时就是形心的那个坐标的绝对值，绕斜直线要用点到直线距离公式"
+      }
+    ]
+  },
+  "dependencies": {
+    "unlocks": [
+      {
+        "target": "gs-l15-s01",
+        "why": "下一讲把积分区域从平面推广到空间，二重积分的对称性思想直接沿用"
+      }
+    ],
+    "crossBook": [
+      {
+        "from": "gs-l12 一元函数积分学的应用（二）·古鲁金第一定理",
+        "to": "gs-l14 古鲁金第二定理",
+        "note": "第一定理求旋转曲面面积 $S=2\\pi \\cdot d$̄$\\cdot L$（对象是一条平面曲线弧，L 为弧长），第二定理求旋转体体积 $V=2\\pi \\cdot d$̄$\\cdot A$（对象是一个平面区域，A 为面积）；两个 d̄ 都是形心到旋转轴的距离，公式结构完全一致，只是一条线、一个面之别。做题时先看对象是曲线还是区域，就能判断该用哪个定理。"
+      }
+    ],
+    "dependsOn": [
+      "gs-l14-s02"
+    ]
+  },
+  "aiAnnotation": "本节的讲解、比喻与练习为 AI 补充，非原书原文；标准定义与公式按考研数学通用结论撰写，原书扫描文本层严重失真，未能逐字核对。",
+  "figures": [],
+  "sourceMap": {
+    "一句话": "AI补充",
+    "为什么要学": "AI补充",
+    "先修检查": "AI补充",
+    "分层讲解_标准版": "原书（该节 source.verification 标注已核对）",
+    "分层讲解_直觉版": "AI补充",
+    "分层讲解_严谨版": "AI补充",
+    "符号小词典": "AI补充",
+    "例题": "原书例题（已核对）",
+    "练习": "AI补充",
+    "常见错误": "AI补充",
+    "小结卡片": "AI补充",
+    "术语词典": "AI补充",
+    "说明": "原书为扫描件，本字段依据该节 source.verification 自动判定；如与实际不符请手工修正"
+  }
+}

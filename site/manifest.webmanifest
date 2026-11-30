@@ -1,0 +1,16 @@
+{
+  "name": "星汐学园 · Hoshishio Studio",
+  "short_name": "星汐学园",
+  "description": "把课件变成能讲、能练、能追踪的知识点。汐 · 伴学笔记、错题斩杀、抗遗忘复习、全真模拟考。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8FC",
+  "theme_color": "#637FF1",
+  "icons": [
+    { "src": "img/logo-mark-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "img/logo-mark-256.png", "sizes": "256x256", "type": "image/png", "purpose": "maskable" }
+  ]
+}
